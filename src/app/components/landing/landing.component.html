@@ -1,0 +1,34 @@
+<!-- landing.component.html -->
+
+<div class="row">
+
+
+
+    <div id="bannerLanding">
+
+    </div>
+
+    <div>
+
+    </div>
+
+    <button mat-button color="primary" routerLink="/auth/login">Primary</button>
+
+    <h1>Bienvenido a nuestra aplicación</h1>
+    <p>Explora todas las características emocionantes de nuestra aplicación.</p>
+    <a routerLink="/dashboard" class="btn btn-primary">Ir al Dashboard</a>
+
+
+    <div *appRole="'administrador'">
+        <!-- Contenido visible solo para administradores -->
+        <p>¡Bienvenido, administrador!</p>
+    </div>
+    <div *appRole="'usuario'">
+        <!-- Contenido visible solo para usuarios -->
+        <p>¡Hola, usuario!</p>
+    </div>
+    <div *appRole="'invitado'">
+        <!-- Contenido visible solo para invitados -->
+        <p>Bienvenido, invitado.</p>
+    </div>
+</div>
