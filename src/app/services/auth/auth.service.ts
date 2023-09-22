@@ -3,15 +3,16 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { UserCredentials } from '../../core/models/auth.model'; // Importa la interfaz
 import { UserResponse } from '../../core/models/responsehttp.model';
+import { enviromenment } from 'src/app/environment/environment ';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  private apiUrl = 'https://jsonplaceholder.typicode.com/users';
+  private apiUrl = enviromenment.urlBase;
   private isAuthenticated: boolean = false;
 
-  
+
   constructor(private http: HttpClient) {}
 
   // Tipa la función authenticate y la respuesta Observable

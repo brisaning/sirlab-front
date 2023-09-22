@@ -1,5 +1,15 @@
+@import "../../utils//scss/variables";
 mat-sidenav-container,
 mat-sidenav-content,
 mat-sidenav {
     height: 100%;
+}
+
+#logoMain {
+    max-width: 300px;
+}
+
+.mat-toolbar.mat-primary {
+    background-color: $principal_sirlab !important;
+    border-top: 3px solid $verde_sirlab;
 }

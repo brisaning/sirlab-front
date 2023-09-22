@@ -1,34 +1,28 @@
 import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
-import { RegistroComponent } from './registro/registro.component';
+import { CommonModule } from '@angular/common';
+
+import { AuthRoutingModule } from './auth-routing.module';
+import { AuthComponent } from './auth.component';
 import { LoginComponent } from './login/login.component';
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
+import { RegisterComponent } from './register/register.component';
 
+import { MaterialModule } from 'src/app/material.module';
+import { LayoutsModule } from 'src/app/layouts/layouts.module';
 
-const routes: Routes = [
-  {
-    path: 'login',
-    component: LoginComponent
-  },
-  {
-    path: 'registro',
-    component: RegistroComponent
-  },
-  {
-    path: 'recordar-contrasena',
-    component: ForgotPasswordComponent
-  },
-];
 
 @NgModule({
-  imports: [
-    RouterModule.forChild(routes)
-  ],
-  exports: [RouterModule],
   declarations: [
+    AuthComponent,
     LoginComponent,
-    RegistroComponent,
-    ForgotPasswordComponent
+    ForgotPasswordComponent,
+    RegisterComponent
   ],
+  imports: [
+    CommonModule,
+    AuthRoutingModule,
+    MaterialModule,
+    LayoutsModule
+  ]
 })
-export class AuthRoutingModule {}
+export class AuthModule { }
