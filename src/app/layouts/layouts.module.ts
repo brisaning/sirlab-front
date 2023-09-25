@@ -6,6 +6,8 @@ import { HeaderComponent } from './header/header.component';
 import { SidebarComponent } from './sidebar/sidebar.component';
 import { MaterialModule } from '../material.module';
 import { SecondaryMenuComponent } from './secondary-menu/secondary-menu.component';
+import { BreadcrumbsComponent } from './breadcrumbs/breadcrumbs.component';
+import { PreFooterComponent } from './pre-footer/pre-footer.component';
 
 @NgModule({
   declarations: [
@@ -14,6 +16,8 @@ import { SecondaryMenuComponent } from './secondary-menu/secondary-menu.componen
     HeaderComponent,
     SidebarComponent,
     SecondaryMenuComponent,
+    BreadcrumbsComponent,
+    PreFooterComponent,
   ],
   imports: [
     CommonModule,
@@ -24,7 +28,9 @@ import { SecondaryMenuComponent } from './secondary-menu/secondary-menu.componen
     FooterComponent,
     HeaderComponent,
     SidebarComponent,
-    SecondaryMenuComponent
+    SecondaryMenuComponent,
+    BreadcrumbsComponent,
+    PreFooterComponent
   ]
 })
 export class LayoutsModule { }

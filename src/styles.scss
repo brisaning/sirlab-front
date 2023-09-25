@@ -4,6 +4,7 @@
 /* styles.scss */
 
 @import '~@angular/material/prebuilt-themes/indigo-pink.css';
+@import '~bootstrap/dist/css/bootstrap.css';
 html,
 body {
     height: 100%;
@@ -23,5 +24,8 @@ body {
     margin: 0;
     font-family: Roboto, "Helvetica Neue", sans-serif;
 }
+
+
 /* Importing Bootstrap SCSS file. */
+
 @import 'bootstrap/scss/bootstrap';

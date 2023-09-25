@@ -1,0 +1,65 @@
+@import "../../utils/scss/variables";
+.imgLogoFooter {
+    max-width: 80px;
+    float: left;
+}
+
+.titlebold {
+    font-weight: bold;
+    margin-top: 40px;
+}
+
+.contenPrefooter {
+    background-color: $fondo_gris_azul;
+    font-size: 12px;
+}
+
+.imgMiniAmbiente {
+    padding-top: 50px;
+    max-width: 300px;
+}
+
+.margintop {
+    border-top: 5px solid #fbfbfb;
+    padding: 40px 5% 0 5%;
+}
+
+
+/* Estilo base para el menú horizontal */
+
+.menu-horizontal {
+    text-align: center;
+}
+
+
+/* Estilo para la lista no ordenada */
+
+.menu-horizontal ul {
+    list-style: none;
+    padding: 0;
+}
+
+
+/* Estilo para los elementos de la lista */
+
+.menu-horizontal li {
+    display: inline;
+    margin-right: 20px;
+}
+
+
+/* Estilo para los enlaces dentro de los elementos de la lista */
+
+.menu-horizontal a {
+    text-decoration: none;
+    transition: color 0.3s;
+    color: #333;
+}
+
+
+/* Cambia el color del texto al pasar el ratón por encima de los enlaces */
+
+.menu-horizontal a:hover {
+    color: #555;
+    font-weight: bold;
+}

@@ -1,18 +1,31 @@
-<mat-card>
-    <mat-card-title>Login</mat-card-title>
-    <mat-card-content>
-        <form>
-            <p>
-                <mat-form-field>
-                    <input type="text" matInput placeholder="Username" formControlName="email" />
-                </mat-form-field>
-            </p>
-            <p>
-                <mat-form-field>
-                    <input type="password" matInput placeholder="Password" formControlName="password" />
-                </mat-form-field>
-            </p>
-            <button type="submit" mat-raised-button color="primary">Login</button>
-        </form>
-    </mat-card-content>
-</mat-card>
+<div class="divlogin">
+    <app-footer></app-footer>
+    <div class="row ">
+        <div class="col divLogo">
+            <img class="imgLogoSirlab" src="../../../../assets/logo_sirlab.webp" alt="">
+            <h3 class="titleSirlab">Sistema de Información de Acreditación de Laboratorios</h3>
+        </div>
+        <div class="col">
+            <div>
+                <div>Login</div>
+                <div>
+                    <form>
+                        <p>
+                            <mat-form-field>
+                                <input type="text" matInput placeholder="Username" formControlName="email" />
+                            </mat-form-field>
+                        </p>
+                        <p>
+                            <mat-form-field>
+                                <input type="password" matInput placeholder="Password" formControlName="password" />
+                            </mat-form-field>
+                        </p>
+                        <button type="submit" mat-raised-button color="primary">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <app-pre-footer></app-pre-footer>
+</div>

@@ -1,3 +1,12 @@
-app-secondary-menu {}
+@import "../../utils/scss/variables";
+.contentMain {
+    height: 100%;
+}
 
-app-main {}
+.main {
+    margin: 10px 50px 0px 0px;
+}
+
+app-breadcrumbs {
+    background-color: $azul_fondo;
+}

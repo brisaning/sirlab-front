@@ -1,4 +1,46 @@
-<app-header></app-header>
-<app-secondary-menu></app-secondary-menu>
-<app-main></app-main>
+<app-header>
+
+</app-header>
+
+<app-breadcrumbs></app-breadcrumbs>
+<div class="row contentMain">
+    <div class="col-3">
+        <app-secondary-menu></app-secondary-menu>
+    </div>
+    <div class="col-9">
+        <div class="main">
+
+            <h1>hola</h1>
+            <mat-accordion>
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title> Personal data </mat-panel-title>
+                        <mat-panel-description> Type your name and age </mat-panel-description>
+                    </mat-expansion-panel-header>
+
+                    <mat-form-field>
+                        <input matInput placeholder="First name" />
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <input matInput placeholder="Age" />
+                    </mat-form-field>
+                </mat-expansion-panel>
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title> Self aware panel </mat-panel-title>
+                        <mat-panel-description>
+                            holaaaaa
+                        </mat-panel-description>
+                    </mat-expansion-panel-header>
+                    <p>I'm visible because I am open</p>
+                </mat-expansion-panel>
+            </mat-accordion>
+
+        </div>
+    </div>
+
+</div>
+
+
 <app-footer></app-footer>

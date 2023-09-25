@@ -1,23 +1,14 @@
 @import "../../../utils/scss/variables";
-:host {
-    height: 100%;
-    display: grid;
-    align-items: center;
-    justify-content: center;
-    background-color: $principal_sirlab;
+.divlogin {
+    background-color: $fondo_gris;
 }
 
-.mat-form-field {
-    width: 100%;
-    min-width: 300px;
+.imgLogoSirlab {
+    width: 300px;
+    max-width: 300px;
 }
 
-mat-card-title,
-mat-card-content {
-    display: flex;
-    justify-content: center;
-}
-
-button {
-    width: 100%;
+.divLogo {
+    text-align: center;
+    vertical-align: middle;
 }
