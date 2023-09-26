@@ -50,6 +50,8 @@ body {
 .divLogo {
     text-align: center;
     vertical-align: middle;
+    max-width: 300px;
+    margin: 0 auto;
 }
 
 
@@ -76,5 +78,25 @@ body {
 }
 
 .mat-mdc-form-field {
-    min-width: 80% !important;
+    min-width: $ancho_components !important;
+}
+
+.btnOutl {
+    width: 100%;
+}
+
+.btncolorGreenSirlab {
+    background-color: $verde_sirlab !important;
+    color: #fff !important;
+    width: $ancho_components;
+}
+
+//Efectos generales
+.efectZoom1:hover {
+    transform: scale3d(1.03, 1.03, 1);
+    cursor: pointer;
+    p,
+    h2 {
+        color: $principal_sirlab;
+    }
 }
