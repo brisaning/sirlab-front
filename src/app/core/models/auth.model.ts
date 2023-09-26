@@ -33,12 +33,6 @@ export interface UserCredentials {
   password: string;
 }
 
-export interface responseGeneral {
-  IsSuccess: boolean;
-  Messages: string;
-  Result: {};
-}
-
 export interface responseFormLogin {
   Token: string;
   username: string;
