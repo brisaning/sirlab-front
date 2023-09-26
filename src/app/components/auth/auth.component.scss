@@ -1,0 +1,39 @@
+@import './../../utils/scss/_variables.scss';
+.divlogin {
+    background-color: $fondo_gris;
+}
+
+.contentLogin {
+    min-height: 300px;
+    padding: 10% 0;
+}
+
+.imgLogoSirlab {
+    width: 300px;
+    max-width: 300px;
+}
+
+.divLogo {
+    text-align: center;
+    vertical-align: middle;
+}
+
+
+/* Estilo para el input sin fondo y con borde */
+
+.mat-form-field-appearance-fill .mat-form-field-wrapper {
+    background-color: transparent;
+    /* Quita el fondo */
+    border: 1px solid #ccc;
+    /* Agrega un borde */
+    border-radius: 4px;
+    /* Opcional: Agrega bordes redondeados */
+}
+
+
+/* Estilo para el input cuando está enfocado (opcional) */
+
+.mat-form-field-appearance-fill .mat-form-field-underline {
+    border-color: #007bff;
+    /* Cambia el color del borde al enfocar el input */
+}

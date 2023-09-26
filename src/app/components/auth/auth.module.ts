@@ -9,7 +9,7 @@ import { RegisterComponent } from './register/register.component';
 
 import { MaterialModule } from 'src/app/material.module';
 import { LayoutsModule } from 'src/app/layouts/layouts.module';
-
+import { ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -22,7 +22,8 @@ import { LayoutsModule } from 'src/app/layouts/layouts.module';
     CommonModule,
     AuthRoutingModule,
     MaterialModule,
-    LayoutsModule
+    LayoutsModule,
+    ReactiveFormsModule
   ]
 })
 export class AuthModule { }

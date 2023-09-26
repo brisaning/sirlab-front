@@ -1,1 +1,25 @@
-<p>register works!</p>
+<div class="divlogin">
+    <app-footer></app-footer>
+    <div class="row contentLogin">
+        <div class="col divLogo">
+            <a href="/"><img class="imgLogoSirlab" src="../../../../assets/logo_sirlab.webp" alt=""></a>
+            <h3 class="titleSirlab">Sistema de Información de Acreditación de Laboratorios</h3>
+            <button mat-raised-button color="primary">Regístrarse</button>
+        </div>
+        <div class="col">
+            <div>
+                <h2>Registro inicial</h2>
+                <p>Para un registro exitoso, por favor diligencie todos los campos a continuación</p>
+                <div>
+                    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+
+                        <button mat-raised-button color="primary" type="submit">Registrarse</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <app-pre-footer></app-pre-footer>
+</div>
