@@ -3,7 +3,6 @@ import { AuthService } from '../../../services/auth/auth.service';
 import { UserCredentials } from '../../../core/models/auth.model';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { requestLoginForm } from '../../../core/models/auth.model'; // Importa la interfaz del modelo
 
 @Component({
   selector: 'app-register',
@@ -16,7 +15,7 @@ export class RegisterComponent {
     password: '',
   };
 
-  loginForm: FormGroup;
+  registerForm: FormGroup;
 
   constructor(
     private authSvc: AuthService,
@@ -24,7 +23,11 @@ export class RegisterComponent {
      private fb: FormBuilder
      ) {
 
-      this.loginForm = this.fb.group({
+      this.registerForm = this.fb.group({
+        name: ['', [Validators.required,  Validators.minLength(6)]],
+        lastname: ['', [Validators.required,  Validators.minLength(6)]],
+        numerodocumento: ['', [Validators.required, Validators.minLength(6)]],
+        locateexpidition: ['', Validators.required],
         email: ['', [Validators.required, Validators.email]],
         password: ['', [Validators.required, Validators.minLength(6)]]
       });
@@ -36,9 +39,9 @@ export class RegisterComponent {
   ngOnInit() {}
 
   onSubmit() {
-    if (this.loginForm.valid) {
+    if (this.registerForm.valid) {
       // Enviar los datos del formulario al servidor o realizar la autenticación aquí
-      console.log('Formulario válido:', this.loginForm.value);
+      console.log('Formulario válido:', this.registerForm.value);
     }
   }
 }

@@ -1,45 +1,40 @@
-<div>
-    <app-footer></app-footer>
-    <div class="row contentLogin">
-        <div class="col ">
-            <div class="divLogo">
-                <a href="/"><img class="imgLogoSirlab" src="../../../../assets/logo_sirlab.webp" alt=""></a>
-                <h3 class="titleSirlab">Sistema de Información de Acreditación de Laboratorios</h3>
-                <button mat-stroked-button color="primary" class="btnOutl" routerLink="/auth/register">Regístrarse</button>
-            </div>
+<div class="row contentLogin">
+    <div class="col ">
+        <div class="divLogo">
+            <a href="/"><img class="imgLogoSirlab" src="../../../../assets/logo_sirlab.webp" alt=""></a>
+            <h3 class="titleSirlab">Sistema de Información de Acreditación de Laboratorios</h3>
+            <button mat-stroked-button color="primary" class="btnOutl" routerLink="/auth/register">Regístrarse</button>
         </div>
-        <div class="col">
+    </div>
+    <div class="col">
+        <div>
+            <h1>
+                <div *appRole="'admin'"> Admin</div>
+            </h1>
+            <h2>Iniciar sesión</h2>
             <div>
-                <h1>
-                    <div *appRole="'admin'"> Admin</div>
-                </h1>
-                <h2>Iniciar sesión</h2>
-                <div>
-                    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-                        <p>
-                            <mat-form-field appearance="outline">
-                                <mat-label>Correo</mat-label>
-                                <input matInput type="email" placeholder="Ex. Pizza" formControlName="email" placeholder="mail@ejemplo.com">
-                                <mat-error *ngIf="loginForm.get('email')?.hasError('required')">Campo requerido</mat-error>
-                                <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Correo electrónico inválido</mat-error>
-                            </mat-form-field>
-                        </p>
+                <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                    <p>
+                        <mat-form-field appearance="outline">
+                            <mat-label>Correo</mat-label>
+                            <input matInput type="email" placeholder="Ex. Pizza" formControlName="email" placeholder="mail@ejemplo.com">
+                            <mat-error *ngIf="loginForm.get('email')?.hasError('required')">Campo requerido</mat-error>
+                            <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Correo electrónico inválido</mat-error>
+                        </mat-form-field>
+                    </p>
 
-                        <p>
-                            <mat-form-field appearance="outline">
-                                <mat-label>Contraseña</mat-label>
-                                <input matInput type="password" placeholder="Ex. Pizza" formControlName="password" placeholder="Contraseña">
-                                <mat-error *ngIf="loginForm.get('password')?.hasError('required')">Campo requerido</mat-error>
-                                <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">La contraseña debe tener al menos 6 caracteres</mat-error>
-                            </mat-form-field>
-                        </p>
+                    <p>
+                        <mat-form-field appearance="outline">
+                            <mat-label>Contraseña</mat-label>
+                            <input matInput type="password" placeholder="Ex. Pizza" formControlName="password" placeholder="Contraseña">
+                            <mat-error *ngIf="loginForm.get('password')?.hasError('required')">Campo requerido</mat-error>
+                            <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">La contraseña debe tener al menos 6 caracteres</mat-error>
+                        </mat-form-field>
+                    </p>
 
-                        <button mat-stroked-button class="btncolorGreenSirlab" type="submit">Iniciar Sesión</button>
-                    </form>
-                </div>
+                    <button mat-stroked-button class="btncolorGreenSirlab" type="submit">Iniciar Sesión</button>
+                </form>
             </div>
         </div>
     </div>
-
-    <app-pre-footer></app-pre-footer>
 </div>
