@@ -4,24 +4,114 @@
 /* styles.scss */
 
 @import '~@angular/material/prebuilt-themes/indigo-pink.css';
-html,
-body {
-    height: 100%;
-}
-
-body {
-    margin: 0;
-    font-family: Roboto, "Helvetica Neue", sans-serif;
-}
-
-html,
-body {
-    height: 100%;
-}
-
-body {
-    margin: 0;
-    font-family: Roboto, "Helvetica Neue", sans-serif;
-}
-/* Importing Bootstrap SCSS file. */
+@import '~bootstrap/dist/css/bootstrap.css';
 @import 'bootstrap/scss/bootstrap';
+@import './app/utils/scss/variables';
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+
+/* Auth  module styles */
+
+
+/* Importing Bootstrap SCSS file. */
+
+.divlogin {
+    background-color: $fondo_gris;
+}
+
+.contentLogin {
+    min-height: 300px;
+    padding: 10% 0;
+}
+
+.imgLogoSirlab {
+    width: 300px;
+    max-width: 300px;
+}
+
+.divLogo {
+    text-align: center;
+    vertical-align: middle;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+
+/* Style add Material */
+
+
+/* Estilo para el input sin fondo y con borde */
+
+.mat-form-field-appearance-fill .mat-form-field-wrapper {
+    background-color: transparent;
+    /* Quita el fondo */
+    border: 1px solid #ccc;
+    /* Agrega un borde */
+    border-radius: 4px;
+    /* Opcional: Agrega bordes redondeados */
+}
+
+
+/* Estilo para el input cuando está enfocado (opcional) */
+
+.mat-form-field-appearance-fill .mat-form-field-underline {
+    border-color: #007bff;
+    /* Cambia el color del borde al enfocar el input */
+}
+
+.mat-mdc-form-field {
+    min-width: $ancho_components !important;
+}
+
+.btnOutl {
+    width: 100%;
+}
+
+.btncolorGreenSirlab {
+    background-color: $verde_sirlab !important;
+    color: #fff !important;
+    width: $ancho_components;
+}
+
+//Efectos generales
+.efectZoom1:hover {
+    transform: scale3d(1.03, 1.03, 1);
+    cursor: pointer;
+    p,
+    h2 {
+        color: $principal_sirlab;
+    }
+}
+
+
+/* pagias tipo dashboard */
+
+.contentMain {
+    height: 100%;
+}
+
+.main {
+    margin: 10px 50px 0px 0px;
+}
+
+app-breadcrumbs {
+    background-color: $azul_fondo;
+}
