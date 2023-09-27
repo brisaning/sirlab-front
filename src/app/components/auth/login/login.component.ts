@@ -40,6 +40,14 @@ export class LoginComponent implements OnInit {
     if (this.loginForm.valid) {
       // Enviar los datos del formulario al servidor o realizar la autenticación aquí
       console.log('Formulario válido:', this.loginForm.value);
+      this.authSvc.login(this.loginForm.value.email, this.loginForm.value.password).subscribe(
+        data=>{
+          console.log(data);
+          if (data) {
+            this.route.navigate(['/', 'admin']);
+          }
+        }
+      )
     }
   }
 }

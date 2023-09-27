@@ -1,26 +1,32 @@
 import { Directive, Input, TemplateRef, ViewContainerRef } from '@angular/core';
-import { MockDataService } from 'src/app/services/mock/mock-data.service';
+import { Store } from '@ngrx/store';
+import * as AuthSelectors from '../../core/states/auth/auth.selectors';
+import { take } from 'rxjs/operators'; // Importa 'take' para tomar un valor del observable
 
 @Directive({
   selector: '[appRole]'
 })
 export class RoleDirective {
   @Input() set appRole(requiredRole: string) {
+    let userInfo$ = this.store.select(AuthSelectors.selectUserInfo);
 
-    let user = this.mockdata.getMockData;
-    // Lógica para verificar el rol del usuario actual
-    const userRole = 'usuario'; // Reemplaza esto con la lógica real para obtener el rol del usuario
+    // Suscribe al observable para obtener la información del usuario
+    userInfo$.pipe(take(1)).subscribe(userInfo => {
+      // Obtiene el rol del usuario del objeto userInfo
+      const userRole = userInfo.accessRole;
 
-    if (userRole === requiredRole) {
-      this.viewContainer.createEmbeddedView(this.templateRef);
-    } else {
-      this.viewContainer.clear();
-    }
+      // Lógica para verificar el rol del usuario actual
+      if (userRole === requiredRole) {
+        this.viewContainer.createEmbeddedView(this.templateRef);
+      } else {
+        this.viewContainer.clear();
+      }
+    });
   }
 
   constructor(
     private templateRef: TemplateRef<any>,
     private viewContainer: ViewContainerRef,
-    private mockdata: MockDataService
+    private store: Store
   ) {}
 }

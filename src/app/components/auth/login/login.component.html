@@ -5,11 +5,14 @@
             <div class="divLogo">
                 <a href="/"><img class="imgLogoSirlab" src="../../../../assets/logo_sirlab.webp" alt=""></a>
                 <h3 class="titleSirlab">Sistema de Información de Acreditación de Laboratorios</h3>
-                <button mat-stroked-button color="primary" class="btnOutl">Regístrarse</button>
+                <button mat-stroked-button color="primary" class="btnOutl" routerLink="/auth/register">Regístrarse</button>
             </div>
         </div>
         <div class="col">
             <div>
+                <h1>
+                    <div *appRole="'admin'"> Admin</div>
+                </h1>
                 <h2>Iniciar sesión</h2>
                 <div>
                     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">

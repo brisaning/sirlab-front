@@ -1,42 +1,50 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { UserCredentials } from '../../core/models/auth.model'; // Importa la interfaz
 import { UserResponse } from '../../core/models/responsehttp.model';
 import { enviromenment } from 'src/app/environment/environment ';
+import { Store } from '@ngrx/store';
+import * as AuthActions  from "../../core/states/auth/auth.actions";
+import * as AuthSelectors   from "../../core/states/auth/auth.selectors";
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
   private apiUrl = enviromenment.urlBase;
-  private isAuthenticated: boolean = false;
+ // private isAuthenticated: boolean = false;
 
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private store: Store
+    ) {}
 
-  // Tipa la función authenticate y la respuesta Observable
+
   authenticate(credentials: UserCredentials): Observable<UserResponse[]> {
     return this.http.get<UserResponse[]>(`${this.apiUrl}?username=${credentials.username}`);
   }
 
-   // Método para simular el inicio de sesión y autenticar al usuario
-   login(): void {
-    // Lógica para autenticar al usuario, por ejemplo, verificar un token en el almacenamiento local
-    // Si la autenticación es exitosa, establecer isAuthenticated en true
-    this.isAuthenticated = true;
+
+   login(email: string, password: string) {
+    return this.http.get<any[]>('assets/mock-data.json').pipe(
+      map(users => {
+        const user = users.find(u => u.email === email && u.password === password);
+        if (user) {
+          this.store.dispatch(AuthActions.loginSuccess({ user }));
+          return user;
+        } else {
+          return false;
+        }
+
+      })
+    );
   }
 
   // Método para cerrar sesión y desautenticar al usuario
   logout(): void {
-    // Lógica para cerrar sesión, por ejemplo, eliminar el token en el almacenamiento local
-    // Si la sesión se cierra, establecer isAuthenticated en false
-    this.isAuthenticated = false;
-  }
-
-  // Método para verificar si el usuario está autenticado
-  isLoggedIn(): boolean {
-    return this.isAuthenticated;
+    this.store.dispatch(AuthActions.logout());
   }
 
 }

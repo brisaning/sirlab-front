@@ -18,6 +18,7 @@ import { RoleDirective } from './diectives/role/role.directive';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 import { LayoutsModule } from './layouts/layouts.module';
+import { StoreModule } from '@ngrx/store';
 
 @NgModule({
   declarations: [
@@ -33,7 +34,8 @@ import { LayoutsModule } from './layouts/layouts.module';
     ReactiveFormsModule,
     BrowserAnimationsModule,
     FlexLayoutModule,
-    NgbModule
+    NgbModule,
+    StoreModule.forRoot({}, {})
   ],
   providers: [],
   bootstrap: [AppComponent]
