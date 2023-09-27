@@ -100,3 +100,18 @@ body {
         color: $principal_sirlab;
     }
 }
+
+
+/* pagias tipo dashboard */
+
+.contentMain {
+    height: 100%;
+}
+
+.main {
+    margin: 10px 50px 0px 0px;
+}
+
+app-breadcrumbs {
+    background-color: $azul_fondo;
+}
