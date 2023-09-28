@@ -18,6 +18,10 @@ import { RoleDirective } from './diectives/role/role.directive';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 import { LayoutsModule } from './layouts/layouts.module';
+import { NgxsModule } from '@ngxs/store';
+import { NgxsLoggerPluginModule } from '@ngxs/logger-plugin';
+import { NgxsReduxDevtoolsPluginModule } from '@ngxs/devtools-plugin';
+import { AuthState } from 'state/auth.state';
 
 @NgModule({
   declarations: [
@@ -33,7 +37,10 @@ import { LayoutsModule } from './layouts/layouts.module';
     ReactiveFormsModule,
     BrowserAnimationsModule,
     FlexLayoutModule,
-    NgbModule
+    NgbModule,
+    NgxsModule.forRoot(),
+    NgxsLoggerPluginModule.forRoot(),
+    NgxsReduxDevtoolsPluginModule.forRoot(),
   ],
   providers: [],
   bootstrap: [AppComponent]

@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { ForbiddenComponent } from './components/landing/forbidden/forbidden.component';
+import { AuthGuard } from './utils/guard/auth.guard';
 
 const routes: Routes = [
   { path: '', redirectTo: '/Langing', pathMatch: 'full' },

@@ -5,6 +5,10 @@ import { UserCredentials } from '../../core/models/auth.model'; // Importa la in
 import { UserResponse } from '../../core/models/responsehttp.model';
 import { enviromenment } from 'src/app/environment/environment ';
 
+import { Store } from '@ngxs/store';
+import { Login, Logout } from 'state/auth.state';
+import { responseFormLogin as AuthStateModel } from '../../core/models/auth.model';
+
 
 @Injectable({
   providedIn: 'root',
@@ -15,7 +19,8 @@ export class AuthService {
 
 
   constructor(
-    private http: HttpClient
+    private http: HttpClient,
+    private store: Store
     ) {}
 
 
@@ -29,7 +34,7 @@ export class AuthService {
       map(users => {
         const user = users.find(u => u.email === email && u.password === password);
         if (user) {
-
+          this.store.dispatch(new Login(user));
           return user;
         } else {
           return false;
@@ -41,7 +46,7 @@ export class AuthService {
 
   // Método para cerrar sesión y desautenticar al usuario
   logout(): void {
-
+    this.store.dispatch(new Logout());
   }
 
 }
