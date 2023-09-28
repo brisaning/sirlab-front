@@ -21,7 +21,9 @@ import { LayoutsModule } from './layouts/layouts.module';
 import { NgxsModule } from '@ngxs/store';
 import { NgxsLoggerPluginModule } from '@ngxs/logger-plugin';
 import { NgxsReduxDevtoolsPluginModule } from '@ngxs/devtools-plugin';
-import { AuthState } from 'state/auth.state';
+import { authsState } from 'src/app/state/auth.state';
+
+import { environment } from './environment/environment ';
 
 @NgModule({
   declarations: [
@@ -38,9 +40,15 @@ import { AuthState } from 'state/auth.state';
     BrowserAnimationsModule,
     FlexLayoutModule,
     NgbModule,
-    NgxsModule.forRoot(),
-    NgxsLoggerPluginModule.forRoot(),
-    NgxsReduxDevtoolsPluginModule.forRoot(),
+    NgxsModule.forRoot(
+      [authsState], { developmentMode: !environment.production }
+    ),
+    NgxsLoggerPluginModule.forRoot({
+      disabled: environment.production
+    }),
+    NgxsReduxDevtoolsPluginModule.forRoot({
+      disabled: environment.production
+    }),
   ],
   providers: [],
   bootstrap: [AppComponent]

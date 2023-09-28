@@ -3,10 +3,10 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { UserCredentials } from '../../core/models/auth.model'; // Importa la interfaz
 import { UserResponse } from '../../core/models/responsehttp.model';
-import { enviromenment } from 'src/app/environment/environment ';
+import { environment } from 'src/app/environment/environment ';
 
-import { Store } from '@ngxs/store';
-import { Login, Logout } from 'state/auth.state';
+import { Store, Select } from '@ngxs/store';
+import { LoginAction, LogoutAction } from "../../state/auth.actions";
 import { responseFormLogin as AuthStateModel } from '../../core/models/auth.model';
 
 
@@ -14,14 +14,17 @@ import { responseFormLogin as AuthStateModel } from '../../core/models/auth.mode
   providedIn: 'root',
 })
 export class AuthService {
-  private apiUrl = enviromenment.urlBase;
+  public auth: Observable<AuthStateModel>;
+  private apiUrl = environment.urlBase;
  // private isAuthenticated: boolean = false;
 
 
   constructor(
     private http: HttpClient,
     private store: Store
-    ) {}
+    ) {
+      this.auth = this.store.select(state => state.auth.auth);
+    }
 
 
   authenticate(credentials: UserCredentials): Observable<UserResponse[]> {
@@ -34,7 +37,7 @@ export class AuthService {
       map(users => {
         const user = users.find(u => u.email === email && u.password === password);
         if (user) {
-          this.store.dispatch(new Login(user));
+          this.store.dispatch(new LoginAction(user));
           return user;
         } else {
           return false;
@@ -46,7 +49,7 @@ export class AuthService {
 
   // Método para cerrar sesión y desautenticar al usuario
   logout(): void {
-    this.store.dispatch(new Logout());
+
   }
 
 }
