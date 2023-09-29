@@ -21,6 +21,7 @@ import { LayoutsModule } from './layouts/layouts.module';
 import { NgxsModule } from '@ngxs/store';
 import { NgxsLoggerPluginModule } from '@ngxs/logger-plugin';
 import { NgxsReduxDevtoolsPluginModule } from '@ngxs/devtools-plugin';
+import { NgxsStoragePluginModule } from '@ngxs/storage-plugin';
 import { authsState } from 'src/app/state/auth.state';
 
 import { environment } from './environment/environment ';
@@ -43,12 +44,13 @@ import { environment } from './environment/environment ';
     NgxsModule.forRoot(
       [authsState], { developmentMode: !environment.production }
     ),
+    NgxsStoragePluginModule.forRoot(),
     NgxsLoggerPluginModule.forRoot({
       disabled: environment.production
     }),
     NgxsReduxDevtoolsPluginModule.forRoot({
       disabled: environment.production
-    }),
+    })
   ],
   providers: [],
   bootstrap: [AppComponent]
