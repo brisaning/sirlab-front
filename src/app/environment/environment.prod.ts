@@ -1,4 +1,4 @@
-export const enviromenment = {
-  producion : true,
+export const environment = {
+  production : true,
   urlBase: ''
 }
