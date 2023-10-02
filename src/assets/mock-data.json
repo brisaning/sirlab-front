@@ -1,0 +1,28 @@
+[{
+        "id": 1,
+        "username": "usuario1",
+        "lastname": "Apellido1",
+        "email": "usuario1@example.com",
+        "password": "clave1",
+        "accessRole": "admin",
+        "isAuthenticated": true
+    },
+    {
+        "id": 2,
+        "username": "usuario2",
+        "lastname": "Apellido2",
+        "email": "usuario2@example.com",
+        "password": "clave2",
+        "accessRole": "user",
+        "isAuthenticated": true
+    },
+    {
+        "id": 3,
+        "username": "usuario3",
+        "lastname": "Apellido3",
+        "email": "usuario3@example.com",
+        "password": "clave3",
+        "accessRole": "user",
+        "isAuthenticated": true
+    }
+]

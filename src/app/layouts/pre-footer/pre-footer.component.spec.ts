@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { RegistroComponent } from './registro.component';
+import { PreFooterComponent } from './pre-footer.component';
 
-describe('RegistroComponent', () => {
-  let component: RegistroComponent;
-  let fixture: ComponentFixture<RegistroComponent>;
+describe('PreFooterComponent', () => {
+  let component: PreFooterComponent;
+  let fixture: ComponentFixture<PreFooterComponent>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [RegistroComponent]
+      declarations: [PreFooterComponent]
     });
-    fixture = TestBed.createComponent(RegistroComponent);
+    fixture = TestBed.createComponent(PreFooterComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
