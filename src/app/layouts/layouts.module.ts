@@ -1,4 +1,6 @@
 import { NgModule } from '@angular/core';
+import { RouterModule } from '@angular/router';
+
 import { CommonModule } from '@angular/common';
 import { MainComponent } from './main/main.component';
 import { FooterComponent } from './footer/footer.component';
@@ -20,6 +22,7 @@ import { PreFooterComponent } from './pre-footer/pre-footer.component';
     PreFooterComponent,
   ],
   imports: [
+    RouterModule,
     CommonModule,
     MaterialModule
   ],
