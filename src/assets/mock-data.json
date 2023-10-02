@@ -4,7 +4,8 @@
         "lastname": "Apellido1",
         "email": "usuario1@example.com",
         "password": "clave1",
-        "accessRole": "admin"
+        "accessRole": "admin",
+        "isAuthenticated": true
     },
     {
         "id": 2,
@@ -12,7 +13,8 @@
         "lastname": "Apellido2",
         "email": "usuario2@example.com",
         "password": "clave2",
-        "accessRole": "user"
+        "accessRole": "user",
+        "isAuthenticated": true
     },
     {
         "id": 3,
@@ -20,6 +22,7 @@
         "lastname": "Apellido3",
         "email": "usuario3@example.com",
         "password": "clave3",
-        "accessRole": "user"
+        "accessRole": "user",
+        "isAuthenticated": true
     }
 ]

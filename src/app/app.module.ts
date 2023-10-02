@@ -18,7 +18,13 @@ import { RoleDirective } from './diectives/role/role.directive';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 import { LayoutsModule } from './layouts/layouts.module';
-import { StoreModule } from '@ngrx/store';
+import { NgxsModule } from '@ngxs/store';
+import { NgxsLoggerPluginModule } from '@ngxs/logger-plugin';
+import { NgxsReduxDevtoolsPluginModule } from '@ngxs/devtools-plugin';
+import { NgxsStoragePluginModule } from '@ngxs/storage-plugin';
+import { authsState } from 'src/app/state/auth.state';
+
+import { environment } from './environment/environment ';
 
 @NgModule({
   declarations: [
@@ -35,7 +41,16 @@ import { StoreModule } from '@ngrx/store';
     BrowserAnimationsModule,
     FlexLayoutModule,
     NgbModule,
-    StoreModule.forRoot({}, {})
+    NgxsModule.forRoot(
+      [authsState], { developmentMode: !environment.production }
+    ),
+    NgxsStoragePluginModule.forRoot(),
+    NgxsLoggerPluginModule.forRoot({
+      disabled: environment.production
+    }),
+    NgxsReduxDevtoolsPluginModule.forRoot({
+      disabled: environment.production
+    })
   ],
   providers: [],
   bootstrap: [AppComponent]
