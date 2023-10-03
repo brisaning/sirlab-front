@@ -27,6 +27,15 @@ body {
     font-family: Roboto, "Helvetica Neue", sans-serif;
 }
 
+#logoMain {
+    max-width: 200px;
+    margin: 1%;
+}
+
+.alineadoDerecha {
+    margin-left: auto;
+}
+
 
 /* Auth  module styles */
 
@@ -54,6 +63,10 @@ body {
     margin: 0 auto;
 }
 
+.main-content {
+    min-height: 65vh;
+}
+
 
 /* Style add Material */
 
@@ -79,6 +92,10 @@ body {
 
 .mat-mdc-form-field {
     min-width: $ancho_components !important;
+}
+
+.mat-sidenav-content {
+    overflow-x: hidden !important;
 }
 
 .btnOutl {
@@ -109,7 +126,7 @@ body {
 }
 
 .main {
-    margin: 10px 50px 0px 0px;
+    margin: 10px 50px;
 }
 
 app-breadcrumbs {

@@ -11,22 +11,24 @@ import { RolesComponent } from './roles/roles.component';
 import { PermissionsComponent } from './permissions/permissions.component';
 import { ParametricComponent } from './parametric/parametric.component';
 import { UsersComponent } from './users/users.component';
+import { SharedModule } from "../../shared/shared.module";
 
 
 @NgModule({
-  declarations: [
-    AdminComponent,
-    ModulesComponent,
-    RolesComponent,
-    PermissionsComponent,
-    ParametricComponent,
-    UsersComponent
-  ],
-  imports: [
-    CommonModule,
-    AdminRoutingModule,
-    LayoutsModule,
-    MaterialModule
-  ]
+    declarations: [
+        AdminComponent,
+        ModulesComponent,
+        RolesComponent,
+        PermissionsComponent,
+        ParametricComponent,
+        UsersComponent
+    ],
+    imports: [
+        CommonModule,
+        AdminRoutingModule,
+        LayoutsModule,
+        MaterialModule,
+        SharedModule
+    ]
 })
 export class AdminModule { }

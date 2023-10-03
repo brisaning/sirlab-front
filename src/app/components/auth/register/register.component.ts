@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../../services/auth/auth.service';
 import { UserCredentials } from '../../../core/models/auth.model';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { FormGroup, FormBuilder, Validators, FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 
 @Component({
@@ -16,6 +16,9 @@ export class RegisterComponent {
   };
 
   registerForm: FormGroup;
+  toppings = new FormControl('');
+
+  toppingList: string[] = ['Cedula de Ciudadanía', 'Cedula de Extrangería', 'Pasaporte', 'Nit'];
 
   constructor(
     private authSvc: AuthService,
