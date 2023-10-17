@@ -44,7 +44,9 @@ export class LoginComponent implements OnInit {
         data=>{
           console.log(data);
           if (data) {
-            this.route.navigate(['/', 'admin']);
+            this.route.navigate(['/', 'dashboard']);
+          } else {
+            alert('Error de usuario y/o contraseña')
           }
         }
       )

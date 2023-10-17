@@ -34,11 +34,12 @@ export interface UserCredentials {
 }
 
 export interface responseFormLogin {
-  token: string | null;
+  firstName: string | null;
   username: string | null;
   lastname: string | null;
   accessRol: string | null;
-  isAuthenticated: boolean;
+  isSuccess:boolean | null;
+  messages: string | null;
 }
 
 export interface requestLoginForm {

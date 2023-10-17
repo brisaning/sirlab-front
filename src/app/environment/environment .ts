@@ -1,4 +1,4 @@
 export const environment = {
   production : false,
-  urlBase: ''
+  urlBase: 'https://localhost:44397/api/'
 }
