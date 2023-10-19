@@ -6,6 +6,7 @@ import { environment } from 'src/app/environment/environment ';
 import { Store, Select } from '@ngxs/store';
 import { LoginAction, LogoutAction } from "../../state/auth.actions";
 import { responseFormLogin as AuthStateModel } from '../../core/models/auth.model';
+import { responsePreRegister } from '../../core/models/auth.model';
 
 
 @Injectable({
@@ -14,6 +15,7 @@ import { responseFormLogin as AuthStateModel } from '../../core/models/auth.mode
 export class AuthService {
   public auth: Observable<AuthStateModel>;
   private apiUrl = environment.urlBase;
+  router: any;
  // private isAuthenticated: boolean = false;
 
 
@@ -48,7 +50,15 @@ export class AuthService {
       isSuccess: null,
       messages:  null,
     }
-    this.store.dispatch(new LogoutAction(resetAuth))
+    this.store.dispatch(new LogoutAction(resetAuth));
+  }
+
+  register(){
+
+  }
+
+  preregister () {
+
   }
 
 }

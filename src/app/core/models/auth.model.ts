@@ -1,31 +1,5 @@
 export interface UserResponse {
-  id: number;
-  name: string;
-  username: string;
-  email: string;
-  address: {
-    street: string;
-    suite: string;
-    city: string;
-    zipcode: string;
-    geo: {
-      lat: string;
-      lng: string;
-    };
-  };
-  phone: string;
-  website: string;
-  company: {
-    name: string;
-    catchPhrase: string;
-    bs: string;
-  };
-  IsSuccess: boolean;
-  Messages: string;
-  Result: {
-    token: string;
-    rol: {};
-  };
+
 }
 
 export interface UserCredentials {
@@ -46,3 +20,45 @@ export interface requestLoginForm {
   username: string;
   password: string;
 }
+
+
+export interface responseLogin {
+  isSuccess:boolean | null;
+  messages: string | null;
+  result: {
+      token: string | null;
+      nombres: string | null;
+      apellidos: string | null;
+      messages: string | null;
+      Validado:boolean | null;
+      Activo:boolean | null;
+      isSuccess: true,
+      Rols: [],
+      Accesos: []
+  }
+}
+
+export interface responsePreRegister {
+  isSuccess: boolean | null;
+  messages: string | null;
+  result: {
+    idUsuario: number | null;
+    fechaRegistro: string | null;
+    nombres: string | null;
+    apellidos: string | null;
+    numeroDocumento: number | null;
+    correoElectronico: string | null;
+    idCiudad: number | null;
+    estado: number | null;
+    descEstado: number | null;
+    autorizoCorreo:boolean | null;
+    autorizoTratamiento: boolean | null;
+    validado: boolean | null;
+    contraseña: string | null;
+    idOrganizacion: number | null;
+    messages: string | null;
+    isSuccess: boolean | null;
+  }
+}
+
+

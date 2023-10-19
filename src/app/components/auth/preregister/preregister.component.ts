@@ -1,0 +1,46 @@
+import { Component, OnInit } from '@angular/core';
+import { AuthService } from '../../../services/auth/auth.service';
+import { UserCredentials } from '../../../core/models/auth.model';
+import { FormGroup, FormBuilder, Validators, FormControl } from '@angular/forms';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-preregister',
+  templateUrl: './preregister.component.html',
+  styleUrls: ['./preregister.component.scss']
+})
+export class PreregisterComponent {
+  credentials: UserCredentials = {
+    username: '',
+    password: '',
+  };
+
+  preregisterForm: FormGroup;
+  toppings = new FormControl('');
+
+  toppingList: string[] = ['Cedula de Ciudadanía', 'Cedula de Extrangería', 'Pasaporte', 'Nit'];
+
+  constructor(
+    private authSvc: AuthService,
+     private route: Router,
+     private fb: FormBuilder
+     ) {
+
+      this.preregisterForm = this.fb.group({
+        email: ['', [Validators.required, Validators.email]]
+      });
+
+     }
+
+
+
+  ngOnInit() {}
+
+  onSubmit() {
+    if (this.preregisterForm.valid) {
+      // Enviar los datos del formulario al servidor o realizar la autenticación aquí
+      console.log('Formulario válido:', this.preregisterForm.value);
+    }
+  }
+}
+

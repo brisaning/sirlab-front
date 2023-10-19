@@ -15,12 +15,14 @@ export class AuthGuardIsAdmin {
     state: RouterStateSnapshot
   ): Observable<boolean> | Promise<boolean> | boolean => {
     const isAuthenticated = this.store.selectSnapshot(authsState);
+    let rols = isAuthenticated.result.rols;
+    const adminObjects = rols.filter((rol: { descripcion: string | string[]; }) => rol.descripcion.includes('Administrador'));
 
-    if (!isAuthenticated?.accessRole) {
+    if (!rols) {
       this.router.navigate(['/auth/login/']);
       return false;
     }
-    if (isAuthenticated?.accessRole == 'admin') {
+    if (adminObjects.length > 0) {
       return true;
     } else {
       this.router.navigate(['/dashboard/']);
