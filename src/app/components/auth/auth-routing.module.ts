@@ -3,7 +3,8 @@ import { RouterModule, Routes } from '@angular/router';
 import { AuthComponent } from './auth.component';
 import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
-
+import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
+import { PreregisterComponent } from './preregister/preregister.component';
 
 const routes: Routes = [
   {
@@ -12,7 +13,9 @@ const routes: Routes = [
     children : [
       { path: '', component: LoginComponent },
       { path: 'login', component: LoginComponent },
-      { path: 'register', component: RegisterComponent }
+      { path: 'preregister', component: PreregisterComponent },
+      { path: 'register', component: RegisterComponent },
+      { path: 'ForgotPassword', component: ForgotPasswordComponent}
     ]
   },
 

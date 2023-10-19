@@ -50,7 +50,7 @@ import { environment } from './environment/environment ';
     }),
     NgxsReduxDevtoolsPluginModule.forRoot({
       disabled: environment.production
-    })
+    }),
   ],
   providers: [],
   bootstrap: [AppComponent]

@@ -1,0 +1,40 @@
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { Store } from '@ngxs/store';
+import { authsState } from 'src/app/state/auth.state';
+import { AuthService } from 'src/app/services/auth/auth.service';
+
+@Component({
+  selector: 'app-menu-user',
+  templateUrl: './menu-user.component.html',
+  styleUrls: ['./menu-user.component.scss']
+})
+export class MenuUserComponent {
+
+  isAdmin:boolean = false;
+
+  constructor(private store: Store,
+    private router: Router,
+    private authSvc: AuthService,){
+
+      const isAuthenticated = this.store.selectSnapshot(authsState);
+      let rols = isAuthenticated.result.rols;
+      const adminObjects = rols.filter((rol: { descripcion: string | string[]; }) => rol.descripcion.includes('Administrador'));
+
+      if (adminObjects.length > 0) {
+        this.isAdmin = true;
+      }
+
+  }
+
+  RouterAdmin(){
+    this.router.navigate(['/admin/']);
+  }
+
+  logout(){
+    this.authSvc.logout();
+
+    this.router.navigate(['/']);
+  }
+
+}

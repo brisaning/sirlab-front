@@ -25,14 +25,14 @@ export class AuthGuard {
     console.log(origin);
 
     if (origin == 'indashboard') {
-      if (isAuthenticated?.isAuthenticated) {
+      if (isAuthenticated?.isSuccess) {
         return true;
       } else {
         this.router.navigate(['/auth/login/']);
         return false;
       }
     } else {
-      if (isAuthenticated?.isAuthenticated) {
+      if (isAuthenticated?.isSuccess) {
         this.router.navigate(['/dashboard/']);
         return false;
       } else {

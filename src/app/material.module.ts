@@ -18,7 +18,7 @@ import { MatSortModule } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import {MatExpansionModule} from '@angular/material/expansion';
-
+import { RecaptchaModule } from "ng-recaptcha";
 
 const moduloAngularMaterial = [
   MatCardModule,
@@ -38,7 +38,8 @@ const moduloAngularMaterial = [
   MatSortModule,
   MatDialogModule,
   MatSelectModule,
-  MatExpansionModule
+  MatExpansionModule,
+  RecaptchaModule
 ];
 
 @NgModule({
