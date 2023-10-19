@@ -29,17 +29,19 @@ export class RegisterComponent {
       this.registerForm = this.fb.group({
         name: ['', [Validators.required,  Validators.minLength(6)]],
         lastname: ['', [Validators.required,  Validators.minLength(6)]],
-        numerodocumento: ['', [Validators.required, Validators.minLength(6)]],
+        typeDocument : ['', Validators.required],
+        numdDocumento: ['', [Validators.required, Validators.minLength(6)]],
         locateexpidition: ['', Validators.required],
         email: ['', [Validators.required, Validators.email]],
-        password: ['', [Validators.required, Validators.minLength(6)]]
       });
 
      }
 
 
 
-  ngOnInit() {}
+  ngOnInit() {
+
+  }
 
   onSubmit() {
     if (this.registerForm.valid) {

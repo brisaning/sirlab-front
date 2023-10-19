@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../../services/auth/auth.service';
-import { UserCredentials } from '../../../core/models/auth.model';
+import { responseFormLogin, responsePreRegister } from '../../../core/models/auth.model';
 import { FormGroup, FormBuilder, Validators, FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -10,10 +10,7 @@ import { Router } from '@angular/router';
   styleUrls: ['./preregister.component.scss']
 })
 export class PreregisterComponent {
-  credentials: UserCredentials = {
-    username: '',
-    password: '',
-  };
+
 
   preregisterForm: FormGroup;
   toppings = new FormControl('');
@@ -32,14 +29,21 @@ export class PreregisterComponent {
 
      }
 
-
-
   ngOnInit() {}
 
   onSubmit() {
     if (this.preregisterForm.valid) {
       // Enviar los datos del formulario al servidor o realizar la autenticación aquí
-      console.log('Formulario válido:', this.preregisterForm.value);
+      // console.log('Formulario válido:', this.preregisterForm.value);
+      this.authSvc.preregister(this.preregisterForm.value.email).subscribe((data) => {
+        if (!data) {
+          alert('Puede proceder a crear tu usuario');
+          this.route.navigate(['/auth/register']);
+        } else {
+          alert('El usuario ya se encuentra registrado');
+        }
+      });
+
     }
   }
 }

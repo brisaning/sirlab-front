@@ -5,6 +5,11 @@ export const mainMenu = [
     icon: "home"
   },
   {
+    title: "Dashboard",
+    path: "/dashboard",
+    icon: "dash"
+  },
+  {
     title: "Acreditación",
     path: "/Acreditación",
     icon: "home"

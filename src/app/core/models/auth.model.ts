@@ -61,4 +61,27 @@ export interface responsePreRegister {
   }
 }
 
+export interface responseRegister {
+  isSuccess: boolean | null;
+  messages: string | null;
+  result: {
+    idUsuario: number | null;
+    fechaRegistro: string | null;
+    nombres: string | null;
+    apellidos: string | null;
+    numeroDocumento: number | null;
+    correoElectronico: string | null;
+    idCiudad: number | null;
+    estado: number | null;
+    descEstado: number | null;
+    autorizoCorreo:boolean | null;
+    autorizoTratamiento: boolean | null;
+    validado: boolean | null;
+    contraseña: string | null;
+    idOrganizacion: number | null;
+    messages: string | null;
+    isSuccess: boolean | null;
+  }
+}
+
 
