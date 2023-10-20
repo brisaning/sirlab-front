@@ -2,3 +2,46 @@ export interface Message {
   text: string;
   type: 'success' | 'error' | 'info' | 'warning';
 }
+
+export interface Item {
+  id: number;
+  descripcion: string;
+  // Agrega cualquier otra propiedad que sea relevante
+}
+
+export interface Cities {
+  idCiudad: number;
+  idDepartamento: number;
+  codigoDANECiudad: string;
+  nombre: string;
+}
+
+export interface Item {
+  id: number;
+  descripcion: string;
+  // Agrega cualquier otra propiedad que sea relevante
+}
+
+export interface ResponseTypeDocument {
+  isSuccess: boolean;
+  messages: string;
+  result: [
+    {
+      id: 1;
+      descripcion: string;
+    }
+  ];
+}
+
+export interface ReposeAllCities {
+  isSuccess: boolean;
+  messages: string;
+  result: [
+    {
+      idCiudad: number;
+      idDepartamento: number;
+      codigoDANECiudad: string;
+      nombre: string;
+    }
+  ];
+}

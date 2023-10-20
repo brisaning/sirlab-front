@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable, catchError, map, of, throwError } from 'rxjs';
 import { environment } from 'src/app/environment/environment ';
 
 import { Store, Select } from '@ngxs/store';
@@ -8,6 +8,7 @@ import { LoginAction, LogoutAction } from "../../state/auth.actions";
 import { responseFormLogin as AuthStateModel } from '../../core/models/auth.model';
 import { responsePreRegister } from '../../core/models/auth.model';
 
+import { ResponseTypeDocument } from 'src/app/core/models/general.model';
 
 @Injectable({
   providedIn: 'root',
@@ -53,8 +54,35 @@ export class AuthService {
     this.store.dispatch(new LogoutAction(resetAuth));
   }
 
-  register(){
+  getTypeDocument() {
+    return this.http.get<ResponseTypeDocument>(`${this.apiUrl}Usuarios/GetAllTipoDocumento/`).pipe(
+      map(result => {
+        if (result.isSuccess) {
+          return result.result;
+        } else {
+          console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+          return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+        }
+      }),
+      catchError(error => {
+        console.error(error); // Manejo de errores en la solicitud HTTP
+        return of(undefined); // Otra forma de devolver undefined en caso de error
+      })
+    );
+  }
 
+  register(data: any) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Content-Type': 'application/json',
+      }),
+    };
+
+    this.http.post(`${this.apiUrl}Usuarios/Insertusuario`, JSON.stringify(data), httpOptions).pipe()
+    .subscribe((response) => {
+      console.log('Respuesta de la API:', response);
+      // Aquí puedes manejar la respuesta de la API
+    });
   }
 
   preregister (email: string) {
@@ -71,3 +99,4 @@ export class AuthService {
   }
 
 }
+

@@ -84,4 +84,24 @@ export interface responseRegister {
   }
 }
 
+export interface formRegisterUser {
+  idUsuario: number,
+  fechaRegistro: string,
+  nombres: string,
+  apellidos: string,
+  idTipoDocumento: number,
+  numeroDocumento: number,
+  correoElectronico: string,
+  idCiudad: number,
+  estado: boolean,
+  descEstado: string,
+  autorizoCorreo: boolean,
+  autorizoTratamiento: boolean,
+  validado: boolean,
+  contraseña: string,
+  idOrganizacion: number,
+  messages: string,
+  isSuccess: true
+}
+
 
