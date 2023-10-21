@@ -11,6 +11,7 @@ import {
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Item, Cities } from 'src/app/core/models/general.model';
+import { responseRegister } from 'src/app/core/models/auth.model';
 
 @Component({
   selector: 'app-register',
@@ -100,10 +101,42 @@ export class RegisterComponent {
   }
 
   onSubmit() {
-    console.log('Formulario válido:', this.registerForm);
+    const now = new Date();
+    const formattedDate = now.toISOString();
+
+    console.log('Formulario válido:', formattedDate, this.registerForm.value);
+
+    const objRequestRegister = {
+      idUsuario: 0,
+      fechaRegistro: formattedDate,
+      nombres: this.registerForm.value.name,
+      apellidos: this.registerForm.value.lastname,
+      idTipoDocumento: this.registerForm.value.typeDocument,
+      numeroDocumento: this.registerForm.value.numdDocumento,
+      correoElectronico: this.emailInit,
+      idCiudad: this.registerForm.value.locateexpidition,
+      estado: 0,
+      descEstado: "string",
+      autorizoCorreo: 0,
+      autorizoTratamiento: 0,
+      validado: 0,
+      contraseña: "12345678",
+      idOrganizacion: 0,
+      messages: "mensajw",
+      isSuccess: true
+    }
+
+
+
     if (this.registerForm.valid) {
-      // Enviar los datos del formulario al servidor o realizar la autenticación aquí
-      console.log('Formulario válido:', this.registerForm.value);
+      this.authSvc.register(objRequestRegister).subscribe(
+        (data: any)=>{
+          if (data['isSuccess']) {
+            alert('Usuario creado exitosamente');
+            this.route.navigate(['/auth/login'])
+          }
+        }
+        )
     }
   }
 }

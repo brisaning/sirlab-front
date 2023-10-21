@@ -15,7 +15,8 @@ import { MaterialModule } from '../material.module';
     MaterialModule
   ],
   exports: [
-    TabletComponent
+    TabletComponent,
+    MaterialModule
   ]
 })
 export class SharedModule { }

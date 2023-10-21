@@ -25,6 +25,7 @@ export class AuthGuard {
     console.log(origin);
 
     if (origin == 'indashboard') {
+
       if (isAuthenticated?.isSuccess) {
         return true;
       } else {

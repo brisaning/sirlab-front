@@ -62,8 +62,8 @@ export interface responsePreRegister {
 }
 
 export interface responseRegister {
-  isSuccess: boolean | null;
-  messages: string | null;
+  isSuccess: boolean;
+  messages: string;
   result: {
     idUsuario: number | null;
     fechaRegistro: string | null;

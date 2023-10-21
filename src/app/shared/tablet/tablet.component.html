@@ -1,1 +1,16 @@
-<p>tablet works!</p>
+<mat-table [dataSource]="data">
+    <!-- Columnas de la tabla -->
+    <ng-container matColumnDef="column1">
+        <mat-header-cell *matHeaderCellDef> Columna 1 </mat-header-cell>
+        <mat-cell *matCellDef="let row"> {{ row.column1 }} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="column2">
+        <mat-header-cell *matHeaderCellDef> Columna 2 </mat-header-cell>
+        <mat-cell *matCellDef="let row"> {{ row.column2 }} </mat-cell>
+    </ng-container>
+
+    <!-- Agrega más columnas según tus necesidades -->
+
+    <mat-row *matRowDef="let row; columns: ['column1', 'column2']"></mat-row>
+</mat-table>
