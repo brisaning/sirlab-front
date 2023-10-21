@@ -55,21 +55,9 @@ export class UpdatepasswordComponent {
     const objRequestRegister = {
       idUsuario: 0,
       fechaRegistro: formattedDate,
-      nombres: this.updatePasswordForm.value.name,
-      apellidos: this.updatePasswordForm.value.lastname,
-      idTipoDocumento: this.updatePasswordForm.value.typeDocument,
-      numeroDocumento: this.updatePasswordForm.value.numdDocumento,
-      correoElectronico: this.emailInit,
-      idCiudad: this.updatePasswordForm.value.locateexpidition,
-      estado: 0,
-      descEstado: "string",
-      autorizoCorreo: 0,
-      autorizoTratamiento: 0,
-      validado: 0,
-      contraseña: "12345678",
-      idOrganizacion: 0,
-      messages: "mensajw",
-      isSuccess: true
+      nombres: this.updatePasswordForm.value.NowPassword,
+      apellidos: this.updatePasswordForm.value.NewPassword,
+      idTipoDocumento: this.updatePasswordForm.value.RepetNewPassword
     }
 
 
@@ -78,8 +66,8 @@ export class UpdatepasswordComponent {
       this.authSvc.register(objRequestRegister).subscribe(
         (data: any)=>{
           if (data['isSuccess']) {
-            alert('Usuario creado exitosamente');
-            this.route.navigate(['/auth/login'])
+            alert('Tu clave se ha actualizado exitosamente');
+            this.route.navigate(['/dashboard']);
           }
         }
         )

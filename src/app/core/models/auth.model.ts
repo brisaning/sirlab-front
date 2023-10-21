@@ -104,4 +104,11 @@ export interface formRegisterUser {
   isSuccess: true
 }
 
+export interface requestChangePassword {
+  idUsuario:number,
+  password: string,
+  newPassword: string,
+  reNewPasword: string
+}
+
 

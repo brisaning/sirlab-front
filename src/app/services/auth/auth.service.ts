@@ -5,7 +5,7 @@ import { environment } from 'src/app/environment/environment ';
 
 import { Store, Select } from '@ngxs/store';
 import { LoginAction, LogoutAction } from '../../state/auth.actions';
-import { responseFormLogin as AuthStateModel, responseRegister } from '../../core/models/auth.model';
+import { responseFormLogin as AuthStateModel, requestChangePassword, responseRegister } from '../../core/models/auth.model';
 import { responsePreRegister } from '../../core/models/auth.model';
 
 import { ResponseTypeDocument } from 'src/app/core/models/general.model';
@@ -108,4 +108,22 @@ export class AuthService {
         })
       );
   }
+
+  changePasswor_firstLogin(data:requestChangePassword) {
+    return this.http
+      .get<AuthStateModel>(
+        `${this.apiUrl}Usuarios/Autentication/${data.idUsuario}/${data.password}/${data.newPassword}/${data.reNewPasword}/`
+      )
+      .pipe(
+        map((result) => {
+          if (result.isSuccess) {
+            return result;
+          } else {
+            return false;
+          }
+        })
+      );
+  }
+
+
 }
