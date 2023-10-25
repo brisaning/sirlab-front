@@ -5,9 +5,35 @@
     @import '~bootstrap/dist/css/bootstrap.css';
     @import 'bootstrap/scss/bootstrap';
     @import './app/utils/scss/variables';
+    @font-face {
+        font-family: 'LibreFranklin-Italic';
+        src: url('./assets/fonts/LibreFranklin-Italic-VariableFont_wght.ttf') format('ttf');
+    }
+    
+    @font-face {
+        font-family: 'LibreFranklin-VariableFont';
+        src: url('./assets/fonts/LibreFranklin-VariableFont_wght.ttf') format('ttf');
+    }
+    
+    @font-face {
+        font-family: 'LibreFranklin-Regular';
+        src: url('./assets/fonts/static/LibreFranklin-Regular.ttf') format('ttf');
+    }
+    
     html,
-    body {
-        height: 100%;
+    body,
+    div,
+    ul,
+    li,
+    p,
+    a,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    span {
+        font-family: 'LibreFranklin-Regular' !important;
     }
     
     body {
