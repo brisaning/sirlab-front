@@ -1,5 +1,5 @@
 import { State, Action, StateContext, Selector } from '@ngxs/store';
-import { responseFormLogin as AuthStateModel } from '../core/models/auth.model';
+import { responseFormLogin as AuthStateModel } from '../../core/models/auth.model';
 import { LoginAction, LogoutAction } from './auth.actions';
 
 @State({

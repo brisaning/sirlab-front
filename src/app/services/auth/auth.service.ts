@@ -4,7 +4,7 @@ import { Observable, catchError, map, of, throwError } from 'rxjs';
 import { environment } from 'src/app/environment/environment ';
 
 import { Store, Select } from '@ngxs/store';
-import { LoginAction, LogoutAction } from '../../state/auth.actions';
+import { LoginAction, LogoutAction } from '../../state/auth/auth.actions';
 import { responseFormLogin as AuthStateModel, requestChangePassword, responseRegister } from '../../core/models/auth.model';
 import { responsePreRegister } from '../../core/models/auth.model';
 
@@ -112,11 +112,12 @@ export class AuthService {
   changePasswor_firstLogin(data:requestChangePassword) {
     return this.http
       .get<AuthStateModel>(
-        `${this.apiUrl}Usuarios/Autentication/${data.idUsuario}/${data.password}/${data.newPassword}/${data.reNewPasword}/`
+        `${this.apiUrl}Usuarios/ChangePassword/${data.idUsuario}/${data.password}/${data.newPassword}/${data.reNewPasword}/`
       )
       .pipe(
         map((result) => {
           if (result.isSuccess) {
+            this.store.dispatch(new LoginAction(result));
             return result;
           } else {
             return false;

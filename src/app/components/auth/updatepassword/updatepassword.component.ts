@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../../services/auth/auth.service';
 import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
 import { ActivatedRoute } from '@angular/router';
+import { Store } from '@ngxs/store';
+import { authsState } from 'src/app/state/auth/auth.state';
 
 import {
   FormGroup,
@@ -22,16 +24,19 @@ export class UpdatepasswordComponent {
   typeDocument = new FormControl('');
   locateexpidition = new FormControl('');
 
-
+  AuthUserState = this.store.selectSnapshot(authsState);
 
   emailInit = '';
+  idUser = 0;
 
   constructor(
     private authSvc: AuthService,
     private gnralSrv: GeneralhttpService,
     private route: Router,
     private fb: FormBuilder,
-    private ActiveRouter: ActivatedRoute
+    private ActiveRouter: ActivatedRoute,
+    private store: Store,
+    private router: Router
   ) {
     this.updatePasswordForm = this.fb.group({
       NowPassword: ['', [Validators.required]],
@@ -43,7 +48,8 @@ export class UpdatepasswordComponent {
 
 
   ngOnInit() {
-
+    console.log(this.AuthUserState);
+    this.idUser = 3;
   }
 
 
@@ -54,7 +60,7 @@ export class UpdatepasswordComponent {
     console.log('Formulario válido:', formattedDate, this.updatePasswordForm.value);
 
     const objRequestRegister: requestChangePassword = {
-      idUsuario: 0,
+      idUsuario: this.idUser,
       password: this.updatePasswordForm.value.NowPassword,
       newPassword: this.updatePasswordForm.value.NewPassword,
       reNewPasword: this.updatePasswordForm.value.RepetNewPassword
@@ -65,9 +71,13 @@ export class UpdatepasswordComponent {
     if (this.updatePasswordForm.valid) {
       this.authSvc.changePasswor_firstLogin(objRequestRegister).subscribe(
         (data: any)=>{
+          console.log(data);
           if (data['isSuccess']) {
             alert('Tu clave se ha actualizado exitosamente');
             this.route.navigate(['/dashboard']);
+          }
+          else {
+            alert(data['messages']);
           }
         }
         )

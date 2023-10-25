@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { ForbiddenComponent } from './components/landing/forbidden/forbidden.component';
 import { AuthGuardIsAdmin } from './utils/guard/guard.isadmin/admin.guard';
-import { AuthGuard } from './utils/guard/isAdminRole/auth.guard';
+import { AuthGuard } from './utils/guard/authGuard/auth.guard';
 
 const routes: Routes = [
   {

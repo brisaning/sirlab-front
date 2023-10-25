@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { Store } from '@ngxs/store';
-import { authsState } from 'src/app/state/auth.state';
+import { authsState } from 'src/app/state/auth/auth.state';
 import { AuthService } from 'src/app/services/auth/auth.service';
 
 @Component({

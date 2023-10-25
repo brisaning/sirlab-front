@@ -19,7 +19,7 @@ export class SnackbarComponent {
     this._snackBar.open(this.message, this.action, {
       verticalPosition: 'top',
       horizontalPosition: 'center',
-      duration: 30000000,
+      duration: 30000,
       panelClass: this.panelClass,
     });
   }
