@@ -10,6 +10,7 @@ import {
   FormControl,
 } from '@angular/forms';
 import { Router } from '@angular/router';
+import { requestChangePassword } from 'src/app/core/models/auth.model';
 
 @Component({
   selector: 'app-updatepassword',
@@ -33,7 +34,7 @@ export class UpdatepasswordComponent {
     private ActiveRouter: ActivatedRoute
   ) {
     this.updatePasswordForm = this.fb.group({
-      NowPassword: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(10), Validators.pattern(/^[A-Za-z0-9%-.@]*$/)]],
+      NowPassword: ['', [Validators.required]],
       NewPassword: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(10), Validators.pattern(/^[A-Za-z0-9%-.@]*$/)]],
       RepetNewPassword: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(10), Validators.pattern(/^[A-Za-z0-9%-.@]*$/)]]
     });
@@ -52,18 +53,17 @@ export class UpdatepasswordComponent {
 
     console.log('Formulario válido:', formattedDate, this.updatePasswordForm.value);
 
-    const objRequestRegister = {
+    const objRequestRegister: requestChangePassword = {
       idUsuario: 0,
-      fechaRegistro: formattedDate,
-      nombres: this.updatePasswordForm.value.NowPassword,
-      apellidos: this.updatePasswordForm.value.NewPassword,
-      idTipoDocumento: this.updatePasswordForm.value.RepetNewPassword
+      password: this.updatePasswordForm.value.NowPassword,
+      newPassword: this.updatePasswordForm.value.NewPassword,
+      reNewPasword: this.updatePasswordForm.value.RepetNewPassword
     }
 
 
 
     if (this.updatePasswordForm.valid) {
-      this.authSvc.register(objRequestRegister).subscribe(
+      this.authSvc.changePasswor_firstLogin(objRequestRegister).subscribe(
         (data: any)=>{
           if (data['isSuccess']) {
             alert('Tu clave se ha actualizado exitosamente');

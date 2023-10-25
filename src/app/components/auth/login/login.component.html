@@ -1,7 +1,11 @@
 <div class="row contentLogin">
     <div class="col ">
         <div class="divLogo">
-            <a href="/"><img class="imgLogoSirlab" src="../../../../assets/logo_sirlab.webp" alt=""></a>
+            <a href="/"><img class="imgLogoSirlab" src="../../../../assets/img/logo_sirlab.webp" alt=""></a>
+            <div *ngIf="isLoading" class="loading-indicator">
+                <!-- Aquí puedes mostrar un icono de carga o un mensaje -->
+                <mat-spinner></mat-spinner>
+            </div>
             <h3 class="titleSirlab">Sistema de Información de Acreditación de Laboratorios</h3>
             <button mat-stroked-button color="primary" class="btnOutl" routerLink="/auth/preregister">Regístrarse</button>
         </div>
@@ -13,6 +17,7 @@
             </h1>
             <h2>Iniciar sesión</h2>
             <div>
+
                 <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
                     <p>
                         <mat-form-field appearance="outline">

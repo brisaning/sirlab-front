@@ -17,6 +17,8 @@ export class LoginComponent implements OnInit {
     password: '',
   };
 
+  isLoading=false;
+
   loginForm: FormGroup;
 
   constructor(
@@ -38,10 +40,12 @@ export class LoginComponent implements OnInit {
 
   onSubmit() {
     if (this.loginForm.valid) {
+      this.isLoading = true;
       // Enviar los datos del formulario al servidor o realizar la autenticación aquí
       console.log('Formulario válido:', this.loginForm.value);
       this.authSvc.login(this.loginForm.value.email, this.loginForm.value.password).subscribe(
         data=>{
+          this.isLoading=false;
           console.log(data);
           if (data) {
             this.route.navigate(['/', 'dashboard']);

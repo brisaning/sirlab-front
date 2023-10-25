@@ -7,34 +7,47 @@ import { AuthService } from 'src/app/services/auth/auth.service';
 @Component({
   selector: 'app-menu-user',
   templateUrl: './menu-user.component.html',
-  styleUrls: ['./menu-user.component.scss']
+  styleUrls: ['./menu-user.component.scss'],
 })
 export class MenuUserComponent {
+  isAdmin: boolean = false;
+  shouldStopPropagation = true;
+  nombre: string
 
-  isAdmin:boolean = false;
-
-  constructor(private store: Store,
+  constructor(
+    private store: Store,
     private router: Router,
-    private authSvc: AuthService,){
+    private authSvc: AuthService
+  ) {
+    const isAuthenticated = this.store.selectSnapshot(authsState);
+    let rols = isAuthenticated.result.rols;
+    const adminObjects = rols.filter(
+      (rol: { descripcion: string | string[] }) =>
+        rol.descripcion.includes('Administrador')
+    );
 
-      const isAuthenticated = this.store.selectSnapshot(authsState);
-      let rols = isAuthenticated.result.rols;
-      const adminObjects = rols.filter((rol: { descripcion: string | string[]; }) => rol.descripcion.includes('Administrador'));
+    if (adminObjects.length > 0) {
+      this.isAdmin = true;
+    }
 
-      if (adminObjects.length > 0) {
-        this.isAdmin = true;
-      }
+    this.nombre = isAuthenticated?.result?.nombres.toString() + isAuthenticated?.result?.apellidos.toString();
 
   }
 
-  RouterAdmin(){
+  preventTooltipClose(event: MouseEvent, show: boolean): void {
+    if (show) {
+      event.stopPropagation();
+    }
+    console.log(show);
+  }
+
+  RouterAdmin() {
     this.router.navigate(['/admin/']);
   }
 
-  logout(){
+  logout() {
     this.authSvc.logout();
 
     this.router.navigate(['/']);
   }
-
 }
