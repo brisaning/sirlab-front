@@ -7,17 +7,17 @@
     @import './app/utils/scss/variables';
     @font-face {
         font-family: 'LibreFranklin-Italic';
-        src: url('./assets/fonts/LibreFranklin-Italic-VariableFont_wght.ttf') format('ttf');
+        src: url('./assets/fonts/LibreFranklin-Italic-VariableFont_wght.ttf') format('truetype');
     }
     
     @font-face {
         font-family: 'LibreFranklin-VariableFont';
-        src: url('./assets/fonts/LibreFranklin-VariableFont_wght.ttf') format('ttf');
+        src: url('./assets/fonts/LibreFranklin-VariableFont_wght.ttf') format('truetype');
     }
     
     @font-face {
         font-family: 'LibreFranklin-Regular';
-        src: url('./assets/fonts/static/LibreFranklin-Regular.ttf') format('ttf');
+        src: url('./assets/fonts/static/LibreFranklin-Regular.ttf') format('truetype');
     }
     
     html,

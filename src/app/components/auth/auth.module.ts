@@ -12,6 +12,7 @@ import { LayoutsModule } from 'src/app/layouts/layouts.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { PreregisterComponent } from './preregister/preregister.component';
 import { UpdatepasswordComponent } from './updatepassword/updatepassword.component';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 @NgModule({
   declarations: [
@@ -27,7 +28,8 @@ import { UpdatepasswordComponent } from './updatepassword/updatepassword.compone
     AuthRoutingModule,
     MaterialModule,
     LayoutsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    SharedModule
   ]
 })
 export class AuthModule { }
