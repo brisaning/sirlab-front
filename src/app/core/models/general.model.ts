@@ -3,6 +3,12 @@ export interface Message {
   type: 'success' | 'error' | 'info' | 'warning';
 }
 
+export interface IntfSnackba {
+  message: string | '';
+  action: string | '';
+  panelClass: string | string[] ;
+}
+
 export interface Item {
   id: number;
   descripcion: string;

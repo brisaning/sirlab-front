@@ -254,3 +254,30 @@
     app-breadcrumbs .breadcrumbs {
         padding: 10px 30px;
     }
+    /*mensajes de notificaciones snackbar  */
+    
+    .mat-mdc-snack-bar-actions {
+        button {
+            color: white!important;
+        }
+    }
+    
+    .mdc-snackbar__surface {
+        color: white!important;
+    }
+    
+    .error .mdc-snackbar__surface {
+        background-color: $background_error !important;
+    }
+    
+    .success .mdc-snackbar__surface {
+        background-color: $background_success !important;
+    }
+    
+    .info .mdc-snackbar__surface {
+        background-color: $background_info !important;
+    }
+    
+    .warning .mdc-snackbar__surface {
+        background-color: $background_warning !important;
+    }

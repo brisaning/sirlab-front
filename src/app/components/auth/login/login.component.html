@@ -1,5 +1,6 @@
 <div class="row contentLogin">
     <app-loading *ngIf="isLoading"></app-loading>
+    <app-snackbar [message]="message" [action]="action" [panelClass]="panelClass"></app-snackbar>
     <div class="col ">
         <div class="divLogo">
             <a href="/"><img class="imgLogoSirlab" src="../../../../assets/img/logo_sirlab.webp" alt=""></a>
@@ -9,9 +10,7 @@
     </div>
     <div class="col">
         <div>
-            <h1>
-                <div *appRole="'admin'"> Admin</div>
-            </h1>
+
             <h2>Iniciar sesión</h2>
             <div>
 
