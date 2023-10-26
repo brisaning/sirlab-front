@@ -2,8 +2,8 @@ import { Injectable } from '@angular/core';
 import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot, Router } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { Observable } from 'rxjs';
-import { authsState } from 'src/app/state/auth.state';
-import { LogoutAction } from 'src/app/state/auth.actions'; // Importa las acciones necesarias
+import { authsState } from 'src/app/state/auth/auth.state';
+import { LogoutAction } from 'src/app/state/auth/auth.actions'; // Importa las acciones necesarias
 
 @Injectable({
   providedIn: 'root'

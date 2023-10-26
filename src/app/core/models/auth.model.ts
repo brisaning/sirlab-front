@@ -62,8 +62,8 @@ export interface responsePreRegister {
 }
 
 export interface responseRegister {
-  isSuccess: boolean | null;
-  messages: string | null;
+  isSuccess: boolean;
+  messages: string;
   result: {
     idUsuario: number | null;
     fechaRegistro: string | null;
@@ -82,6 +82,33 @@ export interface responseRegister {
     messages: string | null;
     isSuccess: boolean | null;
   }
+}
+
+export interface formRegisterUser {
+  idUsuario: number,
+  fechaRegistro: string,
+  nombres: string,
+  apellidos: string,
+  idTipoDocumento: number,
+  numeroDocumento: number,
+  correoElectronico: string,
+  idCiudad: number,
+  estado: boolean,
+  descEstado: string,
+  autorizoCorreo: boolean,
+  autorizoTratamiento: boolean,
+  validado: boolean,
+  contraseña: string,
+  idOrganizacion: number,
+  messages: string,
+  isSuccess: true
+}
+
+export interface requestChangePassword {
+  idUsuario:number,
+  password: string,
+  newPassword: string,
+  reNewPasword: string
 }
 
 

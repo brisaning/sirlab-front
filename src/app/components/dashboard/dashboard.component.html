@@ -1,31 +1,38 @@
 <div>
-    <div>
-        <a href="/"> <img src="../../../assets/logo_sirlab.webp" alt="" id="logoMain"> </a>
-    </div>
-</div>
-
-<mat-toolbar color="primary">
-    <button mat-icon-button (click)="sidenav.toggle()" matTooltip="Menu">
-      <mat-icon>menu</mat-icon>
-  </button>
-    <div>
-        <div fxShow="true" fxHide.lt-md>
-            <span *ngFor="let item of mainMenu; let i=index">
-          <!-- The following menu items will be hidden on both SM and XS screen sizes -->
-          <a href="#" mat-button> {{item.title}} </a>
-        </span>
-
+    <div class="header1">
+        <div>
+            <a href="/"> <img src="../../../assets/img/logo_sirlab.webp" alt="" id="logoMain"> </a>
+            <button class="btnMenu" mat-icon-button (click)="sidenav.toggle()" matTooltip="Menu">
+            <mat-icon>menu</mat-icon>
+         </button>
+            <div class="alineadoDerecha">
+                <span class="toolbar-item-spacer"></span>
+                <app-menu-user></app-menu-user>
+            </div>
         </div>
 
     </div>
-    <div class="alineadoDerecha">
-        <span class="toolbar-item-spacer"></span>
-        <app-menu-user></app-menu-user>
-    </div>
 
-</mat-toolbar>
+</div>
 
-<app-breadcrumbs></app-breadcrumbs>
+<!-- menu horizontal -->
+<!-- <mat-toolbar color="primary">
+
+  <div>
+      <div fxShow="true" fxHide.lt-md>
+          <span *ngFor="let item of mainMenu; let i=index">
+          <a href="#" mat-button> {{item.title}} </a>
+        </span>
+
+      </div>
+
+  </div>
+
+
+</mat-toolbar> -->
+
+<!-- miga de pan -->
+<!-- <app-breadcrumbs></app-breadcrumbs> -->
 
 <mat-sidenav-container class="sidenav-container">
     <mat-sidenav #sidenav mode="side" opened="true" class="sidenav">
@@ -43,7 +50,7 @@
       </mat-expansion-panel> -->
         <!-- Contenido del menú lateral -->
         <mat-nav-list *ngFor="let item of menuSelect; let i=index">
-            <a mat-list-item [routerLink]="item.path">
+            <a mat-list-item [routerLink]="item.path" routerLinkActive="active-link">
                 <mat-icon>notifications</mat-icon> {{item.title}} </a>
         </mat-nav-list>
     </mat-sidenav>

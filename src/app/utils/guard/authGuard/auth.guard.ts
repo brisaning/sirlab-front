@@ -7,7 +7,7 @@ import {
 } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { Observable } from 'rxjs';
-import { authsState } from 'src/app/state/auth.state';
+import { authsState } from 'src/app/state/auth/auth.state';
 
 @Injectable({
   providedIn: 'root',
@@ -25,6 +25,9 @@ export class AuthGuard {
     console.log(origin);
 
     if (origin == 'indashboard') {
+     /*  if (isAuthenticated?.isSuccess && !isAuthenticated?.result.active) {
+        this.router.navigate(['/auth/updatePassword/']);
+      } */
       if (isAuthenticated?.isSuccess) {
         return true;
       } else {
@@ -32,7 +35,10 @@ export class AuthGuard {
         return false;
       }
     } else {
-      if (isAuthenticated?.isSuccess) {
+      if (!isAuthenticated?.result?.active) {
+        return true;
+      }
+      if (isAuthenticated?.isSuccess && isAuthenticated?.result?.active) {
         this.router.navigate(['/dashboard/']);
         return false;
       } else {

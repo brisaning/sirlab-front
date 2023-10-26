@@ -38,7 +38,7 @@ export class PreregisterComponent {
       this.authSvc.preregister(this.preregisterForm.value.email).subscribe((data) => {
         if (!data) {
           alert('Puede proceder a crear tu usuario');
-          this.route.navigate(['/auth/register']);
+          this.route.navigate(['/auth/register'], { queryParams: { email: this.preregisterForm.value.email } });
         } else {
           alert('El usuario ya se encuentra registrado');
         }
