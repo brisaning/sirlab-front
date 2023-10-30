@@ -11,16 +11,15 @@ const routes: Routes = [
   {
     path: '',
     component: AuthComponent,
-    children : [
+    children: [
       { path: '', component: LoginComponent },
       { path: 'login', component: LoginComponent },
       { path: 'preregister', component: PreregisterComponent },
       { path: 'register', component: RegisterComponent },
-      { path: 'ForgotPassword', component: ForgotPasswordComponent},
+      { path: 'ForgotPassword', component: ForgotPasswordComponent },
       { path: 'updatePassword', component: UpdatepasswordComponent },
-    ]
+    ],
   },
-
 ];
 
 @NgModule({

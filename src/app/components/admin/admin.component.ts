@@ -48,7 +48,7 @@ export class AdminComponent {
         title: "Acreditación",
         path: "/roles",
         icon: "home"
-      },
+      }
     ]
   };
 

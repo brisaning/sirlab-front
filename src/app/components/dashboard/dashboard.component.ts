@@ -49,6 +49,11 @@ export class DashboardComponent {
         path: "/roles",
         icon: "home"
       },
+      {
+        title: "Parámetros",
+        path: "/dashboard/parametros",
+        icon: "settings"
+      },
     ]
   };
 

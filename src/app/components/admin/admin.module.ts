@@ -12,8 +12,6 @@ import { PermissionsComponent } from './permissions/permissions.component';
 import { ParametricComponent } from './parametric/parametric.component';
 import { UsersComponent } from './users/users.component';
 import { SharedModule } from "../../shared/shared.module";
-
-
 @NgModule({
     declarations: [
         AdminComponent,

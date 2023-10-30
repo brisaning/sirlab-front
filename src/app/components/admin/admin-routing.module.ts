@@ -6,7 +6,6 @@ import { ParametricComponent } from './parametric/parametric.component';
 import { PermissionsComponent } from './permissions/permissions.component';
 import { RolesComponent } from './roles/roles.component';
 import { UsersComponent } from './users/users.component';
-
 const routes: Routes = [
   {
     path: '',
