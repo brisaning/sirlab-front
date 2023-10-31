@@ -8,7 +8,7 @@ trigger:
 
 pool:
   name: SEAgentPool2
-
+  vmImage: windows-2019
 
 steps:
 - task: NodeTool@0
