@@ -1,21 +1,41 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
+import { MatIconModule } from '@angular/material/icon';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { LandingRoutingModule } from './landing-routing.module';
 import { LandingComponent } from './landing.component';
 import { LayoutsModule } from 'src/app/layouts/layouts.module';
 import { ForbiddenComponent } from './forbidden/forbidden.component';
-
+import { SimulatorComponent } from './simulator/simulator.component';
+import { MatSelectModule } from '@angular/material/select';
+import { MatGridListModule } from '@angular/material/grid-list';
+import { FormsModule } from '@angular/forms';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatSortModule } from '@angular/material/sort';
+import { MatTableModule } from '@angular/material/table';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 @NgModule({
-  declarations: [
-    LandingComponent,
-    ForbiddenComponent
-  ],
+  declarations: [LandingComponent, ForbiddenComponent, SimulatorComponent],
   imports: [
     CommonModule,
     LandingRoutingModule,
-    LayoutsModule
-  ]
+    LayoutsModule,
+    MatIconModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    MatGridListModule,
+    MatInputModule,
+    MatButtonModule,
+    FormsModule,
+    MatPaginatorModule,
+    MatSortModule,
+    MatTableModule,
+    MatCheckboxModule,
+    MatRadioModule,
+  ],
 })
-export class LandingModule { }
+export class LandingModule {}
