@@ -7,7 +7,7 @@ trigger:
 - master
 
 pool:
-  name: Azure Pipelines
+  name: SEAgentPool2
   vmImage: windows-2019
 
 steps:
