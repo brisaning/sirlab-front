@@ -17,7 +17,7 @@ import { MatSortModule } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-
+import { SharedModule } from 'src/app/shared/shared.module';
 @NgModule({
   declarations: [dashboardOecComponent, ForbiddenComponent, SimulatorComponent],
   imports: [
@@ -36,6 +36,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     MatTableModule,
     MatCheckboxModule,
     MatRadioModule,
+    SharedModule
   ],
 })
 export class dashboardOecModule {}

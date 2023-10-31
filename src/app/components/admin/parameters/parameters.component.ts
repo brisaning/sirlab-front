@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Action } from './../../../core/const/action';
+import { Action } from '../../../core/const/action';
 import { Router } from '@angular/router';
 
 const ELEMENT_DATA: any[] = [
@@ -27,8 +27,8 @@ export class ParametersComponent {
 
   constructor(private router: Router) {}
 
-  handleAction(id: number) {
-    if (Action.create === id) {
+  handleAction(actionElement: any) {
+    if (Action.create === actionElement.id) {
       this.router.navigate(['/dashboard/parametros-matrices']);
     }
   }
