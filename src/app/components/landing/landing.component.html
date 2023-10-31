@@ -1,47 +1,45 @@
 <!-- landing.component.html -->
 
 <div class="row">
-    <app-header></app-header>
-    <div id="bannerLanding">
-    </div>
-    <div>
-        <img src="../../../assets/img/banner.png" alt="">
-    </div>
+  <app-header></app-header>
+  <div id="bannerLanding"></div>
+  <div>
+    <a routerLink="/landing/simulator"
+      ><img src="../../../assets/img/banner.png"
+    /></a>
+  </div>
 
-    <div class="menulanding">
-        <div class="row">
-            <div class="col-md-6 col-sm-6 col-11 mb-4">
-                <div class="btnPanel efectZoom1 marcaVerdeSecund">
-                    <h2>Acreditación</h2>
-                    <p>Texto secundario</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-sm-6 col-11 mb-4">
-                <div class="btnPanel efectZoom1 marcaLila">
-                    <h2>Autorización</h2>
-                    <p>Texto secundario</p>
-                </div>
-
-            </div>
-
+  <div class="menulanding">
+    <div class="row">
+      <div class="col-md-6 col-sm-6 col-11 mb-4">
+        <div class="btnPanel efectZoom1 marcaVerdeSecund">
+          <h2>Acreditación</h2>
+          <p>Texto secundario</p>
         </div>
+      </div>
+      <div class="col-md-6 col-sm-6 col-11 mb-4">
+        <div class="btnPanel efectZoom1 marcaLila">
+          <h2>Autorización</h2>
+          <p>Texto secundario</p>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <div style="margin: 50px;" class="row">
-        <div class="col-1"><a href="/auth/login">Login</a></div>
-        <div class="col-1"><a href="/auth/preregister">Registro</a></div>
-        <div class="col-1"><a href="/dashboard">dashboard</a></div>
-    </div>
+  <div style="margin: 50px" class="row">
+    <div class="col-1"><a href="/auth/login">Login</a></div>
+    <div class="col-1"><a href="/auth/preregister">Registro</a></div>
+    <div class="col-1"><a href="/dashboard">dashboard</a></div>
+  </div>
 
-
-    <!--<div *appRole="'administrador'">
+  <!--<div *appRole="'administrador'">
         <p>¡Bienvenido, administrador!</p>
     </div>-->
-    <!-- <div *appRole="'usuario'">
+  <!-- <div *appRole="'usuario'">
         <p>¡Hola, usuario!</p>
     </div>-->
-    <!--<div *appRole="'invitado'">
+  <!--<div *appRole="'invitado'">
         <p>Bienvenido, invitado.</p>
     </div>-->
-    <app-footer></app-footer>
+  <app-footer></app-footer>
 </div>
