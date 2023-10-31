@@ -26,6 +26,5 @@ jobs:
       ng build --prod
     displayName: 'npm install and build'
 
-  - task: git-branch-on-release-task@9
-    inputs:
-      branchFolder: 'dist'
+  - publish: $(System.DefaultWorkingDirectory)/bin/WebApp
+    artifact: SIRLAB-FRONTWebApp
