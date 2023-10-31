@@ -11,7 +11,7 @@ pool:
   vmImage: windows-2019
 
 jobs:
-- job: nodeJS.compilacion
+- job: nodeJScompilacion
   displayName: nodeJS.compilacion
   steps:
   - task: NodeTool@0
