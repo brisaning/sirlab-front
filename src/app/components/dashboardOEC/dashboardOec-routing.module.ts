@@ -1,10 +1,10 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { SimulatorComponent } from './simulator/simulator.component';
-import { LandingComponent } from './landing.component';
+import { dashboardOecComponent } from './dashboardOec.component';
 
 const routes: Routes = [
-  { path: '', component: LandingComponent },
+  { path: '', component: dashboardOecComponent },
   { path: 'simulator', component: SimulatorComponent },
 ];
 
@@ -12,4 +12,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class LandingRoutingModule {}
+export class dashboardOecRoutingModule {}

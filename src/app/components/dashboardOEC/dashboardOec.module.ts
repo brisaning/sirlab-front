@@ -2,10 +2,10 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { LandingRoutingModule } from './landing-routing.module';
-import { LandingComponent } from './landing.component';
+import { dashboardOecRoutingModule } from './dashboardOec-routing.module';
+import { dashboardOecComponent } from './dashboardOec.component';
 import { LayoutsModule } from 'src/app/layouts/layouts.module';
-import { ForbiddenComponent } from './forbidden/forbidden.component';
+import { ForbiddenComponent } from '../forbidden/forbidden.component';
 import { SimulatorComponent } from './simulator/simulator.component';
 import { MatSelectModule } from '@angular/material/select';
 import { MatGridListModule } from '@angular/material/grid-list';
@@ -19,10 +19,10 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 
 @NgModule({
-  declarations: [LandingComponent, ForbiddenComponent, SimulatorComponent],
+  declarations: [dashboardOecComponent, ForbiddenComponent, SimulatorComponent],
   imports: [
     CommonModule,
-    LandingRoutingModule,
+    dashboardOecRoutingModule,
     LayoutsModule,
     MatIconModule,
     MatFormFieldModule,
@@ -38,4 +38,4 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     MatRadioModule,
   ],
 })
-export class LandingModule {}
+export class dashboardOecModule {}

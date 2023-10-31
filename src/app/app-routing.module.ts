@@ -1,16 +1,18 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { ForbiddenComponent } from './components/landing/forbidden/forbidden.component';
+import { ForbiddenComponent } from './components/forbidden/forbidden.component';
 import { AuthGuardIsAdmin } from './utils/guard/guard.isadmin/admin.guard';
 import { AuthGuard } from './utils/guard/authGuard/auth.guard';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'landing', pathMatch: 'full' },
+  { path: '', redirectTo: 'dashboardOEC', pathMatch: 'full' },
   {
-    path: 'landing',
+    path: 'dashboardOEC',
+    canActivate: [AuthGuard],
+    data: { origin: 'indashboard' },
     loadChildren: () =>
-      import('./components/landing/landing.module').then(
-        (m) => m.LandingModule
+      import('./components/dashboardOEC/dashboardOec.module').then(
+        (m) => m.dashboardOecModule
       ),
   },
   {
