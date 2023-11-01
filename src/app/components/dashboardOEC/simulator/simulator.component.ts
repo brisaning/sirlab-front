@@ -1,5 +1,12 @@
-import { Component, ViewChild } from '@angular/core';
-import { MatPaginator } from '@angular/material/paginator';
+import { Component } from '@angular/core';
+import { Action } from './../../../core/const/action';
+const ELEMENT_DATA: any[] = [
+  { name: 'Oficios y plantillas' },
+  { name: 'Acreditación' },
+  { name: 'Autorización' },
+  { name: 'Alertas' },
+  { name: 'Comunicados' },
+];
 
 @Component({
   selector: 'app-simulator',
@@ -7,21 +14,14 @@ import { MatPaginator } from '@angular/material/paginator';
   styleUrls: ['./simulator.component.scss'],
 })
 export class SimulatorComponent {
-  @ViewChild(MatPaginator)
-  paginator!: MatPaginator;
-
-  mostrarFiltro = false; // Variable para mostrar/ocultar el filtro
-  dataSource: any; // Datos de la tabla
-
-  // Función para cargar datos y aplicar filtros
-  cargarDatos() {
-    // Implementa la lógica para cargar datos y aplicar filtros
-  }
-
-  // Función para manejar el botón de filtro
-  onFiltrarClick() {
-    // Implementa la lógica para mostrar/ocultar los campos de filtro
-  }
+  yourHeaders: any[] = [
+    { name: 'Parametrizacion del sistema', descripcion: 'name' },
+  ];
+  yourData = ELEMENT_DATA;
+  yourActions: any[] = [
+    { icon: 'add_circle', id: 1 },
+    { icon: 'settings', id: 2 },
+  ];
 
   selectedOptionTipoSolicitud: string = '';
   selectedOptionTipoCotizacion: string = '';
@@ -36,7 +36,8 @@ export class SimulatorComponent {
   ];
 
   onOptionTipoSolicitudChange(event: any) {
-    if (event === 'option0') {
+    if (event !== 'option1' || event !== 'option2') {
+      this.showFondo = true;
       this.showAviso = false;
       this.showCotizador = false;
       this.showTableMatriz = false;
@@ -47,7 +48,12 @@ export class SimulatorComponent {
   }
 
   onOptionTipoCotizacionChange(event: any) {
-    if (event === 'suboption0') {
+    if (
+      event !== 'suboption3' ||
+      event !== 'suboption4' ||
+      event !== 'suboption5' ||
+      event !== 'suboption6'
+    ) {
       this.showCotizador = false;
       this.showTableMatriz = false;
     }
@@ -64,34 +70,10 @@ export class SimulatorComponent {
       this.showFondo = false;
     }
   }
-}
 
-export interface PeriodicElement {
-  name: string;
-  position: number;
-  weight: number;
-  symbol: string;
+  handleAction(id: number) {
+    if (Action.create === id) {
+      //this.router.navigate(['/dashboard/parametros-matrices']);
+    }
+  }
 }
-
-const ELEMENT_DATA: PeriodicElement[] = [
-  { position: 1, name: 'Hydrogen', weight: 1.0079, symbol: 'H' },
-  { position: 2, name: 'Helium', weight: 4.0026, symbol: 'He' },
-  { position: 3, name: 'Lithium', weight: 6.941, symbol: 'Li' },
-  { position: 4, name: 'Beryllium', weight: 9.0122, symbol: 'Be' },
-  { position: 5, name: 'Boron', weight: 10.811, symbol: 'B' },
-  { position: 6, name: 'Carbon', weight: 12.0107, symbol: 'C' },
-  { position: 7, name: 'Nitrogen', weight: 14.0067, symbol: 'N' },
-  { position: 8, name: 'Oxygen', weight: 15.9994, symbol: 'O' },
-  { position: 9, name: 'Fluorine', weight: 18.9984, symbol: 'F' },
-  { position: 10, name: 'Neon', weight: 20.1797, symbol: 'Ne' },
-  { position: 11, name: 'Sodium', weight: 22.9897, symbol: 'Na' },
-  { position: 12, name: 'Magnesium', weight: 24.305, symbol: 'Mg' },
-  { position: 13, name: 'Aluminum', weight: 26.9815, symbol: 'Al' },
-  { position: 14, name: 'Silicon', weight: 28.0855, symbol: 'Si' },
-  { position: 15, name: 'Phosphorus', weight: 30.9738, symbol: 'P' },
-  { position: 16, name: 'Sulfur', weight: 32.065, symbol: 'S' },
-  { position: 17, name: 'Chlorine', weight: 35.453, symbol: 'Cl' },
-  { position: 18, name: 'Argon', weight: 39.948, symbol: 'Ar' },
-  { position: 19, name: 'Potassium', weight: 39.0983, symbol: 'K' },
-  { position: 20, name: 'Calcium', weight: 40.078, symbol: 'Ca' },
-];
