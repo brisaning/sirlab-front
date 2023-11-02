@@ -51,3 +51,9 @@ export interface ReposeAllCities {
     }
   ];
 }
+
+export interface headetTable {
+  name: string;
+  descripcion: string
+ }
+ export interface actionTable { icon: string; id: number }
