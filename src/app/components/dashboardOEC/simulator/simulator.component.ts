@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Action } from './../../../core/const/action';
+
 const ELEMENT_DATA: any[] = [
   { name: 'Oficios y plantillas' },
   { name: 'Acreditación' },

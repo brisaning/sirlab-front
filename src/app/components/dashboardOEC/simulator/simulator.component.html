@@ -158,13 +158,20 @@
             llevar a cabo la simulación de cotización. Utilice la herramienta de
             filtrado para realizar búsquedas de manera eficiente.
           </p>
+          <div id="divBtnCotizarMatriz">
+            <button mat-raised-button id="btnFiltroMatriz">
+              <mat-icon>filter_alt</mat-icon> FILTRAR BUSQUEDA
+            </button>
+          </div>
           <app-tablet
             [data]="yourData"
             [headers]="yourHeaders"
             [actions]="yourActions"
             (actionClicked)="handleAction($event)"
           ></app-tablet>
-          <p class="label-matriz">Lista de variables agregadas</p>
+          <p class="label-matriz">
+            <mat-icon>view_list</mat-icon>Lista de variables agregadas
+          </p>
           <app-tablet
             [data]="yourData"
             [headers]="yourHeaders"
@@ -172,7 +179,7 @@
             (actionClicked)="handleAction($event)"
           ></app-tablet>
         </div>
-        <hr color="gray" width="100%" size="2" align="left">
+        <hr color="gray" width="100%" size="2" align="left" />
         <div id="divBtnCotizarMatriz">
           <button mat-raised-button color="primary" id="btnCotizarMatriz">
             COTIZAR
