@@ -9,6 +9,11 @@ import { environment } from 'src/app/environment/environment ';
 })
 export class RolesService {
 
+  httpOptions = {
+    headers: new HttpHeaders({
+      'Content-Type': 'application/json',
+    }),
+  };
 
   private apiUrl = environment.urlBase;
 
@@ -25,6 +30,118 @@ export class RolesService {
             return dataResult;
         })
       );
+  }
+
+  GetRolById(id_Rol:number){
+    return this.http
+      .get<responseHttp>(
+        `${this.apiUrl}Rols/GetRolById/${id_Rol}`
+      )
+      .pipe(
+        map((dataResult) => {
+            return dataResult;
+        })
+      );
+  }
+
+  registerRol(data: any) {//revisar back
+    return this.http.post<any>(`${this.apiUrl}Rols/InsertRol`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        console.log('Respuesta de la API:', response);
+        return response;
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        return of(false);
+      })
+    );
+  }
+
+  editRol(data: any) {//revisar back
+    return this.http.post<any>(`${this.apiUrl}Rols/EditRol`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        console.log('Respuesta de la API:', response);
+        return response;
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        return of(false);
+      })
+    );
+  }
+
+  GetallUsuarioRoles(id_user:number){
+    return this.http
+      .get<responseHttp>(
+        `${this.apiUrl}Rol/GetallUsuarioRoles/${id_user}`
+      )
+      .pipe(
+        map((dataResult) => {
+            return dataResult;
+        })
+      );
+  }
+
+  GetusuarioRolById(idUsuarioRol:number){
+    return this.http
+      .get<responseHttp>(
+        `${this.apiUrl}Rol/GetusuarioRolById/${idUsuarioRol}`
+      )
+      .pipe(
+        map((dataResult) => {
+            return dataResult;
+        })
+      );
+  }
+
+  InsertUsuarioRol(data: any) {//revisar back
+    return this.http.post<any>(`${this.apiUrl}Rol/InsertUsuarioRol`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        console.log('Respuesta de la API:', response);
+        return response;
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        return of(false);
+      })
+    );
+  }
+
+  EditUsuarioRol(data: any) {//revisar back
+    return this.http.post<any>(`${this.apiUrl}Rol/EditUsuarioRol`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        console.log('Respuesta de la API:', response);
+        return response;
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        return of(false);
+      })
+    );
+  }
+
+  GetallRolesSeguridad(idRol:number){
+    return this.http
+      .get<responseHttp>(
+        `${this.apiUrl}Rol/GetallRolesSeguridad/${idRol}`
+      )
+      .pipe(
+        map((dataResult) => {
+            return dataResult;
+        })
+      );
+  }
+
+  GetRolesSeguridadById(){
+
+  }
+
+  InsertRolesSeguridad(){
+
+  }
+
+  EditRolesSeguridad(){
+    
   }
 
 }

@@ -75,3 +75,10 @@ export interface showTableUsers {
   phoneNumber: number;
   userName: string;
 }
+
+export interface module {
+  descripcion: string;
+  idOpciones: number;
+  isSuccess: boolean;
+  messages: string;
+}
