@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, catchError, map, of, throwError } from 'rxjs';
-import { responseRoles, responseRolesResult } from 'src/app/core/models/admin.model';
+import { responseHttp, responseRolesResult } from 'src/app/core/models/admin.model';
 import { environment } from 'src/app/environment/environment ';
 
 @Injectable({
@@ -17,7 +17,7 @@ export class RolesService {
 
   getRoles(){
     return this.http
-      .get<responseRoles>(
+      .get<responseHttp>(
         `${this.apiUrl}Rol/GetAllRoles`
       )
       .pipe(

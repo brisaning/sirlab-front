@@ -1,14 +1,13 @@
-import {Component, OnInit} from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { Action } from '../../../core/const/action';
 import { Router } from '@angular/router';
-
-const ELEMENT_DATA: any[] = [
-  { name: 'Oficios y plantillas' },
-  { name: 'Acreditación' },
-  { name: 'Autorización' },
-  { name: 'Alertas' },
-  { name: 'Comunicados' },
-];
+import { ModulesService } from 'src/app/services/admin/modules/modules.service';
+import {
+  responseRoles,
+  showtabletRoles,
+} from 'src/app/core/models/admin.model';
+import { headetTable, actionTable } from 'src/app/core/models/general.model';
+import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 
 /**
  * @title Basic use of `<table mat-table>`
@@ -21,19 +20,48 @@ const ELEMENT_DATA: any[] = [
   styleUrls: ['./modules.component.scss']
 })
 export class ModulesComponent implements OnInit {
-  yourHeaders: any[] = [
-    { name: 'Parametrizacion del sistema', descripcion: 'name' },
-  ];
-  yourData = ELEMENT_DATA;
-  yourActions: any[] = [
-    { icon: 'add_circle', id: 1 },
-    { icon: 'settings', id: 2 },
+  searchTerm = '';
+
+  @ViewChild(TabletComponent)
+  tableComp!: TabletComponent;
+
+  header: headetTable[] = [
+    { name: 'Módulo', descripcion: 'descripcion' },
+    { name: 'id', descripcion: 'id' },
   ];
 
-  constructor(private router: Router) {}
+  data: showtabletRoles[] = [];
+  dataStatic: showtabletRoles[] = [];
+  actions: actionTable[] = [
+    { icon: 'visibility', id: 3 }
+  ];
 
-  ngOnInit(): void {
-    
+  constructor(
+    private router: Router,
+    private modSvc: ModulesService,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  ngOnInit() {
+    this.modSvc.GetAllModulos().subscribe((data: responseRoles) => {
+      if (data.result) {
+        this.data = data.result.map((element) => {
+          return { descripcion: element.descripcion.trim(), id: element.idRol };
+        });
+        console.log(this.data);
+        this.dataStatic = this.data;
+        this.cdr.detectChanges();
+        this.tableComp.cargeData();
+      }
+    });
+  }
+
+  onSearch() {
+    this.data = this.dataStatic.filter((item) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+    this.cdr.detectChanges();
+    this.tableComp.cargeData();
   }
 
   handleAction(actionElement: any) {

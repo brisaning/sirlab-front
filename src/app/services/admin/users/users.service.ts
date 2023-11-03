@@ -1,9 +1,29 @@
 import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable, catchError, map, of, throwError } from 'rxjs';
+import { responseHttp, responseRolesResult } from 'src/app/core/models/admin.model';
+import { environment } from 'src/app/environment/environment ';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UsersService {
 
-  constructor() { }
+  private apiUrl = environment.urlBase;
+
+  constructor(private http: HttpClient) { }
+
+
+  GetAllUser(){
+    return this.http
+      .get<responseHttp>(
+        `${this.apiUrl}Usuarios/GetAllUser`
+      )
+      .pipe(
+        map((dataResult) => {
+            return dataResult;
+        })
+      );
+  }
+
 }
