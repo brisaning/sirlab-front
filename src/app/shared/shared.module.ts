@@ -5,7 +5,7 @@ import { MaterialModule } from '../material.module';
 import { SnackbarComponent } from './snackbar/snackbar.component';
 import { LoadingComponent } from './loading/loading.component';
 import { ModalComponent } from './modal/modal.component';
-
+import { ReactiveFormsModule } from '@angular/forms';
 @NgModule({
   declarations: [
     TabletComponent,
@@ -13,7 +13,7 @@ import { ModalComponent } from './modal/modal.component';
     LoadingComponent,
     ModalComponent,
   ],
-  imports: [CommonModule, MaterialModule],
+  imports: [CommonModule, MaterialModule, ReactiveFormsModule],
   exports: [TabletComponent, SnackbarComponent, LoadingComponent],
 })
 export class SharedModule {}

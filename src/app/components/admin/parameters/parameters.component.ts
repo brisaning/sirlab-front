@@ -7,7 +7,7 @@ const ELEMENT_DATA: any[] = [
   { name: 'Acreditación' },
   { name: 'Autorización' },
   { name: 'Alertas' },
-  { name: 'Comunicados' },
+  { name: 'Comunicados' }
 ];
 
 @Component({
@@ -16,6 +16,7 @@ const ELEMENT_DATA: any[] = [
   styleUrls: ['./parameters.component.scss'],
 })
 export class ParametersComponent {
+  title: any = 'Módulo Parámetros';
   yourHeaders: any[] = [
     { name: 'Parametrizacion del sistema', descripcion: 'name' },
   ];
@@ -24,6 +25,7 @@ export class ParametersComponent {
     { icon: 'add_circle', id: 1 },
     { icon: 'settings', id: 2 },
   ];
+  yourFilters: any[] = [{ label: 'Buscar parametro', name: 'name' }];
 
   constructor(private router: Router) {}
 
