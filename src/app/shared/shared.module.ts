@@ -5,6 +5,8 @@ import { MaterialModule } from '../material.module';
 import { SnackbarComponent } from './snackbar/snackbar.component';
 import { LoadingComponent } from './loading/loading.component';
 import { ModalComponent } from './modal/modal.component';
+import { DialogCustomComponent } from './dialogCustom/dialog-custom/dialog-custom.component';
+import { DialogCustomWithTemplateComponent } from './dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 
 @NgModule({
   declarations: [
@@ -12,6 +14,8 @@ import { ModalComponent } from './modal/modal.component';
     SnackbarComponent,
     LoadingComponent,
     ModalComponent,
+    DialogCustomComponent,
+    DialogCustomWithTemplateComponent,
   ],
   imports: [CommonModule, MaterialModule],
   exports: [TabletComponent, SnackbarComponent, LoadingComponent],

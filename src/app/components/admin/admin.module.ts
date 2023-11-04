@@ -13,6 +13,8 @@ import { PermissionsComponent } from './permissions/permissions.component';
 import { ParametersComponent } from './parameters/parameters.component';
 import { UsersComponent } from './users/users.component';
 import { SharedModule } from '../../shared/shared.module';
+
+import { ReactiveFormsModule } from '@angular/forms';
 @NgModule({
   declarations: [
     AdminComponent,
@@ -29,6 +31,7 @@ import { SharedModule } from '../../shared/shared.module';
     LayoutsModule,
     MaterialModule,
     SharedModule,
+    ReactiveFormsModule
   ],
 })
 export class AdminModule {}
