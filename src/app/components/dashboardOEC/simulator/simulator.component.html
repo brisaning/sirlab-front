@@ -159,9 +159,79 @@
             filtrado para realizar búsquedas de manera eficiente.
           </p>
           <div id="divBtnCotizarMatriz">
-            <button mat-raised-button id="btnFiltroMatriz">
+            <button
+              mat-raised-button
+              id="btnFiltroMatriz"
+              (click)="onClickFilter($event)"
+            >
               <mat-icon>filter_alt</mat-icon> FILTRAR BUSQUEDA
             </button>
+          </div>
+          <div class="div-filtros" *ngIf="showFilters">
+            <mat-grid-list cols="5" rowHeight="50px">
+              <mat-grid-tile [colspan]="1" [rowspan]="1">
+                <mat-form-field class="select-field">
+                  <mat-select placeholder="Matriz">
+                    <mat-option value="suboption3">Seleccione...</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </mat-grid-tile>
+              <mat-grid-tile [colspan]="1" [rowspan]="1">
+                <mat-form-field class="select-field">
+                  <mat-select placeholder="Matriz">
+                    <mat-option value="suboption3">Seleccione...</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </mat-grid-tile>
+              <mat-grid-tile [colspan]="1" [rowspan]="1">
+                <mat-form-field class="select-field">
+                  <mat-select placeholder="Matriz">
+                    <mat-option value="suboption3">Seleccione...</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </mat-grid-tile>
+              <mat-grid-tile [colspan]="1" [rowspan]="1">
+                <mat-form-field class="select-field">
+                  <mat-select placeholder="Matriz">
+                    <mat-option value="suboption3">Seleccione...</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </mat-grid-tile>
+              <mat-grid-tile [colspan]="1" [rowspan]="1">
+                <mat-form-field class="select-field">
+                  <mat-select placeholder="Matriz">
+                    <mat-option value="suboption3">Seleccione...</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </mat-grid-tile>
+              <mat-grid-tile [colspan]="1" [rowspan]="2">
+                <mat-form-field class="select-field">
+                  <mat-select placeholder="Matriz">
+                    <mat-option value="suboption3">Seleccione...</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </mat-grid-tile>
+              <mat-grid-tile [colspan]="1" [rowspan]="2">
+                <mat-form-field class="select-field">
+                  <mat-select placeholder="Matriz">
+                    <mat-option value="suboption3">Seleccione...</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </mat-grid-tile>
+              <mat-grid-tile [colspan]="1" [rowspan]="2"> </mat-grid-tile>
+              <mat-grid-tile [colspan]="1" [rowspan]="2"> </mat-grid-tile>
+              <mat-grid-tile [colspan]="1" [rowspan]="2">
+                <button mat-raised-button color="primary" id="btnLimpiar">Limpiar</button>
+                <button mat-raised-button color="primary" id="btnBuscar">Buscar</button>
+              </mat-grid-tile>
+            </mat-grid-list>
+          </div>
+          <div class="div-avisoMatriz">
+            <p class="aviso-matriz">
+              <mat-icon>info</mat-icon>
+              Para registrar una nueva variable, simplemente haga clic en el
+              botón con el símbolo "+" e indique el tipo de solicitud
+            </p>
           </div>
           <app-tablet
             [data]="yourData"

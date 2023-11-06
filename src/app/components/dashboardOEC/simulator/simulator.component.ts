@@ -1,13 +1,7 @@
 import { Component } from '@angular/core';
 import { Action } from './../../../core/const/action';
 
-const ELEMENT_DATA: any[] = [
-  { name: 'Oficios y plantillas' },
-  { name: 'Acreditación' },
-  { name: 'Autorización' },
-  { name: 'Alertas' },
-  { name: 'Comunicados' },
-];
+const ELEMENT_DATA: any[] = [];
 
 @Component({
   selector: 'app-simulator',
@@ -16,13 +10,16 @@ const ELEMENT_DATA: any[] = [
 })
 export class SimulatorComponent {
   yourHeaders: any[] = [
-    { name: 'Parametrizacion del sistema', descripcion: 'name' },
+    { name: 'MATRIZ', descripcion: 'MATRIZ' },
+    { name: 'COMPONENTE', descripcion: 'COMPONENTE' },
+    { name: 'ACTIVIDAD', descripcion: 'ACTIVIDAD' },
+    { name: 'GRUPO', descripcion: 'GRUPO' },
+    { name: 'VARIABLE', descripcion: 'VARIABLE' },
+    { name: 'TÉCNICA', descripcion: 'TÉCNICA' },
+    { name: 'MÉTODO', descripcion: 'MÉTODO' },
   ];
   yourData = ELEMENT_DATA;
-  yourActions: any[] = [
-    { icon: 'add_circle', id: 1 },
-    { icon: 'settings', id: 2 },
-  ];
+  yourActions: any[] = [{ icon: 'add_circle', id: 1 }];
 
   selectedOptionTipoSolicitud: string = '';
   selectedOptionTipoCotizacion: string = '';
@@ -30,6 +27,7 @@ export class SimulatorComponent {
   showFondo: boolean = true;
   showCotizador: boolean = false;
   showTableMatriz: boolean = false;
+  showFilters: boolean = false;
 
   options_tipo_solicitud: any[] = [
     { value: 'option1', label: 'Acreditación' },
@@ -69,6 +67,14 @@ export class SimulatorComponent {
       this.showCotizador = false;
       this.showTableMatriz = true;
       this.showFondo = false;
+    }
+  }
+
+  onClickFilter(event: any) {
+    if (event) {
+      this.showFilters = true;
+    } else {
+      this.showFilters = false;
     }
   }
 

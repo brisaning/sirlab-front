@@ -20,53 +20,77 @@
   background-color: $fondo_gris;
 }
 
+.div-avisoMatriz {
+  background-color: #d9d9d9;
+  height: 53px;
+  border-radius: 1%;
+  display: flex;
+  justify-content: left; /* Alinea a la izquierda */
+  align-items: center; /* Centra verticalmente */
+  margin-bottom: 1%;
+}
+
+.div-filtros {
+  background-color: $fondo_gris;
+  height: 160px;
+  border-radius: 1%;
+  margin-bottom: 1%;
+  padding: 1%;
+}
+
 .title {
-  font-family: 'LibreFranklin-SemiBold';
+  font-family: "LibreFranklin-SemiBold";
   font-size: 28pt;
   margin-left: 5%;
 }
 
 .subtitle {
-  font-family: 'LibreFranklin-Regular';
+  font-family: "LibreFranklin-Regular";
   font-size: 14pt;
 }
 
 .label-select {
   margin-left: -40%;
-  font-family: 'Roboto';
+  font-family: "Roboto";
   font-weight: bold;
   font-size: 16pt;
 }
 
 .sublabel-select {
-  font-family: 'Roboto';
+  font-family: "Roboto";
   font-weight: 400;
   font-size: 14pt;
 }
 
 .label-matriz {
-  font-family: 'Roboto';
+  font-family: "Roboto";
   font-weight: bold;
   font-size: 16pt;
   margin-left: 1%;
 }
 
 .sublabel-matriz {
-  font-family: 'Roboto';
+  font-family: "Roboto";
   font-weight: 400;
   font-size: 14pt;
   margin-left: 1%;
 }
 
+.aviso-matriz {
+  font-family: "Roboto";
+  font-weight: 400;
+  font-size: 14pt;
+}
+
 .label-cotizador {
-  font-family: 'Roboto';
+  font-family: "Roboto";
   font-weight: bold;
   font-size: 16pt;
   text-align: left;
 }
 
 .sublabel-cotizador {
-  font-family: 'Roboto';
+  font-family: "Roboto";
   font-weight: 400;
   font-size: 14pt;
   text-align: left;
@@ -91,7 +115,7 @@ h2 {
 }
 
 #btnSave {
-  font-family: 'Roboto';
+  font-family: "Roboto";
   font-weight: 500;
   font-size: 14pt;
   background-color: $verde_sirlab !important;
@@ -175,7 +199,7 @@ h2 {
 }
 
 .thtable {
-  font-family: 'Roboto';
+  font-family: "Roboto";
   font-weight: bold;
   font-size: 20pt;
   color: #ffff;
@@ -186,7 +210,7 @@ h2 {
 }
 
 .tdtitle {
-  font-family: 'Roboto';
+  font-family: "Roboto";
   font-weight: bold;
   font-size: 20pt;
   height: 40px;
@@ -194,7 +218,7 @@ h2 {
 }
 
 .tdprice {
-  font-family: 'Roboto';
+  font-family: "Roboto";
   font-weight: 400;
   font-size: 20pt;
   height: 40px;
@@ -207,7 +231,7 @@ h2 {
 }
 
 #btnCotizar {
-  font-family: 'Roboto';
+  font-family: "Roboto";
   font-weight: 500;
   font-size: 10pt;
   width: 83px;
@@ -217,7 +241,7 @@ h2 {
 }
 
 #btnFiltroMatriz {
-  font-family: 'Roboto';
+  font-family: "Roboto";
   font-weight: 500;
   font-size: 10pt;
   width: 212px;
@@ -230,13 +254,38 @@ h2 {
   background-color: transparent;
 }
 
+#btnLimpiar {
+  font-family: "Roboto";
+  font-weight: 500;
+  font-size: 14pt;
+  width: 96px;
+  height: 48px;
+  border-radius: 3%;
+  text-align: right;
+  margin-left: 15%;
+  color: $principal_sirlab;
+  border: 1px solid $principal_sirlab; /* Establece un borde sólido de 2 píxeles de ancho de color azul */
+  background-color: transparent;
+}
+
+#btnBuscar {
+  font-family: "Roboto";
+  font-weight: 500;
+  font-size: 14pt;
+  width: 98px;
+  height: 48px;
+  border-radius: 3%;
+  text-align: right;
+  margin-left: 3%;
+}
+
 #divBtnCotizarMatriz {
   height: 68px;
   text-align: right;
 }
 
 #btnCotizarMatriz {
-  font-family: 'Roboto';
+  font-family: "Roboto";
   font-weight: 500;
   font-size: 14pt;
   width: 164px;
