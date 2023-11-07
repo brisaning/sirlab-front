@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, catchError, map, of, throwError } from 'rxjs';
+import { ApiResponse } from 'src/app/models/parameters';
 import { environment } from 'src/app/environment/environment ';
 @Injectable({
   providedIn: 'root',
@@ -10,9 +11,14 @@ export class ParametersService {
 
   constructor(private http: HttpClient) {}
 
-  getAllParametetros() {
-    const apiUrl = `${this.apiUrl}Parametros/GetAllParametros`;
-    return this.http.get(apiUrl);
+  getAllParametros() {
+    return this.http
+      .get<ApiResponse>(`${this.apiUrl}Parametros/GetParametrosDetallado?Paginas=1&Registros=10`)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
   }
 
   getAllArrays() {

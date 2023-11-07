@@ -1,59 +1,36 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild, OnInit } from '@angular/core';
 import { Action } from './../../../core/const/action';
-import { Parameters } from '../../../models/parameters';
+import { headetTable, actionTable } from 'src/app/core/models/general.model';
+import { ShowTable, ApiResponse } from '../../../models/parameters';
 import { ParametersService } from '../../../services/parameters/parameters.service';
+import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
+import { DataService } from 'src/app/services/common/data.service';
 
 @Component({
   selector: 'app-simulator',
   templateUrl: './simulator.component.html',
   styleUrls: ['./simulator.component.scss'],
 })
-export class SimulatorComponent {
-  parameters: Parameters[] = [];
-
-  constructor(private parametersService: ParametersService) {}
-
-  ngOnInit() {
-    this.getParameters();
-  }
-
-  getParameters() {
-    this.parametersService.getAllParametetros().subscribe((response: any) => {
-      if (response.result) {
-        this.parameters = response.result.map((element: Parameters) => {
-          return {
-            idMatriz: element.idMatriz,
-            idComponente: element.idComponente,
-            idActividad: element.idActividad,
-            idGrupo: element.idGrupo,
-            idVariable: element.idVariable,
-            idTecnica: element.idTecnica,
-            idMetodo: element.idMetodo,
-          };
-        });
-        //console.log(this.data);
-        //this.dataStatic = this.data;
-        //this.cdr.detectChanges();
-        //this.tableComp.cargeData();
-      }
-      this.isLoading = true;
-      console.log(this.parameters);
-    });
-  }
-
-  headers: any[] = [
-    { name: 'MATRIZ', descripcion: 'MATRIZ' },
-    { name: 'COMPONENTE', descripcion: 'COMPONENTE' },
-    { name: 'ACTIVIDAD', descripcion: 'ACTIVIDAD' },
-    { name: 'GRUPO', descripcion: 'GRUPO' },
-    { name: 'VARIABLE', descripcion: 'VARIABLE' },
-    { name: 'TÉCNICA', descripcion: 'TÉCNICA' },
-    { name: 'MÉTODO', descripcion: 'MÉTODO' },
+export class SimulatorComponent implements OnInit {
+  @ViewChild(TabletComponent)
+  tableComp!: TabletComponent;
+  parameters: ShowTable[] = [];
+  headers: headetTable[] = [
+    { name: 'MATRIZ', descripcion: 'matrizDescripcion' },
+    { name: 'COMPONENTE', descripcion: 'componenteDescripcion' },
+    { name: 'ACTIVIDAD', descripcion: 'actividadDescripcion' },
+    { name: 'GRUPO', descripcion: 'grupoDescripcion' },
+    { name: 'VARIABLE', descripcion: 'variableDescripcion' },
+    { name: 'TÉCNICA', descripcion: 'tecnicaDescripcion' },
+    { name: 'MÉTODO', descripcion: 'metodoDescripcion' },
   ];
 
-  actions: any[] = [{ icon: 'add_circle', id: 1 }];
-  isLoading: boolean = false;
+  actions: actionTable[] = [{ icon: 'add_circle', id: 1 }];
+  receivedData: any;
 
+  isLoading: boolean = false;
+  pageSize: number = 5;
+  pageIndex: number = 0;
   selectedOptionTipoSolicitud: string = '';
   selectedOptionTipoCotizacion: string = '';
   showAviso: boolean = false;
@@ -66,6 +43,44 @@ export class SimulatorComponent {
     { value: 'option1', label: 'Acreditación' },
     { value: 'option2', label: 'Autorización' },
   ];
+
+  constructor(
+    private parametersService: ParametersService,
+    private dataService: DataService
+  ) {}
+
+  ngOnInit() {
+    this.getParameters();
+    this.dataService.data$.subscribe((data) => {
+      this.receivedData = data;
+      console.log(this.receivedData);
+    });
+  }
+
+  getParameters() {
+    this.parametersService
+      .getAllParametros()
+      .subscribe((response: ApiResponse) => {
+        if (response.result.items) {
+          this.parameters = response.result.items.map((element) => {
+            return {
+              matrizDescripcion: element.matrizDescripcion,
+              componenteDescripcion: element.componenteDescripcion,
+              actividadDescripcion: element.actividadDescripcion,
+              grupoDescripcion: element.grupoDescripcion,
+              variableDescripcion: element.variableDescripcion,
+              tecnicaDescripcion: element.tecnicaDescripcion,
+              metodoDescripcion: element.metodoDescripcion,
+            };
+          });
+          this.isLoading = true;
+          console.log(this.parameters);
+          //this.dataStatic = this.data;
+          //this.cdr.detectChanges();
+          //this.tableComp.cargeData();
+        }
+      });
+  }
 
   onOptionTipoSolicitudChange(event: any) {
     if (event !== 'option1' || event !== 'option2') {

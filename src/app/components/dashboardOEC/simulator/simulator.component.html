@@ -242,17 +242,11 @@
             [headers]="headers"
             [actions]="actions"
             (actionClicked)="handleAction($event)"
+            *ngIf="isLoading"
           ></app-tablet>
           <p class="label-matriz">
             <mat-icon>view_list</mat-icon>Lista de variables agregadas
           </p>
-          <app-tablet
-            [data]="parameters"
-            [headers]="headers"
-            [actions]="actions"
-            (actionClicked)="handleAction($event)"
-            *ngIf="isLoading"
-          ></app-tablet>
         </div>
         <hr color="gray" width="100%" size="2" align="left" />
         <div id="divBtnCotizarMatriz">

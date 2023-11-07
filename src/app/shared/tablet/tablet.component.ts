@@ -7,9 +7,10 @@ import {
   Output,
   EventEmitter,
 } from '@angular/core';
-import { MatPaginator } from '@angular/material/paginator';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatSort } from '@angular/material/sort';
+import { DataService } from 'src/app/services/common/data.service';
 
 @Component({
   selector: 'app-tablet',
@@ -21,8 +22,12 @@ export class TabletComponent implements OnInit, AfterViewInit {
   @Input() headers: any[];
   @Input() actions: any[];
   @Output() actionClicked: EventEmitter<any> = new EventEmitter<any>();
+  @Output() actionPaginator: EventEmitter<any> = new EventEmitter<any>();
+  pageSize = 5;
+  pageIndex = 0;
+  pageSizeOptions = [5, 10, 25];
 
-  constructor() {
+  constructor(private dataService: DataService) {
     this.data = [];
     this.headers = [];
     this.actions = [];
@@ -37,6 +42,16 @@ export class TabletComponent implements OnInit, AfterViewInit {
 
   ngOnInit() {
     this.cargeData();
+    this.sendData();
+  }
+
+  pageEvent!: PageEvent;
+
+  handlePageEvent(e: PageEvent) {
+    this.pageEvent = e;
+    this.pageSize = e.pageSize;
+    this.pageIndex = e.pageIndex;
+    this.sendData();
   }
 
   cargeData() {
@@ -59,5 +74,13 @@ export class TabletComponent implements OnInit, AfterViewInit {
       element: element,
     };
     this.actionClicked.emit(actionElement);
+  }
+
+  sendData() {
+    const paginatorElement = {
+      paginas: this.pageIndex,
+      registros: this.pageSize,
+    };
+    this.dataService.sendData(paginatorElement);
   }
 }
