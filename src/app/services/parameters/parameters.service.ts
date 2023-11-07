@@ -10,6 +10,11 @@ export class ParametersService {
 
   constructor(private http: HttpClient) {}
 
+  getAllParametetros() {
+    const apiUrl = `${this.apiUrl}Parametros/GetAllParametros`;
+    return this.http.get(apiUrl);
+  }
+
   getAllArrays() {
     return this.http.get<any>(`${this.apiUrl}Matriz/GetAllMatriz`).pipe(
       map((result) => {

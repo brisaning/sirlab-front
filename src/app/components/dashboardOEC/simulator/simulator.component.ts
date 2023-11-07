@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Action } from './../../../core/const/action';
-
-const ELEMENT_DATA: any[] = [];
+import { Parameters } from '../../../models/parameters';
+import { ParametersService } from '../../../services/parameters/parameters.service';
 
 @Component({
   selector: 'app-simulator',
@@ -9,7 +9,23 @@ const ELEMENT_DATA: any[] = [];
   styleUrls: ['./simulator.component.scss'],
 })
 export class SimulatorComponent {
-  yourHeaders: any[] = [
+  parameters: Parameters[] = [];
+
+  constructor(private parametersService: ParametersService) {}
+
+  ngOnInit() {
+    this.getParameters();
+  }
+
+  getParameters() {
+    this.parametersService.getAllParametetros().subscribe((response: any) => {
+      this.parameters = response.result; // Los datos se almacenan en this.data
+      this.isLoading = true;
+      console.log(this.parameters);
+    });
+  }
+
+  headers: any[] = [
     { name: 'MATRIZ', descripcion: 'MATRIZ' },
     { name: 'COMPONENTE', descripcion: 'COMPONENTE' },
     { name: 'ACTIVIDAD', descripcion: 'ACTIVIDAD' },
@@ -18,8 +34,9 @@ export class SimulatorComponent {
     { name: 'TÉCNICA', descripcion: 'TÉCNICA' },
     { name: 'MÉTODO', descripcion: 'MÉTODO' },
   ];
-  yourData = ELEMENT_DATA;
-  yourActions: any[] = [{ icon: 'add_circle', id: 1 }];
+
+  actions: any[] = [{ icon: 'add_circle', id: 1 }];
+  isLoading: boolean = false;
 
   selectedOptionTipoSolicitud: string = '';
   selectedOptionTipoCotizacion: string = '';

@@ -221,8 +221,12 @@
               <mat-grid-tile [colspan]="1" [rowspan]="2"> </mat-grid-tile>
               <mat-grid-tile [colspan]="1" [rowspan]="2"> </mat-grid-tile>
               <mat-grid-tile [colspan]="1" [rowspan]="2">
-                <button mat-raised-button color="primary" id="btnLimpiar">Limpiar</button>
-                <button mat-raised-button color="primary" id="btnBuscar">Buscar</button>
+                <button mat-raised-button color="primary" id="btnLimpiar">
+                  Limpiar
+                </button>
+                <button mat-raised-button color="primary" id="btnBuscar">
+                  Buscar
+                </button>
               </mat-grid-tile>
             </mat-grid-list>
           </div>
@@ -234,19 +238,20 @@
             </p>
           </div>
           <app-tablet
-            [data]="yourData"
-            [headers]="yourHeaders"
-            [actions]="yourActions"
+            [data]="parameters"
+            [headers]="headers"
+            [actions]="actions"
             (actionClicked)="handleAction($event)"
           ></app-tablet>
           <p class="label-matriz">
             <mat-icon>view_list</mat-icon>Lista de variables agregadas
           </p>
           <app-tablet
-            [data]="yourData"
-            [headers]="yourHeaders"
-            [actions]="yourActions"
+            [data]="parameters"
+            [headers]="headers"
+            [actions]="actions"
             (actionClicked)="handleAction($event)"
+            *ngIf="isLoading"
           ></app-tablet>
         </div>
         <hr color="gray" width="100%" size="2" align="left" />
