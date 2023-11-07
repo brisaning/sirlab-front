@@ -9,7 +9,7 @@ import { ForbiddenComponent } from '../forbidden/forbidden.component';
 import { SimulatorComponent } from './simulator/simulator.component';
 import { MatSelectModule } from '@angular/material/select';
 import { MatGridListModule } from '@angular/material/grid-list';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatPaginatorModule } from '@angular/material/paginator';
@@ -31,6 +31,7 @@ import { SharedModule } from 'src/app/shared/shared.module';
     MatInputModule,
     MatButtonModule,
     FormsModule,
+    ReactiveFormsModule,
     MatPaginatorModule,
     MatSortModule,
     MatTableModule,

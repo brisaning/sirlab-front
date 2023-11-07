@@ -1,0 +1,23 @@
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable, catchError, map, of, throwError } from 'rxjs';
+import { responseHttp } from 'src/app/core/models/admin.model';
+import { environment } from 'src/app/environment/environment ';
+@Injectable({
+  providedIn: 'root',
+})
+export class SimulatorService {
+  private apiUrl = environment.urlBaseSolicitud;
+
+  constructor(private http: HttpClient) {}
+
+  getXdays(days: any, location: string) {
+    return this.http
+      .get<responseHttp>(`${this.apiUrl}Simulador/porDias/${days}/${location}`)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
+}

@@ -23,8 +23,9 @@ export class TabletComponent implements OnInit, AfterViewInit {
   @Input() actions: any[];
   @Output() actionClicked: EventEmitter<any> = new EventEmitter<any>();
   @Output() actionPaginator: EventEmitter<any> = new EventEmitter<any>();
-  pageSize = 5;
-  pageIndex = 0;
+  length = 5400;
+  pageSize = 10;
+  pageIndex = 1;
   pageSizeOptions = [5, 10, 25];
 
   constructor(private dataService: DataService) {
@@ -49,6 +50,7 @@ export class TabletComponent implements OnInit, AfterViewInit {
 
   handlePageEvent(e: PageEvent) {
     this.pageEvent = e;
+    this.length = e.length;
     this.pageSize = e.pageSize;
     this.pageIndex = e.pageIndex;
     this.sendData();
@@ -78,8 +80,8 @@ export class TabletComponent implements OnInit, AfterViewInit {
 
   sendData() {
     const paginatorElement = {
-      paginas: this.pageIndex,
-      registros: this.pageSize,
+      pageIndex: this.pageIndex,
+      pageSize: this.pageSize,
     };
     this.dataService.sendData(paginatorElement);
   }

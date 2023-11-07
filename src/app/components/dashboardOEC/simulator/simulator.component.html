@@ -72,9 +72,14 @@
               class="select-field"
               *ngIf="selectedOptionTipoSolicitud !== ''"
             >
-              <mat-select placeholder="Ubicación OEC">
-                <mat-option value="suboption1">Fuera de Bogotá</mat-option>
-                <mat-option value="suboption2">Sub-Opción 2</mat-option>
+              <mat-select
+                placeholder="Ubicación OEC"
+                [(value)]="selectedLocation"
+              >
+                <mat-option value="Fuera de Bogotá">Fuera de Bogotá</mat-option>
+                <mat-option value="Dentro de Bogotá"
+                  >Dentro de Bogotá</mat-option
+                >
               </mat-select>
             </mat-form-field></mat-grid-tile
           >
@@ -124,9 +129,14 @@
           <mat-grid-tile colspan="1" rowspan="1">
             <mat-form-field appearance="outline" id="input">
               <mat-label>Número de días</mat-label>
-              <input type="number" matInput placeholder="1" />
+              <input matInput [formControl]="days" />
             </mat-form-field>
-            <button mat-raised-button color="primary" id="btnCotizar">
+            <button
+              mat-raised-button
+              color="primary"
+              id="btnCotizar"
+              (click)="getPriceXdays(selectedLocation)"
+            >
               COTIZAR
             </button>
           </mat-grid-tile>
@@ -141,7 +151,7 @@
                 <tr>
                   <td class="tdtitle">Costo evaluación</td>
                   <td></td>
-                  <td class="tdprice">$00.000.000</td>
+                  <td class="tdprice">{{ cost | currency : "COP" }}</td>
                 </tr>
               </tbody>
             </table>
@@ -246,6 +256,16 @@
           ></app-tablet>
           <p class="label-matriz">
             <mat-icon>view_list</mat-icon>Lista de variables agregadas
+          </p>
+          <app-tablet
+            [data]="parametersAdd"
+            [headers]="headers"
+            [actions]="actionsAdd"
+            (actionClicked)="handleAction($event)"
+            *ngIf="isLoading"
+          ></app-tablet>
+          <p>
+            {{ parametersAdd | json }}
           </p>
         </div>
         <hr color="gray" width="100%" size="2" align="left" />

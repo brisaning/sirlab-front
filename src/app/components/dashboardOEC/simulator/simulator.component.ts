@@ -1,10 +1,13 @@
 import { Component, ViewChild, OnInit } from '@angular/core';
+import { FormControl } from '@angular/forms';
 import { Action } from './../../../core/const/action';
 import { headetTable, actionTable } from 'src/app/core/models/general.model';
 import { ShowTable, ApiResponse } from '../../../models/parameters';
 import { ParametersService } from '../../../services/parameters/parameters.service';
+import { SimulatorService } from 'src/app/services/simulator/simulator.service';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { DataService } from 'src/app/services/common/data.service';
+import { empty } from 'rxjs';
 
 @Component({
   selector: 'app-simulator',
@@ -14,7 +17,20 @@ import { DataService } from 'src/app/services/common/data.service';
 export class SimulatorComponent implements OnInit {
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
+  days = new FormControl('');
+  selectedLocation = '';
   parameters: ShowTable[] = [];
+  parametersAdd: ShowTable[] = [
+    {
+      matrizDescripcion: 'Aceite Dieléctrico',
+      componenteDescripcion: 'Aceite Dieléctrico',
+      actividadDescripcion: 'Análisis',
+      grupoDescripcion: 'Bifenilos Policlorados',
+      variableDescripcion: 'Aroclor 1242',
+      tecnicaDescripcion: 'sdagdsagf',
+      metodoDescripcion: 'fsadfsdaf',
+    },
+  ];
   headers: headetTable[] = [
     { name: 'MATRIZ', descripcion: 'matrizDescripcion' },
     { name: 'COMPONENTE', descripcion: 'componenteDescripcion' },
@@ -26,11 +42,13 @@ export class SimulatorComponent implements OnInit {
   ];
 
   actions: actionTable[] = [{ icon: 'add_circle', id: 1 }];
+  actionsAdd: actionTable[] = [{ icon: 'delete', id: 3 }];
   receivedData: any;
+  cost: number = 0;
 
   isLoading: boolean = false;
-  pageSize: number = 5;
-  pageIndex: number = 0;
+  pageSize: number = 10;
+  pageIndex: number = 1;
   selectedOptionTipoSolicitud: string = '';
   selectedOptionTipoCotizacion: string = '';
   showAviso: boolean = false;
@@ -46,20 +64,23 @@ export class SimulatorComponent implements OnInit {
 
   constructor(
     private parametersService: ParametersService,
-    private dataService: DataService
+    private dataService: DataService,
+    private simulatorService: SimulatorService
   ) {}
 
   ngOnInit() {
     this.getParameters();
     this.dataService.data$.subscribe((data) => {
-      this.receivedData = data;
-      console.log(this.receivedData);
+      if (!empty(data)) {
+        this.pageIndex = data.pageIndex;
+        this.pageSize = data.pageSize;
+      }
     });
   }
 
   getParameters() {
     this.parametersService
-      .getAllParametros()
+      .getAllParametros(this.pageIndex, this.pageSize)
       .subscribe((response: ApiResponse) => {
         if (response.result.items) {
           this.parameters = response.result.items.map((element) => {
@@ -74,10 +95,6 @@ export class SimulatorComponent implements OnInit {
             };
           });
           this.isLoading = true;
-          console.log(this.parameters);
-          //this.dataStatic = this.data;
-          //this.cdr.detectChanges();
-          //this.tableComp.cargeData();
         }
       });
   }
@@ -126,9 +143,25 @@ export class SimulatorComponent implements OnInit {
     }
   }
 
-  handleAction(id: number) {
-    if (Action.create === id) {
-      //this.router.navigate(['/dashboard/parametros-matrices']);
+  handleAction(event: any) {
+    if (Action.create === event.action) {
+      console.log(event.element);
+      this.parametersAdd.push(event.element);
+      this.isLoading = true;
     }
+    if (Action.delete === event.action) {
+      console.log('elim');
+    }
+  }
+
+  getPriceXdays(location: string) {
+    this.simulatorService
+      .getXdays(this.days.value, location)
+      .subscribe((response: any) => {
+        if (response.result) {
+          this.cost = response.result.valor;
+          console.log(response.result);
+        }
+      });
   }
 }

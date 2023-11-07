@@ -11,9 +11,11 @@ export class ParametersService {
 
   constructor(private http: HttpClient) {}
 
-  getAllParametros() {
+  getAllParametros(pageIndex: number, pageSize: number) {
     return this.http
-      .get<ApiResponse>(`${this.apiUrl}Parametros/GetParametrosDetallado?Paginas=1&Registros=10`)
+      .get<ApiResponse>(
+        `${this.apiUrl}Parametros/GetParametrosDetallado?Paginas=${pageIndex}&Registros=${pageSize}`
+      )
       .pipe(
         map((dataResult) => {
           return dataResult;
