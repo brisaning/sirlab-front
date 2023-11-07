@@ -3,14 +3,6 @@ import { Router } from '@angular/router';
 import { ParametersService } from '../../../services/parameters/parameters.service';
 import { Action } from './../../../core/const/action';
 
-const ELEMENT_DATA: any[] = [
-  { name: 'Oficios y plantillas' },
-  { name: 'Acreditación' },
-  { name: 'Autorización' },
-  { name: 'Alertas' },
-  { name: 'Comunicados' },
-];
-
 @Component({
   selector: 'app-parameters-arrays',
   templateUrl: './parameters-arrays.component.html',

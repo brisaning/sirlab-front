@@ -32,8 +32,8 @@ export class AdminComponent {
         icon: "home"
       },
       {
-        title: "Parametrìcas",
-        path: "parametrics",
+        title: "Parametros",
+        path: "parametros",
         icon: "home"
       }
 

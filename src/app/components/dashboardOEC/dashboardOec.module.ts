@@ -18,7 +18,6 @@ import { MatTableModule } from '@angular/material/table';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { SharedModule } from 'src/app/shared/shared.module';
-
 @NgModule({
   declarations: [dashboardOecComponent, ForbiddenComponent, SimulatorComponent],
   imports: [

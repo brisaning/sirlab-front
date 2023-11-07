@@ -1,0 +1,23 @@
+import { Injectable } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { DialogCustomComponent } from './dialog-custom/dialog-custom.component';
+import { DialogModel, DialogTemplateData } from './dialog-model';
+import { DialogCustomWithTemplateComponent } from './dialog-custom-with-template/dialog-custom-with-template.component';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class DialogService {
+
+  constructor(
+    private matDialog: MatDialog
+  ) { }
+
+  openDialog(data: DialogModel){
+    return this.matDialog.open(DialogCustomComponent, {data});
+  }
+
+  openDialogTemplate(data: DialogTemplateData){
+    return this.matDialog.open(DialogCustomWithTemplateComponent, {data})
+  }
+}
