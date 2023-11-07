@@ -19,7 +19,23 @@ export class SimulatorComponent {
 
   getParameters() {
     this.parametersService.getAllParametetros().subscribe((response: any) => {
-      this.parameters = response.result; // Los datos se almacenan en this.data
+      if (response.result) {
+        this.parameters = response.result.map((element: Parameters) => {
+          return {
+            idMatriz: element.idMatriz,
+            idComponente: element.idComponente,
+            idActividad: element.idActividad,
+            idGrupo: element.idGrupo,
+            idVariable: element.idVariable,
+            idTecnica: element.idTecnica,
+            idMetodo: element.idMetodo,
+          };
+        });
+        //console.log(this.data);
+        //this.dataStatic = this.data;
+        //this.cdr.detectChanges();
+        //this.tableComp.cargeData();
+      }
       this.isLoading = true;
       console.log(this.parameters);
     });
