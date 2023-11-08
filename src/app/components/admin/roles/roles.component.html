@@ -5,7 +5,7 @@
             <h2 class="title content-Form">Administrar Roles</h2>
         </div>
         <div class="col">
-            <button mat-button color="primary" class="btn-primary">
+            <button mat-button color="primary" class="btn-primary" (click)="createRol()">
             <mat-icon matPrefix>add</mat-icon>
             <span>Crear Rol</span>
           </button>
@@ -26,6 +26,52 @@
     <div class="row">
         <app-tablet [data]="data" [headers]="header" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>
     </div>
+
+    <ng-template #delete>
+        <h1 mat-dialog-title> {{rolSelect.descripcion}} </h1>
+        <div mat-dialog-content> ¿Está Esta Seguro que desea eliminar este rol? </div>
+        <div mat-dialog-actions>
+            <button mat-button (click)="deleteRol()">Aceptar</button>
+            <button mat-button mat-dialog-close>Cerrar</button>
+        </div>
+    </ng-template>
+
+    <ng-template #edit>
+        <form [formGroup]="roleForm" (ngSubmit)="editRolSubmit()">
+            <p>
+                <mat-form-field appearance="outline">
+                    <mat-label>Nombre rol</mat-label>
+                    <input matInput type="text" placeholder="name" formControlName="name">
+                    <mat-error *ngIf="roleForm.get('name')?.hasError('required')">Campo requerido</mat-error>
+                    <mat-error *ngIf="roleForm.get('name')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                </mat-form-field>
+            </p>
+
+            <p>
+                <mat-form-field appearance="outline">
+                    <mat-label>Descripción rol</mat-label>
+                    <textarea matInput cdkTextareaAutosize matInput type="text" placeholder="name" formControlName="descripcion"></textarea>
+                    <mat-error *ngIf="roleForm.get('descripcion')?.hasError('required')">Campo requerido</mat-error>
+                    <mat-error *ngIf="roleForm.get('descripcion')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                </mat-form-field>
+
+                <input type="hidden" formControlName="name">
+            </p>
+
+
+            <section class="example-section">
+                <div *ngFor="let permission of permmision_list">
+                    <mat-checkbox (change)="onCheckboxChange($event, permission.name)" formControlName="permissionsList">
+                        {{ permission.label }}
+                    </mat-checkbox>
+                </div>
+            </section>
+
+
+            <button mat-stroked-button type="submit">Aceptar</button>
+            <button mat-button mat-dialog-close>Cancelar</button>
+        </form>
+    </ng-template>
 
 
 </div>

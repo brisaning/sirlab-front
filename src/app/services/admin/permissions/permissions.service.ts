@@ -23,7 +23,7 @@ export class PermissionsService {
   getPermissions(){
     return this.http
       .get<responseHttp>(
-        `${this.apiUrl}PermisosContoller/GetAllPermisos`
+        `${this.apiUrl}Permisos/GetAllPermisos`
       )
       .pipe(
         map((dataResult) => {

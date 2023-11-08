@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { Action } from '../../../core/const/action';
 import { Router } from '@angular/router';
 import { UsersService } from 'src/app/services/admin/users/users.service';
@@ -8,6 +8,10 @@ import {
 } from 'src/app/core/models/admin.model';
 import { headetTable, actionTable } from 'src/app/core/models/general.model';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
+import { MatDialogRef } from '@angular/material/dialog';
+import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 
 @Component({
   selector: 'app-users',
@@ -19,6 +23,12 @@ export class UsersComponent {
 
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
+
+  @ViewChild('delete', { static: true })
+  deleteTemplate!: TemplateRef<any>;
+
+  @ViewChild('edit', { static: true })
+  editTemplate!: TemplateRef<any>;
 
   header: headetTable[] = [
     { name: 'Nombres', descripcion: 'nombres' },
@@ -32,19 +42,44 @@ export class UsersComponent {
     { name: 'userName', descripcion: 'userName' },
   ];
 
+  userSelect: showTableUsers = {
+    nombres: '',
+    apellidos: '',
+    correoElectronico: '',
+    fechaRegistro: new Date(),
+    idCiudad: 0,
+    idOrganizacion: 0,
+    numeroDocumento: 0,
+    phoneNumber: 0,
+    userName: ''
+  };
+
   data: showTableUsers[] = [];
   dataStatic: showTableUsers[] = [];
   actions: actionTable[] = [
-    { icon: 'visibility', id: 3 },
+    { icon: 'visibility', id: 4 },
     { icon: 'edit', id: 2 },
     { icon: 'delete', id: 3 },
   ];
 
+  private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
+
+  userForm: FormGroup;
+
   constructor(
     private router: Router,
     private usrSvc: UsersService,
-    private cdr: ChangeDetectorRef
-  ) {}
+    private cdr: ChangeDetectorRef,
+    private dialogService: DialogService,
+    private fb: FormBuilder
+  ) {
+    this.userForm = this.fb.group({
+      name: ['', [Validators.required, Validators.minLength(3)]],
+      descripcion: ['', [Validators.required, Validators.minLength(6)]],
+      id:  ['', [Validators.required]],
+      permissionsList : ['', [Validators.required]]
+    });
+  }
 
   ngOnInit() {
     this.usrSvc.GetAllUser().subscribe((data: responsegetAllUser) => {
@@ -81,8 +116,48 @@ export class UsersComponent {
   }
 
   handleAction(actionElement: any) {
-    if (Action.create === actionElement.id) {
-      this.router.navigate(['/dashboard/parametros-matrices']);
+    //console.log(Action.read ,actionElement);
+    this.userSelect = actionElement.element;
+    if (Action.read === actionElement.action) {
+      this. openDialogCustom(actionElement.element.descripcion, actionElement.element.descripcion);
+    } else if (Action.update === actionElement.action) {
+      this.openDialogWithTemplate(this.editTemplate);
+    }  else if (Action.delete === actionElement.action) {
+      this.openDialogWithTemplate(this.deleteTemplate);
     }
+  }
+
+  createUser(){
+    this.openDialogWithTemplate(this.editTemplate);
+  }
+
+  openDialogWithTemplate(templateSelect: TemplateRef<any>) {
+    this.matDialogRef = this.dialogService
+      .openDialogTemplate({  template: templateSelect })
+
+      this.matDialogRef.afterClosed()
+      .subscribe((res) => {
+      //  console.log(res);
+      });
+  }
+
+  openDialogCustom(name: string, descr: string) {
+    this.dialogService
+      .openDialog({
+        title: name,
+        content: descr,
+      })
+      .afterClosed()
+      .subscribe((res) => {
+        //console.log(res);
+      });
+  }
+
+  editUserSubmit(){
+
+  }
+
+  deleteUser(){
+
   }
 }

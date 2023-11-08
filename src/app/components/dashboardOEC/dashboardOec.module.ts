@@ -10,6 +10,7 @@ import { SimulatorComponent } from './simulator/simulator.component';
 import { MatSelectModule } from '@angular/material/select';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatPaginatorModule } from '@angular/material/paginator';
@@ -18,8 +19,9 @@ import { MatTableModule } from '@angular/material/table';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { SharedModule } from 'src/app/shared/shared.module';
+import { QuejasComponent } from './quejas/quejas.component';
 @NgModule({
-  declarations: [dashboardOecComponent, ForbiddenComponent, SimulatorComponent],
+  declarations: [dashboardOecComponent, ForbiddenComponent, SimulatorComponent, QuejasComponent],
   imports: [
     CommonModule,
     dashboardOecRoutingModule,
@@ -31,6 +33,7 @@ import { SharedModule } from 'src/app/shared/shared.module';
     MatInputModule,
     MatButtonModule,
     FormsModule,
+    ReactiveFormsModule,
     MatPaginatorModule,
     MatSortModule,
     MatTableModule,
