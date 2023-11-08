@@ -1,0 +1,41 @@
+@import "../../utils/scss/variables";
+.menudashboardOec {
+    padding: 50px 10%;
+    text-align: center;
+}
+
+.mdc-button:hover {
+    border-top: 1px solid $verde_sirlab;
+}
+
+.btnPanel {
+    height: 100px;
+    text-align: initial;
+    border-radius: 5px;
+    padding: 10px 30px;
+    line-height: 0;
+    vertical-align: middle;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    p {
+        line-height: 0;
+    }
+    h2 {
+        line-height: 20px !important;
+    }
+}
+
+.marcaVerdeSecund {
+    border-left: 10px solid $verde_secundario_sirlab;
+}
+
+.marcaLila {
+    border-left: 10px solid $lila_sirlab;
+}
+
+.marcaVerde {
+    border-left: 10px solid $verde_sirlab;
+}
+
+.marcaRosa {
+    border-left: 10px solid $rosa_sirlab;
+}

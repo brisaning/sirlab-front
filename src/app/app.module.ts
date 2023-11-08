@@ -22,7 +22,7 @@ import { NgxsModule } from '@ngxs/store';
 import { NgxsLoggerPluginModule } from '@ngxs/logger-plugin';
 import { NgxsReduxDevtoolsPluginModule } from '@ngxs/devtools-plugin';
 import { NgxsStoragePluginModule } from '@ngxs/storage-plugin';
-import { authsState } from 'src/app/state/auth.state';
+import { authsState } from 'src/app/state/auth/auth.state';
 
 import { environment } from './environment/environment ';
 
@@ -50,7 +50,7 @@ import { environment } from './environment/environment ';
     }),
     NgxsReduxDevtoolsPluginModule.forRoot({
       disabled: environment.production
-    })
+    }),
   ],
   providers: [],
   bootstrap: [AppComponent]

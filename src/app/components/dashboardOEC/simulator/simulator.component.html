@@ -1,0 +1,162 @@
+<!-- dashboardOec.component.html -->
+
+<div class="row">
+  <app-header></app-header>
+  <div class="div-title">
+    <h2>Simulador de cotización</h2>
+    <button mat-stroked-button id="btnSave">
+      <mat-icon>save</mat-icon>GUARDAR BORRADOR
+    </button>
+  </div>
+  <div class="div-background">
+    <div class="container">
+      <div class="section" id="texto-inicial">
+        <p>
+          Estamos encantados de que hayas elegido nuestro simulador de
+          cotización para obtener información sobre la solicitud de Acreditación
+          o Autorización que estás considerando. Los valores que obtienes de
+          nuestro simulador de cotización son un aproximados al valor real.
+          Estos resultados se basan en la información proporcionada, pero pueden
+          variar debido a cambios, condiciones financieras y otros factores. Te
+          recomendamos utilizarlos como referencia inicial para tener una idea
+          general.
+        </p>
+      </div>
+      <div class="section" id="texto-aviso" *ngIf="showAviso">
+        <div class="aviso-icon"><mat-icon>warning</mat-icon></div>
+        <div class="aviso-text">
+          ¿Qué significa 'radio cero'? ¿Está ubicada mi organización (OEC) en
+          una zona de 'radio cero'? Te invito a hacer clic en el siguiente
+          enlace para descubrir si tu ubicación está incluida en las áreas de
+          'radio cero'.
+        </div>
+      </div>
+
+      <div class="section">
+        <mat-grid-list cols="6" rowHeight="100px">
+          <mat-grid-tile [colspan]="2" [rowspan]="1"
+            ><h5>
+              Seleccione el tipo de solicitud<br />
+              Indica el tipo de solicitud que deseas cotizar con nuestro
+              simulador
+            </h5>
+          </mat-grid-tile>
+          <mat-grid-tile [colspan]="1" [rowspan]="1">
+            <mat-form-field class="select-field">
+              <mat-select
+                placeholder="Tipo de solicitud"
+                [(ngModel)]="selectedOptionTipoSolicitud"
+                (ngModelChange)="onOptionTipoSolicitudChange($event)"
+              >
+                <mat-option
+                  *ngFor="let option of options_tipo_solicitud"
+                  [value]="option.value"
+                  >{{ option.label }}</mat-option
+                >
+              </mat-select>
+            </mat-form-field>
+          </mat-grid-tile>
+          <mat-grid-tile [colspan]="1" [rowspan]="1"
+            ><mat-form-field
+              class="select-field"
+              *ngIf="selectedOptionTipoSolicitud === 'option2'"
+            >
+              <mat-select placeholder="Tipo de Organización">
+                <mat-option value="suboption1">Tipo OEC</mat-option>
+                <mat-option value="suboption2">Sub-Opción 2</mat-option>
+              </mat-select>
+            </mat-form-field></mat-grid-tile
+          >
+          <mat-grid-tile [colspan]="1" [rowspan]="1"
+            ><mat-form-field
+              class="select-field"
+              *ngIf="selectedOptionTipoSolicitud !== ''"
+            >
+              <mat-select placeholder="Ubicación OEC">
+                <mat-option value="suboption1">Fuera de Bogotá</mat-option>
+                <mat-option value="suboption2">Sub-Opción 2</mat-option>
+              </mat-select>
+            </mat-form-field></mat-grid-tile
+          >
+          <mat-grid-tile [colspan]="1" [rowspan]="1">
+            <mat-form-field
+              class="select-field"
+              *ngIf="selectedOptionTipoSolicitud !== ''"
+            >
+              <mat-select
+                placeholder="Tipo de cotización"
+                [(ngModel)]="selectedOptionTipoCotizacion"
+                (ngModelChange)="onOptionTipoCotizacionChange($event)"
+              >
+                <mat-option value="suboption0">Seleccione:</mat-option>
+                <mat-option value="suboption3">Por Días</mat-option>
+                <mat-option value="suboption4">Por Matriz</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </mat-grid-tile>
+        </mat-grid-list>
+      </div>
+      <div
+        class="section"
+        id="container-cotizador-vacio"
+        *ngIf="showFondo"
+      ></div>
+      <div class="section" id="container-cotizador" *ngIf="showCotizador">
+        <h5>Días del proceso de evaluación</h5>
+        <p>
+          Para una evaluación de acreditación Indique cuantos días desea cotizar
+        </p>
+        <section>
+          <div class="example-label">
+            <mat-form-field class="select-field" appearance="fill">
+              <mat-label>Número de días</mat-label>
+              <input
+                matInput
+                type="number"
+                placeholder="Número de días"
+                value="1"
+              />
+            </mat-form-field>
+          </div>
+          <div class="example-button-row">
+            <button mat-stroked-button id="btnCotizar">Cotizar</button>
+          </div>
+        </section>
+        <div class="box">
+          <h3>Resultado aproximado</h3>
+          <div class="row">Costo evaluación $</div>
+        </div>
+      </div>
+      <div class="section" *ngIf="showTableMatriz">
+        <div class="left">
+          <h5>Matrices</h5>
+          <p>
+            A continuación, le proporcionamos una lista de matrices,
+            actividades, variables, y métodos que puede filtrar y agregar para
+            llevar a cabo la simulación de cotización. Utilice la herramienta de
+            filtrado para realizar búsquedas de manera eficiente.
+          </p>
+          <button
+            mat-flat-button
+            color="primary"
+            (click)="mostrarFiltro = !mostrarFiltro"
+            class="filter-button"
+          >
+            <mat-icon>filter_alt</mat-icon> Filtrar Búsqueda
+          </button>
+        </div>
+        <div class="section" *ngIf="mostrarFiltro" id="container-filter">
+          <div class="left">
+            <button mat-flat-button color="warn" class="filter-actions">
+              Limpiar
+            </button>
+            <button mat-flat-button color="primary" class="filter-actions">
+              Buscar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <app-footer></app-footer>
+</div>

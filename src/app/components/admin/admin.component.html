@@ -1,21 +1,78 @@
-<app-header>
-
-</app-header>
-
-<app-breadcrumbs></app-breadcrumbs>
-<div class="row contentMain">
-    <div class="col-3">
-        <app-secondary-menu></app-secondary-menu>
-    </div>
-    <div class="col-9">
-        <div class="main">
-
-            <h1>Hola soy un modulo administrativo</h1>
-
+<div>
+    <div class="header1">
+        <div>
+            <a href="/"> <img src="../../../assets/img/logo_sirlab.webp" alt="" id="logoMain"> </a>
+            <button class="btnMenu" mat-icon-button (click)="sidenav.toggle()" matTooltip="Menu">
+              <mat-icon>menu</mat-icon>
+           </button>
+            <div class="alineadoDerecha">
+                <span class="toolbar-item-spacer"></span>
+                <app-menu-user></app-menu-user>
+            </div>
         </div>
+
     </div>
 
 </div>
 
+<!-- menu horizontal -->
+<!-- <mat-toolbar color="primary">
+
+    <div>
+        <div fxShow="true" fxHide.lt-md>
+            <span *ngFor="let item of mainMenu; let i=index">
+            <a href="#" mat-button> {{item.title}} </a>
+          </span>
+
+        </div>
+
+    </div>
+
+
+</mat-toolbar> -->
+
+<!-- miga de pan -->
+<!-- <app-breadcrumbs></app-breadcrumbs> -->
+
+<mat-sidenav-container class="sidenav-container">
+    <mat-sidenav #sidenav mode="side" opened="true" class="sidenav">
+        <!-- submenu
+        <mat-expansion-panel>
+            <mat-expansion-panel-header>
+                <mat-panel-title>
+                    Title
+                </mat-panel-title>
+                <mat-panel-description>
+                    Summary of the content
+                </mat-panel-description>
+            </mat-expansion-panel-header>
+            Primary content of the panel
+        </mat-expansion-panel> -->
+        <!-- Contenido del menú lateral -->
+        <mat-nav-list *ngFor="let item of menuSelect; let i=index">
+            <a mat-list-item [routerLink]="item.path" routerLinkActive="active-link">
+                <mat-icon>notifications</mat-icon> {{item.title}} </a>
+        </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+        <!-- Contenido principal -->
+        <div class="main-content">
+
+            <div class="row contentMain">
+
+                <div>
+                    <div class="main">
+
+                        <router-outlet>
+                        </router-outlet>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </mat-sidenav-content>
+</mat-sidenav-container>
 
 <app-footer></app-footer>

@@ -1,13 +1,15 @@
 import { NgModule } from '@angular/core';
+import { RouterModule } from '@angular/router';
+
 import { CommonModule } from '@angular/common';
 import { MainComponent } from './main/main.component';
 import { FooterComponent } from './footer/footer.component';
 import { HeaderComponent } from './header/header.component';
 import { SidebarComponent } from './sidebar/sidebar.component';
 import { MaterialModule } from '../material.module';
-import { SecondaryMenuComponent } from './secondary-menu/secondary-menu.component';
 import { BreadcrumbsComponent } from './breadcrumbs/breadcrumbs.component';
 import { PreFooterComponent } from './pre-footer/pre-footer.component';
+import { MenuUserComponent } from './menu-user/menu-user.component';
 
 @NgModule({
   declarations: [
@@ -15,11 +17,12 @@ import { PreFooterComponent } from './pre-footer/pre-footer.component';
     FooterComponent,
     HeaderComponent,
     SidebarComponent,
-    SecondaryMenuComponent,
     BreadcrumbsComponent,
     PreFooterComponent,
+    MenuUserComponent,
   ],
   imports: [
+    RouterModule,
     CommonModule,
     MaterialModule
   ],
@@ -28,9 +31,9 @@ import { PreFooterComponent } from './pre-footer/pre-footer.component';
     FooterComponent,
     HeaderComponent,
     SidebarComponent,
-    SecondaryMenuComponent,
     BreadcrumbsComponent,
-    PreFooterComponent
+    PreFooterComponent,
+    MenuUserComponent
   ]
 })
 export class LayoutsModule { }

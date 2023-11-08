@@ -1,0 +1,31 @@
+<div class="content">
+
+    <div class="row">
+        <div class="col">
+            <h2 class="title content-Form">Administrar Usuarios</h2>
+        </div>
+        <div class="col">
+            <button mat-button color="primary" class="btn-primary">
+          <mat-icon matPrefix>add</mat-icon>
+          <span>Crear Usuario</span>
+        </button>
+        </div>
+    </div>
+
+
+
+    <p>
+        <mat-form-field appearance="outline">
+            <mat-label>Buscar</mat-label>
+            <mat-icon matPrefix>search</mat-icon>
+            <!-- Icono al inicio -->
+            <input matInput type="text" placeholder="Buscar Rol" [(ngModel)]="searchTerm" (input)="onSearch()">
+        </mat-form-field>
+    </p>
+
+    <div class="row">
+        <app-tablet [data]="data" [headers]="header" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>
+    </div>
+
+
+</div>

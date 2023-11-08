@@ -1,47 +1,142 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../../services/auth/auth.service';
-import { UserCredentials } from '../../../core/models/auth.model';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
+import { ActivatedRoute } from '@angular/router';
+
+import {
+  FormGroup,
+  FormBuilder,
+  Validators,
+  FormControl,
+} from '@angular/forms';
 import { Router } from '@angular/router';
+import { Item, Cities } from 'src/app/core/models/general.model';
+import { responseRegister } from 'src/app/core/models/auth.model';
 
 @Component({
   selector: 'app-register',
   templateUrl: './register.component.html',
-  styleUrls: ['./register.component.scss']
+  styleUrls: ['./register.component.scss'],
 })
 export class RegisterComponent {
-  credentials: UserCredentials = {
-    username: '',
-    password: '',
-  };
-
   registerForm: FormGroup;
+  typeDocument = new FormControl('');
+  locateexpidition = new FormControl('');
+
+  typeDocumentList: Item[] = [];
+  locateexpiditionList: Cities[] = [];
+
+  emailInit = '';
 
   constructor(
     private authSvc: AuthService,
-     private route: Router,
-     private fb: FormBuilder
-     ) {
+    private gnralSrv: GeneralhttpService,
+    private route: Router,
+    private fb: FormBuilder,
+    private ActiveRouter: ActivatedRoute
+  ) {
+    this.registerForm = this.fb.group({
+      name: ['', [Validators.required, Validators.minLength(6)]],
+      lastname: ['', [Validators.required, Validators.minLength(6)]],
+      typeDocument: ['', Validators.required],
+      numdDocumento: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(6),
+          Validators.pattern('^[0-9]*$'),
+        ],
+      ],
+      locateexpidition: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
+    });
+    this.getParamEmail();
+  }
 
-      this.registerForm = this.fb.group({
-        name: ['', [Validators.required,  Validators.minLength(6)]],
-        lastname: ['', [Validators.required,  Validators.minLength(6)]],
-        numerodocumento: ['', [Validators.required, Validators.minLength(6)]],
-        locateexpidition: ['', Validators.required],
-        email: ['', [Validators.required, Validators.email]],
-        password: ['', [Validators.required, Validators.minLength(6)]]
-      });
-
-     }
 
 
+  getParamEmail(){
+    this.ActiveRouter.queryParams.subscribe(params => {
+      this.emailInit = params['email'];
+      if (this.emailInit) {
+        this.registerForm.patchValue({
+          email: this.emailInit,
+        });
+      } else {
+        this.route.navigate(['/auth/preregister']);
+      }
 
-  ngOnInit() {}
+    });
+
+  }
+
+
+  ngOnInit() {
+    this.getTypeDocuments();
+    this.getCities();
+  }
+
+  getTypeDocuments() {
+    this.authSvc.getTypeDocument().subscribe((data) => {
+      if (data !== undefined) {
+        //console.log(data);
+        this.typeDocumentList = data;
+      } else {
+        // Manejar el caso de respuesta no exitosa aquí
+        //console.error('La solicitud no fue exitosa');
+      }
+    });
+  }
+
+  getCities() {
+    this.gnralSrv.getTypeCities().subscribe((data) => {
+      if (data !== undefined) {
+        //console.log(data);
+        this.locateexpiditionList = data;
+      } else {
+        // Manejar el caso de respuesta no exitosa aquí
+        //console.error('La solicitud no fue exitosa');
+      }
+    });
+  }
 
   onSubmit() {
+    const now = new Date();
+    const formattedDate = now.toISOString();
+
+    console.log('Formulario válido:', formattedDate, this.registerForm.value);
+
+    const objRequestRegister = {
+      idUsuario: 0,
+      fechaRegistro: formattedDate,
+      nombres: this.registerForm.value.name,
+      apellidos: this.registerForm.value.lastname,
+      idTipoDocumento: this.registerForm.value.typeDocument,
+      numeroDocumento: this.registerForm.value.numdDocumento,
+      correoElectronico: this.emailInit,
+      idCiudad: this.registerForm.value.locateexpidition,
+      estado: 0,
+      descEstado: "string",
+      autorizoCorreo: 0,
+      autorizoTratamiento: 0,
+      validado: 0,
+      contraseña: "12345678",
+      idOrganizacion: 0,
+      messages: "mensajw",
+      isSuccess: true
+    }
+
+
+
     if (this.registerForm.valid) {
-      // Enviar los datos del formulario al servidor o realizar la autenticación aquí
-      console.log('Formulario válido:', this.registerForm.value);
+      this.authSvc.register(objRequestRegister).subscribe(
+        (data: any)=>{
+          if (data['isSuccess']) {
+            alert('Usuario creado exitosamente');
+            this.route.navigate(['/auth/login'])
+          }
+        }
+        )
     }
   }
 }

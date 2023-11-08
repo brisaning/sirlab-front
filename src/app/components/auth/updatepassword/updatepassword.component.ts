@@ -1,0 +1,86 @@
+import { Component, OnInit } from '@angular/core';
+import { AuthService } from '../../../services/auth/auth.service';
+import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
+import { ActivatedRoute } from '@angular/router';
+import { Store } from '@ngxs/store';
+import { authsState } from 'src/app/state/auth/auth.state';
+
+import {
+  FormGroup,
+  FormBuilder,
+  Validators,
+  FormControl,
+} from '@angular/forms';
+import { Router } from '@angular/router';
+import { requestChangePassword } from 'src/app/core/models/auth.model';
+
+@Component({
+  selector: 'app-updatepassword',
+  templateUrl: './updatepassword.component.html',
+  styleUrls: ['./updatepassword.component.scss']
+})
+export class UpdatepasswordComponent {
+  updatePasswordForm: FormGroup;
+  typeDocument = new FormControl('');
+  locateexpidition = new FormControl('');
+
+  AuthUserState = this.store.selectSnapshot(authsState);
+
+  emailInit = '';
+  idUser = 0;
+
+  constructor(
+    private authSvc: AuthService,
+    private gnralSrv: GeneralhttpService,
+    private route: Router,
+    private fb: FormBuilder,
+    private ActiveRouter: ActivatedRoute,
+    private store: Store,
+    private router: Router
+  ) {
+    this.updatePasswordForm = this.fb.group({
+      NowPassword: ['', [Validators.required]],
+      NewPassword: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(10), Validators.pattern(/^[A-Za-z0-9%-.@]*$/)]],
+      RepetNewPassword: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(10), Validators.pattern(/^[A-Za-z0-9%-.@]*$/)]]
+    });
+  }
+
+
+
+  ngOnInit() {
+    console.log(this.AuthUserState);
+    this.idUser = 3;
+  }
+
+
+  onSubmit() {
+    const now = new Date();
+    const formattedDate = now.toISOString();
+
+    console.log('Formulario válido:', formattedDate, this.updatePasswordForm.value);
+
+    const objRequestRegister: requestChangePassword = {
+      idUsuario: this.idUser,
+      password: this.updatePasswordForm.value.NowPassword,
+      newPassword: this.updatePasswordForm.value.NewPassword,
+      reNewPasword: this.updatePasswordForm.value.RepetNewPassword
+    }
+
+
+
+    if (this.updatePasswordForm.valid) {
+      this.authSvc.changePasswor_firstLogin(objRequestRegister).subscribe(
+        (data: any)=>{
+          console.log(data);
+          if (data['isSuccess']) {
+            alert('Tu clave se ha actualizado exitosamente');
+            this.route.navigate(['/dashboard']);
+          }
+          else {
+            alert(data['messages']);
+          }
+        }
+        )
+    }
+  }
+}

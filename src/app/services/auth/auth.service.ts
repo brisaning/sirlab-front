@@ -1,55 +1,130 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
-import { UserCredentials } from '../../core/models/auth.model'; // Importa la interfaz
-import { UserResponse } from '../../core/models/responsehttp.model';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable, catchError, map, of, throwError } from 'rxjs';
 import { environment } from 'src/app/environment/environment ';
 
 import { Store, Select } from '@ngxs/store';
-import { LoginAction, LogoutAction } from "../../state/auth.actions";
-import { responseFormLogin as AuthStateModel } from '../../core/models/auth.model';
+import { LoginAction, LogoutAction } from '../../state/auth/auth.actions';
+import { responseFormLogin as AuthStateModel, requestChangePassword, responseRegister } from '../../core/models/auth.model';
+import { responsePreRegister } from '../../core/models/auth.model';
 
+import { ResponseTypeDocument } from 'src/app/core/models/general.model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
+
+  httpOptions = {
+    headers: new HttpHeaders({
+      'Content-Type': 'application/json',
+    }),
+  };
+
   public auth: Observable<AuthStateModel>;
   private apiUrl = environment.urlBase;
- // private isAuthenticated: boolean = false;
+  router: any;
+  // private isAuthenticated: boolean = false;
 
-
-  constructor(
-    private http: HttpClient,
-    private store: Store
-    ) {
-      this.auth = this.store.select(state => state.auth.auth);
-    }
-
-
-  authenticate(credentials: UserCredentials): Observable<UserResponse[]> {
-    return this.http.get<UserResponse[]>(`${this.apiUrl}?username=${credentials.username}`);
+  constructor(private http: HttpClient, private store: Store) {
+    this.auth = this.store.select((state) => state.auth.auth);
   }
 
-
-   login(email: string, password: string) {
-    return this.http.get<any[]>('assets/mock-data.json').pipe(
-      map(users => {
-        const user = users.find(u => u.email === email && u.password === password);
-        if (user) {
-          this.store.dispatch(new LoginAction(user));
-          return user;
-        } else {
-          return false;
-        }
-
-      })
-    );
+  login(email: string, password: string) {
+    return this.http
+      .get<AuthStateModel>(
+        `${this.apiUrl}Usuarios/Autentication/${email}/${password}/1`
+      )
+      .pipe(
+        map((result) => {
+          if (result.isSuccess) {
+            this.store.dispatch(new LoginAction(result));
+            return result;
+          } else {
+            return false;
+          }
+        })
+      );
   }
 
   // Método para cerrar sesión y desautenticar al usuario
   logout(): void {
-
+    let resetAuth = {
+      firstName: null,
+      username: null,
+      lastname: null,
+      accessRol: null,
+      isSuccess: null,
+      messages: null,
+    };
+    this.store.dispatch(new LogoutAction(resetAuth));
   }
+
+  getTypeDocument() {
+    return this.http
+      .get<ResponseTypeDocument>(`${this.apiUrl}Usuarios/GetAllTipoDocumento/`)
+      .pipe(
+        map((result) => {
+          if (result.isSuccess) {
+            return result.result;
+          } else {
+            console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+            return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+          }
+        }),
+        catchError((error) => {
+          console.error(error); // Manejo de errores en la solicitud HTTP
+          return of(undefined); // Otra forma de devolver undefined en caso de error
+        })
+      );
+  }
+
+  register(data: any) {
+    return this.http.post<responseRegister>(`${this.apiUrl}Usuarios/Insertusuario`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        console.log('Respuesta de la API:', response);
+        return response; // Devuelve la respuesta exitosa
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  preregister(email: string) {
+    return this.http
+      .get<responsePreRegister>(
+        `${this.apiUrl}Usuarios/ValidateOnlyUser/${email}`
+      )
+      .pipe(
+        map((result) => {
+          if (result.isSuccess) {
+            return result.result.estado;
+          } else {
+            return false;
+          }
+        })
+      );
+  }
+
+  changePasswor_firstLogin(data:requestChangePassword) {
+    return this.http
+      .get<AuthStateModel>(
+        `${this.apiUrl}Usuarios/ChangePassword/${data.idUsuario}/${data.password}/${data.newPassword}/${data.reNewPasword}/`
+      )
+      .pipe(
+        map((result) => {
+          if (result.isSuccess) {
+            this.store.dispatch(new LoginAction(result));
+            return result;
+          } else {
+            return false;
+          }
+        })
+      );
+  }
+
 
 }

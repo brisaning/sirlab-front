@@ -1,0 +1,51 @@
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable, catchError, map, of, throwError } from 'rxjs';
+import { environment } from 'src/app/environment/environment ';
+@Injectable({
+  providedIn: 'root',
+})
+export class ParametersService {
+  private apiUrl = environment.urlBaseAdmin;
+
+  constructor(private http: HttpClient) {}
+
+  getAllArrays() {
+    return this.http.get<any>(`${this.apiUrl}Matriz/GetAllMatriz`).pipe(
+      map((result) => {
+        if (result.isSuccess) {
+          return result.result;
+        } else {
+          console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+          return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+        }
+      }),
+      catchError((error) => {
+        console.error(error); // Manejo de errores en la solicitud HTTP
+        return of(undefined); // Otra forma de devolver undefined en caso de error
+      })
+    );
+  }
+
+  getAllComponents(idParametroMatriz: any) {
+    return this.http
+      .get<any>(
+        `${this.apiUrl}MatrizComponente/GetComponentesPorMatriz?IdMatriz=${idParametroMatriz}`
+      )
+      .pipe(
+        map((result) => {
+          console.log(result);
+          if (result.isSuccess) {
+            return result.result;
+          } else {
+            console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+            return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+          }
+        }),
+        catchError((error) => {
+          console.error(error); // Manejo de errores en la solicitud HTTP
+          return of(undefined); // Otra forma de devolver undefined en caso de error
+        })
+      );
+  }
+}
