@@ -1,0 +1,67 @@
+<!-- dashboardOec.component.html -->
+
+<div class="row">
+    <app-header></app-header>
+    <div class="div-title">
+        <h2>Solicitud PQRS</h2>
+    </div>
+    <div class="div-background">
+        <div class="container">
+            <div class="section" id="texto-inicial">
+                <p>
+                    A continuación, por favor, complete el formulario de PQRS (Peticiones, Quejas, Reclamos y Sugerencias). Primero, identifique el tipo de PQRS que corresponde, luego complete los datos requeridos, describa el asunto en detalle, explique el motivo de su
+                    solicitud y, si es necesario, adjunte los documentos pertinentes.
+                </p>
+            </div>
+
+            <div class="setion">
+                <h2>Tipo de solicitud:</h2>
+                <p>Solicitud de PQRS, Seleccione el tipo de solicitud que corresponda a su situación: Petición, Queja, Reclamo o Sugerencia.</p>
+            </div>
+
+            <form [formGroup]="quejasForm" (ngSubmit)="onSubmit()">
+                <p>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Tipo de PQRS</mat-label>
+                        <input matInput type="text" formControlName="name" placeholder="Tipo PQR">
+                    </mat-form-field>
+                </p>
+
+                <p>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Nombre de la organización OEC</mat-label>
+                        <input matInput type="text" formControlName="name" placeholder="Organización OEC">
+                    </mat-form-field>
+                </p>
+
+                <p>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Nombre completo</mat-label>
+                        <input matInput type="text" formControlName="name" placeholder="Nombre">
+                        <mat-error *ngIf="quejasForm.get('name')?.hasError('required')">Campo requerido</mat-error>
+                    </mat-form-field>
+                </p>
+
+                <p>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Correo</mat-label>
+                        <input matInput type="email" formControlName="email" placeholder="mail@ejemplo.com">
+                        <mat-error *ngIf="quejasForm.get('email')?.hasError('required')">Campo requerido</mat-error>
+                        <mat-error *ngIf="quejasForm.get('email')?.hasError('email')">Correo electrónico inválido</mat-error>
+                    </mat-form-field>
+                </p>
+
+                <p>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Cargar documento</mat-label>
+                        <input type="file" (change)="onFileSelected($event)" accept=".jpg, .jpeg, .png, .pdf">
+                    </mat-form-field>
+                </p>
+
+                <button mat-stroked-button type="submit">Enviar</button>
+            </form>
+
+        </div>
+    </div>
+    <app-footer></app-footer>
+</div>

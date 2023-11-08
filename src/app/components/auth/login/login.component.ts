@@ -31,7 +31,7 @@ export class LoginComponent implements AfterViewInit {
   ) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
+      name: ['', [Validators.required, Validators.minLength(6)]],
     });
     this.message='';
       this.action='';
