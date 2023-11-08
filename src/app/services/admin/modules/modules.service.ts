@@ -22,7 +22,7 @@ export class ModulesService {
   GetAllModulos(){
     return this.http
       .get<responseHttp>(
-        `${this.apiUrl}PermisosContoller/GetAllModulos`
+        `${this.apiUrl}Permisos/GetAllModulos`
       )
       .pipe(
         map((dataResult) => {

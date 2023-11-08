@@ -42,10 +42,16 @@ export class ModulesComponent implements OnInit {
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
 
+  @ViewChild('info', { static: true })
+  infoTemplate!: TemplateRef<any>;
+
   header: headetTable[] = [
     { name: 'Módulo', descripcion: 'descripcion' },
     { name: 'id', descripcion: 'id' },
   ];
+
+  name: string = '';
+  descr: string = '';
 
   data: showtabletRoles[] = [];
   dataStatic: showtabletRoles[] = [];
@@ -81,30 +87,30 @@ export class ModulesComponent implements OnInit {
   }
 
   handleAction(actionElement: any) {
-    if (Action.create === actionElement.id) {
-      this.router.navigate(['/dashboard/parametros-matrices']);
-    }
+    this.name = actionElement.element.descripcion;
+    this.descr = actionElement.element.descripcion;
+    this.openDialogCustom(this.name, this.descr);
   }
 
-  openDialogCustom() {
+  openDialogCustom(name: string, descr: string) {
     this.dialogService
       .openDialog({
-        title: 'Mensaje de prueba',
-        content: 'Esto es un mensaje de prueba',
+        title: name,
+        content: descr,
       })
       .afterClosed()
       .subscribe((res) => {
-        console.log(res);
+        //console.log(res);
       });
   }
 
-  openDialogWithTemplate(template: TemplateRef<any>) {
+  openDialogWithTemplate() {
     this.matDialogRef = this.dialogService
-      .openDialogTemplate({ template })
+      .openDialogTemplate({  template: this.infoTemplate })
 
       this.matDialogRef.afterClosed()
       .subscribe((res) => {
-        console.log(res);
+      //  console.log(res);
       });
   }
 
