@@ -1,13 +1,20 @@
-import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { Action } from '../../../core/const/action';
 import { Router } from '@angular/router';
 import { RolesService } from 'src/app/services/admin/roles/roles.service';
+
+import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import {
   responseRoles,
   showtabletRoles,
+  responseRolesResult
 } from 'src/app/core/models/admin.model';
 import { headetTable, actionTable } from 'src/app/core/models/general.model';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
+import { MatDialogRef } from '@angular/material/dialog';
+import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MatCheckboxChange } from '@angular/material/checkbox';
 
 @Component({
   selector: 'app-roles',
@@ -17,8 +24,16 @@ import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 export class RolesComponent implements OnInit {
   searchTerm = '';
 
+  private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
+
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
+
+  @ViewChild('delete', { static: true })
+  deleteTemplate!: TemplateRef<any>;
+
+  @ViewChild('edit', { static: true })
+  editTemplate!: TemplateRef<any>;
 
   header: headetTable[] = [
     { name: 'Módulo', descripcion: 'descripcion' },
@@ -28,16 +43,47 @@ export class RolesComponent implements OnInit {
   data: showtabletRoles[] = [];
   dataStatic: showtabletRoles[] = [];
   actions: actionTable[] = [
-    { icon: 'visibility', id: 3 },
+    { icon: 'visibility', id: 4 },
     { icon: 'edit', id: 2 },
     { icon: 'delete', id: 3 },
   ];
 
+  rolSelect: responseRolesResult = {
+    idRol: 0,
+    descripcion: '',
+    messages: '',
+    isSuccess: false
+  };
+
+  roleForm: FormGroup;
+
+  permmision_list:any=[
+    {
+      "value": 1,
+      "label": "Item 1",
+      "name": "item1"
+    },
+    {
+      "value": 2,
+      "label": "Item 2",
+      "name": "item2"
+    }
+  ]
+
   constructor(
     private router: Router,
     private rolesSvc: RolesService,
-    private cdr: ChangeDetectorRef
-  ) {}
+    private cdr: ChangeDetectorRef,
+    private dialogService: DialogService,
+    private fb: FormBuilder
+  ) {
+    this.roleForm = this.fb.group({
+      name: ['', [Validators.required, Validators.minLength(3)]],
+      descripcion: ['', [Validators.required, Validators.minLength(6)]],
+      id:  ['', [Validators.required]],
+      permissionsList : ['', [Validators.required]]
+    });
+  }
 
   ngOnInit() {
     this.rolesSvc.getRoles().subscribe((data: responseRoles) => {
@@ -45,7 +91,7 @@ export class RolesComponent implements OnInit {
         this.data = data.result.map((element) => {
           return { descripcion: element.descripcion.trim(), id: element.idRol };
         });
-        console.log(this.data);
+        //console.log(this.data);
         this.dataStatic = this.data;
         this.cdr.detectChanges();
         this.tableComp.cargeData();
@@ -62,8 +108,58 @@ export class RolesComponent implements OnInit {
   }
 
   handleAction(actionElement: any) {
-    if (Action.create === actionElement.id) {
-      this.router.navigate(['/dashboard/parametros-matrices']);
+    //console.log(Action.read ,actionElement);
+    this.rolSelect = actionElement.element;
+    if (Action.read === actionElement.action) {
+      this. openDialogCustom(actionElement.element.descripcion, actionElement.element.descripcion);
+    } else if (Action.update === actionElement.action) {
+      this.openDialogWithTemplate(this.editTemplate);
+    }  else if (Action.delete === actionElement.action) {
+      this.openDialogWithTemplate(this.deleteTemplate);
     }
+  }
+
+  createRol(){
+    this.openDialogWithTemplate(this.editTemplate);
+  }
+
+  openDialogWithTemplate(templateSelect: TemplateRef<any>) {
+    this.matDialogRef = this.dialogService
+      .openDialogTemplate({  template: templateSelect })
+
+      this.matDialogRef.afterClosed()
+      .subscribe((res) => {
+      //  console.log(res);
+      });
+  }
+
+  openDialogCustom(name: string, descr: string) {
+    this.dialogService
+      .openDialog({
+        title: name,
+        content: descr,
+      })
+      .afterClosed()
+      .subscribe((res) => {
+        //console.log(res);
+      });
+  }
+
+  onCheckboxChange(event: MatCheckboxChange, permissionName: string): void {
+    if (event.checked) {
+      // La casilla de verificación se ha marcado, realiza la lógica necesaria aquí
+      console.log(`Marcada: ${permissionName}`);
+    } else {
+      // La casilla de verificación se ha desmarcado, realiza la lógica necesaria aquí
+      console.log(`Desmarcada: ${permissionName}`);
+    }
+  }
+
+  editRolSubmit(){
+
+  }
+
+  deleteRol(){
+
   }
 }
