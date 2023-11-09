@@ -14,6 +14,7 @@ export interface responseRolesResult {
 export interface showtabletRoles {
   descripcion: string;
   id: number;
+  selected?: boolean;
 }
 
 export interface responseHttp {

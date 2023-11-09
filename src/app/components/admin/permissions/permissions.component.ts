@@ -98,7 +98,7 @@ export class PermissionsComponent {
 
   openDialogWithTemplate() {
     this.matDialogRef = this.dialogService
-      .openDialogTemplate({  template: this.infoTemplate })
+      .openDialogTemplate({  template: this.infoTemplate }, '500px', '400px')
 
       this.matDialogRef.afterClosed()
       .subscribe((res) => {
