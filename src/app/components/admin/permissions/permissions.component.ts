@@ -30,8 +30,7 @@ export class PermissionsComponent {
   infoTemplate!: TemplateRef<any>;
 
   header: headetTable[] = [
-    { name: 'Permiso', descripcion: 'descripcion' },
-    { name: 'id', descripcion: 'id' },
+    { name: 'Permiso', descripcion: 'descripcion' }
   ];
 
   data: showtabletRoles[] = [];

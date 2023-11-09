@@ -46,8 +46,7 @@ export class ModulesComponent implements OnInit {
   infoTemplate!: TemplateRef<any>;
 
   header: headetTable[] = [
-    { name: 'Módulo', descripcion: 'descripcion' },
-    { name: 'id', descripcion: 'id' },
+    { name: 'Módulo', descripcion: 'descripcion' }
   ];
 
   name: string = '';

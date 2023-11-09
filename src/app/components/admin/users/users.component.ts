@@ -54,14 +54,11 @@ export class UsersComponent {
 
   header: headetTable[] = [
     { name: 'Nombres', descripcion: 'nombres' },
-    { name: 'apellidos', descripcion: 'apellidos' },
-    { name: 'correoElectronico', descripcion: 'correoElectronico' },
+    { name: 'Apellidos', descripcion: 'apellidos' },
+    { name: 'Documento', descripcion: 'numeroDocumento' },
+    { name: 'Correo electronico', descripcion: 'correoElectronico' },
     { name: 'fechaRegistro', descripcion: 'fechaRegistro' },
-    { name: 'idCiudad', descripcion: 'idCiudad' },
     { name: 'idOrganizacion', descripcion: 'idOrganizacion' },
-    { name: 'numeroDocumento', descripcion: 'numeroDocumento' },
-    { name: 'phoneNumber', descripcion: 'phoneNumber' },
-    { name: 'userName', descripcion: 'userName' },
   ];
 
   userSelect: showTableUsers = {
@@ -74,6 +71,7 @@ export class UsersComponent {
     numeroDocumento: 0,
     phoneNumber: 0,
     userName: '',
+    idUsuario: 0
   };
 
   title: string = '';
@@ -166,6 +164,7 @@ export class UsersComponent {
             numeroDocumento: element.numeroDocumento,
             phoneNumber: element.phoneNumber,
             userName: element.userName,
+            idUsuario: element.idUsuario
           };
         });
         console.log(this.data);
@@ -299,8 +298,8 @@ export class UsersComponent {
             this.showMsg('Ha ocurrido un error por favor intenta mas tarde', 'error', 'error');
           }
         });
-    } else if (this.action == 'Crear' && this.userForm.valid) {
-      this.authSvc.register(objRequestRegister).subscribe((data: any) => {
+    } else if (this.action == 'Editar' && this.userForm.valid) {
+      this.authSvc.editUser(objRequestRegister).subscribe((data: any) => {
           if (data['isSuccess']) {
             alert('Usuario creado exitosamente');
             this.getAllUser();

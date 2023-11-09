@@ -75,6 +75,7 @@ export interface showTableUsers {
   numeroDocumento: number;
   phoneNumber: number;
   userName: string;
+  idUsuario: number;
 }
 
 export interface module {
