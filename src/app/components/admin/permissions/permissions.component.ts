@@ -30,8 +30,7 @@ export class PermissionsComponent {
   infoTemplate!: TemplateRef<any>;
 
   header: headetTable[] = [
-    { name: 'Permiso', descripcion: 'descripcion' },
-    { name: 'id', descripcion: 'id' },
+    { name: 'Permiso', descripcion: 'descripcion' }
   ];
 
   data: showtabletRoles[] = [];
@@ -98,7 +97,7 @@ export class PermissionsComponent {
 
   openDialogWithTemplate() {
     this.matDialogRef = this.dialogService
-      .openDialogTemplate({  template: this.infoTemplate })
+      .openDialogTemplate({  template: this.infoTemplate }, '500px', '400px')
 
       this.matDialogRef.afterClosed()
       .subscribe((res) => {

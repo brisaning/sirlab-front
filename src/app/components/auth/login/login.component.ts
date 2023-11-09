@@ -26,7 +26,6 @@ export class LoginComponent implements AfterViewInit {
     private authSvc: AuthService,
     private route: Router,
     private fb: FormBuilder,
-
     private cdr: ChangeDetectorRef
   ) {
     this.loginForm = this.fb.group({
