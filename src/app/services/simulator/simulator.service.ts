@@ -20,4 +20,26 @@ export class SimulatorService {
         })
       );
   }
+
+  getAllTipoOrganizaciones() {
+    return this.http
+      .get<responseHttp>(
+        `${this.apiUrl}TipoOrganizacion/getAllTipoOrganizaciones`
+      )
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
+
+  setSimuladorPorMatrizAcreditacion(data: any) {
+    return this.http
+      .post<responseHttp>(`${this.apiUrl}Simulador/porMatrizAcreditacion`, data)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
 }
