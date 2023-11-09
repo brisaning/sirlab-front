@@ -275,7 +275,11 @@
             </thead>
             <tbody>
               <tr *ngFor="let dato of parametersAdd">
-                <td><button>Eliminar</button></td>
+                <td>
+                  <button (click)="deleteItem(parametersAdd.indexOf(dato))">
+                    Eliminar
+                  </button>
+                </td>
                 <td>{{ dato.matrizDescripcion }}</td>
                 <td>{{ dato.componenteDescripcion }}</td>
                 <td>{{ dato.actividadDescripcion }}</td>

@@ -196,4 +196,8 @@ export class SimulatorComponent implements OnInit {
       }
     );
   }
+
+  deleteItem(item: any) {
+    this.parametersAdd.splice(item);
+  }
 }
