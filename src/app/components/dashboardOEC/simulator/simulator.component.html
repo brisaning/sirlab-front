@@ -62,8 +62,11 @@
               *ngIf="selectedOptionTipoSolicitud === 'option2'"
             >
               <mat-select placeholder="Tipo de Organización">
-                <mat-option value="suboption1">Tipo OEC</mat-option>
-                <mat-option value="suboption2">Sub-Opción 2</mat-option>
+                <mat-option
+                  *ngFor="let option of options_tipo_org"
+                  value="option.idTipoOrganizacion"
+                  >{{ option.descripcion }}</mat-option
+                >
               </mat-select>
             </mat-form-field></mat-grid-tile
           >
@@ -257,20 +260,48 @@
           <p class="label-matriz">
             <mat-icon>view_list</mat-icon>Lista de variables agregadas
           </p>
-          <app-tablet
+          <table>
+            <thead>
+              <tr>
+                <th>ACCIONES</th>
+                <th>MATRIZ</th>
+                <th>COMPONENTE</th>
+                <th>ACTIVIDAD</th>
+                <th>GRUPO</th>
+                <th>VARIABLE</th>
+                <th>TÉCNICA</th>
+                <th>MÉTODO</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let dato of parametersAdd">
+                <td><button>Eliminar</button></td>
+                <td>{{ dato.matrizDescripcion }}</td>
+                <td>{{ dato.componenteDescripcion }}</td>
+                <td>{{ dato.actividadDescripcion }}</td>
+                <td>{{ dato.grupoDescripcion }}</td>
+                <td>{{ dato.variableDescripcion }}</td>
+                <td>{{ dato.tecnicaDescripcion }}</td>
+                <td>{{ dato.metodoDescripcion }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <!--<app-tablet
             [data]="parametersAdd"
             [headers]="headers"
             [actions]="actionsAdd"
             (actionClicked)="handleAction($event)"
             *ngIf="isLoading"
-          ></app-tablet>
-          <p>
-            {{ parametersAdd | json }}
-          </p>
+          ></app-tablet>-->
         </div>
         <hr color="gray" width="100%" size="2" align="left" />
         <div id="divBtnCotizarMatriz">
-          <button mat-raised-button color="primary" id="btnCotizarMatriz">
+          <button
+            mat-raised-button
+            color="primary"
+            id="btnCotizarMatriz"
+            (click)="sendSimuladorPorMatrizAcreditacion()"
+          >
             COTIZAR
           </button>
         </div>

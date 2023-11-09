@@ -9,6 +9,9 @@ import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { DataService } from 'src/app/services/common/data.service';
 import { empty } from 'rxjs';
 
+const ELEMENT_DATA: ShowTable[] = [];
+const DATA_SEND: any[] = [];
+
 @Component({
   selector: 'app-simulator',
   templateUrl: './simulator.component.html',
@@ -19,18 +22,10 @@ export class SimulatorComponent implements OnInit {
   tableComp!: TabletComponent;
   days = new FormControl('');
   selectedLocation = '';
-  parameters: ShowTable[] = [];
-  parametersAdd: ShowTable[] = [
-    {
-      matrizDescripcion: 'Aceite Dieléctrico',
-      componenteDescripcion: 'Aceite Dieléctrico',
-      actividadDescripcion: 'Análisis',
-      grupoDescripcion: 'Bifenilos Policlorados',
-      variableDescripcion: 'Aroclor 1242',
-      tecnicaDescripcion: 'sdagdsagf',
-      metodoDescripcion: 'fsadfsdaf',
-    },
-  ];
+  parameters = ELEMENT_DATA;
+  parametersAdd = ELEMENT_DATA;
+  dataSendAcredit = DATA_SEND;
+
   headers: headetTable[] = [
     { name: 'MATRIZ', descripcion: 'matrizDescripcion' },
     { name: 'COMPONENTE', descripcion: 'componenteDescripcion' },
@@ -62,6 +57,8 @@ export class SimulatorComponent implements OnInit {
     { value: 'option2', label: 'Autorización' },
   ];
 
+  options_tipo_org: any[] = [];
+
   constructor(
     private parametersService: ParametersService,
     private dataService: DataService,
@@ -69,13 +66,24 @@ export class SimulatorComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.getParameters();
+    this.getAllTipoOrganizaciones();
     this.dataService.data$.subscribe((data) => {
       if (!empty(data)) {
         this.pageIndex = data.pageIndex;
         this.pageSize = data.pageSize;
       }
     });
+  }
+
+  getAllTipoOrganizaciones() {
+    this.simulatorService
+      .getAllTipoOrganizaciones()
+      .subscribe((response: any) => {
+        console.log(response);
+        if (response.result) {
+          this.options_tipo_org = response.result;
+        }
+      });
   }
 
   getParameters() {
@@ -85,13 +93,22 @@ export class SimulatorComponent implements OnInit {
         if (response.result.items) {
           this.parameters = response.result.items.map((element) => {
             return {
+              idParametrosAcreditacion: element.idParametrosAcreditacion,
+              idMatriz: element.idMatriz,
               matrizDescripcion: element.matrizDescripcion,
+              idComponente: element.idComponente,
               componenteDescripcion: element.componenteDescripcion,
+              idActividad: element.idActividad,
               actividadDescripcion: element.actividadDescripcion,
+              idGrupo: element.idGrupo,
               grupoDescripcion: element.grupoDescripcion,
+              idVariable: element.idVariable,
               variableDescripcion: element.variableDescripcion,
+              idTecnica: element.idTecnica,
               tecnicaDescripcion: element.tecnicaDescripcion,
+              idMetodo: element.idMetodo,
               metodoDescripcion: element.metodoDescripcion,
+              tipoLugar: this.selectedLocation,
             };
           });
           this.isLoading = true;
@@ -128,6 +145,7 @@ export class SimulatorComponent implements OnInit {
       this.showFondo = false;
     }
     if (event === 'suboption4' || event === 'suboption6') {
+      this.getParameters();
       this.selectedOptionTipoCotizacion = event;
       this.showCotizador = false;
       this.showTableMatriz = true;
@@ -145,9 +163,10 @@ export class SimulatorComponent implements OnInit {
 
   handleAction(event: any) {
     if (Action.create === event.action) {
-      console.log(event.element);
       this.parametersAdd.push(event.element);
       this.isLoading = true;
+      console.log(this.parameters);
+      console.log(this.parametersAdd);
     }
     if (Action.delete === event.action) {
       console.log('elim');
@@ -160,8 +179,21 @@ export class SimulatorComponent implements OnInit {
       .subscribe((response: any) => {
         if (response.result) {
           this.cost = response.result.valor;
-          console.log(response.result);
         }
       });
+  }
+
+  // Método para enviar datos al servidor
+  sendSimuladorPorMatrizAcreditacion() {
+    const datos = this.parametersAdd;
+    console.log(datos);
+    this.simulatorService.setSimuladorPorMatrizAcreditacion(datos).subscribe(
+      (respuesta) => {
+        console.log('Solicitud POST exitosa', respuesta);
+      },
+      (error) => {
+        console.error('Error en la solicitud POST', error);
+      }
+    );
   }
 }
