@@ -5,7 +5,10 @@ import { headetTable, actionTable } from 'src/app/core/models/general.model';
 import { ShowTable, ApiResponse } from '../../../models/parameters';
 import { ParametersService } from '../../../services/parameters/parameters.service';
 import { SimulatorService } from 'src/app/services/simulator/simulator.service';
+import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
+import { MatDialogRef } from '@angular/material/dialog';
+import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { DataService } from 'src/app/services/common/data.service';
 import { empty } from 'rxjs';
 
@@ -18,6 +21,8 @@ const DATA_SEND: any[] = [];
   styleUrls: ['./simulator.component.scss'],
 })
 export class SimulatorComponent implements OnInit {
+  private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
+
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
   days = new FormControl('');
@@ -62,7 +67,8 @@ export class SimulatorComponent implements OnInit {
   constructor(
     private parametersService: ParametersService,
     private dataService: DataService,
-    private simulatorService: SimulatorService
+    private simulatorService: SimulatorService,
+    private dialogService: DialogService
   ) {}
 
   ngOnInit() {
@@ -189,6 +195,7 @@ export class SimulatorComponent implements OnInit {
     console.log(datos);
     this.simulatorService.setSimuladorPorMatrizAcreditacion(datos).subscribe(
       (respuesta) => {
+        this.openDialogCustom('Duración y costos de la evaluación', respuesta);
         console.log('Solicitud POST exitosa', respuesta);
       },
       (error) => {
@@ -199,5 +206,17 @@ export class SimulatorComponent implements OnInit {
 
   deleteItem(item: any) {
     this.parametersAdd.splice(item);
+  }
+
+  openDialogCustom(title: string, content: any) {
+    this.dialogService
+      .openDialog({
+        title: title,
+        content: content,
+      })
+      .afterClosed()
+      .subscribe((res) => {
+        //console.log(res);
+      });
   }
 }
