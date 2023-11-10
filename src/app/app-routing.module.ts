@@ -8,7 +8,7 @@ const routes: Routes = [
   { path: '', redirectTo: 'dashboardOEC', pathMatch: 'full' },
   {
     path: 'dashboardOEC',
-    canActivate: [AuthGuard],
+    //canActivate: [AuthGuard],
     data: { origin: 'indashboard' },
     loadChildren: () =>
       import('./components/dashboardOEC/dashboardOec.module').then(

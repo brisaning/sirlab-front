@@ -1,42 +1,124 @@
-import { Component, ViewChild } from '@angular/core';
-import { MatPaginator } from '@angular/material/paginator';
+import { Component, ViewChild, OnInit } from '@angular/core';
+import { FormControl } from '@angular/forms';
+import { Action } from './../../../core/const/action';
+import { headetTable, actionTable } from 'src/app/core/models/general.model';
+import { ShowTable, ApiResponse } from '../../../models/parameters';
+import { ParametersService } from '../../../services/parameters/parameters.service';
+import { SimulatorService } from 'src/app/services/simulator/simulator.service';
+import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
+import { DataService } from 'src/app/services/common/data.service';
+import { empty } from 'rxjs';
+
+const ELEMENT_DATA: ShowTable[] = [];
+const DATA_SEND: any[] = [];
 
 @Component({
   selector: 'app-simulator',
   templateUrl: './simulator.component.html',
   styleUrls: ['./simulator.component.scss'],
 })
-export class SimulatorComponent {
-  @ViewChild(MatPaginator)
-  paginator!: MatPaginator;
+export class SimulatorComponent implements OnInit {
+  @ViewChild(TabletComponent)
+  tableComp!: TabletComponent;
+  days = new FormControl('');
+  selectedLocation = '';
+  parameters = ELEMENT_DATA;
+  parametersAdd = ELEMENT_DATA;
+  dataSendAcredit = DATA_SEND;
 
-  mostrarFiltro = false; // Variable para mostrar/ocultar el filtro
-  dataSource: any; // Datos de la tabla
+  headers: headetTable[] = [
+    { name: 'MATRIZ', descripcion: 'matrizDescripcion' },
+    { name: 'COMPONENTE', descripcion: 'componenteDescripcion' },
+    { name: 'ACTIVIDAD', descripcion: 'actividadDescripcion' },
+    { name: 'GRUPO', descripcion: 'grupoDescripcion' },
+    { name: 'VARIABLE', descripcion: 'variableDescripcion' },
+    { name: 'TÉCNICA', descripcion: 'tecnicaDescripcion' },
+    { name: 'MÉTODO', descripcion: 'metodoDescripcion' },
+  ];
 
-  // Función para cargar datos y aplicar filtros
-  cargarDatos() {
-    // Implementa la lógica para cargar datos y aplicar filtros
-  }
+  actions: actionTable[] = [{ icon: 'add_circle', id: 1 }];
+  actionsAdd: actionTable[] = [{ icon: 'delete', id: 3 }];
+  receivedData: any;
+  cost: number = 0;
 
-  // Función para manejar el botón de filtro
-  onFiltrarClick() {
-    // Implementa la lógica para mostrar/ocultar los campos de filtro
-  }
-
+  isLoading: boolean = false;
+  pageSize: number = 10;
+  pageIndex: number = 1;
   selectedOptionTipoSolicitud: string = '';
   selectedOptionTipoCotizacion: string = '';
   showAviso: boolean = false;
   showFondo: boolean = true;
   showCotizador: boolean = false;
   showTableMatriz: boolean = false;
+  showFilters: boolean = false;
 
   options_tipo_solicitud: any[] = [
     { value: 'option1', label: 'Acreditación' },
     { value: 'option2', label: 'Autorización' },
   ];
 
+  options_tipo_org: any[] = [];
+
+  constructor(
+    private parametersService: ParametersService,
+    private dataService: DataService,
+    private simulatorService: SimulatorService
+  ) {}
+
+  ngOnInit() {
+    this.getAllTipoOrganizaciones();
+    this.dataService.data$.subscribe((data) => {
+      if (!empty(data)) {
+        this.pageIndex = data.pageIndex;
+        this.pageSize = data.pageSize;
+      }
+    });
+  }
+
+  getAllTipoOrganizaciones() {
+    this.simulatorService
+      .getAllTipoOrganizaciones()
+      .subscribe((response: any) => {
+        console.log(response);
+        if (response.result) {
+          this.options_tipo_org = response.result;
+        }
+      });
+  }
+
+  getParameters() {
+    this.parametersService
+      .getAllParametros(this.pageIndex, this.pageSize)
+      .subscribe((response: ApiResponse) => {
+        if (response.result.items) {
+          this.parameters = response.result.items.map((element) => {
+            return {
+              idParametrosAcreditacion: element.idParametrosAcreditacion,
+              idMatriz: element.idMatriz,
+              matrizDescripcion: element.matrizDescripcion,
+              idComponente: element.idComponente,
+              componenteDescripcion: element.componenteDescripcion,
+              idActividad: element.idActividad,
+              actividadDescripcion: element.actividadDescripcion,
+              idGrupo: element.idGrupo,
+              grupoDescripcion: element.grupoDescripcion,
+              idVariable: element.idVariable,
+              variableDescripcion: element.variableDescripcion,
+              idTecnica: element.idTecnica,
+              tecnicaDescripcion: element.tecnicaDescripcion,
+              idMetodo: element.idMetodo,
+              metodoDescripcion: element.metodoDescripcion,
+              tipoLugar: this.selectedLocation,
+            };
+          });
+          this.isLoading = true;
+        }
+      });
+  }
+
   onOptionTipoSolicitudChange(event: any) {
-    if (event === 'option0') {
+    if (event !== 'option1' || event !== 'option2') {
+      this.showFondo = true;
       this.showAviso = false;
       this.showCotizador = false;
       this.showTableMatriz = false;
@@ -47,7 +129,12 @@ export class SimulatorComponent {
   }
 
   onOptionTipoCotizacionChange(event: any) {
-    if (event === 'suboption0') {
+    if (
+      event !== 'suboption3' ||
+      event !== 'suboption4' ||
+      event !== 'suboption5' ||
+      event !== 'suboption6'
+    ) {
       this.showCotizador = false;
       this.showTableMatriz = false;
     }
@@ -58,40 +145,59 @@ export class SimulatorComponent {
       this.showFondo = false;
     }
     if (event === 'suboption4' || event === 'suboption6') {
+      this.getParameters();
       this.selectedOptionTipoCotizacion = event;
       this.showCotizador = false;
       this.showTableMatriz = true;
       this.showFondo = false;
     }
   }
-}
 
-export interface PeriodicElement {
-  name: string;
-  position: number;
-  weight: number;
-  symbol: string;
-}
+  onClickFilter(event: any) {
+    if (event) {
+      this.showFilters = true;
+    } else {
+      this.showFilters = false;
+    }
+  }
 
-const ELEMENT_DATA: PeriodicElement[] = [
-  { position: 1, name: 'Hydrogen', weight: 1.0079, symbol: 'H' },
-  { position: 2, name: 'Helium', weight: 4.0026, symbol: 'He' },
-  { position: 3, name: 'Lithium', weight: 6.941, symbol: 'Li' },
-  { position: 4, name: 'Beryllium', weight: 9.0122, symbol: 'Be' },
-  { position: 5, name: 'Boron', weight: 10.811, symbol: 'B' },
-  { position: 6, name: 'Carbon', weight: 12.0107, symbol: 'C' },
-  { position: 7, name: 'Nitrogen', weight: 14.0067, symbol: 'N' },
-  { position: 8, name: 'Oxygen', weight: 15.9994, symbol: 'O' },
-  { position: 9, name: 'Fluorine', weight: 18.9984, symbol: 'F' },
-  { position: 10, name: 'Neon', weight: 20.1797, symbol: 'Ne' },
-  { position: 11, name: 'Sodium', weight: 22.9897, symbol: 'Na' },
-  { position: 12, name: 'Magnesium', weight: 24.305, symbol: 'Mg' },
-  { position: 13, name: 'Aluminum', weight: 26.9815, symbol: 'Al' },
-  { position: 14, name: 'Silicon', weight: 28.0855, symbol: 'Si' },
-  { position: 15, name: 'Phosphorus', weight: 30.9738, symbol: 'P' },
-  { position: 16, name: 'Sulfur', weight: 32.065, symbol: 'S' },
-  { position: 17, name: 'Chlorine', weight: 35.453, symbol: 'Cl' },
-  { position: 18, name: 'Argon', weight: 39.948, symbol: 'Ar' },
-  { position: 19, name: 'Potassium', weight: 39.0983, symbol: 'K' },
-  { position: 20, name: 'Calcium', weight: 40.078, symbol: 'Ca' },
-];
+  handleAction(event: any) {
+    if (Action.create === event.action) {
+      this.parametersAdd.push(event.element);
+      this.isLoading = true;
+      console.log(this.parameters);
+      console.log(this.parametersAdd);
+    }
+    if (Action.delete === event.action) {
+      console.log('elim');
+    }
+  }
+
+  getPriceXdays(location: string) {
+    this.simulatorService
+      .getXdays(this.days.value, location)
+      .subscribe((response: any) => {
+        if (response.result) {
+          this.cost = response.result.valor;
+        }
+      });
+  }
+
+  // Método para enviar datos al servidor
+  sendSimuladorPorMatrizAcreditacion() {
+    const datos = this.parametersAdd;
+    console.log(datos);
+    this.simulatorService.setSimuladorPorMatrizAcreditacion(datos).subscribe(
+      (respuesta) => {
+        console.log('Solicitud POST exitosa', respuesta);
+      },
+      (error) => {
+        console.error('Error en la solicitud POST', error);
+      }
+    );
+  }
+
+  deleteItem(item: any) {
+    this.parametersAdd.splice(item);
+  }
+}

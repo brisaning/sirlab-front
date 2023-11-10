@@ -3,7 +3,7 @@
 <div class="row">
   <app-header></app-header>
   <div class="div-title">
-    <h2>Simulador de cotización</h2>
+    <p class="title">Simulador de cotización</p>
     <button mat-stroked-button id="btnSave">
       <mat-icon>save</mat-icon>GUARDAR BORRADOR
     </button>
@@ -11,7 +11,7 @@
   <div class="div-background">
     <div class="container">
       <div class="section" id="texto-inicial">
-        <p>
+        <p class="subtitle">
           Estamos encantados de que hayas elegido nuestro simulador de
           cotización para obtener información sobre la solicitud de Acreditación
           o Autorización que estás considerando. Los valores que obtienes de
@@ -32,14 +32,14 @@
         </div>
       </div>
 
-      <div class="section">
-        <mat-grid-list cols="6" rowHeight="100px">
+      <div class="section" id="select-tipo">
+        <mat-grid-list cols="6" rowHeight="104px">
           <mat-grid-tile [colspan]="2" [rowspan]="1"
-            ><h5>
-              Seleccione el tipo de solicitud<br />
+            ><p class="label-select">Seleccione el tipo de solicitud</p>
+            <!--<span class="sublabel-select">
               Indica el tipo de solicitud que deseas cotizar con nuestro
               simulador
-            </h5>
+            </span>!-->
           </mat-grid-tile>
           <mat-grid-tile [colspan]="1" [rowspan]="1">
             <mat-form-field class="select-field">
@@ -62,8 +62,11 @@
               *ngIf="selectedOptionTipoSolicitud === 'option2'"
             >
               <mat-select placeholder="Tipo de Organización">
-                <mat-option value="suboption1">Tipo OEC</mat-option>
-                <mat-option value="suboption2">Sub-Opción 2</mat-option>
+                <mat-option
+                  *ngFor="let option of options_tipo_org"
+                  value="option.idTipoOrganizacion"
+                  >{{ option.descripcion }}</mat-option
+                >
               </mat-select>
             </mat-form-field></mat-grid-tile
           >
@@ -72,9 +75,14 @@
               class="select-field"
               *ngIf="selectedOptionTipoSolicitud !== ''"
             >
-              <mat-select placeholder="Ubicación OEC">
-                <mat-option value="suboption1">Fuera de Bogotá</mat-option>
-                <mat-option value="suboption2">Sub-Opción 2</mat-option>
+              <mat-select
+                placeholder="Ubicación OEC"
+                [(value)]="selectedLocation"
+              >
+                <mat-option value="Fuera de Bogotá">Fuera de Bogotá</mat-option>
+                <mat-option value="Dentro de Bogotá"
+                  >Dentro de Bogotá</mat-option
+                >
               </mat-select>
             </mat-form-field></mat-grid-tile
           >
@@ -88,7 +96,6 @@
                 [(ngModel)]="selectedOptionTipoCotizacion"
                 (ngModelChange)="onOptionTipoCotizacionChange($event)"
               >
-                <mat-option value="suboption0">Seleccione:</mat-option>
                 <mat-option value="suboption3">Por Días</mat-option>
                 <mat-option value="suboption4">Por Matriz</mat-option>
               </mat-select>
@@ -102,58 +109,205 @@
         *ngIf="showFondo"
       ></div>
       <div class="section" id="container-cotizador" *ngIf="showCotizador">
-        <h5>Días del proceso de evaluación</h5>
-        <p>
-          Para una evaluación de acreditación Indique cuantos días desea cotizar
-        </p>
-        <section>
-          <div class="example-label">
-            <mat-form-field class="select-field" appearance="fill">
+        <mat-grid-list cols="6" rowHeight="60px"></mat-grid-list>
+        <mat-grid-list cols="3" rowHeight="29px">
+          <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
+          <mat-grid-tile colspan="1" rowspan="1">
+            <p class="label-cotizador">Días del proceso de evaluación</p>
+          </mat-grid-tile>
+          <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile
+        ></mat-grid-list>
+        <mat-grid-list cols="3" rowHeight="29px">
+          <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
+          <mat-grid-tile colspan="1" rowspan="2">
+            <p class="sublabel-cotizador">
+              Para una evaluación de acreditación Indique cuantos días desea
+              cotizar
+            </p>
+          </mat-grid-tile>
+          <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
+        </mat-grid-list>
+        <mat-grid-list cols="3" rowHeight="80px">
+          <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
+          <mat-grid-tile colspan="1" rowspan="1">
+            <mat-form-field appearance="outline" id="input">
               <mat-label>Número de días</mat-label>
-              <input
-                matInput
-                type="number"
-                placeholder="Número de días"
-                value="1"
-              />
+              <input matInput [formControl]="days" />
             </mat-form-field>
-          </div>
-          <div class="example-button-row">
-            <button mat-stroked-button id="btnCotizar">Cotizar</button>
-          </div>
-        </section>
-        <div class="box">
-          <h3>Resultado aproximado</h3>
-          <div class="row">Costo evaluación $</div>
-        </div>
+            <button
+              mat-raised-button
+              color="primary"
+              id="btnCotizar"
+              (click)="getPriceXdays(selectedLocation)"
+            >
+              COTIZAR
+            </button>
+          </mat-grid-tile>
+          <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile
+        ></mat-grid-list>
+        <mat-grid-list cols="3" rowHeight="140px">
+          <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
+          <mat-grid-tile colspan="1" rowspan="1"
+            ><table class="table">
+              <th class="thtable" colspan="3">RESULTADO APROXIMADO</th>
+              <tbody>
+                <tr>
+                  <td class="tdtitle">Costo evaluación</td>
+                  <td></td>
+                  <td class="tdprice">{{ cost | currency : "COP" }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </mat-grid-tile>
+          <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile
+        ></mat-grid-list>
       </div>
       <div class="section" *ngIf="showTableMatriz">
         <div class="left">
-          <h5>Matrices</h5>
-          <p>
+          <p class="label-matriz">Matrices</p>
+          <p class="sublabel-matriz">
             A continuación, le proporcionamos una lista de matrices,
             actividades, variables, y métodos que puede filtrar y agregar para
             llevar a cabo la simulación de cotización. Utilice la herramienta de
             filtrado para realizar búsquedas de manera eficiente.
           </p>
-          <button
-            mat-flat-button
-            color="primary"
-            (click)="mostrarFiltro = !mostrarFiltro"
-            class="filter-button"
-          >
-            <mat-icon>filter_alt</mat-icon> Filtrar Búsqueda
-          </button>
-        </div>
-        <div class="section" *ngIf="mostrarFiltro" id="container-filter">
-          <div class="left">
-            <button mat-flat-button color="warn" class="filter-actions">
-              Limpiar
-            </button>
-            <button mat-flat-button color="primary" class="filter-actions">
-              Buscar
+          <div id="divBtnCotizarMatriz">
+            <button
+              mat-raised-button
+              id="btnFiltroMatriz"
+              (click)="onClickFilter($event)"
+            >
+              <mat-icon>filter_alt</mat-icon> FILTRAR BUSQUEDA
             </button>
           </div>
+          <div class="div-filtros" *ngIf="showFilters">
+            <mat-grid-list cols="5" rowHeight="50px">
+              <mat-grid-tile [colspan]="1" [rowspan]="1">
+                <mat-form-field class="select-field">
+                  <mat-select placeholder="Matriz">
+                    <mat-option value="suboption3">Seleccione...</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </mat-grid-tile>
+              <mat-grid-tile [colspan]="1" [rowspan]="1">
+                <mat-form-field class="select-field">
+                  <mat-select placeholder="Matriz">
+                    <mat-option value="suboption3">Seleccione...</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </mat-grid-tile>
+              <mat-grid-tile [colspan]="1" [rowspan]="1">
+                <mat-form-field class="select-field">
+                  <mat-select placeholder="Matriz">
+                    <mat-option value="suboption3">Seleccione...</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </mat-grid-tile>
+              <mat-grid-tile [colspan]="1" [rowspan]="1">
+                <mat-form-field class="select-field">
+                  <mat-select placeholder="Matriz">
+                    <mat-option value="suboption3">Seleccione...</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </mat-grid-tile>
+              <mat-grid-tile [colspan]="1" [rowspan]="1">
+                <mat-form-field class="select-field">
+                  <mat-select placeholder="Matriz">
+                    <mat-option value="suboption3">Seleccione...</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </mat-grid-tile>
+              <mat-grid-tile [colspan]="1" [rowspan]="2">
+                <mat-form-field class="select-field">
+                  <mat-select placeholder="Matriz">
+                    <mat-option value="suboption3">Seleccione...</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </mat-grid-tile>
+              <mat-grid-tile [colspan]="1" [rowspan]="2">
+                <mat-form-field class="select-field">
+                  <mat-select placeholder="Matriz">
+                    <mat-option value="suboption3">Seleccione...</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </mat-grid-tile>
+              <mat-grid-tile [colspan]="1" [rowspan]="2"> </mat-grid-tile>
+              <mat-grid-tile [colspan]="1" [rowspan]="2"> </mat-grid-tile>
+              <mat-grid-tile [colspan]="1" [rowspan]="2">
+                <button mat-raised-button color="primary" id="btnLimpiar">
+                  Limpiar
+                </button>
+                <button mat-raised-button color="primary" id="btnBuscar">
+                  Buscar
+                </button>
+              </mat-grid-tile>
+            </mat-grid-list>
+          </div>
+          <div class="div-avisoMatriz">
+            <p class="aviso-matriz">
+              <mat-icon>info</mat-icon>
+              Para registrar una nueva variable, simplemente haga clic en el
+              botón con el símbolo "+" e indique el tipo de solicitud
+            </p>
+          </div>
+          <app-tablet
+            [data]="parameters"
+            [headers]="headers"
+            [actions]="actions"
+            (actionClicked)="handleAction($event)"
+            *ngIf="isLoading"
+          ></app-tablet>
+          <p class="label-matriz">
+            <mat-icon>view_list</mat-icon>Lista de variables agregadas
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>ACCIONES</th>
+                <th>MATRIZ</th>
+                <th>COMPONENTE</th>
+                <th>ACTIVIDAD</th>
+                <th>GRUPO</th>
+                <th>VARIABLE</th>
+                <th>TÉCNICA</th>
+                <th>MÉTODO</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let dato of parametersAdd">
+                <td>
+                  <button (click)="deleteItem(parametersAdd.indexOf(dato))">
+                    Eliminar
+                  </button>
+                </td>
+                <td>{{ dato.matrizDescripcion }}</td>
+                <td>{{ dato.componenteDescripcion }}</td>
+                <td>{{ dato.actividadDescripcion }}</td>
+                <td>{{ dato.grupoDescripcion }}</td>
+                <td>{{ dato.variableDescripcion }}</td>
+                <td>{{ dato.tecnicaDescripcion }}</td>
+                <td>{{ dato.metodoDescripcion }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <!--<app-tablet
+            [data]="parametersAdd"
+            [headers]="headers"
+            [actions]="actionsAdd"
+            (actionClicked)="handleAction($event)"
+            *ngIf="isLoading"
+          ></app-tablet>-->
+        </div>
+        <hr color="gray" width="100%" size="2" align="left" />
+        <div id="divBtnCotizarMatriz">
+          <button
+            mat-raised-button
+            color="primary"
+            id="btnCotizarMatriz"
+            (click)="sendSimuladorPorMatrizAcreditacion()"
+          >
+            COTIZAR
+          </button>
         </div>
       </div>
     </div>

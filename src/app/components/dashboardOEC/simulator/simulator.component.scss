@@ -20,8 +20,89 @@
   background-color: $fondo_gris;
 }
 
+.div-avisoMatriz {
+  background-color: #d9d9d9;
+  height: 53px;
+  border-radius: 1%;
+  display: flex;
+  justify-content: left; /* Alinea a la izquierda */
+  align-items: center; /* Centra verticalmente */
+  margin-bottom: 1%;
+}
+
+.div-filtros {
+  background-color: $fondo_gris;
+  height: 160px;
+  border-radius: 1%;
+  margin-bottom: 1%;
+  padding: 1%;
+}
+
+.title {
+  font-family: "LibreFranklin-SemiBold";
+  font-size: 28pt;
+  margin-left: 5%;
+}
+
+.subtitle {
+  font-family: "LibreFranklin-Regular";
+  font-size: 14pt;
+}
+
+.label-select {
+  margin-left: -40%;
+  font-family: "Roboto";
+  font-weight: bold;
+  font-size: 16pt;
+}
+
+.sublabel-select {
+  font-family: "Roboto";
+  font-weight: 400;
+  font-size: 14pt;
+}
+
+.label-matriz {
+  font-family: "Roboto";
+  font-weight: bold;
+  font-size: 16pt;
+  margin-left: 1%;
+}
+
+.sublabel-matriz {
+  font-family: "Roboto";
+  font-weight: 400;
+  font-size: 14pt;
+  margin-left: 1%;
+}
+
+.aviso-matriz {
+  font-family: "Roboto";
+  font-weight: 400;
+  font-size: 14pt;
+}
+
+.label-cotizador {
+  font-family: "Roboto";
+  font-weight: bold;
+  font-size: 16pt;
+  text-align: left;
+}
+
+.sublabel-cotizador {
+  font-family: "Roboto";
+  font-weight: 400;
+  font-size: 14pt;
+  text-align: left;
+}
+
 #texto-aviso {
+  margin-bottom: 2%;
   background-color: $background_warning;
+}
+
+#select-tipo {
+  margin-bottom: 3%;
 }
 
 p {
@@ -34,13 +115,16 @@ h2 {
 }
 
 #btnSave {
+  font-family: "Roboto";
+  font-weight: 500;
+  font-size: 14pt;
   background-color: $verde_sirlab !important;
   color: #fff !important;
-  width: 235px;
+  width: 280px;
   height: 48px;
   border: none; /* Sin borde */
   cursor: pointer;
-  margin-right: 40px; /* Agrega margen a la derecha del botón */
+  margin-right: 5%; /* Agrega margen a la derecha del botón */
   display: flex; /* Utiliza flexbox para centrar verticalmente */
   align-items: center; /* Centra verticalmente los elementos dentro del botón */
 }
@@ -51,14 +135,16 @@ h2 {
 }
 
 .container {
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   border-radius: 4px;
+  padding-bottom: 1%;
 }
 
 .section {
-  width: 100%;
+  width: 142%;
   background-color: #f8f8f8;
   border-radius: 4px;
 }
@@ -86,27 +172,14 @@ h2 {
 }
 
 #container-cotizador {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 471px;
-}
-
-.content {
   text-align: center;
-  padding: 20px;
-  max-width: 400px;
+  height: 471px;
 }
 
 .select-button {
   display: flex;
   flex-direction: column; /* Alinea elementos verticalmente */
   align-items: center;
-}
-
-#btn-cotizar {
-  width: 100%; /* Ocupa todo el ancho disponible */
-  margin-top: 10px; /* Ajusta el margen superior del botón según tus necesidades */
 }
 
 .box {
@@ -119,55 +192,105 @@ h2 {
   margin-top: 10px;
 }
 
-.example-label {
-  display: table-cell;
-  font-size: 14px;
-  margin-left: 8px;
-  min-width: 120px;
+.table {
+  border: 1pt gray;
+  width: 600px;
+  height: 80px;
 }
 
-.example-button-row {
-  display: table-cell;
-  max-width: 100%;
+.thtable {
+  font-family: "Roboto";
+  font-weight: bold;
+  font-size: 20pt;
+  color: #ffff;
+  background-color: #5785a6;
+  height: 40px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.tdtitle {
+  font-family: "Roboto";
+  font-weight: bold;
+  font-size: 20pt;
+  height: 40px;
+  vertical-align: middle;
+}
+
+.tdprice {
+  font-family: "Roboto";
+  font-weight: 400;
+  font-size: 20pt;
+  height: 40px;
+  vertical-align: middle;
+}
+
+#input {
+  width: 333px !important;
+  height: 56px !important;
 }
 
 #btnCotizar {
-  background-color: $verde_sirlab !important;
-  color: #fff !important;
+  font-family: "Roboto";
+  font-weight: 500;
+  font-size: 10pt;
   width: 83px;
   height: 56px;
-  border: none; /* Sin borde */
-  cursor: pointer;
-  display: flex; /* Utiliza flexbox para centrar verticalmente */
-  align-items: center; /* Centra verticalmente los elementos dentro del botón */
-  margin-left: 10px;
+  margin-left: 4%;
+  border-radius: 3%;
 }
 
-.filter-button {
-  /* Estilo para alinear a la derecha con 'float: right' */
-  float: right;
+#btnFiltroMatriz {
+  font-family: "Roboto";
+  font-weight: 500;
+  font-size: 10pt;
+  width: 212px;
+  height: 48px;
+  border-radius: 3%;
+  text-align: right;
+  margin-right: 1%;
+  color: $principal_sirlab;
+  border: 1px solid $principal_sirlab; /* Establece un borde sólido de 2 píxeles de ancho de color azul */
+  background-color: transparent;
 }
 
-.filter-actions {
-  float: right;
+#btnLimpiar {
+  font-family: "Roboto";
+  font-weight: 500;
+  font-size: 14pt;
+  width: 96px;
+  height: 48px;
+  border-radius: 3%;
+  text-align: right;
+  margin-left: 15%;
+  color: $principal_sirlab;
+  border: 1px solid $principal_sirlab; /* Establece un borde sólido de 2 píxeles de ancho de color azul */
+  background-color: transparent;
 }
 
-.clear-button {
-  margin-right: 8px;
+#btnBuscar {
+  font-family: "Roboto";
+  font-weight: 500;
+  font-size: 14pt;
+  width: 98px;
+  height: 48px;
+  border-radius: 3%;
+  text-align: right;
+  margin-left: 3%;
 }
 
-.search-button {
-  /* Estilo del botón de búsqueda */
+#divBtnCotizarMatriz {
+  height: 68px;
+  text-align: right;
 }
 
-mat-table {
-  width: 100%;
-}
-
-mat-paginator {
-  width: 100%;
-}
-
-#container-filter {
-  background-color: $fondo_gris;
+#btnCotizarMatriz {
+  font-family: "Roboto";
+  font-weight: 500;
+  font-size: 14pt;
+  width: 164px;
+  height: 48px;
+  border-radius: 3%;
+  text-align: right;
+  margin-right: 1%;
 }

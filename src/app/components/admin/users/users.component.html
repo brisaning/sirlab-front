@@ -12,20 +12,58 @@
         </div>
     </div>
 
-
-
     <p>
         <mat-form-field appearance="outline">
             <mat-label>Buscar</mat-label>
             <mat-icon matPrefix>search</mat-icon>
             <!-- Icono al inicio -->
-            <input matInput type="text" placeholder="Buscar Rol" [(ngModel)]="searchTerm" (input)="onSearch()">
+            <input matInput type="text" placeholder="Buscar Usuario" [(ngModel)]="searchTerm" (input)="onSearch()">
         </mat-form-field>
     </p>
 
     <div class="row">
         <app-tablet [data]="data" [headers]="header" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>
     </div>
+
+
+    <ng-template #delete>
+        <h1 mat-dialog-title> {{userSelect.nombres}} {{userSelect.apellidos}} </h1>
+        <div mat-dialog-content> ¿Está Esta Seguro que desea eliminar este usuario? </div>
+        <div mat-dialog-actions>
+            <button mat-button (click)="deleteUser()">Aceptar</button>
+            <button mat-button mat-dialog-close>Cerrar</button>
+        </div>
+    </ng-template>
+
+    <ng-template #edit>
+        <form [formGroup]="userForm" (ngSubmit)="editUserSubmit()">
+            <p>
+                <mat-form-field appearance="outline">
+                    <mat-label>Nombre usuario</mat-label>
+                    <input matInput type="text" placeholder="name" formControlName="name">
+                    <mat-error *ngIf="userForm.get('name')?.hasError('required')">Campo requerido</mat-error>
+                    <mat-error *ngIf="userForm.get('name')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                </mat-form-field>
+            </p>
+
+            <p>
+                <mat-form-field appearance="outline">
+                    <mat-label>Descripción usuario</mat-label>
+                    <textarea matInput cdkTextareaAutosize matInput type="text" placeholder="name" formControlName="descripcion"></textarea>
+                    <mat-error *ngIf="userForm.get('descripcion')?.hasError('required')">Campo requerido</mat-error>
+                    <mat-error *ngIf="userForm.get('descripcion')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                </mat-form-field>
+
+                <input type="hidden" formControlName="name">
+            </p>
+
+
+
+
+            <button mat-stroked-button type="submit">Aceptar</button>
+            <button mat-button mat-dialog-close>Cancelar</button>
+        </form>
+    </ng-template>
 
 
 </div>
