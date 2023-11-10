@@ -9,12 +9,13 @@ import {
   showtabletRoles,
   responseRolesResult
 } from 'src/app/core/models/admin.model';
-import { headetTable, actionTable } from 'src/app/core/models/general.model';
+import { headerTable, actionTable } from 'src/app/core/models/general.model';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatCheckboxChange } from '@angular/material/checkbox';
+import { PermissionsService } from 'src/app/services/admin/permissions/permissions.service';
 
 @Component({
   selector: 'app-roles',
@@ -35,7 +36,7 @@ export class RolesComponent implements OnInit {
   @ViewChild('edit', { static: true })
   editTemplate!: TemplateRef<any>;
 
-  header: headetTable[] = [
+  header: headerTable[] = [
     { name: 'Módulo', descripcion: 'descripcion' },
     { name: 'id', descripcion: 'id' },
   ];
@@ -69,13 +70,18 @@ export class RolesComponent implements OnInit {
       "name": "item2"
     }
   ]
+  permisions : showtabletRoles[] = [];
+
+  title:string='';
+  action: string='';
 
   constructor(
     private router: Router,
     private rolesSvc: RolesService,
     private cdr: ChangeDetectorRef,
     private dialogService: DialogService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private permSvc: PermissionsService,
   ) {
     this.roleForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(3)]],
@@ -97,6 +103,7 @@ export class RolesComponent implements OnInit {
         this.tableComp.cargeData();
       }
     });
+    this.getAllPermissions();
   }
 
   onSearch() {
@@ -113,6 +120,14 @@ export class RolesComponent implements OnInit {
     if (Action.read === actionElement.action) {
       this. openDialogCustom(actionElement.element.descripcion, actionElement.element.descripcion);
     } else if (Action.update === actionElement.action) {
+      this.action = 'Editar';
+      this.roleForm.patchValue({
+        name: actionElement.element.descripcion,
+        descripcion: actionElement.element.descripcion,
+        permissionsList: [true, false, true],
+        id: actionElement.element.id
+      });
+      this.title = actionElement.element.descripcion;
       this.openDialogWithTemplate(this.editTemplate);
     }  else if (Action.delete === actionElement.action) {
       this.openDialogWithTemplate(this.deleteTemplate);
@@ -120,6 +135,8 @@ export class RolesComponent implements OnInit {
   }
 
   createRol(){
+    this.action = 'Crear';
+    this.title = '';
     this.openDialogWithTemplate(this.editTemplate);
   }
 
@@ -145,7 +162,7 @@ export class RolesComponent implements OnInit {
       });
   }
 
-  onCheckboxChange(event: MatCheckboxChange, permissionName: string): void {
+  onCheckboxChange(event: MatCheckboxChange, permissionName: number): void {
     if (event.checked) {
       // La casilla de verificación se ha marcado, realiza la lógica necesaria aquí
       console.log(`Marcada: ${permissionName}`);
@@ -155,8 +172,26 @@ export class RolesComponent implements OnInit {
     }
   }
 
-  editRolSubmit(){
+  getAllPermissions(){
+    this.permSvc.getPermissions().subscribe((data: responseRoles) => {
+      if (data.result) {
+        this.permisions = data.result.map((element) => {
+          return { descripcion: element.descripcion.trim(), id: element.idRol, selected:false };
+        });
+      }
+    });
+  }
 
+  createRolSubmit(){
+    if (this.roleForm.valid) {
+
+    }
+  }
+
+  editRolSubmit(){
+    if (this.roleForm.valid) {
+
+    }
   }
 
   deleteRol(){

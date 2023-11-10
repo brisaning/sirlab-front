@@ -38,6 +38,7 @@
 
     <ng-template #edit>
         <form [formGroup]="roleForm" (ngSubmit)="editRolSubmit()">
+            <h2> {{action}} Módulo {{title}} </h2>
             <p>
                 <mat-form-field appearance="outline">
                     <mat-label>Nombre rol</mat-label>
@@ -58,18 +59,22 @@
                 <input type="hidden" formControlName="name">
             </p>
 
+            <p>A continuación, seleccione los permisos que se asignarán a este nuevo rol. Dependiendo del sistema o plataforma que esté utilizando, los permisos pueden variar
 
-            <section class="example-section">
-                <div *ngFor="let permission of permmision_list">
-                    <mat-checkbox (change)="onCheckboxChange($event, permission.name)" formControlName="permissionsList">
-                        {{ permission.label }}
+                <br> <br> Permisos relacionados: </p>
+
+            <section class="setion-list">
+                <div *ngFor="let permission of permisions">
+                    <mat-checkbox (change)="onCheckboxChange($event, permission.id)" formControlName="permissionsList" [checked]="!permission.selected">
+                        {{ permission.descripcion }}
                     </mat-checkbox>
                 </div>
             </section>
 
-
-            <button mat-stroked-button type="submit">Aceptar</button>
-            <button mat-button mat-dialog-close>Cancelar</button>
+            <div mat-dialog-actions>
+                <button mat-stroked-button type="submit">Aceptar</button>
+                <button mat-button mat-dialog-close>Cancelar</button>
+            </div>
         </form>
     </ng-template>
 

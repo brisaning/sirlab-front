@@ -4,25 +4,46 @@ import { AdminComponent } from './admin.component';
 import { ModulesComponent } from './modules/modules.component';
 import { PermissionsComponent } from './permissions/permissions.component';
 import { ParametersComponent } from './parameters/parameters.component';
+import { ParametersArraysComponent } from './parameters-arrays/parameters-arrays.component';
+import { ParametersComponentsComponent } from '../admin/parameters-components/parameters-components.component';
+import { ParametersActivitiesComponent } from '../admin/parameters-activities/parameters-activities.component';
+import { ParametersGroupsComponent } from '../admin/parameters-groups/parameters-groups.component';
 import { RolesComponent } from './roles/roles.component';
 import { UsersComponent } from './users/users.component';
+
 const routes: Routes = [
   {
     path: '',
     component: AdminComponent,
-    children : [
+    children: [
       { path: '', component: UsersComponent },
       { path: 'users', component: UsersComponent },
       { path: 'modules', component: ModulesComponent },
       { path: 'permissions', component: PermissionsComponent },
       { path: 'roles', component: RolesComponent },
       { path: 'parametros', component: ParametersComponent },
-    ]
-  }
+      {
+        path: 'parametros-matrices/:nameParametro',
+        component: ParametersArraysComponent,
+      },
+      {
+        path: 'parametros-componentes/:idParametroMatriz',
+        component: ParametersComponentsComponent,
+      },
+      {
+        path: 'parametros-actividades/:idParametroComponente',
+        component: ParametersActivitiesComponent,
+      },
+      {
+        path: 'parametros-grupos/:idParametroActividad',
+        component: ParametersGroupsComponent,
+      },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class AdminRoutingModule { }
+export class AdminRoutingModule {}

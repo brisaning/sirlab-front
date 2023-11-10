@@ -126,5 +126,22 @@ export class AuthService {
       );
   }
 
+  editUser(data: any) {
+    return this.http.post<responseRegister>(`${this.apiUrl}Usuarios/Editusuario`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        console.log('Respuesta de la API:', response);
+        return response; // Devuelve la respuesta exitosa
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  ActivateUser(){
+    
+  }
 
 }

@@ -12,7 +12,7 @@ import {
   responseRoles,
   showtabletRoles,
 } from 'src/app/core/models/admin.model';
-import { headetTable, actionTable } from 'src/app/core/models/general.model';
+import { headerTable, actionTable } from 'src/app/core/models/general.model';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { FormControl, FormGroup } from '@angular/forms';
@@ -45,9 +45,8 @@ export class ModulesComponent implements OnInit {
   @ViewChild('info', { static: true })
   infoTemplate!: TemplateRef<any>;
 
-  header: headetTable[] = [
-    { name: 'Módulo', descripcion: 'descripcion' },
-    { name: 'id', descripcion: 'id' },
+  header: headerTable[] = [
+    { name: 'Módulo', descripcion: 'descripcion' }
   ];
 
   name: string = '';

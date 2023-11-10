@@ -1,7 +1,7 @@
 import { Component, ViewChild, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Action } from './../../../core/const/action';
-import { headetTable, actionTable } from 'src/app/core/models/general.model';
+import { headerTable, actionTable } from 'src/app/core/models/general.model';
 import { ShowTable, ApiResponse } from '../../../models/parameters';
 import { ParametersService } from '../../../services/parameters/parameters.service';
 import { SimulatorService } from 'src/app/services/simulator/simulator.service';
@@ -31,7 +31,7 @@ export class SimulatorComponent implements OnInit {
   parametersAdd = ELEMENT_DATA;
   dataSendAcredit = DATA_SEND;
 
-  headers: headetTable[] = [
+  headers: headerTable[] = [
     { name: 'MATRIZ', descripcion: 'matrizDescripcion' },
     { name: 'COMPONENTE', descripcion: 'componenteDescripcion' },
     { name: 'ACTIVIDAD', descripcion: 'actividadDescripcion' },

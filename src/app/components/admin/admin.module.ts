@@ -11,6 +11,10 @@ import { ModulesComponent } from './modules/modules.component';
 import { RolesComponent } from './roles/roles.component';
 import { PermissionsComponent } from './permissions/permissions.component';
 import { ParametersComponent } from './parameters/parameters.component';
+import { ParametersArraysComponent } from './parameters-arrays/parameters-arrays.component';
+import { ParametersComponentsComponent } from '../admin/parameters-components/parameters-components.component';
+import { ParametersActivitiesComponent } from '../admin/parameters-activities/parameters-activities.component';
+import { ParametersGroupsComponent } from '../admin/parameters-groups/parameters-groups.component';
 import { UsersComponent } from './users/users.component';
 import { SharedModule } from '../../shared/shared.module';
 
@@ -22,6 +26,10 @@ import { ReactiveFormsModule } from '@angular/forms';
     RolesComponent,
     PermissionsComponent,
     ParametersComponent,
+    ParametersArraysComponent,
+    ParametersComponentsComponent,
+    ParametersActivitiesComponent,
+    ParametersGroupsComponent,
     UsersComponent,
   ],
   imports: [
@@ -31,7 +39,7 @@ import { ReactiveFormsModule } from '@angular/forms';
     LayoutsModule,
     MaterialModule,
     SharedModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
   ],
 })
 export class AdminModule {}
