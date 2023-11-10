@@ -6,7 +6,7 @@ import {
   responsegetAllUser,
   showTableUsers,
 } from 'src/app/core/models/admin.model';
-import { headetTable, actionTable } from 'src/app/core/models/general.model';
+import { headerTable, actionTable } from 'src/app/core/models/general.model';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
@@ -16,7 +16,7 @@ import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/d
 @Component({
   selector: 'app-users',
   templateUrl: './users.component.html',
-  styleUrls: ['./users.component.scss']
+  styleUrls: ['./users.component.scss'],
 })
 export class UsersComponent {
   searchTerm = '';
@@ -30,7 +30,7 @@ export class UsersComponent {
   @ViewChild('edit', { static: true })
   editTemplate!: TemplateRef<any>;
 
-  header: headetTable[] = [
+  header: headerTable[] = [
     { name: 'Nombres', descripcion: 'nombres' },
     { name: 'apellidos', descripcion: 'apellidos' },
     { name: 'correoElectronico', descripcion: 'correoElectronico' },
@@ -92,9 +92,9 @@ export class UsersComponent {
             correoElectronico: element.correoElectronico.trim(),
             fechaRegistro: element.fechaRegistro,
             idCiudad: element.idCiudad,
-            idOrganizacion:element.idOrganizacion,
+            idOrganizacion: element.idOrganizacion,
             numeroDocumento: element.numeroDocumento,
-            phoneNumber:element.phoneNumber,
+            phoneNumber: element.phoneNumber,
             userName: element.userName,
           };
         });
@@ -107,9 +107,10 @@ export class UsersComponent {
   }
 
   onSearch() {
-    this.data = this.dataStatic.filter((item) =>
-      item.apellidos.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-      item.nombres.toLowerCase().includes(this.searchTerm.toLowerCase())
+    this.data = this.dataStatic.filter(
+      (item) =>
+        item.apellidos.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+        item.nombres.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
     this.cdr.detectChanges();
     this.tableComp.cargeData();
