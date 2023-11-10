@@ -9,11 +9,13 @@ import { Action } from '../../../core/const/action';
 import { Router } from '@angular/router';
 import { UsersService } from 'src/app/services/admin/users/users.service';
 import {
+  responseRoles,
   responsegetAllUser,
   showTableUsers,
+  showtabletRoles,
 } from 'src/app/core/models/admin.model';
 import {
-  headetTable,
+  headerTable,
   actionTable,
   Cities,
   Item,
@@ -31,6 +33,8 @@ import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/d
 import { AuthService } from 'src/app/services/auth/auth.service';
 import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
 import { SnackbarComponent } from 'src/app/shared/snackbar/snackbar.component';
+import { requestChangePassword } from 'src/app/core/models/auth.model';
+import { RolesService } from 'src/app/services/admin/roles/roles.service';
 
 @Component({
   selector: 'app-users',
@@ -52,6 +56,12 @@ export class UsersComponent {
   @ViewChild('edit', { static: true })
   editTemplate!: TemplateRef<any>;
 
+  @ViewChild('editPassword', { static: true })
+  editPasswordTemplate!: TemplateRef<any>;
+
+  @ViewChild('asignarRoles', { static: true })
+  asignarRolesTemplate!: TemplateRef<any>;
+
   header: headerTable[] = [
     { name: 'Nombres', descripcion: 'nombres' },
     { name: 'Apellidos', descripcion: 'apellidos' },
@@ -71,13 +81,15 @@ export class UsersComponent {
     numeroDocumento: 0,
     phoneNumber: 0,
     userName: '',
-    idUsuario: 0
+    idUsuario: 0,
+    activate: 0
   };
 
   title: string = '';
   action: string = '';
 
   data: showTableUsers[] = [];
+  dataRoles: showtabletRoles[] = [];
   dataStatic: showTableUsers[] = [];
   actions: actionTable[] = [
     { icon: 'edit', id: 2 },
@@ -91,12 +103,16 @@ export class UsersComponent {
   typeDocument = new FormControl('');
   locateexpidition = new FormControl('');
 
+  updatePasswordForm: FormGroup;
+
   typeDocumentList: Item[] = [];
   locateexpiditionList: Cities[] = [];
 
   message!: string;
   actionMessage!: string;
   panelClass!: string;
+  textoDialog: string = '';
+  descripDialog: string = '';
 
   constructor(
     private router: Router,
@@ -105,6 +121,7 @@ export class UsersComponent {
     private dialogService: DialogService,
     private fb: FormBuilder,
     private authSvc: AuthService,
+    private rolesSvc: RolesService,
     private gnralSrv: GeneralhttpService
   ) {
     this.userForm = this.fb.group({
@@ -141,12 +158,34 @@ export class UsersComponent {
       ],
       id: ['', Validators.nullValidator],
     });
+
+    this.updatePasswordForm = this.fb.group({
+      NewPassword: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(8),
+          Validators.maxLength(10),
+          Validators.pattern(/^[A-Za-z0-9%-.@]*$/),
+        ],
+      ],
+      RepetNewPassword: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(8),
+          Validators.maxLength(10),
+          Validators.pattern(/^[A-Za-z0-9%-.@]*$/),
+        ],
+      ],
+    });
   }
 
   ngOnInit() {
     this.getAllUser();
     this.getTypeDocuments();
     this.getCities();
+    this.getRoles();
   }
 
   getAllUser() {
@@ -164,7 +203,9 @@ export class UsersComponent {
             numeroDocumento: element.numeroDocumento,
             phoneNumber: element.phoneNumber,
             userName: element.userName,
-            idUsuario: element.idUsuario
+            idUsuario: element.idUsuario,
+            locateexpidition: element.idCiudad,
+            idTipoDocumento: element.idTipoDocumento,
           };
         });
         console.log(this.data);
@@ -195,6 +236,16 @@ export class UsersComponent {
     });
   }
 
+  getRoles() {
+    this.rolesSvc.getRoles().subscribe((data: responseRoles) => {
+      if (data.result) {
+        this.dataRoles = data.result.map((element) => {
+          return { descripcion: element.descripcion.trim(), id: element.idRol };
+        });
+      }
+    });
+  }
+
   onSearch() {
     this.data = this.dataStatic.filter(
       (item) =>
@@ -206,7 +257,7 @@ export class UsersComponent {
   }
 
   handleAction(actionElement: any) {
-    //console.log(Action.read ,actionElement);
+    console.log(actionElement);
     this.userSelect = actionElement.element;
     if (Action.read === actionElement.action) {
       this.openDialogCustom(
@@ -215,26 +266,39 @@ export class UsersComponent {
       );
     } else if (Action.update === actionElement.action) {
       this.action = 'Editar';
-
       this.userForm.patchValue({
-        name: actionElement.element.descripcion,
-        descripcion: actionElement.element.descripcion,
-        permissionsList: [true, false, true],
-        id: actionElement.element.id,
+        name: actionElement.element.nombres,
+        lastname: actionElement.element.apellidos,
+        typeDocument: actionElement.element.idTipoDocumento,
+        numdDocumento: actionElement.element.numeroDocumento,
+        locateexpidition: actionElement.element.idCiudad,
+        email: actionElement.element.correoElectronico,
       });
-
-      this.title = actionElement.element.descripcion;
+      this.title =
+        actionElement.element.nombres + ' ' + actionElement.element.apellidos;
 
       this.openDialogWithTemplate(this.editTemplate, '600px', '600px');
     } else if (Action.delete === actionElement.action) {
       this.openDialogWithTemplate(this.deleteTemplate);
+    } else if (Action.AddRol === actionElement.action) {
+      this.openDialogWithTemplate(this.asignarRolesTemplate, '600px', '600px');
+    } else if (Action.lock === actionElement.action) {
+      if (this.userSelect.activate) {
+        this.textoDialog = '¿Está seguro que desea desactivar el usuario?';
+        this.descripDialog = 'Una vez que desactives el usuario';
+    } else {
+      this.textoDialog = '¿Está seguro que desea activar el usuario?';
+      this.descripDialog = 'Tenga en cuenta que una vez haya activado el permiso';
+  }
+    this.openDialogWithTemplate(this.asignarRolesTemplate, '600px', '600px');
     }
   }
 
   createUser() {
+    this.userForm.reset();
     this.action = 'Crear';
     this.title = '';
-    this.openDialogWithTemplate(this.editTemplate);
+    this.openDialogWithTemplate(this.editTemplate, '600px', '600px');
   }
 
   openDialogWithTemplate(
@@ -289,25 +353,33 @@ export class UsersComponent {
       isSuccess: true,
     };
     if (this.action == 'Crear' && this.userForm.valid) {
-        this.authSvc.register(objRequestRegister).subscribe((data: any) => {
-          if (data['isSuccess']) {
-            alert('Usuario creado exitosamente');
-            this.getAllUser();
-            this.showMsg('Usuario creado correctamente', 'success', 'success');
-          } else {
-            this.showMsg('Ha ocurrido un error por favor intenta mas tarde', 'error', 'error');
-          }
-        });
+      this.authSvc.register(objRequestRegister).subscribe((data: any) => {
+        if (data['isSuccess']) {
+          alert('Usuario creado exitosamente');
+          this.getAllUser();
+          this.showMsg('Usuario creado correctamente', 'success', 'success');
+        } else {
+          this.showMsg(
+            'Ha ocurrido un error por favor intenta mas tarde',
+            'error',
+            'error'
+          );
+        }
+      });
     } else if (this.action == 'Editar' && this.userForm.valid) {
       this.authSvc.editUser(objRequestRegister).subscribe((data: any) => {
-          if (data['isSuccess']) {
-            alert('Usuario creado exitosamente');
-            this.getAllUser();
-            this.showMsg('Usuario creado correctamente', 'success', 'success');
-          } else {
-            this.showMsg('Ha ocurrido un error por favor intenta mas tarde', 'error', 'error');
-          }
-        });
+        if (data['isSuccess']) {
+          alert('Usuario creado exitosamente');
+          this.getAllUser();
+          this.showMsg('Usuario creado correctamente', 'success', 'success');
+        } else {
+          this.showMsg(
+            'Ha ocurrido un error por favor intenta mas tarde',
+            'error',
+            'error'
+          );
+        }
+      });
     }
   }
 
@@ -322,4 +394,43 @@ export class UsersComponent {
 
     this.snackbar.openSuccessSnackBar();
   }
+
+  openChangePassword() {
+    this.openDialogWithTemplate(this.editPasswordTemplate);
+  }
+
+  updatePassword() {
+    const now = new Date();
+    const formattedDate = now.toISOString();
+
+    console.log(
+      'Formulario válido:',
+      formattedDate,
+      this.updatePasswordForm.value
+    );
+
+    const objRequestRegister: requestChangePassword = {
+      newPassword: this.updatePasswordForm.value.NewPassword,
+      reNewPasword: this.updatePasswordForm.value.RepetNewPassword,
+      idUsuario: 0,
+    };
+
+    if (this.updatePasswordForm.valid) {
+      this.authSvc
+        .changePasswor_firstLogin(objRequestRegister)
+        .subscribe((data: any) => {
+          console.log(data);
+          if (data['isSuccess']) {
+            alert('Tu clave se ha actualizado exitosamente');
+          } else {
+            alert(data['messages']);
+          }
+        });
+    }
+  }
+
+  activarDesactivarUser(){
+
+  }
+
 }
