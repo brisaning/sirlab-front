@@ -5,10 +5,6 @@
             <h2 class="title content-Form">Administrar Permisos</h2>
         </div>
         <div class="col">
-            <button mat-button color="primary" class="btn-primary">
-          <mat-icon matPrefix>add</mat-icon>
-          <span>Crear Permiso</span>
-        </button>
         </div>
     </div>
 
@@ -30,9 +26,14 @@
 
 
     <ng-template #info>
-        <h1 mat-dialog-title> {{name}} </h1>
-        <div mat-dialog-content> ¿Está seguro que desea desactivar este permiso? </div>
+        <h1 mat-dialog-title> Permiso {{name}} </h1>
+        <div mat-dialog-content>
+            <p style="font-weight: bold;">{{textoDialog}}</p>
+            <p> {{descripDialog}}
+            </p>
+        </div>
         <div mat-dialog-actions>
+            <button mat-stroked-button (click)="activarDesactivarPermiso()">Aceptar</button>
             <button mat-button mat-dialog-close>Cancelar</button>
         </div>
     </ng-template>

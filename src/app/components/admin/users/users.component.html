@@ -37,7 +37,7 @@
 
     <ng-template #edit>
         <form [formGroup]="userForm" (ngSubmit)="editUserSubmit()">
-            <h2> {{action}} Usuario {{title}} </h2>
+            <h2> {{action}} usuario {{title}} </h2>
             <p>A dialog is a type of modal window that appears in front of app content to provide critical information, or prompt for a decision to be made. </p>
             <br>
             <div class="row">
@@ -107,7 +107,7 @@
                     </div>
                 </div>
 
-                <div class="row">
+                <div class="row" *ngIf="action == 'Crear'">
                     <div class="col-12">
                         <p>Crear contraseña: </p>
                         <p>Tenga en cuenta estas características al crear la contraseña <br> Debe incluir tanto letras mayúsculas como minúsculas. <br> Debe contener números y signos especiales como: <br> '%' , '-' , '.' , y "&#64;". <br> La longitud ideal
@@ -115,7 +115,7 @@
                         </p>
                     </div>
                 </div>
-                <div class="row">
+                <div class="row" *ngIf="action == 'Crear'">
                     <div class="col-lg-6 col-md-6 col-sm-12">
                         <p>
                             <mat-form-field appearance="outline">
@@ -130,7 +130,7 @@
                     </div>
                     <div class="col-lg-6 col-md-6 col-sm-12">
                         <mat-form-field appearance="outline">
-                            <mat-label>Nueva contrasña</mat-label>
+                            <mat-label>Nueva contraseña</mat-label>
                             <input matInput type="password" placeholder="******" formControlName="RepetNewPassword">
                             <mat-error *ngIf="userForm.get('RepetNewPassword')?.hasError('required')">Campo requerido</mat-error>
                             <mat-error *ngIf="userForm.get('RepetNewPassword')?.hasError('pattern')">Debe contener números y signos especiales como: '%' , '-' , '.' , y "&#64;".</mat-error>
@@ -138,6 +138,9 @@
                             <mat-error *ngIf="userForm.get('RepetNewPassword')?.hasError('maxlength')">El campo debe tener máximo 10 caracteres</mat-error>
                         </mat-form-field>
                     </div>
+                </div>
+                <div class="row" *ngIf="action == 'Editar'">
+                    <button mat-stroked-button mat-dialog-close (click)="openChangePassword()">Cambiar contraseña</button>
                 </div>
             </div>
 
@@ -148,5 +151,61 @@
         </form>
     </ng-template>
 
+    <ng-template #editPassword>
+        <form [formGroup]="updatePasswordForm" (ngSubmit)="updatePassword()">
+            <h2>Cambiar contraseña</h2>
+            <p>
+                <mat-form-field appearance="outline">
+                    <mat-label>Nueva contrasña</mat-label>
+                    <input matInput type="password" placeholder="******" formControlName="NewPassword">
+                    <mat-error *ngIf="updatePasswordForm.get('NewPassword')?.hasError('required')">Campo requerido</mat-error>
+                    <mat-error *ngIf="updatePasswordForm.get('NewPassword')?.hasError('pattern')">Debe contener números y signos especiales como: '%' , '-' , '.' , y "&#64;".</mat-error>
+                    <mat-error *ngIf="updatePasswordForm.get('NewPassword')?.hasError('minlength')">El campo debe tener mínimo 8 caracteres</mat-error>
+                    <mat-error *ngIf="updatePasswordForm.get('NewPassword')?.hasError('maxlength')">El campo debe tener máximo 10 caracteres</mat-error>
+                </mat-form-field>
+            </p>
+
+            <p>
+                <mat-form-field appearance="outline">
+                    <mat-label>Nueva contrasña</mat-label>
+                    <input matInput type="password" placeholder="******" formControlName="RepetNewPassword">
+                    <mat-error *ngIf="updatePasswordForm.get('RepetNewPassword')?.hasError('required')">Campo requerido</mat-error>
+                    <mat-error *ngIf="updatePasswordForm.get('RepetNewPassword')?.hasError('pattern')">Debe contener números y signos especiales como: '%' , '-' , '.' , y "&#64;".</mat-error>
+                    <mat-error *ngIf="updatePasswordForm.get('RepetNewPassword')?.hasError('minlength')">El campo debe tener mínimo 8 caracteres</mat-error>
+                    <mat-error *ngIf="updatePasswordForm.get('RepetNewPassword')?.hasError('maxlength')">El campo debe tener máximo 10 caracteres</mat-error>
+                </mat-form-field>
+            </p>
+
+
+            <button mat-stroked-button class="btncolorGreenSirlab" type="submit">Confirmar</button>
+        </form>
+    </ng-template>
+
+
+    <ng-template #asignarRoles>
+        <h2>Asignar Rol</h2>
+        <div *ngFor="let rol of dataRoles">
+            <mat-checkbox formControlName="permissionsList" [checked]="!rol.selected">
+                {{ rol.descripcion }}
+            </mat-checkbox>
+        </div>
+        <div mat-dialog-actions>
+            <button mat-button (click)="deleteUser()">Aceptar</button>
+            <button mat-button mat-dialog-close>Cerrar</button>
+        </div>
+    </ng-template>
+
+    <ng-template #activar>
+        <h1 mat-dialog-title> Usuario {{title}} </h1>
+        <div mat-dialog-content>
+            <p style="font-weight: bold;">{{textoDialog}}</p>
+            <p> {{descripDialog}}
+            </p>
+        </div>
+        <div mat-dialog-actions>
+            <button mat-stroked-button (click)="activarDesactivarUser()">Aceptar</button>
+            <button mat-button mat-dialog-close>Cancelar</button>
+        </div>
+    </ng-template>
 
 </div>
