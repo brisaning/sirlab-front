@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ParametersService } from '../../../services/parameters/parameters.service';
-import { Action } from './../../../core/const/action';
+import { Action } from '../../../core/const/action';
 
 @Component({
   selector: 'app-parameters-components',

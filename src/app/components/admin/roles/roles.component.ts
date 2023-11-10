@@ -9,7 +9,7 @@ import {
   showtabletRoles,
   responseRolesResult
 } from 'src/app/core/models/admin.model';
-import { headetTable, actionTable } from 'src/app/core/models/general.model';
+import { headerTable, actionTable } from 'src/app/core/models/general.model';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
@@ -36,7 +36,7 @@ export class RolesComponent implements OnInit {
   @ViewChild('edit', { static: true })
   editTemplate!: TemplateRef<any>;
 
-  header: headetTable[] = [
+  header: headerTable[] = [
     { name: 'Módulo', descripcion: 'descripcion' },
     { name: 'id', descripcion: 'id' },
   ];

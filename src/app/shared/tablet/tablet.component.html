@@ -32,11 +32,20 @@
       </td>
     </ng-container>
 
+<<<<<<< HEAD
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+=======
+    <tr
+      mat-header-row
+      *matHeaderRowDef="displayedColumns"
+      style="background-color: #0062a9; font-weight: bold; color: #fff"
+    ></tr>
+>>>>>>> 696ff3ef85e5d9f1f42716af132af8780493130c
     <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
   </table>
   <div class="mat-elevation-z8">
     <mat-paginator
+<<<<<<< HEAD
       (page)="handlePageEvent($event)"
       [length]="length"
       [pageSize]="pageSize"
@@ -44,6 +53,11 @@
       [pageSizeOptions]="[5, 10, 20]"
       showFirstLastButtons
       aria-label="Selecccionar"
+=======
+      [pageSizeOptions]="[5, 10, 20]"
+      showFirstLastButtons
+      aria-label="Select page of periodic elements"
+>>>>>>> 696ff3ef85e5d9f1f42716af132af8780493130c
     >
     </mat-paginator>
   </div>

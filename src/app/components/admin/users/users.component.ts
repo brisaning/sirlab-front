@@ -52,7 +52,7 @@ export class UsersComponent {
   @ViewChild('edit', { static: true })
   editTemplate!: TemplateRef<any>;
 
-  header: headetTable[] = [
+  header: headerTable[] = [
     { name: 'Nombres', descripcion: 'nombres' },
     { name: 'Apellidos', descripcion: 'apellidos' },
     { name: 'Documento', descripcion: 'numeroDocumento' },
