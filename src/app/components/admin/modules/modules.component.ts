@@ -29,6 +29,7 @@ import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/d
   styleUrls: ['./modules.component.scss'],
 })
 export class ModulesComponent implements OnInit {
+
   formGroup: FormGroup = new FormGroup({
     name: new FormControl(),
     lastname: new FormControl(),
