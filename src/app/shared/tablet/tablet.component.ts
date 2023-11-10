@@ -44,6 +44,10 @@ export class TabletComponent implements OnInit, AfterViewInit {
   @ViewChild(MatSort) sort!: MatSort;
 
   ngOnInit() {
+    this.cargeData();
+  }
+
+  cargeData() {
     this.dataSource = new MatTableDataSource<any>(this.data);
     console.log(this.dataSource);
     this.displayedColumns = [

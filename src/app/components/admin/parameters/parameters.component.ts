@@ -1,13 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef, ViewChild } from '@angular/core';
 import { Action } from '../../../core/const/action';
 import { Router } from '@angular/router';
+import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 
 const ELEMENT_DATA: any[] = [
-  { name: 'Oficios y plantillas' },
-  { name: 'Acreditación' },
-  { name: 'Autorización' },
-  { name: 'Alertas' },
-  { name: 'Comunicados' }
+  { id: 1, name: 'Oficios y plantillas' },
+  { id: 2, name: 'Acreditación' },
+  { id: 3, name: 'Autorización' },
+  { id: 4, name: 'Alertas' },
+  { id: 5, name: 'Comunicados' },
 ];
 
 @Component({
@@ -21,17 +22,35 @@ export class ParametersComponent {
     { name: 'Parametrizacion del sistema', descripcion: 'name' },
   ];
   yourData = ELEMENT_DATA;
+  dataStatic = ELEMENT_DATA;
   yourActions: any[] = [
     { icon: 'add_circle', id: 1 },
     { icon: 'settings', id: 2 },
   ];
   yourFilters: any[] = [{ label: 'Buscar parametro', name: 'name' }];
+  searchTerm = '';
+  @ViewChild(TabletComponent)
+  tableComp!: TabletComponent;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private cdr: ChangeDetectorRef) {}
+
+  onSearch() {
+    this.yourData = this.dataStatic.filter((item: any) =>
+      item.name.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+    console.log(this.yourData);
+    this.cdr.detectChanges();
+    this.tableComp.cargeData();
+  }
 
   handleAction(actionElement: any) {
-    if (Action.create === actionElement.id) {
-      this.router.navigate(['/dashboard/parametros-matrices']);
+    if (
+      Action.create === actionElement.action &&
+      actionElement.element.id === 2
+    ) {
+      this.router.navigate([
+        `/admin/parametros-matrices/${actionElement.element.name}`,
+      ]);
     }
   }
 }

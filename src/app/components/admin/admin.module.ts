@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 import { AdminRoutingModule } from './admin-routing.module';
 import { AdminComponent } from './admin.component';
@@ -10,8 +11,14 @@ import { ModulesComponent } from './modules/modules.component';
 import { RolesComponent } from './roles/roles.component';
 import { PermissionsComponent } from './permissions/permissions.component';
 import { ParametersComponent } from './parameters/parameters.component';
+import { ParametersArraysComponent } from './parameters-arrays/parameters-arrays.component';
+import { ParametersComponentsComponent } from '../admin/parameters-components/parameters-components.component';
+import { ParametersActivitiesComponent } from '../admin/parameters-activities/parameters-activities.component';
+import { ParametersGroupsComponent } from '../admin/parameters-groups/parameters-groups.component';
 import { UsersComponent } from './users/users.component';
 import { SharedModule } from '../../shared/shared.module';
+
+import { ReactiveFormsModule } from '@angular/forms';
 @NgModule({
   declarations: [
     AdminComponent,
@@ -19,14 +26,20 @@ import { SharedModule } from '../../shared/shared.module';
     RolesComponent,
     PermissionsComponent,
     ParametersComponent,
+    ParametersArraysComponent,
+    ParametersComponentsComponent,
+    ParametersActivitiesComponent,
+    ParametersGroupsComponent,
     UsersComponent,
   ],
   imports: [
     CommonModule,
+    FormsModule,
     AdminRoutingModule,
     LayoutsModule,
     MaterialModule,
     SharedModule,
+    ReactiveFormsModule,
   ],
 })
 export class AdminModule {}

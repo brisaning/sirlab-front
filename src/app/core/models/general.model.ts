@@ -6,7 +6,7 @@ export interface Message {
 export interface IntfSnackba {
   message: string | '';
   action: string | '';
-  panelClass: string | string[] ;
+  panelClass: string | string[];
 }
 
 export interface Item {
@@ -50,4 +50,13 @@ export interface ReposeAllCities {
       nombre: string;
     }
   ];
+}
+
+export interface headerTable {
+  name: string;
+  descripcion: string;
+}
+export interface actionTable {
+  icon: string;
+  id: number;
 }
