@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ideam-sirlab-front
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ideam-sirlab-front
+  template:
+    metadata:
+      labels:
+        app: ideam-sirlab-front
+    spec:
+      containers:
+      - name: ideam-sirlab-front
+        image: $(ACRContainerId)/ideam-sirlab/front:$(Build.BuildId)
+        imagePullPolicy: Always
+        ports:
+          - containerPort: 4100

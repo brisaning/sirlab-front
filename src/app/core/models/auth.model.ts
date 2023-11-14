@@ -106,7 +106,7 @@ export interface formRegisterUser {
 
 export interface requestChangePassword {
   idUsuario:number,
-  password: string,
+  password?: string,
   newPassword: string,
   reNewPasword: string
 }
