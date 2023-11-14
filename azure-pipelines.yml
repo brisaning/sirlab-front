@@ -8,7 +8,7 @@ trigger:
 - master
 
 pool:
-  name: SEAgentSHP
+  name: Azure Pipelines
   vmImage: 'windows-latest'
 
 jobs:
