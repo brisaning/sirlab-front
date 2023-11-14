@@ -1,4 +1,4 @@
-import { Component, ViewChild, OnInit } from '@angular/core';
+import { Component, ViewChild, OnInit, TemplateRef } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Action } from './../../../core/const/action';
 import { headerTable, actionTable } from 'src/app/core/models/general.model';
@@ -21,10 +21,14 @@ const DATA_SEND: any[] = [];
   styleUrls: ['./simulator.component.scss'],
 })
 export class SimulatorComponent implements OnInit {
-  private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
-
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
+
+  @ViewChild('modal', { static: true })
+  modalTemplate!: TemplateRef<any>;
+
+  private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
+
   days = new FormControl('');
   selectedLocation = '';
   parameters = ELEMENT_DATA;
@@ -194,8 +198,9 @@ export class SimulatorComponent implements OnInit {
     const datos = this.parametersAdd;
     console.log(datos);
     this.simulatorService.setSimuladorPorMatrizAcreditacion(datos).subscribe(
-      (respuesta) => {
-        this.openDialogCustom('Duración y costos de la evaluación', respuesta);
+      (respuesta: any) => {
+        this.cost = respuesta.result.valor;
+        this.openDialogWithTemplate(this.modalTemplate, '604px', '515px');
         console.log('Solicitud POST exitosa', respuesta);
       },
       (error) => {
@@ -208,15 +213,19 @@ export class SimulatorComponent implements OnInit {
     this.parametersAdd.splice(item);
   }
 
-  openDialogCustom(title: string, content: any) {
-    this.dialogService
-      .openDialog({
-        title: title,
-        content: content,
-      })
-      .afterClosed()
-      .subscribe((res) => {
-        //console.log(res);
-      });
+  openDialogWithTemplate(
+    templateSelect: TemplateRef<any>,
+    height = '540px',
+    width = '400px'
+  ) {
+    this.matDialogRef = this.dialogService.openDialogTemplate(
+      { template: templateSelect },
+      height,
+      width
+    );
+
+    this.matDialogRef.afterClosed().subscribe((res) => {
+      //  console.log(res);
+    });
   }
 }
