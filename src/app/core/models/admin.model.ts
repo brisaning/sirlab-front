@@ -10,7 +10,11 @@ export interface responseRolesResult {
   messages: string;
   isSuccess: boolean;
   detalle?: string;
-  activate?: boolean;
+  activate?: number;
+  desOpcion?: string | '';
+  desAcceso?: string | '';
+  idAcceso?: number;
+  idOpcion?: number;
 }
 
 export interface showtabletRoles {
@@ -18,7 +22,7 @@ export interface showtabletRoles {
   id: number;
   selected?: boolean;
   detalle?: string;
-  activate?: boolean;
+  activate?: number;
 }
 
 export interface responseHttp {
@@ -80,7 +84,7 @@ export interface showTableUsers {
   phoneNumber: number;
   userName: string;
   idUsuario: number;
-  activate?: number
+  activate?: number;
 }
 
 export interface module {

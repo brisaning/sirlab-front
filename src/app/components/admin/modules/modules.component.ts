@@ -16,9 +16,6 @@ import { headerTable, actionTable } from 'src/app/core/models/general.model';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { FormControl, FormGroup } from '@angular/forms';
-import { MatDialogRef } from '@angular/material/dialog';
-import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
-
 /**
  * @title Basic use of `<table mat-table>`
  */
@@ -35,7 +32,6 @@ export class ModulesComponent implements OnInit {
     lastname: new FormControl(),
   });
 
-  private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
   searchTerm = '';
 
@@ -57,7 +53,6 @@ export class ModulesComponent implements OnInit {
   actions: actionTable[] = [{ icon: 'visibility', id: 3 }];
 
   constructor(
-    private router: Router,
     private modSvc: ModulesService,
     private cdr: ChangeDetectorRef,
     private dialogService: DialogService
@@ -103,19 +98,5 @@ export class ModulesComponent implements OnInit {
       });
   }
 
-  openDialogWithTemplate() {
-    this.matDialogRef = this.dialogService
-      .openDialogTemplate({  template: this.infoTemplate })
 
-      this.matDialogRef.afterClosed()
-      .subscribe((res) => {
-      //  console.log(res);
-      });
-  }
-
-  onSave() {
-    console.log(this.formGroup.value);
-    this.formGroup.reset();
-    this.matDialogRef.close();
-  }
 }

@@ -290,7 +290,7 @@ export class UsersComponent {
       this.textoDialog = '¿Está seguro que desea activar el usuario?';
       this.descripDialog = 'Tenga en cuenta que una vez haya activado el permiso';
   }
-    this.openDialogWithTemplate(this.asignarRolesTemplate, '600px', '600px');
+    this.openDialogWithTemplate(this.asignarRolesTemplate, '400px', '400px');
     }
   }
 
