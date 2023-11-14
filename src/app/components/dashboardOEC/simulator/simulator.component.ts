@@ -164,7 +164,7 @@ export class SimulatorComponent implements OnInit {
   }
 
   onClickFilter(event: any) {
-    if (event) {
+    if (event && this.showFilters == false) {
       this.showFilters = true;
     } else {
       this.showFilters = false;
