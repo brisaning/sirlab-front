@@ -16,7 +16,7 @@ export class RolesService {
     }),
   };
 
-  private apiUrl = environment.urlBase;
+  apiUrl = environment.urlBase;
 
   constructor(private http: HttpClient) { }
 
@@ -46,7 +46,7 @@ export class RolesService {
   }
 
   registerRol(data: any) {//revisar back
-    return this.http.post<any>(`${this.apiUrl}Rols/InsertRol`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<any>(`${this.apiUrl}Rol/InsertRol`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         console.log('Respuesta de la API:', response);
         return response;
@@ -59,7 +59,7 @@ export class RolesService {
   }
 
   editRol(data: any) {//revisar back
-    return this.http.post<any>(`${this.apiUrl}Rols/EditRol`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<any>(`${this.apiUrl}Rol/EditRol`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         console.log('Respuesta de la API:', response);
         return response;
@@ -121,10 +121,10 @@ export class RolesService {
     );
   }
 
-  GetallRolesSeguridad(idRol:number){
+  GetallRolesSeguridad(idRol:number, idModule: number){
     return this.http
       .get<responseHttp>(
-        `${this.apiUrl}Rol/GetallRolesSeguridad/${idRol}`
+        `${this.apiUrl}Rol/GetallRolesSeguridad/${idRol}/${idModule}`
       )
       .pipe(
         map((dataResult) => {
@@ -135,6 +135,18 @@ export class RolesService {
 
   GetRolesSeguridadById(){
 
+  }
+
+  GetPermisoById(id_modulo:string, id_permiso:string){
+    return this.http
+      .get<responseHttp>(
+        `${this.apiUrl}Permisos/GetPermisoById/${id_modulo}?idPermiso=${id_permiso}`
+      )
+      .pipe(
+        map((dataResult) => {
+            return dataResult;
+        })
+      );
   }
 
   InsertRolesSeguridad (data: any) {

@@ -22,7 +22,7 @@ export class AuthService {
   };
 
   public auth: Observable<AuthStateModel>;
-  private apiUrl = environment.urlBase;
+  apiUrl = environment.urlBase;
   router: any;
   // private isAuthenticated: boolean = false;
 
@@ -141,7 +141,7 @@ export class AuthService {
   }
 
   ActivateUser(){
-    
+
   }
 
 }

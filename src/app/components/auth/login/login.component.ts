@@ -30,7 +30,7 @@ export class LoginComponent implements AfterViewInit {
   ) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
-      name: ['', [Validators.required, Validators.minLength(6)]],
+      password: ['', [Validators.required, Validators.minLength(6)]],
     });
     this.message='';
       this.action='';
@@ -53,7 +53,7 @@ export class LoginComponent implements AfterViewInit {
   }
 
   onSubmit() {
-
+    console.log(this.loginForm);
     if (this.loginForm.valid) {
       this.isLoading = true;
       // Enviar los datos del formulario al servidor o realizar la autenticación aquí

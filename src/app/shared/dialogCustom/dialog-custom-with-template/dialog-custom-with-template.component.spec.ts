@@ -1,16 +1,27 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MatDialogModule, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { DialogCustomComponent } from '../dialog-custom/dialog-custom.component';
+import { DialogModel } from '../dialog-model';
 
-import { DialogCustomWithTemplateComponent } from './dialog-custom-with-template.component';
+describe('DialogCustomComponent', () => {
+  let component: DialogCustomComponent;
+  let fixture: ComponentFixture<DialogCustomComponent>;
 
-describe('DialogCustomWithTemplateComponent', () => {
-  let component: DialogCustomWithTemplateComponent;
-  let fixture: ComponentFixture<DialogCustomWithTemplateComponent>;
+  const mockDialogData: DialogModel = { title: 'titulo', content: 'ejemplo de contenido de una modal'};
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [DialogCustomComponent],
+      imports: [MatDialogModule],
+      providers: [
+        { provide: MAT_DIALOG_DATA, useValue: mockDialogData }
+      ]
+    })
+    .compileComponents();
+  });
 
   beforeEach(() => {
-    TestBed.configureTestingModule({
-      declarations: [DialogCustomWithTemplateComponent]
-    });
-    fixture = TestBed.createComponent(DialogCustomWithTemplateComponent);
+    fixture = TestBed.createComponent(DialogCustomComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -18,4 +29,10 @@ describe('DialogCustomWithTemplateComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should have the correct data', () => {
+    expect(component.data).toEqual(mockDialogData);
+  });
+
+  // Puedes agregar más pruebas según sea necesario
 });

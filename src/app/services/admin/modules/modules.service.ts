@@ -9,7 +9,7 @@ import { environment } from 'src/app/environment/environment ';
 })
 export class ModulesService {
 
-  private apiUrl = environment.urlBase;
+  apiUrl = environment.urlBase;
   httpOptions = {
     headers: new HttpHeaders({
       'Content-Type': 'application/json',
@@ -31,17 +31,6 @@ export class ModulesService {
       );
   }
 
-  GetModuleById(id:number){
-    return this.http
-      .get<responseHttp>(
-        `${this.apiUrl}Permisos/GetModuloById/${id}`
-      )
-      .pipe(
-        map((dataResult) => {
-            return dataResult;
-        })
-      );
-  }
 
   registerModule(data: any) {//revisar back
     return this.http.post<any>(`${this.apiUrl}Permisos/InsertModulo`, JSON.stringify(data), this.httpOptions).pipe(

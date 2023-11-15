@@ -26,9 +26,6 @@ export class PermissionsComponent {
 
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
-  @ViewChild('info', { static: true })
-  infoTemplate!: TemplateRef<any>;
-
   header: headerTable[] = [
     { name: 'Permiso', descripcion: 'descripcion' }
   ];
@@ -36,8 +33,7 @@ export class PermissionsComponent {
   data: showtabletRoles[] = [];
   dataStatic: showtabletRoles[] = [];
   actions: actionTable[] = [
-    { icon: 'visibility', id: 4 },
-    { icon: 'block', id: 2 },
+    { icon: 'visibility', id: 4 }
   ];
 
   name: string = '';
@@ -49,7 +45,7 @@ export class PermissionsComponent {
     descripcion: '',
     id: 0,
     detalle: '',
-    activate:false
+    activate:0
   }
 
   constructor(
@@ -88,15 +84,6 @@ export class PermissionsComponent {
     this.permiSelect = actionElement.element;
     if (actionElement.action == 4) {
       this.openDialogCustom(this.name, this.descr);
-    } else {
-      if (this.permiSelect.activate) {
-          this.textoDialog = '¿Está seguro que desea desactivar el permiso?';
-          this.descripDialog = 'Una vez que desactives el permiso, los roles o usuarios que tengan asignado ese permiso ya no podrán realizar la acción asociada a ese permiso. Esto significa que perderán la capacidad de llevar a cabo la acción en cuestión hasta que se les otorgue nuevamente ese permiso o se les asigne un rol que tenga ese permiso activado.          ';
-      } else {
-        this.textoDialog = '¿Está seguro que desea activar el permiso?';
-        this.descripDialog = 'Tenga en cuenta que una vez haya activado el permiso, los roles o usuarios que tengan asignado ese permiso podrán realizar la acción asociada a ese permiso. Esto significa que tendrán la capacidad de llevar a cabo la acción en cuestión.';
-    }
-      this.openDialogWithTemplate();
     }
   }
 
@@ -109,16 +96,6 @@ export class PermissionsComponent {
       .afterClosed()
       .subscribe((res) => {
         //console.log(res);
-      });
-  }
-
-  openDialogWithTemplate() {
-    this.matDialogRef = this.dialogService
-      .openDialogTemplate({  template: this.infoTemplate }, '400px', '400px')
-
-      this.matDialogRef.afterClosed()
-      .subscribe((res) => {
-      //  console.log(res);
       });
   }
 

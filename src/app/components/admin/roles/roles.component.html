@@ -8,20 +8,17 @@
             <button mat-button color="primary" class="btn-primary" (click)="createRol()">
             <mat-icon matPrefix>add</mat-icon>
             <span>Crear Rol</span>
-          </button>
+        </button>
         </div>
     </div>
 
-
-
-    <p>
+    <div class="row">
         <mat-form-field appearance="outline">
             <mat-label>Buscar</mat-label>
             <mat-icon matPrefix>search</mat-icon>
-            <!-- Icono al inicio -->
             <input matInput type="text" placeholder="Buscar Rol" [(ngModel)]="searchTerm" (input)="onSearch()">
         </mat-form-field>
-    </p>
+    </div>
 
     <div class="row">
         <app-tablet [data]="data" [headers]="header" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>
@@ -36,8 +33,32 @@
         </div>
     </ng-template>
 
+    <ng-template #activate>
+        <h1 mat-dialog-title style="text-transform: capitalize;"> {{action}} acceso {{title2}} </h1>
+        <div mat-dialog-content> ¿Está seguro que desea {{action}} este acceso? </div>
+        <p *ngIf="action=='activar'">
+            Tenga en cuenta que una vez haya activado el acceso, los roles o usuarios que tengan asignado ese permiso podrán realizar la acción asociada a ese permiso. Esto significa que tendrán la capacidad de llevar a cabo la acción en cuestión.
+        </p>
+        <p *ngIf="action=='desactivar'">
+            Una vez que desactives el acceso, los roles o usuarios que tengan asignado ese permiso ya no podrán realizar la acción asociada a ese permiso. Esto significa que perderán la capacidad de llevar a cabo la acción en cuestión hasta que se les otorgue nuevamente
+            ese permiso o se les asigne un rol que tenga ese permiso activado.
+        </p>
+        <div mat-dialog-actions>
+            <button mat-button (click)="deleteRol()">Aceptar</button>
+            <button mat-button mat-dialog-close>Cerrar</button>
+        </div>
+    </ng-template>
+
+    <ng-template #view>
+        <div class="row">
+            <h2>Rol {{title}} </h2>
+            <p> Lorem ipsum dolor sit amet consectetur adipisicing elit. Laboriosam dolorum illum, iste adipisci labore provident dolore doloribus maxime tempora accusantium! Veritatis non mollitia repudiandae assumenda ea totam? Ipsum, amet aspernatur. </p>
+            <app-tablet [data]="dataAllRolesSeguridad" [headers]="headerAllRolesSeguridad" [actions]="actions2" (actionClicked)="handleAction($event)"></app-tablet>
+        </div>
+    </ng-template>
+
     <ng-template #edit>
-        <form [formGroup]="roleForm" (ngSubmit)="editRolSubmit()">
+        <form [formGroup]="roleForm">
             <h2> {{action}} Módulo {{title}} </h2>
             <p>
                 <mat-form-field appearance="outline">
@@ -59,23 +80,52 @@
                 <input type="hidden" formControlName="name">
             </p>
 
-            <p>A continuación, seleccione los permisos que se asignarán a este nuevo rol. Dependiendo del sistema o plataforma que esté utilizando, los permisos pueden variar
-
-                <br> <br> Permisos relacionados: </p>
+            <button mat-stroked-button (click)="abrirDialoAddAccesso()">ASIGNAR ACCESO</button>
 
             <section class="setion-list">
-                <div *ngFor="let permission of permisions">
-                    <mat-checkbox (change)="onCheckboxChange($event, permission.id)" formControlName="permissionsList" [checked]="!permission.selected">
-                        {{ permission.descripcion }}
-                    </mat-checkbox>
-                </div>
+                <app-tablet [data]="dataAllRolesSeguridad" [headers]="headerAllRolesSeguridad" [actions]="actions2" (actionClicked)="handleAction2($event)"></app-tablet>
             </section>
 
+
             <div mat-dialog-actions>
-                <button mat-stroked-button type="submit">Aceptar</button>
+                <button mat-stroked-button (click)="editRolSubmit()">Aceptar</button>
                 <button mat-button mat-dialog-close>Cancelar</button>
             </div>
         </form>
+    </ng-template>
+
+    <ng-template #asignarAccesso>
+
+        <div *ngIf="action=='asignarPermiso'">
+
+            <h2>Módulo</h2>
+
+            <p>Seleccione los módulos a los cuales tendrá acceso el nuero rol junto con sus permisos correspondientes.</p>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Módulo</mat-label>
+                <mat-select>
+                    <mat-option *ngFor="let module of dataModules" [value]="module.id">{{module.descripcion}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+        </div>
+
+        <p>A continuación, seleccione los permisos que se asignarán a este nuevo rol. Dependiendo del sistema o plataforma que esté utilizando, los permisos pueden variar
+
+            <br> <br> Permisos relacionados: </p>
+
+        <section class="setion-list">
+            <div *ngFor="let permission of permisions">
+                <mat-checkbox (change)="onCheckboxChange($event, permission.id)" [checked]="permission.selected">
+                    {{ permission.descripcion }}
+                </mat-checkbox>
+            </div>
+        </section>
+
+        <button mat-stroked-button (click)="changePermissions()">Aceptar</button>
+        <button mat-button mat-dialog-close>Cancelar</button>
+
     </ng-template>
 
 
