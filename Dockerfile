@@ -1,4 +1,3 @@
-# Establece la imagen base que se utilizará. Puedes usar una imagen oficial de Node.js.
 # Fijarse, que se le agregó (AS build-env) a esta línea
 FROM node:10.16.3 AS build-env
 
@@ -16,3 +15,4 @@ COPY --from=build-env /app/dist/proyect-name/ /usr/share/nginx/html
 COPY ./nginx.conf /etc/nginx/conf.d/default.conf
 
 CMD ["nginx", "-g", "daemon off;"]
+RUN npm run build
