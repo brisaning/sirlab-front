@@ -13,7 +13,7 @@ export interface responseRolesResult {
   activate?: number;
   desOpcion?: string | '';
   desAcceso?: string | '';
-  idAcceso?: number;
+  idAcceso: number;
   idOpcion?: number;
 }
 

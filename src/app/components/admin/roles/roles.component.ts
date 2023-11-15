@@ -60,6 +60,7 @@ export class RolesComponent implements OnInit {
     descripcion: '',
     messages: '',
     isSuccess: false,
+    idAcceso:0
   };
 
   roleForm: FormGroup;
@@ -108,7 +109,7 @@ export class RolesComponent implements OnInit {
         this.tableComp.cargeData();
       }
     });
-    //this.getAllPermissions();
+    this.getAllPermissions();
     this.GetAllModules();
   }
 
@@ -197,10 +198,11 @@ export class RolesComponent implements OnInit {
   getAllPermissions() {
     this.permSvc.getPermissions().subscribe((data: responseRoles) => {
       if (data.result) {
+        console.log(data);
         this.permisions = data.result.map((element) => {
           return {
             descripcion: element.descripcion.trim(),
-            id: element.idRol,
+            id: element.idAcceso,
             selected: false,
           };
         });
@@ -291,6 +293,8 @@ export class RolesComponent implements OnInit {
     this.GetPermisoById('', '');
   }
 
+  title2 ='';
+
   handleAction2(actionElement: any) {
     if (Action.update === actionElement.action) {
       this.action = 'Editar';
@@ -299,12 +303,13 @@ export class RolesComponent implements OnInit {
         actionElement.element.idAcceso
       );
     } else if (Action.lock == actionElement.action) {
+      this.title2 = actionElement.element.desOpcion;
       if (actionElement.element.activate == 'Activo') {
         this.action = 'desactivar';
       } else {
         this.action = 'activar';
       }
-      this.openDialogWithTemplate(this.activateTemplate, '250px', '400px');
+      this.openDialogWithTemplate(this.activateTemplate, '300px', '400px');
     }
   }
 
@@ -314,13 +319,20 @@ export class RolesComponent implements OnInit {
       .subscribe((data: responseRoles) => {
         if (data.result) {
           console.log(data);
-          this.permisions = data.result.map((element) => {
-            return {
-              descripcion: element.descripcion.trim(),
-              id: element.idRol,
-              selected: false,
-            };
-          });
+
+          console.log( this.permisions);
+          //this.permisions = data.result.map((element) => {
+
+          for (let i = 0; i < this.permisions.length; i++) {
+            console.log(this.permisions[i]);
+            for (let j = 0; j < data.result.length; j++) {
+              console.log(this.permisions[i], data.result[j].detalle)
+              if (this.permisions[i].detalle === data.result[j].detalle) {
+                this.permisions[i].selected = true;
+                break; // Romper el bucle interno si se encuentra una coincidencia
+              }
+            }
+          }
         }
       });
 

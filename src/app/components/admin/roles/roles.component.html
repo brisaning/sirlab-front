@@ -34,8 +34,15 @@
     </ng-template>
 
     <ng-template #activate>
-        <h1 mat-dialog-title style="text-transform: capitalize;"> {{action}} Rol {{rolSelect.descripcion}} </h1>
-        <div mat-dialog-content> ¿Está Esta Seguro que desea {{action}} este rol? </div>
+        <h1 mat-dialog-title style="text-transform: capitalize;"> {{action}} acceso {{title2}} </h1>
+        <div mat-dialog-content> ¿Está seguro que desea {{action}} este acceso? </div>
+        <p *ngIf="action=='activar'">
+            Tenga en cuenta que una vez haya activado el acceso, los roles o usuarios que tengan asignado ese permiso podrán realizar la acción asociada a ese permiso. Esto significa que tendrán la capacidad de llevar a cabo la acción en cuestión.
+        </p>
+        <p *ngIf="action=='desactivar'">
+            Una vez que desactives el acceso, los roles o usuarios que tengan asignado ese permiso ya no podrán realizar la acción asociada a ese permiso. Esto significa que perderán la capacidad de llevar a cabo la acción en cuestión hasta que se les otorgue nuevamente
+            ese permiso o se les asigne un rol que tenga ese permiso activado.
+        </p>
         <div mat-dialog-actions>
             <button mat-button (click)="deleteRol()">Aceptar</button>
             <button mat-button mat-dialog-close>Cerrar</button>
@@ -110,7 +117,7 @@
 
         <section class="setion-list">
             <div *ngFor="let permission of permisions">
-                <mat-checkbox (change)="onCheckboxChange($event, permission.id)" [checked]="!permission.selected">
+                <mat-checkbox (change)="onCheckboxChange($event, permission.id)" [checked]="permission.selected">
                     {{ permission.descripcion }}
                 </mat-checkbox>
             </div>
