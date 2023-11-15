@@ -270,7 +270,7 @@ export class RolesComponent implements OnInit {
   ];
   actions2: actionTable[] = [];
   viewAllRolesSeguridad(id: number) {
-    this.rolesSvc.GetallRolesSeguridad(id).subscribe((data: responseRoles) => {
+    this.rolesSvc.GetallRolesSeguridad(id, 1).subscribe((data: responseRoles) => {
       if (data.result) {
         console.log(data);
         this.dataAllRolesSeguridad = this.dataAllRolesSeguridad =
@@ -290,7 +290,7 @@ export class RolesComponent implements OnInit {
 
   abrirDialoAddAccesso() {
     this.action = 'asignarPermiso';
-    this.GetPermisoById('', '');
+    this.GetPermisoById(1, 1);
   }
 
   title2 ='';
@@ -313,9 +313,9 @@ export class RolesComponent implements OnInit {
     }
   }
 
-  GetPermisoById(id_modulo: string, id_permiso: string) {
+  GetPermisoById(id_modulo: number, id_permiso: number) {
     this.rolesSvc
-      .GetPermisoById(id_modulo, id_permiso)
+      .GetallRolesSeguridad(id_modulo, id_permiso)
       .subscribe((data: responseRoles) => {
         if (data.result) {
           console.log(data);

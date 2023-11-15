@@ -121,10 +121,10 @@ export class RolesService {
     );
   }
 
-  GetallRolesSeguridad(idRol:number){
+  GetallRolesSeguridad(idRol:number, idModule: number){
     return this.http
       .get<responseHttp>(
-        `${this.apiUrl}Rol/GetallRolesSeguridad/${idRol}`
+        `${this.apiUrl}Rol/GetallRolesSeguridad/${idRol}/${idModule}`
       )
       .pipe(
         map((dataResult) => {
