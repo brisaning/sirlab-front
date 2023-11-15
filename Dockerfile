@@ -1,26 +1,32 @@
-# Establece la imagen base que se utilizará. Puedes usar una imagen oficial de Node.js.
-FROM node:18 as build
+# Stage 1: Compile and Build angular codebase
 
-# Establece el directorio de trabajo dentro del contenedor.
-WORKDIR /app
+# Use official node image as the base image
+FROM node:12.16.3 as build
 
-# Copia los archivos de tu proyecto (excepto los que estén en .dockerignore) al directorio de trabajo del contenedor.
-COPY . .
+# Set the working directory
+WORKDIR /usr/local/app
 
-# Instala las dependencias de Node.js.
+# Add the source code to app
+COPY ./ /usr/local/app/
+
+#WORKDIR /usr/local/app/admindeudas
+# Install all the dependencies
 RUN npm install
 
-# Genera la aplicación Angular (esto generará la carpeta 'dist' en tu directorio de trabajo).
-RUN npm run build
+# Generate the build of the application
+RUN npm run build --prod
 
-# Configura una imagen Nginx para servir la aplicación Angular generada.
-FROM nginx:alpine
+#Rename the main-e5.js a main.js
+WORKDIR /usr/local/app/dist
+RUN mv main-es2015.js main.js
 
-# Copia los archivos generados en el paso anterior al directorio de trabajo de Nginx.
-COPY --from=build /app/dist /usr/share/nginx/html
+# Stage 2: Serve app with nginx server
 
-# Expone el puerto 80 para que la aplicación sea accesible desde fuera del contenedor.
+# Use official nginx image as the base image
+FROM nginx:latest
+
+# Copy the build output to replace the default nginx contents.
+COPY --from=build /usr/local/app/dist /usr/share/nginx/html
+
+# Expose port 80
 EXPOSE 80
-
-# Comando para iniciar Nginx y servir la aplicación Angular.
-CMD ["nginx", "-g", "daemon off;"]
