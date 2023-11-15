@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, catchError, map, of, throwError } from 'rxjs';
-import { responseHttp, responseRolesResult } from 'src/app/core/models/admin.model';
+import { catchError, map, of } from 'rxjs';
+import { responseHttp } from 'src/app/core/models/admin.model';
 import { environment } from 'src/app/environment/environment ';
 
 @Injectable({
@@ -10,7 +10,7 @@ import { environment } from 'src/app/environment/environment ';
 export class PermissionsService {
 
 
-  private apiUrl = environment.urlBase;
+  apiUrl = environment.urlBase;
   httpOptions = {
     headers: new HttpHeaders({
       'Content-Type': 'application/json',

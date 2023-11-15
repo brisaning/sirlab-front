@@ -16,7 +16,7 @@ export class RolesService {
     }),
   };
 
-  private apiUrl = environment.urlBase;
+  apiUrl = environment.urlBase;
 
   constructor(private http: HttpClient) { }
 

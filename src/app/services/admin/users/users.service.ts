@@ -9,7 +9,7 @@ import { environment } from 'src/app/environment/environment ';
 })
 export class UsersService {
 
-  private apiUrl = environment.urlBase;
+  apiUrl = environment.urlBase;
 
   constructor(private http: HttpClient) { }
 
@@ -26,8 +26,5 @@ export class UsersService {
       );
   }
 
-  GetUserById(){
-
-  }
 
 }
