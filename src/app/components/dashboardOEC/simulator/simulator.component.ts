@@ -1,11 +1,14 @@
-import { Component, ViewChild, OnInit } from '@angular/core';
+import { Component, ViewChild, OnInit, TemplateRef } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Action } from './../../../core/const/action';
 import { headerTable, actionTable } from 'src/app/core/models/general.model';
 import { ShowTable, ApiResponse } from '../../../models/parameters';
 import { ParametersService } from '../../../services/parameters/parameters.service';
 import { SimulatorService } from 'src/app/services/simulator/simulator.service';
+import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
+import { MatDialogRef } from '@angular/material/dialog';
+import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { DataService } from 'src/app/services/common/data.service';
 import { empty } from 'rxjs';
 
@@ -20,6 +23,12 @@ const DATA_SEND: any[] = [];
 export class SimulatorComponent implements OnInit {
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
+
+  @ViewChild('modal', { static: true })
+  modalTemplate!: TemplateRef<any>;
+
+  private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
+
   days = new FormControl('');
   selectedLocation = '';
   parameters = ELEMENT_DATA;
@@ -62,7 +71,8 @@ export class SimulatorComponent implements OnInit {
   constructor(
     private parametersService: ParametersService,
     private dataService: DataService,
-    private simulatorService: SimulatorService
+    private simulatorService: SimulatorService,
+    private dialogService: DialogService
   ) {}
 
   ngOnInit() {
@@ -154,7 +164,7 @@ export class SimulatorComponent implements OnInit {
   }
 
   onClickFilter(event: any) {
-    if (event) {
+    if (event && this.showFilters == false) {
       this.showFilters = true;
     } else {
       this.showFilters = false;
@@ -188,7 +198,9 @@ export class SimulatorComponent implements OnInit {
     const datos = this.parametersAdd;
     console.log(datos);
     this.simulatorService.setSimuladorPorMatrizAcreditacion(datos).subscribe(
-      (respuesta) => {
+      (respuesta: any) => {
+        this.cost = respuesta.result.valor;
+        this.openDialogWithTemplate(this.modalTemplate, '604px', '515px');
         console.log('Solicitud POST exitosa', respuesta);
       },
       (error) => {
@@ -199,5 +211,21 @@ export class SimulatorComponent implements OnInit {
 
   deleteItem(item: any) {
     this.parametersAdd.splice(item);
+  }
+
+  openDialogWithTemplate(
+    templateSelect: TemplateRef<any>,
+    height = '540px',
+    width = '400px'
+  ) {
+    this.matDialogRef = this.dialogService.openDialogTemplate(
+      { template: templateSelect },
+      height,
+      width
+    );
+
+    this.matDialogRef.afterClosed().subscribe((res) => {
+      //  console.log(res);
+    });
   }
 }
