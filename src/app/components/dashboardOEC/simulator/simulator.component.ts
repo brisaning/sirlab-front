@@ -93,7 +93,6 @@ export class SimulatorComponent implements OnInit {
     this.simulatorService
       .getAllTipoOrganizaciones()
       .subscribe((response: any) => {
-        console.log(response);
         if (response.result) {
           this.options_tipo_org = response.result;
         }
@@ -131,7 +130,6 @@ export class SimulatorComponent implements OnInit {
   }
 
   onOptionTipoSolicitudChange(event: any) {
-    console.log(event);
     if (event !== 'option1' || event !== 'option2') {
       this.showFondo = true;
       this.showAviso = false;
@@ -179,7 +177,6 @@ export class SimulatorComponent implements OnInit {
     if (Action.create === event.action) {
       this.parametersAdd.push(event.element);
       this.showTableMatrizAdd = true;
-      console.log(this.parametersAdd);
     }
     if (Action.delete === event.action) {
       console.log('elim');
@@ -199,7 +196,6 @@ export class SimulatorComponent implements OnInit {
   // Método para enviar datos al servidor
   sendSimuladorPorMatrizAcreditacion() {
     const datos = this.parametersAdd;
-    console.log(datos);
     this.simulatorService.setSimuladorPorMatrizAcreditacion(datos).subscribe(
       (respuesta: any) => {
         this.cantParameters = respuesta.result.cantidad;
