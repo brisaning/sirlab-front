@@ -1,6 +1,5 @@
-# Establece la imagen base que se utilizará. Puedes usar una imagen oficial de Node.js.
 # Fijarse, que se le agregó (AS build-env) a esta línea
-FROM node:10.16.3 AS build-env
+FROM node:18.18.0 AS build-env
 
 WORKDIR /app
 
