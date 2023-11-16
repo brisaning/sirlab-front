@@ -1,5 +1,5 @@
 # Fijarse, que se le agregó (AS build-env) a esta línea
-FROM node:18.18.0 AS build-env
+FROM node:18.18.0 AS build
 
 WORKDIR /app
 
@@ -10,7 +10,7 @@ RUN npm run build
 
 FROM nginx:1.13.9-alpine
 
-COPY --from=build-env /usr/local/app/dist /usr/share/nginx/html
+COPY --from=build /usr/local/app/dist /usr/share/nginx/html
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
