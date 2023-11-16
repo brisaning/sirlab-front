@@ -34,8 +34,21 @@ export class SimulatorComponent implements OnInit {
   parameters = ELEMENT_DATA;
   parametersAdd = ELEMENT_DATA;
   dataSendAcredit = DATA_SEND;
+  daysModalInSitu: number = 0;
+  daysModalTotal: number = 0;
+  cantParameters: number = 0;
 
   headers: headerTable[] = [
+    { name: 'MATRIZ', descripcion: 'matrizDescripcion' },
+    { name: 'COMPONENTE', descripcion: 'componenteDescripcion' },
+    { name: 'ACTIVIDAD', descripcion: 'actividadDescripcion' },
+    { name: 'GRUPO', descripcion: 'grupoDescripcion' },
+    { name: 'VARIABLE', descripcion: 'variableDescripcion' },
+    { name: 'TÉCNICA', descripcion: 'tecnicaDescripcion' },
+    { name: 'MÉTODO', descripcion: 'metodoDescripcion' },
+  ];
+
+  headersAdd: headerTable[] = [
     { name: 'MATRIZ', descripcion: 'matrizDescripcion' },
     { name: 'COMPONENTE', descripcion: 'componenteDescripcion' },
     { name: 'ACTIVIDAD', descripcion: 'actividadDescripcion' },
@@ -59,6 +72,7 @@ export class SimulatorComponent implements OnInit {
   showFondo: boolean = true;
   showCotizador: boolean = false;
   showTableMatriz: boolean = false;
+  showTableMatrizAdd: boolean = false;
   showFilters: boolean = false;
 
   options_tipo_solicitud: any[] = [
@@ -127,15 +141,15 @@ export class SimulatorComponent implements OnInit {
   }
 
   onOptionTipoSolicitudChange(event: any) {
+    console.log(event);
     if (event !== 'option1' || event !== 'option2') {
       this.showFondo = true;
       this.showAviso = false;
       this.showCotizador = false;
       this.showTableMatriz = false;
-    } else {
-      this.selectedOptionTipoSolicitud = event;
-      this.showAviso = true; // Ocultar el aviso cuando se cambia la opción
     }
+    this.selectedOptionTipoSolicitud = event;
+    this.showAviso = true; // Mostrar el aviso cuando se cambia la opción
   }
 
   onOptionTipoCotizacionChange(event: any) {
@@ -174,8 +188,7 @@ export class SimulatorComponent implements OnInit {
   handleAction(event: any) {
     if (Action.create === event.action) {
       this.parametersAdd.push(event.element);
-      this.isLoading = true;
-      console.log(this.parameters);
+      this.showTableMatrizAdd = true;
       console.log(this.parametersAdd);
     }
     if (Action.delete === event.action) {
@@ -199,8 +212,11 @@ export class SimulatorComponent implements OnInit {
     console.log(datos);
     this.simulatorService.setSimuladorPorMatrizAcreditacion(datos).subscribe(
       (respuesta: any) => {
+        this.cantParameters = respuesta.result.cantidad;
+        this.daysModalInSitu = respuesta.result.diasVisita;
+        this.daysModalTotal = respuesta.result.diasEvaluacion;
         this.cost = respuesta.result.valor;
-        this.openDialogWithTemplate(this.modalTemplate, '604px', '515px');
+        this.openDialogWithTemplate(this.modalTemplate, '515px', '604px');
         console.log('Solicitud POST exitosa', respuesta);
       },
       (error) => {
