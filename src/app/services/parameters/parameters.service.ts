@@ -23,6 +23,14 @@ export class ParametersService {
       );
   }
 
+  getAllMatriz() {
+    return this.http.get<ApiResponse>(`${this.apiUrl}Matriz/GetAllMatriz`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
   getAllArrays() {
     return this.http.get<any>(`${this.apiUrl}Matriz/GetAllMatriz`).pipe(
       map((result) => {

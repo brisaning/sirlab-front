@@ -71,6 +71,7 @@ export class SimulatorComponent implements OnInit {
   ];
 
   options_tipo_org: any[] = [];
+  options_matriz: any[] = [];
 
   constructor(
     private parametersService: ParametersService,
@@ -97,6 +98,14 @@ export class SimulatorComponent implements OnInit {
           this.options_tipo_org = response.result;
         }
       });
+  }
+
+  getAllMatriz() {
+    this.parametersService.getAllMatriz().subscribe((response: any) => {
+      if (response.result) {
+        this.options_matriz = response.result;
+      }
+    });
   }
 
   getParameters() {
@@ -167,6 +176,7 @@ export class SimulatorComponent implements OnInit {
 
   onClickFilter(event: any) {
     if (event && this.showFilters == false) {
+      this.getAllMatriz();
       this.showFilters = true;
     } else {
       this.showFilters = false;

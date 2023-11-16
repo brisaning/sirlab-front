@@ -188,48 +188,52 @@
               <mat-grid-tile [colspan]="1" [rowspan]="1">
                 <mat-form-field class="select-field">
                   <mat-select placeholder="Matriz">
+                    <mat-option
+                      *ngFor="let option of options_matriz"
+                      value="option.idMatriz"
+                      >{{ option.descripcion }}</mat-option
+                    >
+                  </mat-select>
+                </mat-form-field>
+              </mat-grid-tile>
+              <mat-grid-tile [colspan]="1" [rowspan]="1">
+                <mat-form-field class="select-field">
+                  <mat-select placeholder="Componente">
                     <mat-option value="suboption3">Seleccione...</mat-option>
                   </mat-select>
                 </mat-form-field>
               </mat-grid-tile>
               <mat-grid-tile [colspan]="1" [rowspan]="1">
                 <mat-form-field class="select-field">
-                  <mat-select placeholder="Matriz">
+                  <mat-select placeholder="Actividad">
                     <mat-option value="suboption3">Seleccione...</mat-option>
                   </mat-select>
                 </mat-form-field>
               </mat-grid-tile>
               <mat-grid-tile [colspan]="1" [rowspan]="1">
                 <mat-form-field class="select-field">
-                  <mat-select placeholder="Matriz">
+                  <mat-select placeholder="Grupo">
                     <mat-option value="suboption3">Seleccione...</mat-option>
                   </mat-select>
                 </mat-form-field>
               </mat-grid-tile>
               <mat-grid-tile [colspan]="1" [rowspan]="1">
                 <mat-form-field class="select-field">
-                  <mat-select placeholder="Matriz">
-                    <mat-option value="suboption3">Seleccione...</mat-option>
-                  </mat-select>
-                </mat-form-field>
-              </mat-grid-tile>
-              <mat-grid-tile [colspan]="1" [rowspan]="1">
-                <mat-form-field class="select-field">
-                  <mat-select placeholder="Matriz">
+                  <mat-select placeholder="Variable">
                     <mat-option value="suboption3">Seleccione...</mat-option>
                   </mat-select>
                 </mat-form-field>
               </mat-grid-tile>
               <mat-grid-tile [colspan]="1" [rowspan]="2">
                 <mat-form-field class="select-field">
-                  <mat-select placeholder="Matriz">
+                  <mat-select placeholder="Técnica">
                     <mat-option value="suboption3">Seleccione...</mat-option>
                   </mat-select>
                 </mat-form-field>
               </mat-grid-tile>
               <mat-grid-tile [colspan]="1" [rowspan]="2">
                 <mat-form-field class="select-field">
-                  <mat-select placeholder="Matriz">
+                  <mat-select placeholder="Método">
                     <mat-option value="suboption3">Seleccione...</mat-option>
                   </mat-select>
                 </mat-form-field>
@@ -289,7 +293,9 @@
             <tbody>
               <tr *ngFor="let parameter of parametersAdd; index as i">
                 <td>
-                  <mat-icon style="color: red">delete</mat-icon>
+                  <mat-icon style="color: red" (click)="deleteItem(i)"
+                    >delete</mat-icon
+                  >
                 </td>
                 <td>
                   {{ parameter.matrizDescripcion }}
