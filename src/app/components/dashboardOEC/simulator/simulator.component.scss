@@ -30,6 +30,15 @@
   margin-bottom: 1%;
 }
 
+.div-avisoMatrizAdd {
+  height: 24px;
+  display: flex;
+  justify-content: left; /* Alinea a la izquierda */
+  align-items: center; /* Centra verticalmente */
+  margin-top: 1%;
+  margin-bottom: 1%;
+}
+
 .div-filtros {
   background-color: $fondo_gris;
   height: 160px;
@@ -123,6 +132,11 @@
   top: 50%;
   left: 50%;
   margin: -15px 0 0 -15px; /* aplicar a top y al margen izquierdo un valor negativo para completar el centrado del elemento hijo */
+}
+
+#iconInfoMatriz {
+  margin-right: 1%;
+  margin-left: 1%;
 }
 
 #textoWarning {

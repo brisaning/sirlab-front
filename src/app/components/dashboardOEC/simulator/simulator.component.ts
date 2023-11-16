@@ -54,7 +54,6 @@ export class SimulatorComponent implements OnInit {
   cost: number = 0;
 
   isLoading: boolean = false;
-  pageSize: number = 10;
   pageIndex: number = 1;
   selectedOptionTipoSolicitud: string = '';
   selectedOptionTipoCotizacion: string = '';
@@ -85,7 +84,6 @@ export class SimulatorComponent implements OnInit {
     this.dataService.data$.subscribe((data) => {
       if (!empty(data)) {
         this.pageIndex = data.pageIndex;
-        this.pageSize = data.pageSize;
       }
     });
   }
@@ -109,8 +107,9 @@ export class SimulatorComponent implements OnInit {
   }
 
   getParameters() {
+    console.log(this.pageIndex);
     this.parametersService
-      .getAllParametros(this.pageIndex, this.pageSize)
+      .getAllParametros(this.pageIndex)
       .subscribe((response: ApiResponse) => {
         if (response.result.items) {
           this.parameters = response.result.items.map((element) => {
@@ -181,6 +180,10 @@ export class SimulatorComponent implements OnInit {
     } else {
       this.showFilters = false;
     }
+  }
+
+  cleanFilters() {
+    this.options_matriz = [];
   }
 
   handleAction(event: any) {
