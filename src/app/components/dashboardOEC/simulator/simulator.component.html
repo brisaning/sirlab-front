@@ -23,14 +23,12 @@
         </p>
       </div>
       <div class="section" id="select-tipo" *ngIf="showAviso">
-        <mat-grid-list cols="6" rowHeight="80px">
+        <mat-grid-list cols="1" rowHeight="80px">
           <mat-grid-tile [colspan]="1" [rowspan]="1" id="textoWarning"
             ><div id="iconWarning">
-              <mat-icon>warning</mat-icon>
-            </div></mat-grid-tile
-          >
-          <mat-grid-tile [colspan]="5" [rowspan]="1" id="textoWarning"
-            >¿Qué significa 'radio cero'? ¿Está ubicada mi organización (OEC) en
+              <mat-icon id="iconInfo">info</mat-icon>
+            </div>
+            ¿Qué significa 'radio cero'? ¿Está ubicada mi organización (OEC) en
             una zona de 'radio cero'? Te invito a hacer clic en el siguiente
             enlace para descubrir si tu ubicación está incluida en las áreas de
             'radio cero'.</mat-grid-tile
@@ -265,13 +263,53 @@
           <p class="label-matriz">
             <mat-icon>view_list</mat-icon>Lista de variables agregadas
           </p>
-          <app-tablet
+          <table class="table" *ngIf="showTableMatrizAdd" id="tableadd">
+            <thead>
+              <tr>
+                <th
+                  style="
+                    background-color: #0062a9;
+                    font-weight: bold;
+                    color: #fff;
+                  "
+                ></th>
+                <th
+                  *ngFor="let title of headers"
+                  scope="col"
+                  style="
+                    background-color: #0062a9;
+                    font-weight: bold;
+                    color: #fff;
+                  "
+                >
+                  {{ title.name }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let parameter of parametersAdd; index as i">
+                <td>
+                  <mat-icon style="color: red">delete</mat-icon>
+                </td>
+                <td>
+                  {{ parameter.matrizDescripcion }}
+                </td>
+                <td>{{ parameter.componenteDescripcion }}</td>
+                <td>{{ parameter.actividadDescripcion }}</td>
+                <td>{{ parameter.grupoDescripcion }}</td>
+                <td>{{ parameter.variableDescripcion }}</td>
+                <td>{{ parameter.tecnicaDescripcion }}</td>
+                <td>{{ parameter.metodoDescripcion }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <!--<app-tablet
             *ngIf="showTableMatrizAdd"
             [data]="parametersAdd"
             [headers]="headers"
             [actions]="actionsAdd"
             (actionClicked)="handleAction($event)"
-          ></app-tablet>
+          ></app-tablet>-->
         </div>
         <hr color="gray" width="100%" size="2" align="left" />
         <div id="divBtnCotizarMatriz">

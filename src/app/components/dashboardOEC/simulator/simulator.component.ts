@@ -48,16 +48,6 @@ export class SimulatorComponent implements OnInit {
     { name: 'MÉTODO', descripcion: 'metodoDescripcion' },
   ];
 
-  headersAdd: headerTable[] = [
-    { name: 'MATRIZ', descripcion: 'matrizDescripcion' },
-    { name: 'COMPONENTE', descripcion: 'componenteDescripcion' },
-    { name: 'ACTIVIDAD', descripcion: 'actividadDescripcion' },
-    { name: 'GRUPO', descripcion: 'grupoDescripcion' },
-    { name: 'VARIABLE', descripcion: 'variableDescripcion' },
-    { name: 'TÉCNICA', descripcion: 'tecnicaDescripcion' },
-    { name: 'MÉTODO', descripcion: 'metodoDescripcion' },
-  ];
-
   actions: actionTable[] = [{ icon: 'add_circle', id: 1 }];
   actionsAdd: actionTable[] = [{ icon: 'delete', id: 3 }];
   receivedData: any;
