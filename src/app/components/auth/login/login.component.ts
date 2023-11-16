@@ -1,4 +1,9 @@
-import { Component, AfterViewInit, ViewChild, ChangeDetectorRef  } from '@angular/core';
+import {
+  Component,
+  AfterViewInit,
+  ViewChild,
+  ChangeDetectorRef,
+} from '@angular/core';
 import { AuthService } from '../../../services/auth/auth.service';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -10,7 +15,6 @@ import { SnackbarComponent } from 'src/app/shared/snackbar/snackbar.component';
   styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent implements AfterViewInit {
-
   message!: string;
   action!: string;
   panelClass!: string;
@@ -32,22 +36,19 @@ export class LoginComponent implements AfterViewInit {
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
     });
-    this.message='';
-      this.action='';
-      this.panelClass= '';
+    this.message = '';
+    this.action = '';
+    this.panelClass = '';
   }
 
-  ngAfterViewInit() {
-  }
+  ngAfterViewInit() {}
 
-  showMsg(message: string, action: string, panelClass: string){
+  showMsg(message: string, action: string, panelClass: string) {
+    this.message = message;
+    this.action = action;
+    this.panelClass = panelClass;
 
-      this.message=message;
-      this.action=action;
-      this.panelClass= panelClass;
-
-      this.cdr.detectChanges(); // Forzar una actualización del ciclo de detección de cambios
-
+    this.cdr.detectChanges(); // Forzar una actualización del ciclo de detección de cambios
 
     this.snackbar.openSuccessSnackBar();
   }
