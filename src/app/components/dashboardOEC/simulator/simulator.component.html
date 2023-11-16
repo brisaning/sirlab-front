@@ -188,48 +188,52 @@
               <mat-grid-tile [colspan]="1" [rowspan]="1">
                 <mat-form-field class="select-field">
                   <mat-select placeholder="Matriz">
+                    <mat-option
+                      *ngFor="let option of options_matriz"
+                      value="option.idMatriz"
+                      >{{ option.descripcion }}</mat-option
+                    >
+                  </mat-select>
+                </mat-form-field>
+              </mat-grid-tile>
+              <mat-grid-tile [colspan]="1" [rowspan]="1">
+                <mat-form-field class="select-field">
+                  <mat-select placeholder="Componente">
                     <mat-option value="suboption3">Seleccione...</mat-option>
                   </mat-select>
                 </mat-form-field>
               </mat-grid-tile>
               <mat-grid-tile [colspan]="1" [rowspan]="1">
                 <mat-form-field class="select-field">
-                  <mat-select placeholder="Matriz">
+                  <mat-select placeholder="Actividad">
                     <mat-option value="suboption3">Seleccione...</mat-option>
                   </mat-select>
                 </mat-form-field>
               </mat-grid-tile>
               <mat-grid-tile [colspan]="1" [rowspan]="1">
                 <mat-form-field class="select-field">
-                  <mat-select placeholder="Matriz">
+                  <mat-select placeholder="Grupo">
                     <mat-option value="suboption3">Seleccione...</mat-option>
                   </mat-select>
                 </mat-form-field>
               </mat-grid-tile>
               <mat-grid-tile [colspan]="1" [rowspan]="1">
                 <mat-form-field class="select-field">
-                  <mat-select placeholder="Matriz">
-                    <mat-option value="suboption3">Seleccione...</mat-option>
-                  </mat-select>
-                </mat-form-field>
-              </mat-grid-tile>
-              <mat-grid-tile [colspan]="1" [rowspan]="1">
-                <mat-form-field class="select-field">
-                  <mat-select placeholder="Matriz">
+                  <mat-select placeholder="Variable">
                     <mat-option value="suboption3">Seleccione...</mat-option>
                   </mat-select>
                 </mat-form-field>
               </mat-grid-tile>
               <mat-grid-tile [colspan]="1" [rowspan]="2">
                 <mat-form-field class="select-field">
-                  <mat-select placeholder="Matriz">
+                  <mat-select placeholder="Técnica">
                     <mat-option value="suboption3">Seleccione...</mat-option>
                   </mat-select>
                 </mat-form-field>
               </mat-grid-tile>
               <mat-grid-tile [colspan]="1" [rowspan]="2">
                 <mat-form-field class="select-field">
-                  <mat-select placeholder="Matriz">
+                  <mat-select placeholder="Método">
                     <mat-option value="suboption3">Seleccione...</mat-option>
                   </mat-select>
                 </mat-form-field>
@@ -237,7 +241,12 @@
               <mat-grid-tile [colspan]="1" [rowspan]="2"> </mat-grid-tile>
               <mat-grid-tile [colspan]="1" [rowspan]="2"> </mat-grid-tile>
               <mat-grid-tile [colspan]="1" [rowspan]="2">
-                <button mat-raised-button color="primary" id="btnLimpiar">
+                <button
+                  mat-raised-button
+                  color="primary"
+                  id="btnLimpiar"
+                  (click)="cleanFilters()"
+                >
                   Limpiar
                 </button>
                 <button mat-raised-button color="primary" id="btnBuscar">
@@ -247,11 +256,9 @@
             </mat-grid-list>
           </div>
           <div class="div-avisoMatriz">
-            <p class="aviso-matriz">
-              <mat-icon>info</mat-icon>
-              Para registrar una nueva variable, simplemente haga clic en el
-              botón con el símbolo "+" e indique el tipo de solicitud
-            </p>
+            <mat-icon id="iconInfoMatriz">info</mat-icon>
+            Para registrar una nueva variable, simplemente haga clic en el botón
+            con el símbolo "+" e indique el tipo de solicitud
           </div>
           <app-tablet
             [data]="parameters"
@@ -260,9 +267,10 @@
             (actionClicked)="handleAction($event)"
             *ngIf="isLoading"
           ></app-tablet>
-          <p class="label-matriz">
-            <mat-icon>view_list</mat-icon>Lista de variables agregadas
-          </p>
+          <div class="div-avisoMatrizAdd">
+            <mat-icon id="iconInfoMatriz">view_list</mat-icon
+            ><label class="label-matriz">Lista de variables agregadas</label>
+          </div>
           <table class="table" *ngIf="showTableMatrizAdd" id="tableadd">
             <thead>
               <tr>
@@ -289,7 +297,11 @@
             <tbody>
               <tr *ngFor="let parameter of parametersAdd; index as i">
                 <td>
-                  <mat-icon style="color: red">delete</mat-icon>
+                  <mat-icon
+                    style="color: red; cursor: pointer"
+                    (click)="deleteItem(i)"
+                    >delete</mat-icon
+                  >
                 </td>
                 <td>
                   {{ parameter.matrizDescripcion }}
