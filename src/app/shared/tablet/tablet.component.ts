@@ -85,13 +85,13 @@ export class TabletComponent implements OnInit, AfterViewInit {
 
   sendData() {
     const paginatorElement = {
-      pageIndex: this.pageIndex
+      pageIndex: this.pageIndex,
     };
     this.dataService.sendData(paginatorElement);
   }
 
   applyFilter() {
-    console.log(this.filterForm.value)
+    console.log(this.filterForm.value);
     const filterValue = this.filterForm.value.filter.toLowerCase();
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
