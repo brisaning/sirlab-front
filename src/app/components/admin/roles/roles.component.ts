@@ -92,6 +92,7 @@ export class RolesComponent implements OnInit {
   permisions: showtabletRoles[] = [];
 
   title: string = '';
+  detalle: string ='';
   action: string = '';
   addAccessos: boolean = false;
   moduloSelect = {
@@ -148,6 +149,7 @@ export class RolesComponent implements OnInit {
     this.rolSelect = actionElement.element;
     if (Action.read === actionElement.action) {
       this.title = actionElement.element.descripcion;
+      this.detalle = actionElement.element.detalle;
       this.viewAllRolesSeguridad(
         actionElement.element.id,
         actionElement.element.id_modulo
@@ -440,6 +442,7 @@ export class RolesComponent implements OnInit {
   }
 
   viewAllRolesSeguridad(id: number, id_rol: number) {
+    this.dataAllRolesSeguridad = [];
     this.rolesSvc
       .GetallRolesSeguridadxRol(id)
       .subscribe((data: responseRoles) => {

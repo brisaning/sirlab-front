@@ -100,7 +100,7 @@
     <ng-template #view>
         <div class="row">
             <h2>Rol {{title}} </h2>
-            <p> Lorem ipsum dolor sit amet consectetur adipisicing elit. Laboriosam dolorum illum, iste adipisci labore provident dolore doloribus maxime tempora accusantium! Veritatis non mollitia repudiandae assumenda ea totam? Ipsum, amet aspernatur. </p>
+            <p> {{detalle}} </p>
             <app-tablet [data]="dataAllRolesSeguridad" [headers]="headerAllRolesSeguridad" [actions]="actions2" (actionClicked)="handleAction($event)"></app-tablet>
         </div>
     </ng-template>
