@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, catchError, map, of, throwError } from 'rxjs';
-import { environment } from 'src/app/environment/environment ';
+import { environment } from 'src/app/environment/environment';
 
 import { Store, Select } from '@ngxs/store';
 import { LoginAction, LogoutAction } from '../../state/auth/auth.actions';

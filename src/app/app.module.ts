@@ -24,7 +24,7 @@ import { NgxsReduxDevtoolsPluginModule } from '@ngxs/devtools-plugin';
 import { NgxsStoragePluginModule } from '@ngxs/storage-plugin';
 import { authsState } from 'src/app/state/auth/auth.state';
 
-import { environment } from './environment/environment ';
+import { environment } from './environment/environment';
 
 @NgModule({
   declarations: [
