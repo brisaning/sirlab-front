@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, catchError, map, of, throwError } from 'rxjs';
-import { responseHttp, responseRolesResult } from 'src/app/core/models/admin.model';
+import { permiResponse, responseHttp, responseRolesResult } from 'src/app/core/models/admin.model';
 import { environment } from 'src/app/environment/environment ';
 import { responseRegister } from 'src/app/core/models/auth.model';
 
@@ -133,6 +133,18 @@ export class RolesService {
       );
   }
 
+  GetallRolesSeguridadxRol(idRol: number){
+    return this.http
+      .get<responseHttp>(
+        `${this.apiUrl}Rol/GetallRolesSeguridadxRol/${idRol}/`
+      )
+      .pipe(
+        map((dataResult) => {
+            return dataResult;
+        })
+      );
+  }
+
   GetRolesSeguridadById(){
 
   }
@@ -149,11 +161,28 @@ export class RolesService {
       );
   }
 
-  InsertRolesSeguridad (data: any) {
-      return this.http.post<responseRegister>(`${this.apiUrl}Rol/InsertRol`, JSON.stringify(data), this.httpOptions).pipe(
+  InactiveModulo(idRol:number, idModulo:number){
+    return this.http
+    .get<responseHttp>(
+      `${this.apiUrl}Rol/InactiveModulo/${idRol}/${idModulo}`
+    )
+    .pipe(
+      map((dataResult) => {
+          return dataResult;
+      })
+    );
+  }
+
+  InsertRolesSeguridad (data: permiResponse) {
+      return this.http.post<responseRegister>(`${this.apiUrl}Rol/InsertRolesSeguridad`, JSON.stringify(data), this.httpOptions).pipe(
         map((response) => {
-          console.log('Respuesta de la API:', response);
-          return response; // Devuelve la respuesta exitosa
+          if (response.isSuccess) {
+            console.log('Respuesta de la API:', response);
+          return response.result; // Devuelve la respuesta exitosa
+          } else {
+            return of(false);
+          }
+
         }),
         catchError((error) => {
           console.error('Error en la solicitud:', error);
