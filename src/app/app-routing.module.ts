@@ -5,7 +5,7 @@ import { AuthGuardIsAdmin } from './utils/guard/guard.isadmin/admin.guard';
 import { AuthGuard } from './utils/guard/authGuard/auth.guard';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'dashboardOEC', pathMatch: 'full' },
+  { path: '', redirectTo: 'auth', pathMatch: 'full' },
   {
     path: 'dashboardOEC',
     //canActivate: [AuthGuard],
