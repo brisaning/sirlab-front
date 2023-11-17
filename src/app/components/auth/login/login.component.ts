@@ -65,11 +65,18 @@ export class LoginComponent implements AfterViewInit {
           this.isLoading = false;
           console.log(data);
           if (data) {
-            this.route.navigate(['/', 'dashboard']);
+            this.route.navigate(['/', 'dashboardOEC']);
           } else {
-            alert('Error de usuario y/o contraseña');
+            this.showMsg('Error de Usuario y/o contraseña. ', 'error', 'error');
           }
-        });
+        },
+        (error) => {
+          this.isLoading = false;
+          console.error('Error en la autenticación:', error);
+          // Puedes manejar el error de otra manera, por ejemplo, mostrar un mensaje al usuario.
+          this.showMsg('ha ocurrido un error inesperado, por favor intente nuevamente. ', 'error', 'error');
+        }
+        );
     } else {
       this.showMsg('Debs enviar toda la info', 'error', 'error');
     }

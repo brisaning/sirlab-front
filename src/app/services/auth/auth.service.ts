@@ -28,6 +28,7 @@ export class AuthService {
 
   constructor(private http: HttpClient, private store: Store) {
     this.auth = this.store.select((state) => state.auth.auth);
+
   }
 
   login(email: string, password: string) {
@@ -37,6 +38,7 @@ export class AuthService {
       )
       .pipe(
         map((result) => {
+          console.log(result);
           if (result.isSuccess) {
             this.store.dispatch(new LoginAction(result));
             return result;
