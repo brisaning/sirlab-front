@@ -1,7 +1,7 @@
 <div>
     <div class="header1">
         <div>
-            <a href="/"> <img src="../../../assets/img/logo_sirlab.webp" alt="" id="logoMain"> </a>
+            <a routerLink="/"> <img src="../../../assets/img/logo_sirlab.webp" alt="" id="logoMain"> </a>
             <button class="btnMenu" mat-icon-button (click)="sidenav.toggle()" matTooltip="Menu">
             <mat-icon>menu</mat-icon>
          </button>
@@ -21,7 +21,7 @@
   <div>
       <div fxShow="true" fxHide.lt-md>
           <span *ngFor="let item of mainMenu; let i=index">
-          <a href="#" mat-button> {{item.title}} </a>
+          <a routerLink="#" mat-button> {{item.title}} </a>
         </span>
 
       </div>
