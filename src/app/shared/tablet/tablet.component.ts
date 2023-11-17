@@ -28,9 +28,7 @@ export class TabletComponent implements OnInit, AfterViewInit, OnChanges {
   @Input() title: string | undefined; // Título principal de la tabla
   @Output() actionClicked: EventEmitter<any> = new EventEmitter<any>();
   @Output() actionPaginator: EventEmitter<any> = new EventEmitter<any>();
-  length = 5400;
-  pageSize = 10;
-  pageIndex = 1;
+  pageIndex: number | undefined;
   pageSizeOptions = [5, 10, 25];
   filterForm: any;
 
@@ -60,8 +58,6 @@ export class TabletComponent implements OnInit, AfterViewInit, OnChanges {
 
   handlePageEvent(e: PageEvent) {
     this.pageEvent = e;
-    this.length = e.length;
-    this.pageSize = e.pageSize;
     this.pageIndex = e.pageIndex;
     this.sendData();
   }
@@ -95,12 +91,12 @@ export class TabletComponent implements OnInit, AfterViewInit, OnChanges {
   sendData() {
     const paginatorElement = {
       pageIndex: this.pageIndex,
-      pageSize: this.pageSize,
     };
     this.dataService.sendData(paginatorElement);
   }
 
   applyFilter() {
+    console.log(this.filterForm.value);
     const filterValue = this.filterForm.value.filter.toLowerCase();
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }

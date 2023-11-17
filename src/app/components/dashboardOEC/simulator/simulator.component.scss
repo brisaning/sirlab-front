@@ -30,6 +30,15 @@
   margin-bottom: 1%;
 }
 
+.div-avisoMatrizAdd {
+  height: 24px;
+  display: flex;
+  justify-content: left; /* Alinea a la izquierda */
+  align-items: center; /* Centra verticalmente */
+  margin-top: 1%;
+  margin-bottom: 1%;
+}
+
 .div-filtros {
   background-color: $fondo_gris;
   height: 160px;
@@ -89,6 +98,13 @@
   text-align: left;
 }
 
+.label-modal {
+  font-family: "Roboto";
+  font-weight: bold;
+  font-size: 16pt;
+  text-align: left;
+}
+
 .sublabel-cotizador {
   font-family: "Roboto";
   font-weight: 400;
@@ -97,8 +113,35 @@
 }
 
 #texto-aviso {
-  margin-bottom: 2%;
   background-color: $background_warning;
+  height: 80px;
+}
+
+#iconWarning {
+  position: relative;
+  margin-right: 2%;
+  width: 65px;
+  height: 80px;
+  background: #ffcc80;
+}
+
+#iconInfo {
+  color: #fff;
+  /* centrar vertical y horizontalmente */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -15px 0 0 -15px; /* aplicar a top y al margen izquierdo un valor negativo para completar el centrado del elemento hijo */
+}
+
+#iconInfoMatriz {
+  margin-right: 1%;
+  margin-left: 1%;
+}
+
+#textoWarning {
+  font-size: 14pt;
+  background: #f7eee0;
 }
 
 #select-tipo {
@@ -198,6 +241,18 @@ h2 {
   height: 80px;
 }
 
+#tableadd {
+  width: 100%;
+}
+
+.tablemodal {
+  border: 2pt gray;
+  width: 523px;
+  height: 76px;
+  margin-top: 2%;
+  margin-left: 1%;
+}
+
 .thtable {
   font-family: "Roboto";
   font-weight: bold;
@@ -209,10 +264,29 @@ h2 {
   vertical-align: middle;
 }
 
+.thtablemodal {
+  font-family: "Roboto";
+  font-weight: bold;
+  font-size: 16pt;
+  color: #ffff;
+  background-color: #5785a6;
+  height: 40px;
+  text-align: center;
+  vertical-align: middle;
+}
+
 .tdtitle {
   font-family: "Roboto";
   font-weight: bold;
   font-size: 20pt;
+  height: 40px;
+  vertical-align: middle;
+}
+
+.tdtitlemodal {
+  font-family: "Roboto";
+  font-weight: bold;
+  font-size: 16pt;
   height: 40px;
   vertical-align: middle;
 }
@@ -279,8 +353,27 @@ h2 {
   margin-left: 3%;
 }
 
+#btnCerrarModal {
+  font-family: "Roboto";
+  font-weight: 500;
+  font-size: 14pt;
+  width: 120px;
+  height: 48px;
+  border-radius: 3%;
+  text-align: right;
+  margin-right: 1%;
+  color: $principal_sirlab;
+  border: 1px solid $principal_sirlab; /* Establece un borde sólido de 2 píxeles de ancho de color azul */
+  background-color: transparent;
+}
+
 #divBtnCotizarMatriz {
   height: 68px;
+  text-align: right;
+}
+
+#divBtnCerrarModal {
+  margin-top: 2%;
   text-align: right;
 }
 

@@ -1,18 +1,17 @@
-# Establece la imagen base que se utilizará. Puedes usar una imagen oficial de Node.js.
 # Fijarse, que se le agregó (AS build-env) a esta línea
-FROM node:10.16.3 AS build-env
+FROM node:18.18.0 AS build-env
 
 WORKDIR /app
 
 COPY . ./
 
 RUN npm install
-RUN npm run build
+RUN npm run build 
 
 FROM nginx:1.13.9-alpine
 
-COPY --from=build-env /app/dist/proyect-name/ /usr/share/nginx/html
+COPY --from=build-env /app/dist/sirlab/ /usr/share/nginx/html 
 
-COPY ./nginx.conf /etc/nginx/conf.d/default.conf
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 CMD ["nginx", "-g", "daemon off;"]

@@ -20,10 +20,18 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { QuejasComponent } from './quejas/quejas.component';
+import { DecimalPipe, NgFor } from '@angular/common';
 @NgModule({
-  declarations: [dashboardOecComponent, ForbiddenComponent, SimulatorComponent, QuejasComponent],
+  declarations: [
+    dashboardOecComponent,
+    ForbiddenComponent,
+    SimulatorComponent,
+    QuejasComponent,
+  ],
   imports: [
     CommonModule,
+    DecimalPipe,
+    NgFor,
     dashboardOecRoutingModule,
     LayoutsModule,
     MatIconModule,
@@ -39,7 +47,7 @@ import { QuejasComponent } from './quejas/quejas.component';
     MatTableModule,
     MatCheckboxModule,
     MatRadioModule,
-    SharedModule
+    SharedModule,
   ],
 })
 export class dashboardOecModule {}

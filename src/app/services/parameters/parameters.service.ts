@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, catchError, map, of, throwError } from 'rxjs';
 import { ApiResponse } from 'src/app/models/parameters';
-import { environment } from 'src/app/environment/environment ';
+import { environment } from 'src/app/environment/environment';
 @Injectable({
   providedIn: 'root',
 })
@@ -11,16 +11,24 @@ export class ParametersService {
 
   constructor(private http: HttpClient) {}
 
-  getAllParametros(pageIndex: number, pageSize: number) {
+  getAllParametros(pageIndex: number) {
     return this.http
       .get<ApiResponse>(
-        `${this.apiUrl}Parametros/GetParametrosDetallado?Paginas=${pageIndex}&Registros=${pageSize}`
+        `${this.apiUrl}Parametros/GetParametrosDetallado?Paginas=${pageIndex}&Registros=10`
       )
       .pipe(
         map((dataResult) => {
           return dataResult;
         })
       );
+  }
+
+  getAllMatriz() {
+    return this.http.get<ApiResponse>(`${this.apiUrl}Matriz/GetAllMatriz`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
   }
 
   getAllArrays() {

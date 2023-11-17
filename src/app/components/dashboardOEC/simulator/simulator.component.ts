@@ -34,6 +34,9 @@ export class SimulatorComponent implements OnInit {
   parameters = ELEMENT_DATA;
   parametersAdd = ELEMENT_DATA;
   dataSendAcredit = DATA_SEND;
+  daysModalInSitu: number = 0;
+  daysModalTotal: number = 0;
+  cantParameters: number = 0;
 
   headers: headerTable[] = [
     { name: 'MATRIZ', descripcion: 'matrizDescripcion' },
@@ -51,7 +54,6 @@ export class SimulatorComponent implements OnInit {
   cost: number = 0;
 
   isLoading: boolean = false;
-  pageSize: number = 10;
   pageIndex: number = 1;
   selectedOptionTipoSolicitud: string = '';
   selectedOptionTipoCotizacion: string = '';
@@ -59,6 +61,7 @@ export class SimulatorComponent implements OnInit {
   showFondo: boolean = true;
   showCotizador: boolean = false;
   showTableMatriz: boolean = false;
+  showTableMatrizAdd: boolean = false;
   showFilters: boolean = false;
 
   options_tipo_solicitud: any[] = [
@@ -67,6 +70,7 @@ export class SimulatorComponent implements OnInit {
   ];
 
   options_tipo_org: any[] = [];
+  options_matriz: any[] = [];
 
   constructor(
     private parametersService: ParametersService,
@@ -80,7 +84,6 @@ export class SimulatorComponent implements OnInit {
     this.dataService.data$.subscribe((data) => {
       if (!empty(data)) {
         this.pageIndex = data.pageIndex;
-        this.pageSize = data.pageSize;
       }
     });
   }
@@ -89,16 +92,24 @@ export class SimulatorComponent implements OnInit {
     this.simulatorService
       .getAllTipoOrganizaciones()
       .subscribe((response: any) => {
-        console.log(response);
         if (response.result) {
           this.options_tipo_org = response.result;
         }
       });
   }
 
+  getAllMatriz() {
+    this.parametersService.getAllMatriz().subscribe((response: any) => {
+      if (response.result) {
+        this.options_matriz = response.result;
+      }
+    });
+  }
+
   getParameters() {
+    console.log(this.pageIndex);
     this.parametersService
-      .getAllParametros(this.pageIndex, this.pageSize)
+      .getAllParametros(this.pageIndex)
       .subscribe((response: ApiResponse) => {
         if (response.result.items) {
           this.parameters = response.result.items.map((element) => {
@@ -132,10 +143,9 @@ export class SimulatorComponent implements OnInit {
       this.showAviso = false;
       this.showCotizador = false;
       this.showTableMatriz = false;
-    } else {
-      this.selectedOptionTipoSolicitud = event;
-      this.showAviso = true; // Ocultar el aviso cuando se cambia la opción
     }
+    this.selectedOptionTipoSolicitud = event;
+    this.showAviso = true; // Mostrar el aviso cuando se cambia la opción
   }
 
   onOptionTipoCotizacionChange(event: any) {
@@ -165,18 +175,21 @@ export class SimulatorComponent implements OnInit {
 
   onClickFilter(event: any) {
     if (event && this.showFilters == false) {
+      this.getAllMatriz();
       this.showFilters = true;
     } else {
       this.showFilters = false;
     }
   }
 
+  cleanFilters() {
+    this.options_matriz = [];
+  }
+
   handleAction(event: any) {
     if (Action.create === event.action) {
       this.parametersAdd.push(event.element);
-      this.isLoading = true;
-      console.log(this.parameters);
-      console.log(this.parametersAdd);
+      this.showTableMatrizAdd = true;
     }
     if (Action.delete === event.action) {
       console.log('elim');
@@ -196,11 +209,13 @@ export class SimulatorComponent implements OnInit {
   // Método para enviar datos al servidor
   sendSimuladorPorMatrizAcreditacion() {
     const datos = this.parametersAdd;
-    console.log(datos);
     this.simulatorService.setSimuladorPorMatrizAcreditacion(datos).subscribe(
       (respuesta: any) => {
+        this.cantParameters = respuesta.result.cantidad;
+        this.daysModalInSitu = respuesta.result.diasVisita;
+        this.daysModalTotal = respuesta.result.diasEvaluacion;
         this.cost = respuesta.result.valor;
-        this.openDialogWithTemplate(this.modalTemplate, '604px', '515px');
+        this.openDialogWithTemplate(this.modalTemplate, '515px', '604px');
         console.log('Solicitud POST exitosa', respuesta);
       },
       (error) => {
