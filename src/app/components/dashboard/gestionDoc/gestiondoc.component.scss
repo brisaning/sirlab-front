@@ -1,0 +1,19 @@
+@import "~@angular/material/prebuilt-themes/indigo-pink.css";
+@import "~bootstrap/dist/css/bootstrap.css";
+@import "bootstrap/scss/bootstrap";
+@import "../../../../app/utils/scss/variables";
+
+.title {
+  font-family: "Roboto";
+  font-weight: bold;
+  font-size: 24pt;
+}
+
+.content {
+  padding: 2%;
+  text-align: left;
+}
+
+mat-form-field + mat-form-field {
+  width: 240px;
+}
