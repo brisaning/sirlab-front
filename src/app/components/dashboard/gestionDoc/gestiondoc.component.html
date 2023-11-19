@@ -1,29 +1,176 @@
 <div class="row">
   <div class="content">
-    <p class="title">Gestión Documental</p>
-    <mat-grid-list cols="6" rowHeight="83px">
-      <mat-grid-tile colspan="1" rowspan="1">
-        <mat-form-field appearance="outline">
-          <mat-label>Tipo de solicitud</mat-label>
-          <input matInput placeholder="Placeholder" />
-        </mat-form-field>
-      </mat-grid-tile>
-      <mat-grid-tile colspan="1" rowspan="1">
-        <mat-form-field appearance="outline">
-          <mat-label>Proceso</mat-label>
-          <input matInput placeholder="Placeholder" />
-        </mat-form-field>
-      </mat-grid-tile>
-      <mat-grid-tile colspan="1" rowspan="1">
-        <mat-form-field appearance="outline">
-          <mat-label>Actividad</mat-label>
-          <input matInput placeholder="Placeholder" />
-        </mat-form-field>
-      </mat-grid-tile>
-      <mat-grid-tile colspan="1" rowspan="1"> </mat-grid-tile>
-      <mat-grid-tile colspan="1" rowspan="1">
-        <button>Tiene Observaciones</button>
-      </mat-grid-tile>
-    </mat-grid-list>
+    <form>
+      <p class="title">Gestión Documental</p>
+      <hr color="gray" width="100%" size="2" align="left" />
+      <div class="form">
+        <mat-grid-list cols="6" rowHeight="83px">
+          <mat-grid-tile colspan="1" rowspan="1">
+            <mat-form-field appearance="outline">
+              <mat-label>Tipo de solicitud</mat-label>
+              <input matInput placeholder="Placeholder" />
+            </mat-form-field>
+          </mat-grid-tile>
+          <mat-grid-tile colspan="1" rowspan="1">
+            <mat-form-field appearance="outline">
+              <mat-label>Proceso</mat-label>
+              <input matInput placeholder="Placeholder" />
+            </mat-form-field>
+          </mat-grid-tile>
+          <mat-grid-tile colspan="1" rowspan="1">
+            <mat-form-field appearance="outline">
+              <mat-label>Actividad</mat-label>
+              <input matInput placeholder="Placeholder" />
+            </mat-form-field>
+          </mat-grid-tile>
+          <mat-grid-tile colspan="1" rowspan="1"> </mat-grid-tile>
+          <mat-grid-tile colspan="1" rowspan="1">
+            <button mat-raised-button color="primary" id="btnObservaciones">
+              <mat-icon style="color: yellow">notification_important</mat-icon>
+              Tiene Observaciones
+            </button>
+          </mat-grid-tile>
+        </mat-grid-list>
+      </div>
+      <hr color="gray" width="100%" size="2" align="left" />
+      <div class="padre">
+        <div class="icon">
+          <mat-icon style="color: blue">mail</mat-icon>
+        </div>
+        <div class="subtitle">Bandeja de acciones pendientes</div>
+      </div>
+      <div class="form2">
+        <mat-grid-list cols="6" rowHeight="83px">
+          <mat-grid-tile colspan="2" rowspan="1">
+            <mat-form-field appearance="outline">
+              <mat-label>Buscar</mat-label>
+              <mat-icon matSuffix>search</mat-icon>
+              <input matInput placeholder="Buscar..." />
+            </mat-form-field>
+          </mat-grid-tile>
+          <mat-grid-tile colspan="1" rowspan="1">
+            <mat-form-field appearance="outline">
+              <mat-label>Tipo de solicitud</mat-label>
+              <mat-select>
+                <mat-option value="suboption3">Seleccione...</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </mat-grid-tile>
+          <mat-grid-tile colspan="1" rowspan="1"> </mat-grid-tile>
+          <mat-grid-tile colspan="1" rowspan="1">
+            <button mat-raised-button color="basic" id="btnVerSolicitud">
+              VER SOLICITUD
+            </button>
+          </mat-grid-tile>
+        </mat-grid-list>
+      </div>
+      <app-tablet
+        [data]="solicitud"
+        [headers]="headers"
+        [actions]="actions"
+        (actionClicked)="handleAction($event)"
+      ></app-tablet
+      ><br />
+      <div class="padre">
+        <div class="icon">
+          <mat-icon style="color: blue">folder_open</mat-icon>
+        </div>
+        <div class="subtitle">Documentación de la OEC</div>
+      </div>
+      <div class="form2">
+        <mat-grid-list cols="6" rowHeight="83px">
+          <mat-grid-tile colspan="2" rowspan="1">
+            <mat-form-field appearance="outline">
+              <mat-label>Buscar</mat-label>
+              <mat-icon matSuffix>search</mat-icon>
+              <input matInput placeholder="Buscar..." />
+            </mat-form-field>
+          </mat-grid-tile>
+          <mat-grid-tile colspan="1" rowspan="1">
+            <mat-form-field appearance="outline">
+              <mat-label>Tipo de documento</mat-label>
+              <mat-select>
+                <mat-option value="suboption3">Seleccione...</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </mat-grid-tile>
+        </mat-grid-list>
+      </div>
+      <app-tablet
+        [data]="solicitud"
+        [headers]="headers"
+        [actions]="actions"
+        (actionClicked)="handleAction($event)"
+      ></app-tablet>
+      <hr color="gray" width="100%" size="2" align="left" />
+      <div class="form2">
+        <mat-grid-list cols="6" rowHeight="83px">
+          <mat-grid-tile colspan="2" rowspan="1">
+            <mat-form-field appearance="outline">
+              <mat-label>Estado</mat-label>
+              <mat-select>
+                <mat-option value="suboption3"
+                  >Proyección cotización</mat-option
+                >
+              </mat-select>
+            </mat-form-field>
+          </mat-grid-tile>
+          <mat-grid-tile colspan="1" rowspan="1">
+            <mat-form-field appearance="outline">
+              <mat-label>Enviar a</mat-label>
+              <mat-select>
+                <mat-option value="suboption3">Evaluador líder</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </mat-grid-tile>
+        </mat-grid-list>
+      </div>
+      <div class="padre">
+        <div class="icon">
+          <mat-icon style="color: yellow">notification_important</mat-icon>
+        </div>
+        <div class="subtitle">Observación</div>
+      </div>
+      <p class="subtitle2">
+        Puedes utilizar esta función para añadir un comentario u observación
+        sobre la revisión o actividad que estás realizando, de manera que el
+        próximo responsable en el proceso pueda tenerlo en cuenta.
+      </p>
+      <mat-form-field class="example-full-width">
+        <textarea
+          matInput
+          placeholder="Observaciones del JR  sobre la solicitud etc.."
+        ></textarea>
+      </mat-form-field>
+      <div class="padre">
+        <div class="icon">
+          <mat-icon style="color: blue">insert_drive_file</mat-icon>
+        </div>
+        <div class="subtitle">Radicación del oficio ORFEO</div>
+      </div>
+      <app-tablet
+        [data]="solicitud"
+        [headers]="headers"
+        [actions]="actions"
+        (actionClicked)="handleAction($event)"
+      ></app-tablet
+      ><br />
+      <div class="padre">
+        <div class="icon">
+          <mat-icon style="color: blue">folder_open</mat-icon>
+        </div>
+        <div class="subtitle">Documentación del proceso de la solicitud</div>
+      </div>
+      <app-tablet
+        [data]="solicitud"
+        [headers]="headers"
+        [actions]="actions"
+        (actionClicked)="handleAction($event)"
+      ></app-tablet>
+      <hr color="gray" width="100%" size="2" align="left" />
+      <div id="divBtnEnviar">
+        <button mat-raised-button color="primary" id="btnEnviar">ENVIAR</button>
+      </div>
+    </form>
   </div>
 </div>
