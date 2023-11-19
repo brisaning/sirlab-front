@@ -1,0 +1,81 @@
+@import "~@angular/material/prebuilt-themes/indigo-pink.css";
+@import "~bootstrap/dist/css/bootstrap.css";
+@import "bootstrap/scss/bootstrap";
+@import "../../../../app/utils/scss/variables";
+
+.title {
+  font-family: "Roboto";
+  font-weight: bold;
+  font-size: 24pt;
+}
+
+.subtitle {
+  font-family: "Roboto";
+  font-weight: bold;
+  font-size: 16pt;
+}
+
+.subtitle2 {
+  font-family: "Roboto";
+  font-weight: 400;
+  font-size: 14pt;
+}
+
+.content {
+  padding: 2%;
+  text-align: left;
+}
+
+.form {
+  margin-left: -1%;
+}
+
+.form2 {
+  margin-left: -3%;
+}
+
+.padre {
+  display: flex;
+  align-items: center;
+}
+
+.icon {
+  margin-top: 0.4%;
+  margin-right: 0.6%;
+}
+
+mat-form-field + mat-form-field {
+  width: 240px;
+}
+
+#btnObservaciones {
+  font-family: "Roboto";
+  font-weight: 500;
+  font-size: 14px;
+  width: 237px;
+  height: 44px;
+  border-radius: 3%;
+}
+
+#btnVerSolicitud {
+  font-family: "LibreFranklin-SemiBold";
+  font-size: 12px;
+  width: 238px;
+  height: 44px;
+  border-radius: 3%;
+  border: 1px solid blue;
+}
+
+#divBtnEnviar {
+  text-align: right;
+}
+
+#btnEnviar {
+  font-family: "LibreFranklin-Medium";
+  font-size: 14pt;
+  width: 140px;
+  height: 44px;
+  border-radius: 3%;
+  text-align: right;
+  margin-right: 1%;
+}
