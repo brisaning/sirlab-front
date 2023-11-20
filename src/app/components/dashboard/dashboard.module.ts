@@ -3,21 +3,21 @@ import { CommonModule } from '@angular/common';
 
 import { DashboardRoutingModule } from './dashboard-routing.module';
 import { DashboardComponent } from './dashboard.component';
-
+import { GestiondocComponent } from './gestionDoc/gestiondoc.component';
 import { MaterialModule } from 'src/app/material.module';
 import { LayoutsModule } from 'src/app/layouts/layouts.module';
 import { SharedModule } from 'src/app/shared/shared.module';
+import { MatIconModule } from '@angular/material/icon';
 
 @NgModule({
-  declarations: [
-    DashboardComponent
-  ],
+  declarations: [DashboardComponent, GestiondocComponent],
   imports: [
     CommonModule,
     DashboardRoutingModule,
     MaterialModule,
     LayoutsModule,
-    SharedModule
-  ]
+    SharedModule,
+    MatIconModule,
+  ],
 })
-export class DashboardModule { }
+export class DashboardModule {}
