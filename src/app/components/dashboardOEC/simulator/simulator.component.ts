@@ -9,8 +9,6 @@ import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
-import { DataService } from 'src/app/services/common/data.service';
-import { empty } from 'rxjs';
 
 const ELEMENT_DATA: ShowTable[] = [];
 const DATA_SEND: any[] = [];
@@ -54,9 +52,10 @@ export class SimulatorComponent implements OnInit {
   cost: number = 0;
 
   isLoading: boolean = false;
-  pageIndex: number = 1;
   selectedOptionTipoSolicitud: string = '';
   selectedOptionTipoCotizacion: string = '';
+  selectedMatriz: string = '';
+  selectedComponent: string = '';
   showAviso: boolean = false;
   showFondo: boolean = true;
   showCotizador: boolean = false;
@@ -71,21 +70,21 @@ export class SimulatorComponent implements OnInit {
 
   options_tipo_org: any[] = [];
   options_matriz: any[] = [];
+  options_componente: any[] = [];
+  options_actividad: any[] = [];
+  options_tecnica: any[] = [];
+  options_grupo: any[] = [];
+  options_variable: any[] = [];
+  options_metodo: any[] = [];
 
   constructor(
     private parametersService: ParametersService,
-    private dataService: DataService,
     private simulatorService: SimulatorService,
     private dialogService: DialogService
   ) {}
 
   ngOnInit() {
     this.getAllTipoOrganizaciones();
-    this.dataService.data$.subscribe((data) => {
-      if (!empty(data)) {
-        this.pageIndex = data.pageIndex;
-      }
-    });
   }
 
   getAllTipoOrganizaciones() {
@@ -106,10 +105,27 @@ export class SimulatorComponent implements OnInit {
     });
   }
 
-  getParameters() {
-    console.log(this.pageIndex);
+  getComponentesPorMatriz(idMatriz: any) {
+    this.parametersService.getComponentesPorMatriz(idMatriz).subscribe((response: any) => {
+        if (response.result) {
+          this.options_componente = response.result;
+        }
+      });
+  }
+
+  getActividadPorMatrizComponente(idMatriz: any, idComponente: any) {
     this.parametersService
-      .getAllParametros(this.pageIndex)
+      .getActividadPorMatrizComponente(idMatriz, idComponente)
+      .subscribe((response: any) => {
+        if (response.result) {
+          this.options_actividad = response.result;
+        }
+      });
+  }
+
+  getParameters() {
+    this.parametersService
+      .getAllParametros()
       .subscribe((response: ApiResponse) => {
         if (response.result.items) {
           this.parameters = response.result.items.map((element) => {
@@ -171,6 +187,19 @@ export class SimulatorComponent implements OnInit {
       this.showTableMatriz = true;
       this.showFondo = false;
     }
+  }
+
+  onOptionMatrizChange(event: any) {
+    this.selectedMatriz = event;
+    this.getComponentesPorMatriz(this.selectedMatriz);
+  }
+
+  onOptionComponentChange(event: any) {
+    this.selectedComponent = event;
+    this.getActividadPorMatrizComponente(
+      this.selectedMatriz,
+      this.selectedComponent
+    );
   }
 
   onClickFilter(event: any) {

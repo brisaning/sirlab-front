@@ -1,7 +1,6 @@
 <!-- dashboardOec.component.html -->
 
 <div class="row">
-  <app-header></app-header>
   <div class="div-title">
     <p class="title">Simulador de cotización</p>
     <button mat-stroked-button id="btnSave">
@@ -187,10 +186,14 @@
             <mat-grid-list cols="5" rowHeight="50px">
               <mat-grid-tile [colspan]="1" [rowspan]="1">
                 <mat-form-field class="select-field">
-                  <mat-select placeholder="Matriz">
+                  <mat-select
+                    placeholder="Matriz"
+                    [(ngModel)]="selectedMatriz"
+                    (ngModelChange)="onOptionMatrizChange($event)"
+                  >
                     <mat-option
                       *ngFor="let option of options_matriz"
-                      value="option.idMatriz"
+                      value="{{ option.idMatriz }}"
                       >{{ option.descripcion }}</mat-option
                     >
                   </mat-select>
@@ -198,8 +201,16 @@
               </mat-grid-tile>
               <mat-grid-tile [colspan]="1" [rowspan]="1">
                 <mat-form-field class="select-field">
-                  <mat-select placeholder="Componente">
-                    <mat-option value="suboption3">Seleccione...</mat-option>
+                  <mat-select
+                    placeholder="Componente"
+                    [(ngModel)]="selectedComponent"
+                    (ngModelChange)="onOptionComponentChange($event)"
+                  >
+                    <mat-option
+                      *ngFor="let option of options_componente"
+                      value="{{ option.idComponente }}"
+                      >{{ option.descripcion }}</mat-option
+                    >
                   </mat-select>
                 </mat-form-field>
               </mat-grid-tile>
@@ -276,7 +287,7 @@
               <tr>
                 <th
                   style="
-                    background-color: #5785A6;
+                    background-color: #5785a6;
                     font-weight: bold;
                     color: #fff;
                   "
@@ -285,7 +296,7 @@
                   *ngFor="let title of headers"
                   scope="col"
                   style="
-                    background-color: #5785A6;
+                    background-color: #5785a6;
                     font-weight: bold;
                     color: #fff;
                   "
@@ -330,7 +341,6 @@
       </div>
     </div>
   </div>
-  <app-footer></app-footer>
   <ng-template #modal
     ><mat-icon>request_quote</mat-icon>
     <label mat-dialog-title class="label-modal"

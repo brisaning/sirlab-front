@@ -11,11 +11,9 @@ export class ParametersService {
 
   constructor(private http: HttpClient) {}
 
-  getAllParametros(pageIndex: number) {
+  getAllParametros() {
     return this.http
-      .get<ApiResponse>(
-        `${this.apiUrl}Parametros/GetParametrosDetallado?Paginas=${pageIndex}&Registros=10`
-      )
+      .get<ApiResponse>(`${this.apiUrl}Parametros/GetParametrosDetallado`)
       .pipe(
         map((dataResult) => {
           return dataResult;
@@ -48,14 +46,34 @@ export class ParametersService {
     );
   }
 
-  getAllComponents(idParametroMatriz: any) {
+  getComponentesPorMatriz(idMatriz: any) {
     return this.http
       .get<any>(
-        `${this.apiUrl}MatrizComponente/GetComponentesPorMatriz?IdMatriz=${idParametroMatriz}`
+        `${this.apiUrl}MatrizComponente/GetComponentesPorMatriz?IdMatriz=${idMatriz}`
       )
       .pipe(
         map((result) => {
-          console.log(result);
+          if (result.isSuccess) {
+            return result.result;
+          } else {
+            console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+            return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+          }
+        }),
+        catchError((error) => {
+          console.error(error); // Manejo de errores en la solicitud HTTP
+          return of(undefined); // Otra forma de devolver undefined en caso de error
+        })
+      );
+  }
+
+  getActividadPorMatrizComponente(idMatriz: any, idComponente: any) {
+    return this.http
+      .get<any>(
+        `${this.apiUrl}Actividad/GetActividadPorMatrizComponente?IdMatriz=${idMatriz}&IdComponente=${idComponente}`
+      )
+      .pipe(
+        map((result) => {
           if (result.isSuccess) {
             return result.result;
           } else {

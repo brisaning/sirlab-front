@@ -29,7 +29,9 @@ export class ParametersComponentsComponent {
 
   getAllComponents() {
     this.parametersService
-      .getAllComponents(this.routeActive.snapshot.params['idParametroMatriz'])
+      .getComponentesPorMatriz(
+        this.routeActive.snapshot.params['idParametroMatriz']
+      )
       .subscribe((data) => {
         if (data) {
           this.yourData = data;
