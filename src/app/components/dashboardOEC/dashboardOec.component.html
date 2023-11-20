@@ -8,53 +8,23 @@
         <div class="col-4">
             <img class="imgBanner" src="../../../assets/img/imgBanner1.PNG" alt="">
         </div>
-        <div class="col-6 alinCenter d-flex align-items-center">
-            <div class="row">
-                <div class="col-12">
-                    <h1>
-                        Cotizaciones
-                    </h1>
-                </div>
-                <div class="col-8">
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi vitae felis nec magna malesuada sollicitudin. Morbi commodo sit amet mi sit amet dapibus.</p>
-                </div>
-                <div class="col-4">
-                    <button mat-button color="primary" class="btncolorGreenSirlab" routerLink="/dashboardOEC/simulator">Simular Cotización</button>
-                </div>
-            </div>
 
 
-        </div>
-
-    </div>
-
-    <div class="menudashboardOec">
-        <div class="row">
-            <div class="col-md-6 col-sm-6 col-11 mb-4">
-                <div class="btnPanel efectZoom1 marcaVerdeSecund">
-                    <h2>Acreditación</h2>
-                    <p>Texto secundario</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-sm-6 col-11 mb-4">
-                <div class="btnPanel efectZoom1 marcaLila">
-                    <h2>Autorización</h2>
-                    <p>Texto secundario</p>
-                </div>
-            </div>
-        </div>
-    </div>
+        <router-outlet></router-outlet>
 
 
 
-    <!--<div *appRole="'administrador'">
+
+
+
+        <!--<div *appRole="'administrador'">
         <p>¡Bienvenido, administrador!</p>
     </div>-->
-    <!-- <div *appRole="'usuario'">
+        <!-- <div *appRole="'usuario'">
         <p>¡Hola, usuario!</p>
     </div>-->
-    <!--<div *appRole="'invitado'">
+        <!--<div *appRole="'invitado'">
         <p>Bienvenido, invitado.</p>
     </div>-->
-    <app-footer></app-footer>
-</div>
+        <app-footer></app-footer>
+    </div>
