@@ -182,15 +182,12 @@
     </ng-template>
 
 
-    <ng-template #asignarRoles>
-        <h2>Asignar Rol</h2>
-        <div *ngFor="let rol of dataRoles">
-            <mat-checkbox formControlName="permissionsList" [checked]="!rol.selected">
-                {{ rol.descripcion }}
-            </mat-checkbox>
-        </div>
+    <ng-template #blockUser>
+        <h2> {{textoDialog}} </h2>
+        <p> {{descripDialog}} </p>
+
         <div mat-dialog-actions>
-            <button mat-button (click)="deleteUser()">Aceptar</button>
+            <button mat-button>Aceptar</button>
             <button mat-button mat-dialog-close>Cerrar</button>
         </div>
     </ng-template>

@@ -59,8 +59,8 @@ export class UsersComponent {
   @ViewChild('editPassword', { static: true })
   editPasswordTemplate!: TemplateRef<any>;
 
-  @ViewChild('asignarRoles', { static: true })
-  asignarRolesTemplate!: TemplateRef<any>;
+  @ViewChild('blockUser', { static: true })
+  blockUserTemplate!: TemplateRef<any>;
 
   header: headerTable[] = [
     { name: 'Nombres', descripcion: 'nombres' },
@@ -93,7 +93,7 @@ export class UsersComponent {
   dataStatic: showTableUsers[] = [];
   actions: actionTable[] = [
     { icon: 'edit', id: 2 },
-    { icon: 'verified_user', id: 7 },
+    { icon: 'verified_user', id: 5 },
     { icon: 'lock', id: 5 },
   ];
 
@@ -280,8 +280,8 @@ export class UsersComponent {
       this.openDialogWithTemplate(this.editTemplate, '600px', '600px');
     } else if (Action.delete === actionElement.action) {
       this.openDialogWithTemplate(this.deleteTemplate);
-    } else if (Action.AddRol === actionElement.action) {
-      this.openDialogWithTemplate(this.asignarRolesTemplate, '600px', '600px');
+    } else if (Action.lock === actionElement.action) {
+      this.openDialogWithTemplate(this.blockUserTemplate, '600px', '600px');
     } else if (Action.lock === actionElement.action) {
       if (this.userSelect.activate) {
         this.textoDialog = '¿Está seguro que desea desactivar el usuario?';
@@ -290,7 +290,7 @@ export class UsersComponent {
       this.textoDialog = '¿Está seguro que desea activar el usuario?';
       this.descripDialog = 'Tenga en cuenta que una vez haya activado el permiso';
   }
-    this.openDialogWithTemplate(this.asignarRolesTemplate, '400px', '400px');
+    this.openDialogWithTemplate(this.blockUserTemplate, '400px', '400px');
     }
   }
 
@@ -383,6 +383,10 @@ export class UsersComponent {
     }
   }
 
+  blockUser(){
+
+  }
+
   deleteUser() {}
 
   showMsg(message: string, action: string, panelClass: string) {
@@ -432,5 +436,32 @@ export class UsersComponent {
   activarDesactivarUser(){
 
   }
+
+  editUser(){
+    const dataUser = {
+      "idUsuario": 0,
+      "fechaRegistro": "2023-11-20T18:54:30.028Z",
+      "nombres": "string",
+      "apellidos": "string",
+      "idTipoDocumento": 0,
+      "numeroDocumento": 0,
+      "correoElectronico": "string",
+      "idCiudad": 0,
+      "estado": 0,
+      "descEstado": "string",
+      "autorizoCorreo": 0,
+      "autorizoTratamiento": 0,
+      "validado": 0,
+      "contraseña": "string",
+      "idOrganizacion": 0,
+      "imagen": "string",
+      "messages": "string",
+      "isSuccess": true
+    }
+    this.usrSvc.editUser(dataUser).subscribe();
+  }
+
+
+
 
 }
