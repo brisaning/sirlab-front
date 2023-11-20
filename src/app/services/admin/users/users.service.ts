@@ -11,7 +11,9 @@ export class UsersService {
 
   apiUrl = environment.urlBase;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {
+    this.apiUrl='http://181.224.34.32:4003/seguridad/Api/';
+  }
 
 
   GetAllUser(){
