@@ -107,6 +107,7 @@ export interface showTableUsers {
   userName: string;
   idUsuario: number;
   activate?: number;
+  tipoDoc?:number;
 }
 
 export interface module {

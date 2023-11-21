@@ -70,8 +70,6 @@ export class TabletComponent implements OnInit, AfterViewInit, OnChanges {
       ...this.headers.map((header) => header.descripcion),
       'action',
     ];
-    // Inicializar los campos de filtro en el formulario
-    console.log(this.dataSource.data );
     this.carguepaginador();
     this.initializeFilterForm();
     }
@@ -85,8 +83,6 @@ export class TabletComponent implements OnInit, AfterViewInit, OnChanges {
   carguepaginador() {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
-
-    console.log(this.dataSource.data );
   }
 
   performAction(action: any, element: any) {
@@ -105,7 +101,6 @@ export class TabletComponent implements OnInit, AfterViewInit, OnChanges {
   }
 
   applyFilter() {
-    console.log(this.filterForm.value);
     const filterValue = this.filterForm.value.filter.toLowerCase();
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }

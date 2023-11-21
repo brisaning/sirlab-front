@@ -139,7 +139,7 @@
                         </mat-form-field>
                     </div>
                 </div>
-                <div class="row" *ngIf="action == 'Editar'">
+                <div class="row" *ngIf="action == 'Editar'" style="margin: 20px 0;">
                     <button mat-stroked-button mat-dialog-close (click)="openChangePassword()">Cambiar contraseña</button>
                 </div>
             </div>
@@ -187,22 +187,34 @@
         <p> {{descripDialog}} </p>
 
         <div mat-dialog-actions>
-            <button mat-button>Aceptar</button>
+            <button mat-button (click)="editUserSubmit()">Aceptar</button>
             <button mat-button mat-dialog-close>Cerrar</button>
         </div>
     </ng-template>
 
-    <ng-template #activar>
-        <h1 mat-dialog-title> Usuario {{title}} </h1>
-        <div mat-dialog-content>
-            <p style="font-weight: bold;">{{textoDialog}}</p>
-            <p> {{descripDialog}}
-            </p>
-        </div>
-        <div mat-dialog-actions>
-            <button mat-stroked-button (click)="activarDesactivarUser()">Aceptar</button>
+    <ng-template #asignarRoles>
+
+
+        <h2>Asignar Rol {{userSelect.nombres}} {{userSelect.apellidos}} </h2>
+
+
+        <p>A dialog is a type of modal window that appears in front of app content to provide critical information, or prompt for a decision to be made. </p>
+
+
+        <section class="setion-list">
+            <div *ngFor="let permission of dataRoles">
+                <mat-checkbox (change)="onCheckboxChange($event, permission)" [checked]="permission.selected" [value]="permission.id.toString()">
+                    {{ permission.descripcion }}
+                </mat-checkbox>
+            </div>
+        </section>
+
+        <div style="margin: 20px 0;">
+            <button mat-stroked-button (click)="changeRoles()">Aceptar</button>
             <button mat-button mat-dialog-close>Cancelar</button>
         </div>
+
+
     </ng-template>
 
 </div>

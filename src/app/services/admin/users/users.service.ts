@@ -4,8 +4,10 @@ import { Observable, catchError, map, of, throwError } from 'rxjs';
 import {
   responseHttp,
   responseRolesResult,
+  responsegetAllUser,
 } from 'src/app/core/models/admin.model';
 import { environment } from 'src/app/environment/environment';
+import { responseRegister } from 'src/app/core/models/auth.model';
 
 @Injectable({
   providedIn: 'root',
@@ -77,5 +79,19 @@ export class UsersService {
       );
   }
 
-  
+  AddRolUser(data: any) {
+    return this.http.post<responseRegister>(`${this.apiUrl}Usuarios/Insertusuario`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        console.log('Respuesta de la API:', response);
+        return response; // Devuelve la respuesta exitosa
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+
 }
