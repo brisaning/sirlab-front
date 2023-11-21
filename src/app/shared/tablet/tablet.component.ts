@@ -9,7 +9,7 @@ import {
   OnChanges,
   SimpleChanges,
 } from '@angular/core';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatPaginator, MatPaginatorIntl, PageEvent } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatSort } from '@angular/material/sort';
 import { DataService } from 'src/app/services/common/data.service';
@@ -32,7 +32,7 @@ export class TabletComponent implements OnInit, AfterViewInit, OnChanges {
   pageSizeOptions = [10, 15, 30, 50];
   filterForm: any;
 
-  constructor(private dataService: DataService) {
+  constructor(private dataService: DataService, private matPaginatorIntl: MatPaginatorIntl) {
     this.filterForm = new FormGroup({});
   }
 
@@ -43,6 +43,7 @@ export class TabletComponent implements OnInit, AfterViewInit, OnChanges {
   @ViewChild(MatSort) sort!: MatSort;
 
   ngOnInit() {
+    this.matPaginatorIntl.itemsPerPageLabel = 'Elementos por página';
     this.cargeData();
     this.sendData();
   }
