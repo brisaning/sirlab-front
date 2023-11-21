@@ -29,7 +29,7 @@ export class TabletComponent implements OnInit, AfterViewInit, OnChanges {
   @Output() actionClicked: EventEmitter<any> = new EventEmitter<any>();
   @Output() actionPaginator: EventEmitter<any> = new EventEmitter<any>();
   pageIndex: number | undefined;
-  pageSizeOptions = [5, 10, 25];
+  pageSizeOptions = [10, 15, 30, 50];
   filterForm: any;
 
   constructor(private dataService: DataService) {
@@ -70,14 +70,22 @@ export class TabletComponent implements OnInit, AfterViewInit, OnChanges {
       'action',
     ];
     // Inicializar los campos de filtro en el formulario
+    console.log(this.dataSource.data );
+    this.carguepaginador();
     this.initializeFilterForm();
     }
 
   }
 
   ngAfterViewInit() {
+    this.carguepaginador();
+  }
+
+  carguepaginador() {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
+
+    console.log(this.dataSource.data );
   }
 
   performAction(action: any, element: any) {
