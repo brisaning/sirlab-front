@@ -74,7 +74,7 @@
                 <mat-error *ngIf="pqrsForm.get('file')?.hasError('accept')">Formato de archivo no válido</mat-error>
             </div> -->
             <h3 class="title">Documentos Adjuntos (si es necesario):</h3>
-            <div class="ajuntos">
+            <div class="divAdjuntos">
                 <input class="btn-file" formControlName="file" placeholder="Seleccionar archivo" type="file" (change)="onFileSelected()" #fileInput type="file" id="file">
 
             </div>
