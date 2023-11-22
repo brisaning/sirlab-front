@@ -22,10 +22,10 @@ export class AuthGuard {
     const isAuthenticated = this.store.selectSnapshot(authsState);
 
     const origin = next.data['origin'];
-    console.log(origin);
+    console.log(origin, isAuthenticated?.isSuccess , isAuthenticated?.result);
 
     if (origin == 'indashboard') {
-     if (isAuthenticated?.isSuccess && !isAuthenticated?.result.active) {
+     if (isAuthenticated?.isSuccess && !isAuthenticated?.result.activo) {
         this.router.navigate(['/auth/updatePassword/']);
       }
       if (isAuthenticated?.isSuccess) {
@@ -35,10 +35,10 @@ export class AuthGuard {
         return false;
       }
     } else {
-      if (!isAuthenticated?.result?.active) {
+      if (!isAuthenticated?.result?.activo) {
         return true;
       }
-      if (isAuthenticated?.isSuccess && isAuthenticated?.result?.active) {
+      if (isAuthenticated?.isSuccess && isAuthenticated?.result?.activo) {
         this.router.navigate(['/dashboard/']);
         return false;
       } else {
