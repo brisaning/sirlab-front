@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { QuejasComponent } from './quejas.component';
+import { PqrsComponent } from './pqrs.component';
 
-describe('QuejasComponent', () => {
-  let component: QuejasComponent;
-  let fixture: ComponentFixture<QuejasComponent>;
+describe('PqrsComponent', () => {
+  let component: PqrsComponent;
+  let fixture: ComponentFixture<PqrsComponent>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [QuejasComponent]
+      declarations: [PqrsComponent]
     });
-    fixture = TestBed.createComponent(QuejasComponent);
+    fixture = TestBed.createComponent(PqrsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

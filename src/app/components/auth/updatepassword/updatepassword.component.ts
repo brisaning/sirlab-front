@@ -49,7 +49,7 @@ export class UpdatepasswordComponent {
 
   ngOnInit() {
     console.log(this.AuthUserState);
-    this.idUser = 3;
+    this.idUser = this.AuthUserState.result?.idUser;
   }
 
 

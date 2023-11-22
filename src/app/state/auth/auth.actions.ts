@@ -10,3 +10,12 @@ export class LogoutAction {
   constructor(public payload: AuthStateModel) { }
 }
 
+export class UpdateAccessRolAction {
+  static readonly type = '[Auth] Update AccessRol';
+  constructor(public accessRol: string) {}
+}
+
+export class UpdateActivateAction {
+  static readonly type = '[Auth] Update Activate';
+  constructor(public accessActivate: boolean) {}
+}

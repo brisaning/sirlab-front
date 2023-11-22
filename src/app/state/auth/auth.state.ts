@@ -1,6 +1,6 @@
 import { State, Action, StateContext, Selector } from '@ngxs/store';
 import { responseFormLogin as AuthStateModel } from '../../core/models/auth.model';
-import { LoginAction, LogoutAction } from './auth.actions';
+import { LoginAction, LogoutAction, UpdateAccessRolAction, UpdateActivateAction } from './auth.actions';
 
 @State({
   name: 'auths',
@@ -11,6 +11,8 @@ import { LoginAction, LogoutAction } from './auth.actions';
     accessRol:  null,
     isSuccess: null,
     messages:  null,
+    idUser: null,
+    active: null,
   }
 })
 export class authsState {
@@ -28,5 +30,10 @@ export class authsState {
   @Action(LogoutAction)
   remove({ setState }: StateContext<AuthStateModel>, { payload }: LogoutAction) {
     setState(payload);
+  }
+
+  @Action(UpdateActivateAction)
+  updateAccessRol({ patchState }: StateContext<AuthStateModel>, { accessRol }: UpdateAccessRolAction) {
+    patchState({ accessRol });
   }
 }

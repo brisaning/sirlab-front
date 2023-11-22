@@ -1,0 +1,11 @@
+@import "~@angular/material/prebuilt-themes/indigo-pink.css";
+@import "~bootstrap/dist/css/bootstrap.css";
+@import "bootstrap/scss/bootstrap";
+@import "../../../app/utils/scss/variables";
+.mainSpace {
+    background-color: #E9EEF1;
+}
+
+app-landing {
+    background-color: #fff;
+}

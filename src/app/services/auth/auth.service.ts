@@ -4,7 +4,7 @@ import { Observable, catchError, map, of, throwError } from 'rxjs';
 import { environment } from 'src/app/environment/environment';
 
 import { Store, Select } from '@ngxs/store';
-import { LoginAction, LogoutAction } from '../../state/auth/auth.actions';
+import { LoginAction, LogoutAction, UpdateActivateAction } from '../../state/auth/auth.actions';
 import { responseFormLogin as AuthStateModel, requestChangePassword, responseFormLogin, responseRegister } from '../../core/models/auth.model';
 import { responsePreRegister } from '../../core/models/auth.model';
 
@@ -113,21 +113,32 @@ export class AuthService {
       );
   }
 
+
   changePasswor_firstLogin(data:requestChangePassword) {
-    return this.http
-      .get<AuthStateModel>(
-        `${this.apiUrl}Usuarios/ChangePassword/${data.idUsuario}/${data.password}/${data.newPassword}/${data.reNewPasword}/`
-      )
-      .pipe(
-        map((result) => {
-          if (result.isSuccess) {
-            this.store.dispatch(new LoginAction(result));
-            return result;
-          } else {
-            return false;
-          }
-        })
-      );
+
+    let dataSend = {
+      Password : data.password,
+      NewPassword: data.newPassword,
+      ReNewPassword: data.reNewPasword,
+      idUser: data.idUsuario
+    }
+
+  return this.http.post<responseFormLogin>(`${this.apiUrl}Usuarios/ChangePassword`, JSON.stringify(dataSend), this.httpOptions).pipe(
+    map((result) => {
+      console.log('Respuesta de la API:', result);
+      if (result.isSuccess) {
+       // this.store.dispatch(new LoginAction(result));
+       this.store.dispatch(new UpdateActivateAction(true));
+      }
+      return result;
+    }),
+    catchError((error) => {
+      console.error('Error en la solicitud:', error);
+      // Puedes manejar el error aquí si es necesario
+      return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+    })
+  );
+
   }
 
   editUser(data: any) {
