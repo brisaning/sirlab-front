@@ -4,6 +4,11 @@
     text-align: center;
 }
 
+.menudashboardOec,
+.noticias {
+    background-color: #fff;
+}
+
 .mdc-button:hover {
     border-top: 1px solid $verde_sirlab;
 }
@@ -50,7 +55,15 @@
 }
 
 .noticias {
-    margin: 0 10%;
+    padding: 0 10%;
+}
+
+.imgNoticias {
+    background-image: url(../../../../../assets/img/carretera.JPG);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 10px;
 }
 
 .noticias img {
