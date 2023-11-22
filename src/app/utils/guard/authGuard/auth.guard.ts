@@ -25,9 +25,9 @@ export class AuthGuard {
     console.log(origin);
 
     if (origin == 'indashboard') {
-     /*  if (isAuthenticated?.isSuccess && !isAuthenticated?.result.active) {
+     if (isAuthenticated?.isSuccess && !isAuthenticated?.result.active) {
         this.router.navigate(['/auth/updatePassword/']);
-      } */
+      }
       if (isAuthenticated?.isSuccess) {
         return true;
       } else {

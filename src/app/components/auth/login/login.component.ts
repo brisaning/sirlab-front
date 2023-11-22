@@ -61,15 +61,31 @@ export class LoginComponent implements AfterViewInit {
       console.log('Formulario válido:', this.loginForm.value);
       this.authSvc
         .login(this.loginForm.value.email, this.loginForm.value.password)
-        .subscribe((data) => {
-          this.isLoading = false;
-          console.log(data);
-          if (data) {
-            this.route.navigate(['/', 'dashboard']);
-          } else {
-            alert('Error de usuario y/o contraseña');
-          }
+        .subscribe({
+          next: (data) => {
+            this.isLoading = false;
+            console.log(data);
+            if (data.messages=="Proceso realizado éxitosamente.") {
+              this.route.navigate(['/', 'dashboardOEC']);
+              this.showMsg('Bienvenido a SIRLAB has iniciado correctamente. ', 'success', 'success');
+            }
+            else if (data.messages == "El usuario no esta activo") {
+              this.showMsg('Debes actualizar tu contraseña. ', 'info', 'info');
+              this.route.navigate(['/auth/updatePassword']);
+            }
+            else if (data.messages == "Contraseña incorrecta") {
+              this.showMsg('Error de Usuario y/o contraseña. ', 'error', 'error');
+            }
+          },
+          error: (error) => {
+            this.isLoading = false;
+          console.error('Error en la autenticación:', error);
+          // Puedes manejar el error de otra manera, por ejemplo, mostrar un mensaje al usuario.
+          this.showMsg('ha ocurrido un error inesperado, por favor intente nuevamente. ', 'error', 'error');
+          },
         });
+
+
     } else {
       this.showMsg('Debs enviar toda la info', 'error', 'error');
     }

@@ -2,34 +2,17 @@
 
 <div class="row">
     <app-header></app-header>
-    <div id="bannerdashboardOec">
-    </div>
-    <div class="banner">
-        <button mat-button color="primary" routerLink="/dashboardOEC/simulator">Simular Cotización</button>
-    </div>
 
-    <div class="menudashboardOec">
-        <div class="row">
-            <div class="col-md-6 col-sm-6 col-11 mb-4">
-                <div class="btnPanel efectZoom1 marcaVerdeSecund">
-                    <h2>Acreditación</h2>
-                    <p>Texto secundario</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-sm-6 col-11 mb-4">
-                <div class="btnPanel efectZoom1 marcaLila">
-                    <h2>Autorización</h2>
-                    <p>Texto secundario</p>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <div style="margin: 50px" class="row">
-        <div class="col-1"><a href="/auth/login">Login</a></div>
-        <div class="col-1"><a href="/auth/preregister">Registro</a></div>
-        <div class="col-1"><a href="/dashboard">dashboard</a></div>
-    </div>
+
+
+
+    <router-outlet></router-outlet>
+
+
+
+
+
 
     <!--<div *appRole="'administrador'">
         <p>¡Bienvenido, administrador!</p>

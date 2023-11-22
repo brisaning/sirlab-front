@@ -5,7 +5,7 @@ import { AuthGuardIsAdmin } from './utils/guard/guard.isadmin/admin.guard';
 import { AuthGuard } from './utils/guard/authGuard/auth.guard';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'dashboardOEC', pathMatch: 'full' },
+  { path: '', redirectTo: 'auth', pathMatch: 'full' },
   {
     path: 'dashboardOEC',
     //canActivate: [AuthGuard],
@@ -47,7 +47,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, { useHash: true })],
   exports: [RouterModule],
 })
 export class AppRoutingModule {}

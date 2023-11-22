@@ -10,6 +10,10 @@ import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { QuejasComponent } from './quejas/quejas.component';
+import { LandingComponent } from './landing/landing/landing.component';
+import { AcreditacionComponent } from './acreditacion/acreditacion.component';
+import { AutorizacionComponent } from './autorizacion/autorizacion.component';
+import { ConsultasComponent } from './consultas/consultas.component';
 import { DecimalPipe, NgFor } from '@angular/common';
 @NgModule({
   declarations: [
@@ -17,6 +21,10 @@ import { DecimalPipe, NgFor } from '@angular/common';
     ForbiddenComponent,
     SimulatorComponent,
     QuejasComponent,
+    LandingComponent,
+    AcreditacionComponent,
+    AutorizacionComponent,
+    ConsultasComponent
   ],
   imports: [
     CommonModule,

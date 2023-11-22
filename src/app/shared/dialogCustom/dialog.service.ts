@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef  } from '@angular/material/dialog';
 import { DialogCustomComponent } from './dialog-custom/dialog-custom.component';
 import { DialogModel, DialogTemplateData } from './dialog-model';
 import { DialogCustomWithTemplateComponent } from './dialog-custom-with-template/dialog-custom-with-template.component';
@@ -20,5 +20,9 @@ export class DialogService {
   openDialogTemplate(data: DialogTemplateData, height='540px', width= '400px' ){
     return this.matDialog.open(DialogCustomWithTemplateComponent, {data,  height: height,
     width: width})
+  }
+
+  closeDialog(dialogRef: MatDialogRef<any>) {
+    dialogRef.close();
   }
 }

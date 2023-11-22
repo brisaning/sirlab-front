@@ -5,7 +5,7 @@ import { environment } from 'src/app/environment/environment';
 
 import { Store, Select } from '@ngxs/store';
 import { LoginAction, LogoutAction } from '../../state/auth/auth.actions';
-import { responseFormLogin as AuthStateModel, requestChangePassword, responseRegister } from '../../core/models/auth.model';
+import { responseFormLogin as AuthStateModel, requestChangePassword, responseFormLogin, responseRegister } from '../../core/models/auth.model';
 import { responsePreRegister } from '../../core/models/auth.model';
 
 import { ResponseTypeDocument } from 'src/app/core/models/general.model';
@@ -28,24 +28,28 @@ export class AuthService {
 
   constructor(private http: HttpClient, private store: Store) {
     this.auth = this.store.select((state) => state.auth.auth);
+
   }
 
-  login(email: string, password: string) {
-    return this.http
-      .get<AuthStateModel>(
-        `${this.apiUrl}Usuarios/Autentication/${email}/${password}/1`
-      )
-      .pipe(
-        map((result) => {
-          if (result.isSuccess) {
-            this.store.dispatch(new LoginAction(result));
-            return result;
-          } else {
-            return false;
-          }
-        })
-      );
+  login(email: string, password: string): Observable<responseFormLogin> {
+    const data = { user:email, password:password };
+
+    return this.http.post<responseFormLogin>(`${this.apiUrl}Usuarios/Autentication`, JSON.stringify(data), this.httpOptions).pipe(
+      map((result) => {
+        console.log(result);
+        if (result.isSuccess || result.messages == 'El usuario no esta activo') {
+          this.store.dispatch(new LoginAction(result));
+        }
+        return result;
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        throw error; // Lanza el error en lugar de retornar 'false'
+      })
+    );
   }
+
 
   // Método para cerrar sesión y desautenticar al usuario
   logout(): void {
