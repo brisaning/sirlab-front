@@ -15,6 +15,7 @@ import { AutorizacionComponent } from './autorizacion/autorizacion.component';
 import { ConsultasComponent } from './consultas/consultas.component';
 import { DecimalPipe, NgFor } from '@angular/common';
 import { PqrsComponent } from './pqrs/pqrs.component';
+
 @NgModule({
   declarations: [
     dashboardOecComponent,
