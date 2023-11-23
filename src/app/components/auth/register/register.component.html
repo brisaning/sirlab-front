@@ -68,6 +68,23 @@
                         </mat-form-field>
                     </p>
 
+                    <p class="check-authorize">
+                        <mat-checkbox color="primary" formControlName="authorizemessages">
+                            Autorizo el envio de comunicaciones resultantes del proceso sean enviados al correo registrado.
+                        </mat-checkbox>
+                    </p>
+
+                    <p>
+                        <mat-checkbox color="primary" formControlName="termsandconditions">
+                            Aceptar 
+                            <a class="check-terms" 
+                                href="https://seguimiento.agoraparticipa.org/docs/PDF_TEXT-CA4Bn.pdf" 
+                                target="_blank">
+                                términos y condiciones.
+                            </a>
+                        </mat-checkbox>
+                    </p>
+
                     <button mat-stroked-button class="btncolorGreenSirlab" type="submit">Registrarse</button>
                 </form>
 
