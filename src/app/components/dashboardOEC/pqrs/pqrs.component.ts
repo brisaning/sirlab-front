@@ -36,16 +36,21 @@ export class PqrsComponent implements OnInit{
   }
 
   ngOnInit(): void {
-   this.gnrSrv.getAllTipoQuejas().subscribe(data=>{
-    if (data) {
-      this.typeQueja = data.map((element) => {
-        return {
-          descripcion: element.descripcion.trim(),
-          id: element.id
-        };
-      });
-    }
-   })
+   this.getTipoQuejas();
+  }
+
+  getTipoQuejas(){
+    this.gnrSrv.getAllTipoQuejas().subscribe(data=>{
+      if (data) {
+        console.log(data);
+        this.typeQueja = data.map((element) => {
+          return {
+            descripcion: element.descripcion.trim(),
+            id: element.id
+          };
+        });
+      }
+     })
   }
 
 
