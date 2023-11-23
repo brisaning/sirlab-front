@@ -8,6 +8,7 @@ import { AutorizacionComponent } from './autorizacion/autorizacion.component';
 import { ConsultasComponent } from './consultas/consultas.component';
 import { PqrsComponent } from './pqrs/pqrs.component';
 import { NormativasAcreditacionComponent } from './normativas-acreditacion/normativas-acreditacion.component';
+import { NormativasAutorizacionComponent } from './normativas-autorizacion/normativas-autorizacion.component';
 
 const routes: Routes = [
   {
@@ -21,6 +22,7 @@ const routes: Routes = [
       { path: 'autorizacion', component: AutorizacionComponent },
       { path: 'consultas', component: ConsultasComponent },
       { path: 'normativa-acreditacion', component: NormativasAcreditacionComponent },
+      { path: 'normativa-autorizacion', component: NormativasAutorizacionComponent },
     ],
   },
 ];
