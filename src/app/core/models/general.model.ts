@@ -39,6 +39,17 @@ export interface ResponseTypeDocument {
   ];
 }
 
+export interface ResponseTypeQuejas {
+  isSuccess: boolean;
+  messages: string;
+  result: [
+    {
+      idTipoQuejas: 1;
+      descripcion: string;
+    }
+  ];
+}
+
 export interface ReposeAllCities {
   isSuccess: boolean;
   messages: string;
@@ -59,4 +70,13 @@ export interface headerTable {
 export interface actionTable {
   icon: string;
   id: number;
+}
+
+export interface cargeFile {
+  idDocumentosFlujo: number;
+  idFlujoTrabajo: number;
+  radicado: string;
+  descripcion: string;
+  camino: string;
+  docBase64:string;
 }

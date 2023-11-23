@@ -14,6 +14,46 @@ export interface responseFormLogin {
   accessRol: string | null;
   isSuccess:boolean | null;
   messages: string | null;
+  activo:boolean| null;
+}
+
+export interface reponseAuth {
+
+    token: string;
+    nombres: string;
+    apellidos:string;
+    messages: string;
+    idUser: number;
+    isSuccess: boolean,
+    validado: number;
+    activo: number;
+    desActivo: string;
+    rols: string,
+    accesos: [],
+    oec: {
+      idOrganizacion: 2,
+      razonSocial: string;
+      direccionAtributo1: string;
+      direccionAtributo2: string;
+      direccionAtributo3: string;
+      direccionAtributo4: string;
+      direccionAtributo5: string;
+      direccionAtributo6: string;
+      direccionAtributo7: string;
+      direccionAtributo8: string;
+      direccionAtributo9: string;
+      direccionGenerada: string;
+      idCiudad: number;
+      idDepartamento: null,
+      idTipoOrganizacion: null,
+      acreditacionAutorizacion: number;
+      fechaCreacion: null,
+      usuarioCreacion: string;
+      fechaModificacion: null,
+      usuarioModificacion: string;
+      numeroDocumento: null
+    }
+
 }
 
 export interface requestLoginForm {

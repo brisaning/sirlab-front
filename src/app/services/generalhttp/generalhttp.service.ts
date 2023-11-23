@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, catchError, map, of } from 'rxjs';
 import { environment } from 'src/app/environment/environment';
-import { ReposeAllCities } from 'src/app/core/models/general.model';
+import { ReposeAllCities, ResponseTypeQuejas } from 'src/app/core/models/general.model';
 
 @Injectable({
   providedIn: 'root'
@@ -10,6 +10,13 @@ import { ReposeAllCities } from 'src/app/core/models/general.model';
 export class GeneralhttpService {
 
   private apiUrl = environment.urlBase;
+  private apiSolicitudes = environment.urlBaseSolicitud;
+
+  httpOptions = {
+    headers: new HttpHeaders({
+      'Content-Type': 'application/json',
+    }),
+  };
 
   constructor(
     private http: HttpClient,
@@ -33,5 +40,53 @@ export class GeneralhttpService {
     );
   }
 
+  getAllTipoQuejas(){
+    return this.http.get<ResponseTypeQuejas>(`${this.apiSolicitudes}Quejas/GetAllTipoQuejas/`).pipe(
+      map(result => {
+        if (result.isSuccess) {
+          return result.result;
+        } else {
+          console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+          return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+        }
+      }),
+      catchError(error => {
+        console.error(error); // Manejo de errores en la solicitud HTTP
+        return of(undefined); // Otra forma de devolver undefined en caso de error
+      })
+    );
+  }
+
+
+  getTypeOECByIdUser(){
+    return this.http.get<ResponseTypeQuejas>(`${this.apiSolicitudes}Quejas/GetAllTipoQuejas/`).pipe(
+      map(result => {
+        if (result.isSuccess) {
+          return result.result;
+        } else {
+          console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+          return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+        }
+      }),
+      catchError(error => {
+        console.error(error); // Manejo de errores en la solicitud HTTP
+        return of(undefined); // Otra forma de devolver undefined en caso de error
+      })
+    );
+  }
+
+  InsertQuejas(data: any) {
+    return this.http.post<ResponseTypeQuejas>(`${this.apiSolicitudes}Quejas/InsertQuejas`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        console.log('Respuesta de la API:', response);
+        return response; // Devuelve la respuesta exitosa
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
 
 }

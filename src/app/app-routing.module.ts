@@ -3,6 +3,8 @@ import { RouterModule, Routes } from '@angular/router';
 import { ForbiddenComponent } from './components/forbidden/forbidden.component';
 import { AuthGuardIsAdmin } from './utils/guard/guard.isadmin/admin.guard';
 import { AuthGuard } from './utils/guard/authGuard/auth.guard';
+import { OuthGuard } from './utils/guard/outhGuard/outh.guard';
+import { UpdatepasswordComponent } from './components/updatepassword/updatepassword.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'auth', pathMatch: 'full' },
@@ -17,7 +19,7 @@ const routes: Routes = [
   },
   {
     path: 'auth',
-    canActivate: [AuthGuard],
+    canActivate: [OuthGuard],
     data: { origin: 'outdashboard' },
     loadChildren: () =>
       import('./components/auth/auth.module').then((m) => m.AuthModule),
@@ -36,6 +38,10 @@ const routes: Routes = [
       import('./components/dashboard/dashboard.module').then(
         (m) => m.DashboardModule
       ),
+  },
+  {
+    path: 'updatePassword',
+    component: UpdatepasswordComponent,
   },
   {
     path: '**',
