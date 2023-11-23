@@ -1,4 +1,4 @@
-import { responseFormLogin as AuthStateModel } from "src/app/core/models/auth.model";
+import { reponseAuth as AuthStateModel } from "src/app/core/models/auth.model";
 
 export class LoginAction {
   static readonly type = '[Auth] login';
@@ -12,10 +12,10 @@ export class LogoutAction {
 
 export class UpdateAccessRolAction {
   static readonly type = '[Auth] Update AccessRol';
-  constructor(public accessRol: string) {}
+  constructor(public rols: string) {}
 }
 
 export class UpdateActivateAction {
   static readonly type = '[Auth] Update Activate';
-  constructor(public activo: boolean) {}
+  constructor(public activo: number) {}
 }

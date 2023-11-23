@@ -73,6 +73,9 @@ export class LoginComponent implements AfterViewInit {
               this.showMsg('Debes actualizar tu contraseña. ', 'info', 'info');
               this.route.navigate(['/updatePassword']);
             }
+            else if(data.messages == "Usuario no existe") {
+              this.showMsg('El usuario no existe, por favor realizar el proceso de registro. ', 'error', 'error');
+            }
             else if (data.messages == "Contraseña incorrecta") {
               this.showMsg('Error de Usuario y/o contraseña. ', 'error', 'error');
             }

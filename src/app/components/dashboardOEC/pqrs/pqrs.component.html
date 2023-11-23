@@ -1,26 +1,26 @@
 <div class="content">
     <div class="div-title">
-        <h2 class="title">Solicitud PQRS</h2>
+        <h2 class="title">Solicitud PQR</h2>
     </div>
 
     <div class="container">
         <div class="section" id="texto-inicial">
             <p>
-                A continuación, por favor, complete el formulario de PQRS (Peticiones, Quejas, Reclamos y Sugerencias). Primero, identifique el tipo de PQRS que corresponde, luego complete los datos requeridos, describa el asunto en detalle, explique el motivo de su
-                solicitud y, si es necesario, adjunte los documentos pertinentes.
+                A continuación, por favor, complete el formulario de PQR (Peticiones, Quejas, Reclamos y Sugerencias). Primero, identifique el tipo de PQR que corresponde, luego complete los datos requeridos, describa el asunto en detalle, explique el motivo de su solicitud
+                y, si es necesario, adjunte los documentos pertinentes.
             </p>
         </div>
 
         <div class="setion">
             <h3 class="title">Tipo de solicitud:</h3>
-            <p>Solicitud de PQRS, Seleccione el tipo de solicitud que corresponda a su situación: Petición, Queja, Reclamo o Sugerencia.</p>
+            <p>Solicitud de PQR, Seleccione el tipo de solicitud que corresponda a su situación: Petición, Queja, Reclamo o Sugerencia.</p>
         </div>
 
         <form [formGroup]="pqrsForm" (ngSubmit)="onSubmit()">
             <div class="row">
                 <div class="col-6">
                     <mat-form-field appearance="outline">
-                        <mat-label>Tipo de PQRS</mat-label>
+                        <mat-label>Tipo de PQR</mat-label>
                         <mat-select formControlName="type">
                             <mat-option *ngFor="let type of typeQueja" [value]="type.id">{{type.descripcion}}</mat-option>
                         </mat-select>
@@ -34,7 +34,7 @@
                 <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Nombre de la organización OEC</mat-label>
-                        <input matInput type="text" formControlName="organizacionOec" placeholder="Organización OEC">
+                        <input matInput type="text" formControlName="organizacionOec" placeholder="Organización OEC" readonly>
                     </mat-form-field>
                 </div>
                 <div class="col-6">
@@ -43,21 +43,21 @@
                 <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Nombre completo</mat-label>
-                        <input matInput type="text" formControlName="name" placeholder="Nombre">
+                        <input matInput type="text" formControlName="name" placeholder="Nombre" readonly>
                         <mat-error *ngIf="pqrsForm.get('name')?.hasError('required')">Campo requerido</mat-error>
                     </mat-form-field>
                 </div>
                 <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Correo</mat-label>
-                        <input matInput type="email" formControlName="email" placeholder="mail@ejemplo.com">
+                        <input matInput type="email" formControlName="email" placeholder="mail@ejemplo.com" readonly>
                         <mat-error *ngIf="pqrsForm.get('email')?.hasError('required')">Campo requerido</mat-error>
                         <mat-error *ngIf="pqrsForm.get('email')?.hasError('email')">Correo electrónico inválido</mat-error>
                     </mat-form-field>
                 </div>
                 <div class="col-12">
                     <h3 class="title">Descripción del asunto:</h3>
-                    <p>Exponga de manera clara y completa el motivo de su PQRS, incluyendo nombres, fechas, lugares y cualquier otro detalle relevante.</p>
+                    <p>Exponga de manera clara y completa el motivo de su PQR, incluyendo nombres, fechas, lugares y cualquier otro detalle relevante.</p>
                     <mat-form-field appearance="outline">
                         <mat-label>Descripción </mat-label>
                         <textarea matInput type="text" formControlName="descripcion" placeholder="Descripción"></textarea>

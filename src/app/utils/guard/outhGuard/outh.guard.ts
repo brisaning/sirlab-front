@@ -21,8 +21,7 @@ export class OuthGuard {
   ): Observable<boolean> | Promise<boolean> | boolean => {
     const isAuthenticated = this.store.selectSnapshot(authsState);
 
-    const origin = next.data['origin'];
-    console.log(origin, isAuthenticated?.isSuccess , isAuthenticated?.result);
+    //const origin = next.data['origin'];
 
     let rols = isAuthenticated?.result?.rols;
     let adminObjects = [];

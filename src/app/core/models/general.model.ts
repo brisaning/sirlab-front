@@ -44,7 +44,7 @@ export interface ResponseTypeQuejas {
   messages: string;
   result: [
     {
-      id: 1;
+      idTipoQuejas: 1;
       descripcion: string;
     }
   ];

@@ -5,7 +5,7 @@ import { environment } from 'src/app/environment/environment';
 
 import { Store, Select } from '@ngxs/store';
 import { LoginAction, LogoutAction, UpdateActivateAction } from '../../state/auth/auth.actions';
-import { responseFormLogin as AuthStateModel, requestChangePassword, responseFormLogin, responseRegister } from '../../core/models/auth.model';
+import { reponseAuth as AuthStateModel, reponseAuth, requestChangePassword, responseRegister } from '../../core/models/auth.model';
 import { responsePreRegister } from '../../core/models/auth.model';
 
 import { ResponseTypeDocument } from 'src/app/core/models/general.model';
@@ -31,10 +31,10 @@ export class AuthService {
 
   }
 
-  login(email: string, password: string): Observable<responseFormLogin> {
+  login(email: string, password: string): Observable<reponseAuth> {
     const data = { user:email, password:password };
 
-    return this.http.post<responseFormLogin>(`${this.apiUrl}Usuarios/Autentication`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<reponseAuth>(`${this.apiUrl}Usuarios/Autentication`, JSON.stringify(data), this.httpOptions).pipe(
       map((result) => {
         console.log(result);
         if (result.isSuccess || result.messages == 'El usuario no esta activo') {
@@ -53,14 +53,43 @@ export class AuthService {
 
   // Método para cerrar sesión y desautenticar al usuario
   logout(): void {
-    let resetAuth = {
-      firstName: null,
-      username: null,
-      lastname: null,
-      accessRol: null,
-      isSuccess: null,
-      messages: null,
-      activo:null
+    let resetAuth: AuthStateModel = {
+
+        token: "",
+        nombres: "",
+        apellidos: "",
+        messages: "",
+        idUser: 0,
+        isSuccess: true,
+        validado: 0,
+        activo: 0,
+        desActivo: "",
+        rols: "",
+        accesos: [],
+        oec: {
+          idOrganizacion: 2,
+          razonSocial: "",
+          direccionAtributo1: "",
+          direccionAtributo2: "",
+          direccionAtributo3: "",
+          direccionAtributo4: "",
+          direccionAtributo5: "",
+          direccionAtributo6: "",
+          direccionAtributo7: "",
+          direccionAtributo8: "",
+          direccionAtributo9: "",
+          direccionGenerada: "",
+          idCiudad: 0,
+          idDepartamento: null,
+          idTipoOrganizacion: null,
+          acreditacionAutorizacion: 0,
+          fechaCreacion: null,
+          usuarioCreacion: "",
+          fechaModificacion: null,
+          usuarioModificacion: "",
+          numeroDocumento: null
+        }
+
     };
     this.store.dispatch(new LogoutAction(resetAuth));
   }
@@ -124,12 +153,12 @@ export class AuthService {
       idUser: data.idUsuario
     }
 
-  return this.http.post<responseFormLogin>(`${this.apiUrl}Usuarios/ChangePassword`, JSON.stringify(dataSend), this.httpOptions).pipe(
+  return this.http.post<reponseAuth>(`${this.apiUrl}Usuarios/ChangePassword`, JSON.stringify(dataSend), this.httpOptions).pipe(
     map((result) => {
       console.log('Respuesta de la API:', result);
       if (result.isSuccess) {
        // this.store.dispatch(new LoginAction(result));
-       this.store.dispatch(new UpdateActivateAction(true));
+       this.store.dispatch(new UpdateActivateAction(1));
       }
       return result;
     }),

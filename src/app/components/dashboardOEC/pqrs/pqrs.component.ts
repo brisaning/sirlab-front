@@ -2,6 +2,8 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, FormControl } from '@angular/forms';
 import { Item, cargeFile } from 'src/app/core/models/general.model';
 import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
+import { authsState } from 'src/app/state/auth/auth.state';
+import { Store } from '@ngxs/store';
 
 @Component({
   selector: 'app-pqrs',
@@ -19,11 +21,15 @@ export class PqrsComponent implements OnInit{
   srcResult: any;
   dataFile:cargeFile[]=[];
   filesname:string[] = [];
-  typeQueja:Item[]=[]
+  typeQueja:Item[]=[];
+  idOrganizacion : number = 0;
+
+  isAuthenticated = this.store.selectSnapshot(authsState);
 
   constructor(
   private fb: FormBuilder,
-  public gnrSrv : GeneralhttpService
+  public gnrSrv : GeneralhttpService,
+  private store: Store,
   )
   {
     this.pqrsForm = this.fb.group({
@@ -37,6 +43,15 @@ export class PqrsComponent implements OnInit{
 
   ngOnInit(): void {
    this.getTipoQuejas();
+   console.log(this.isAuthenticated);
+   this.pqrsForm.patchValue({
+    email: this.isAuthenticated.result.correoElectronico,
+    name: this.isAuthenticated.result.nombres + ' ' + this.isAuthenticated.result.apellidos,
+    //organizacionOec: this.isAuthenticated.result.oec.idOrganizacion
+    organizacionOec: this.isAuthenticated.result.oec.razonSocial
+  });
+  this.idOrganizacion= this.isAuthenticated.result.oec.idOrganizacion;
+
   }
 
   getTipoQuejas(){
@@ -46,7 +61,7 @@ export class PqrsComponent implements OnInit{
         this.typeQueja = data.map((element) => {
           return {
             descripcion: element.descripcion.trim(),
-            id: element.id
+            id: element.idTipoQuejas
           };
         });
       }
@@ -132,11 +147,11 @@ export class PqrsComponent implements OnInit{
 
   onSubmit(){
     let dataSentPqrs = {
-      idQuejas: 1,
-      idTypoQueja: 1,
-      idOrganizacion: 1,
-      descripcion: '',
-      caminoDocumento:1,
+      idQuejas: 0,
+      idTipoQueja: this.pqrsForm.value.type,
+      idOrganizacion: this.idOrganizacion,
+      descripcion: this.pqrsForm.value.descripcion,
+      caminoDocumento:'',
       documentos: this.dataFile,
       isSuccess: true,
       message:''
@@ -146,7 +161,15 @@ export class PqrsComponent implements OnInit{
     console.log(dataSentPqrs);
 
     if (this.pqrsForm.valid) {
-
+      this.gnrSrv.InsertQuejas(dataSentPqrs).subscribe(
+        (data:any)=>{
+          if (data.isSuccess) {
+            alert('registro guardado correctamente');
+          } else {
+            alert('ha ocurrido un error, por favor intente mas tarde. ');
+          }
+        }
+      )
     }
 
 

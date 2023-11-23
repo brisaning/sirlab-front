@@ -64,7 +64,6 @@ describe('AuthService', () => {
 
     service.logout();
 
-
   });
 
 });
