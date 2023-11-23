@@ -18,5 +18,31 @@ mat-form-field {
     border-radius: 10px;
     text-align: center;
     display: flex;
+    padding: 30px;
+}
+
+.file-select {
     margin: 0 auto;
+}
+
+.file-upload-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.file-upload-button {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    /* Añade esta línea */
+    padding: 8px;
+    background-color: #2196F3;
+    color: white;
+    border-radius: 4px;
+}
+
+.file-input {
+    display: none;
+    /* Oculta el input de tipo file */
 }

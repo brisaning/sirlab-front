@@ -71,7 +71,7 @@ export class LoginComponent implements AfterViewInit {
             }
             else if (data.messages == "El usuario no esta activo") {
               this.showMsg('Debes actualizar tu contraseña. ', 'info', 'info');
-              this.route.navigate(['/auth/updatePassword']);
+              this.route.navigate(['/updatePassword']);
             }
             else if (data.messages == "Contraseña incorrecta") {
               this.showMsg('Error de Usuario y/o contraseña. ', 'error', 'error');

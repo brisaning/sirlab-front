@@ -12,7 +12,7 @@ import { LoginAction, LogoutAction, UpdateAccessRolAction, UpdateActivateAction 
     isSuccess: null,
     messages:  null,
     idUser: null,
-    active: null,
+    activo: null,
   }
 })
 export class authsState {
@@ -32,8 +32,13 @@ export class authsState {
     setState(payload);
   }
 
-  @Action(UpdateActivateAction)
+  @Action(UpdateAccessRolAction)
   updateAccessRol({ patchState }: StateContext<AuthStateModel>, { accessRol }: UpdateAccessRolAction) {
     patchState({ accessRol });
+  }
+
+  @Action(UpdateActivateAction)
+  updateActive({ patchState }: StateContext<AuthStateModel>, { activo }: UpdateActivateAction) {
+    patchState({ activo });
   }
 }

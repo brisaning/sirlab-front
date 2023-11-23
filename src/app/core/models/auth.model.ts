@@ -14,6 +14,7 @@ export interface responseFormLogin {
   accessRol: string | null;
   isSuccess:boolean | null;
   messages: string | null;
+  activo:boolean| null;
 }
 
 export interface requestLoginForm {

@@ -17,5 +17,5 @@ export class UpdateAccessRolAction {
 
 export class UpdateActivateAction {
   static readonly type = '[Auth] Update Activate';
-  constructor(public accessActivate: boolean) {}
+  constructor(public activo: boolean) {}
 }

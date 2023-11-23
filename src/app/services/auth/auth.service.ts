@@ -60,6 +60,7 @@ export class AuthService {
       accessRol: null,
       isSuccess: null,
       messages: null,
+      activo:null
     };
     this.store.dispatch(new LogoutAction(resetAuth));
   }

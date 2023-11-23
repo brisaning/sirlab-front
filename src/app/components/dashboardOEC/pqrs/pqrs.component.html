@@ -21,13 +21,16 @@
                 <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Tipo de PQRS</mat-label>
-                        <input matInput type="text" formControlName="type" placeholder="Tipo PQR">
+                        <mat-select formControlName="type">
+                            <mat-option *ngFor="let type of typeQueja" [value]="type.id">{{type.descripcion}}</mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="pqrsForm.get('type')?.hasError('required')">Campo requerido</mat-error>
                     </mat-form-field>
                 </div>
                 <div class="col-6">
                     <!-- Agregado: Div para organizar la estructura del formulario -->
                 </div>
-                <h3 class="title">Datos Personales:</h3>
+                <h3 class="title">Datos personales:</h3>
                 <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Nombre de la organización OEC</mat-label>
@@ -75,7 +78,27 @@
             </div> -->
             <h3 class="title">Documentos Adjuntos (si es necesario):</h3>
             <div class="divAdjuntos">
-                <input class="btn-file" formControlName="file" placeholder="Seleccionar archivo" type="file" (change)="onFileSelected()" #fileInput type="file" id="file">
+
+                <div class="file-select">
+                    <div class="file-upload-container">
+                        <div>
+                            <mat-label>Seleccionar archivos</mat-label>
+                            <div class="file-upload-button" (click)="fileInput.click()">
+                                <mat-icon>attach_file</mat-icon>
+                                <span>Adjuntar archivos</span>
+                                <input class="file-input" type="file" (change)="onFileSelected()" #fileInput multiple>
+                            </div>
+                        </div>
+
+                        <div class="file-list">
+                            <mat-list>
+                                <mat-list-item *ngFor="let file of filesname">
+                                    <span>{{ file }}</span>
+                                </mat-list-item>
+                            </mat-list>
+                        </div>
+                    </div>
+                </div>
 
             </div>
 
