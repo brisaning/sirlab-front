@@ -21,8 +21,7 @@ export class ParametersMethodComponent {
   yourHeaders: any[] = [{ name: 'Metodo', descripcion: 'descripcion' }];
   yourData: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2 },
-    { icon: 'add_circle', id: 1 },
+    { icon: 'edit', id: 2 }
   ];
   isLoading: boolean = false;
   description = '';
@@ -70,11 +69,5 @@ export class ParametersMethodComponent {
   }
 
   handleAction(actionElement: any) {
-    console.log(actionElement);
-    if (Action.create === actionElement.action) {
-      this.router.navigate([
-        `/dashboard/parametros-componentes/${actionElement.element.idMatriz}`,
-      ]);
-    }
   }
 }
