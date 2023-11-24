@@ -22,6 +22,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { ParametersVariableComponent } from './parameters-variable/parameters-variable.component';
 import { ParametersMethodComponent } from './parameters-method/parameters-method.component';
 import { ParametersTechnicalComponent } from './parameters-technical/parameters-technical.component';
+import { ParametersAccreditationComponent } from './parameters-accreditation/parameters-accreditation.component';
 @NgModule({
   declarations: [
     AdminComponent,
@@ -37,6 +38,7 @@ import { ParametersTechnicalComponent } from './parameters-technical/parameters-
     ParametersVariableComponent,
     ParametersMethodComponent,
     ParametersTechnicalComponent,
+    ParametersAccreditationComponent,
   ],
   imports: [
     CommonModule,
