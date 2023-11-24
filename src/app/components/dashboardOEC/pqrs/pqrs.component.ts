@@ -116,14 +116,16 @@ export class PqrsComponent implements OnInit{
     }
   }
 
-
   readFile(file: File, index: number): Promise<void> {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
 
       reader.onload = (e: any) => {
         this.filesname.push(file.name);
-        const base64Result = e.target.result;
+
+        // Convertir ArrayBuffer a base64 sin el encabezado
+        const base64Result = this.arrayBufferToBase64(e.target.result);
+
         const filesdata: cargeFile = {
           idDocumentosFlujo: index,
           idFlujoTrabajo: 1,
@@ -132,6 +134,7 @@ export class PqrsComponent implements OnInit{
           camino: '',
           docBase64: base64Result
         };
+
         this.dataFile.push(filesdata);
         resolve();
       };
@@ -140,9 +143,21 @@ export class PqrsComponent implements OnInit{
         reject(error);
       };
 
-      reader.readAsDataURL(file);
+      reader.readAsArrayBuffer(file);
     });
   }
+
+  arrayBufferToBase64(buffer: ArrayBuffer): string {
+    const binary = new Uint8Array(buffer);
+    let result = '';
+
+    for (let i = 0; i < binary.length; i++) {
+      result += String.fromCharCode(binary[i]);
+    }
+
+    return btoa(result);
+  }
+
 
 
   onSubmit(){

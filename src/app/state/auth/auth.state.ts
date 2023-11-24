@@ -15,8 +15,6 @@ export class authsState {
     setState(payload)
   }
 
-
-  // Elimina un auth del estado
   @Action(LogoutAction)
   remove({ setState }: StateContext<AuthStateModel>, { payload }: LogoutAction) {
     setState(payload);
@@ -31,4 +29,5 @@ export class authsState {
   updateActive({ patchState }: StateContext<AuthStateModel>, { activo }: UpdateActivateAction) {
     patchState({ activo });
   }
+
 }

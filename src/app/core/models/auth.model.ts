@@ -31,7 +31,7 @@ export interface reponseAuth {
     rols: string,
     accesos: [],
     oec: {
-      idOrganizacion: 2,
+      idOrganizacion: number,
       razonSocial: string;
       direccionAtributo1: string;
       direccionAtributo2: string;
