@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { AuthService } from '../../../services/auth/auth.service';
+import { AuthService } from '../../services/auth/auth.service';
 import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
 import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngxs/store';
@@ -49,7 +49,7 @@ export class UpdatepasswordComponent {
 
   ngOnInit() {
     console.log(this.AuthUserState);
-    this.idUser = 3;
+    this.idUser = this.AuthUserState.result?.idUser;
   }
 
 

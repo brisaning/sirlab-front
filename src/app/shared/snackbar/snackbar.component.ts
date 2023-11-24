@@ -10,7 +10,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 export class SnackbarComponent {
   @Input() message: string = '';
   @Input() action: string = '';
-  @Input() panelClass: string | string[] = '';
+  @Input() panelClass: string | string[] = ''; //error - success - info - warning
 
   constructor(private _snackBar: MatSnackBar) {}
 

@@ -25,11 +25,15 @@ import { NgxsStoragePluginModule } from '@ngxs/storage-plugin';
 import { authsState } from 'src/app/state/auth/auth.state';
 
 import { environment } from './environment/environment ';
+import { LocationStrategy, HashLocationStrategy } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { UpdatepasswordComponent } from './components/updatepassword/updatepassword.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    RoleDirective
+    RoleDirective,
+    UpdatepasswordComponent
   ],
   imports: [
     BrowserModule,
@@ -51,8 +55,10 @@ import { environment } from './environment/environment ';
     NgxsReduxDevtoolsPluginModule.forRoot({
       disabled: environment.production
     }),
+    RouterModule.forRoot([])
   ],
-  providers: [],
+
+  providers: [{ provide: LocationStrategy, useClass: HashLocationStrategy }],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

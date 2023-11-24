@@ -3,9 +3,11 @@ import { RouterModule, Routes } from '@angular/router';
 import { ForbiddenComponent } from './components/forbidden/forbidden.component';
 import { AuthGuardIsAdmin } from './utils/guard/guard.isadmin/admin.guard';
 import { AuthGuard } from './utils/guard/authGuard/auth.guard';
+import { OuthGuard } from './utils/guard/outhGuard/outh.guard';
+import { UpdatepasswordComponent } from './components/updatepassword/updatepassword.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'dashboardOEC', pathMatch: 'full' },
+  { path: '', redirectTo: 'auth', pathMatch: 'full' },
   {
     path: 'dashboardOEC',
     //canActivate: [AuthGuard],
@@ -17,7 +19,7 @@ const routes: Routes = [
   },
   {
     path: 'auth',
-    canActivate: [AuthGuard],
+    canActivate: [OuthGuard],
     data: { origin: 'outdashboard' },
     loadChildren: () =>
       import('./components/auth/auth.module').then((m) => m.AuthModule),
@@ -38,6 +40,10 @@ const routes: Routes = [
       ),
   },
   {
+    path: 'updatePassword',
+    component: UpdatepasswordComponent,
+  },
+  {
     path: '**',
     component: ForbiddenComponent,
   },
@@ -47,7 +53,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, { useHash: true })],
   exports: [RouterModule],
 })
 export class AppRoutingModule {}

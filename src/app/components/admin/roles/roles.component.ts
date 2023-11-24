@@ -1,9 +1,20 @@
-import { ChangeDetectorRef, Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  OnInit,
+  TemplateRef,
+  ViewChild,
+} from '@angular/core';
 import { Action } from '../../../core/const/action';
 import { Router } from '@angular/router';
 import { RolesService } from 'src/app/services/admin/roles/roles.service';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
-import { responseRoles, showtabletRoles, responseRolesResult } from 'src/app/core/models/admin.model';
+import {
+  responseRoles,
+  showtabletRoles,
+  responseRolesResult,
+  permiResponse,
+} from 'src/app/core/models/admin.model';
 import { headerTable, actionTable } from 'src/app/core/models/general.model';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { MatDialogRef } from '@angular/material/dialog';
@@ -12,6 +23,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatCheckboxChange } from '@angular/material/checkbox';
 import { PermissionsService } from 'src/app/services/admin/permissions/permissions.service';
 import { ModulesService } from 'src/app/services/admin/modules/modules.service';
+import { responseHttp } from 'src/app/core/models/admin.model';
 
 @Component({
   selector: 'app-roles',
@@ -52,7 +64,6 @@ export class RolesComponent implements OnInit {
   actions: actionTable[] = [
     { icon: 'visibility', id: 4 },
     { icon: 'edit', id: 2 },
-    { icon: 'delete', id: 3 },
   ];
 
   rolSelect: responseRolesResult = {
@@ -60,7 +71,8 @@ export class RolesComponent implements OnInit {
     descripcion: '',
     messages: '',
     isSuccess: false,
-    idAcceso:0
+    idAcceso: 0,
+    idAccesos: 0,
   };
 
   roleForm: FormGroup;
@@ -80,7 +92,13 @@ export class RolesComponent implements OnInit {
   permisions: showtabletRoles[] = [];
 
   title: string = '';
+  detalle: string ='';
   action: string = '';
+  addAccessos: boolean = false;
+  moduloSelect = {
+    descripcion: '',
+    id: 0,
+  };
 
   constructor(
     private modSvc: ModulesService,
@@ -98,19 +116,25 @@ export class RolesComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.dataRol();
+    this.getAllPermissions();
+    this.GetAllModules();
+  }
+
+  dataRol(){
     this.rolesSvc.getRoles().subscribe((data: responseRoles) => {
       if (data.result) {
         this.data = data.result.map((element) => {
-          return { descripcion: element.descripcion.trim(), id: element.idRol };
+          return {
+            descripcion: element.descripcion.trim(),
+            id: element.idRol,
+            detalle: element.detalle,
+          };
         });
         //console.log(this.data);
         this.dataStatic = this.data;
-        this.cdr.detectChanges();
-        this.tableComp.cargeData();
       }
     });
-    this.getAllPermissions();
-    this.GetAllModules();
   }
 
   onSearch() {
@@ -122,27 +146,40 @@ export class RolesComponent implements OnInit {
   }
 
   handleAction(actionElement: any) {
-    //console.log(Action.read ,actionElement);
     this.rolSelect = actionElement.element;
     if (Action.read === actionElement.action) {
       this.title = actionElement.element.descripcion;
-      this.viewAllRolesSeguridad(actionElement.element.id);
+      this.detalle = actionElement.element.detalle;
+      this.viewAllRolesSeguridad(
+        actionElement.element.id,
+        actionElement.element.id_modulo
+      );
       this.actions2 = [];
+      /*  this.cdr.detectChanges();
+      this.tableComp.cargeData(); */
+
       this.openDialogWithTemplate(this.viewTemplate, '600px', '80%');
     } else if (Action.update === actionElement.action) {
       this.action = 'Editar';
+      this.addAccessos = true;
       this.roleForm.patchValue({
         name: actionElement.element.descripcion,
-        descripcion: actionElement.element.descripcion,
+        descripcion: actionElement.element.detalle,
         permissionsList: [true, false, true],
         id: actionElement.element.id,
       });
       this.title = actionElement.element.descripcion;
-      this.viewAllRolesSeguridad(actionElement.element.id);
+      this.viewAllRolesSeguridad(
+        actionElement.element.id,
+        actionElement.element.id_modulo
+      );
       this.actions2 = [
         { icon: 'edit', id: 2 },
-        { icon: 'block', id: 5 },
+        { icon: 'lock-outline', id: 5 },
       ];
+      /*
+      this.cdr.detectChanges();
+      this.tableComp.cargeData(); */
       this.openDialogWithTemplate(this.editTemplate, '600px', '80%');
     } else if (Action.delete === actionElement.action) {
       this.openDialogWithTemplate(this.deleteTemplate, '250px', '400px');
@@ -150,11 +187,12 @@ export class RolesComponent implements OnInit {
   }
 
   createRol() {
+    this.addAccessos = false;
     this.action = 'Crear';
     this.title = '';
     this.roleForm.reset();
     this.dataAllRolesSeguridad = [];
-    this.openDialogWithTemplate(this.editTemplate);
+    this.openDialogWithTemplate(this.editTemplate, '400px', '500px');
   }
 
   openDialogWithTemplate(
@@ -185,24 +223,31 @@ export class RolesComponent implements OnInit {
       });
   }
 
-  onCheckboxChange(event: MatCheckboxChange, permissionName: number): void {
+  onCheckboxChange(
+    event: MatCheckboxChange,
+    permisions: showtabletRoles
+  ): void {
+    const indexEncontrado = this.permisions.findIndex(
+      (item) => item.id === permisions.id
+    );
+
     if (event.checked) {
-      // La casilla de verificación se ha marcado, realiza la lógica necesaria aquí
-      console.log(`Marcada: ${permissionName}`);
+      this.permisions[indexEncontrado].selected = true;
     } else {
-      // La casilla de verificación se ha desmarcado, realiza la lógica necesaria aquí
-      console.log(`Desmarcada: ${permissionName}`);
+      this.permisions[indexEncontrado].selected = false;
     }
+
+    // console.log(this.permisions);
   }
 
   getAllPermissions() {
     this.permSvc.getPermissions().subscribe((data: responseRoles) => {
       if (data.result) {
-        console.log(data);
+        //console.log(data);
         this.permisions = data.result.map((element) => {
           return {
             descripcion: element.descripcion.trim(),
-            id: element.idAcceso,
+            id: element.idAccesos,
             selected: false,
           };
         });
@@ -211,8 +256,7 @@ export class RolesComponent implements OnInit {
   }
 
   createRolSubmit() {
-
-    console.log(this.action );
+    //console.log(this.action);
     this.roleForm.patchValue({
       id: 0,
     });
@@ -221,19 +265,44 @@ export class RolesComponent implements OnInit {
         idRol: 0,
         descripcion: this.roleForm.value.name,
         detalle: this.roleForm.value.descripcion,
-        messages: 'string',
+        fechaCreacion: new Date(),
+        fechaModificacion: new Date(),
+        usuariocreacion: 'Admin',
+        messages: '',
         isSuccess: true,
       };
 
-      this.rolesSvc.registerRol(dataForm).subscribe((data: responseRoles) => {
-        console.log(data);
-        if (data.result) {
-          alert('Registro insertado correctamente');
-        } else {
-          alert('ha ocurrido u error');
-        }
-      });
+      this.rolesSvc
+        .registerRol(dataForm)
+        .subscribe((data: responseRolesResult) => {
+          // console.log(data);
+          if (data) {
+            this.dataSelect.idRol = data.idRol;
+            alert('Registro insertado correctamente');
+          } else {
+            alert('ha ocurrido u error');
+            let ogj = {
+              idRol: 0,
+              id: 0,
+              descripcion: this.roleForm.value.name,
+              detalle: this.roleForm.value.descripcion,
+              fechaCreacion: new Date(),
+              fechaModificacion: new Date(),
+              usuariocreacion: 'Admin',
+              messages: '',
+              isSuccess: true,
+            };
+            this.data.push(ogj);
+            this.cdr.detectChanges();
+            this.tableComp.cargeData();
+          }
+          this.closeDialog()
+        });
     }
+  }
+
+  closeDialog(){
+    this.dialogService.closeDialog(this.matDialogRef);
   }
 
   editRolSubmit() {
@@ -243,20 +312,103 @@ export class RolesComponent implements OnInit {
       if (this.roleForm.valid) {
         if (this.roleForm.valid) {
           const dataForm = {
-            idRol: 0,
+            idRol: this.roleForm.value.id,
             descripcion: this.roleForm.value.name,
             detalle: this.roleForm.value.descripcion,
             messages: 'string',
             isSuccess: true,
+            Usuariocreacion: new Date(),
           };
+
           this.rolesSvc.editRol(dataForm).subscribe((data: responseRoles) => {
             if (data.result) {
               alert('Registro insertado correctamente');
+              this.dataRol();
+              //this.insertPermissions();
             } else {
               alert('ha ocurrido u error2');
             }
+            this.closeDialog();
           });
         }
+      }
+    }
+  }
+
+  insertPermissions() {
+
+
+    const nuevoArray = this.permisions.map((item) => ({
+      idAccesos: item.id,
+      descripcion: item.descripcion,
+      detalle: '',
+      activo: item.selected ? 1 : 0,
+    }));
+
+    const dataAccess: permiResponse = {
+      idRolesSeguridad: this.roleForm.value.id,
+      idRol: this.roleForm.value.id,
+      idOpcion: this.dataSelect.idOpcion,
+      isSuccess: true,
+      descRol: this.dataSelect.descRol,
+      desOpcion: this.dataSelect.desOpcion,
+      messages: 'string',
+      detalleRol: this.dataSelect.detalleRol,
+      permisos: nuevoArray,
+    };
+    console.log(dataAccess);
+    //console.log(this.permisions);
+    // console.log(this.dataAllRolesSeguridad);
+
+      this.rolesSvc.InsertRolesSeguridad(dataAccess).subscribe(
+        data=>{
+          console.log(data);
+          if (data) {
+            this.updatetablaPerm();
+            this.closeDialog();
+          } else {
+            alert('error');
+          }
+        }
+      );
+  }
+
+  updatetablaPerm() {
+    const indexEncontrado = this.dataAllRolesSeguridad.findIndex(
+      (item) => item.idOpcion === this.dataSelect.idOpcion
+    );
+    const elementosSeleccionados = this.permisions.filter(
+      (item) => item.selected
+    );
+    const descripcionesSeleccionadas = elementosSeleccionados.map(
+      (item) => item.descripcion
+    );
+    const resultado = descripcionesSeleccionadas.join(', \n');
+    // console.log(indexEncontrado, resultado);
+
+    if (indexEncontrado != -1) {
+      this.dataAllRolesSeguridad[indexEncontrado].desAcceso = resultado;
+    } else {
+      if (this.moduloSelect.id == 0) {
+        alert('selecciona un modulo');
+      } else {
+        let arraAux: any = [...this.dataAllRolesSeguridad];
+        elementosSeleccionados.map((element) => {
+          let data = {
+            activo: 'Activo',
+            desAcceso: element.descripcion,
+            desOpcion: this.moduloSelect.descripcion,
+            idAcceso: element.id,
+            idOpcion: this.moduloSelect.id,
+            idRol: this.roleForm.value.id,
+          };
+          arraAux.push(data);
+        });
+        //activo: number; desAcceso: string; desOpcion: number; idAcceso: number; idOpcion: number; idRol: number;
+        //console.log(this.dataAllRolesSeguridad);
+        this.dataAllRolesSeguridad = arraAux;
+        this.combinarArrModulos();
+
       }
     }
   }
@@ -269,23 +421,46 @@ export class RolesComponent implements OnInit {
     { name: 'Estado', descripcion: 'activo' },
   ];
   actions2: actionTable[] = [];
-  viewAllRolesSeguridad(id: number) {
-    this.rolesSvc.GetallRolesSeguridad(id, 1).subscribe((data: responseRoles) => {
-      if (data.result) {
-        console.log(data);
-        this.dataAllRolesSeguridad = this.dataAllRolesSeguridad =
-          data.result.map((element) => {
+
+  combinarArrModulos() {
+    /* combinar arrays */
+
+    const resultado: any = [];
+    this.dataAllRolesSeguridad.forEach((obj) => {
+      if (resultado[obj.idOpcion]) {
+        resultado[obj.idOpcion].desAcceso += `, ${obj.desAcceso}`;
+      } else {
+        resultado[obj.idOpcion] = { ...obj };
+      }
+    });
+
+    this.dataAllRolesSeguridad = resultado.filter(
+      (elemento: null | undefined) =>
+        elemento !== null && elemento !== undefined
+    );
+    /* fin combinar arrays */
+  }
+
+  viewAllRolesSeguridad(id: number, id_rol: number) {
+    this.dataAllRolesSeguridad = [];
+    this.rolesSvc
+      .GetallRolesSeguridadxRol(id)
+      .subscribe((data: responseRoles) => {
+        if (data.result) {
+          //console.log(data.result);
+          this.dataAllRolesSeguridad = data.result.map((element) => {
             return {
               desOpcion: element.desOpcion,
               desAcceso: element.desAcceso,
-              activo: element.activate == 0 ? 'Activo' : 'Inactivo',
-              idAcceso: element.idAcceso,
+              activo: element.activo == 0 ? 'Activo' : 'Inactivo',
+              idAcceso: element.activo,
               idOpcion: element.idOpcion,
               idRol: element.idRol,
             };
           });
-      }
-    });
+          this.combinarArrModulos();
+        }
+      });
   }
 
   abrirDialoAddAccesso() {
@@ -293,14 +468,30 @@ export class RolesComponent implements OnInit {
     this.GetPermisoById(1, 1);
   }
 
-  title2 ='';
+  title2 = '';
+
+  dataSelect = {
+    idOpcion: 0,
+    descRol: '',
+    desOpcion: '',
+    messages: '',
+    detalleRol: '',
+    idRol: 0,
+  };
 
   handleAction2(actionElement: any) {
+    this.dataSelect.idOpcion = actionElement.element.idOpcion;
+    this.dataSelect.idRol = actionElement.element.idRol;
+    this.dataSelect.descRol = this.roleForm.value.name;
+    this.dataSelect.desOpcion = actionElement.element.desOpcion;
+    this.dataSelect.detalleRol = this.roleForm.value.descripcion;
+    //console.log(actionElement)
     if (Action.update === actionElement.action) {
       this.action = 'Editar';
+
       this.GetPermisoById(
-        actionElement.element.idOpcion,
-        actionElement.element.idAcceso
+        actionElement.element.idRol,
+        actionElement.element.idOpcion
       );
     } else if (Action.lock == actionElement.action) {
       this.title2 = actionElement.element.desOpcion;
@@ -313,39 +504,63 @@ export class RolesComponent implements OnInit {
     }
   }
 
-  GetPermisoById(id_modulo: number, id_permiso: number) {
+  activeRol() {
     this.rolesSvc
-      .GetallRolesSeguridad(id_modulo, id_permiso)
+      .InactiveModulo(this.dataSelect.idRol, this.dataSelect.idOpcion)
+      .subscribe((data) => {
+        //console.log(data);
+      });
+  }
+
+  agruparpermisos(ResultPermis: responseRolesResult[]) {
+    for (let i = 0; i < this.permisions.length; i++) {
+      //console.log(this.permisions[i]);
+      for (let j = 0; j < ResultPermis.length; j++) {
+        // console.log(this.permisions[i], ResultPermis[j]);
+        if (
+          this.permisions[i].descripcion === ResultPermis[j].descripcion &&
+          ResultPermis[j].activo == 1
+        ) {
+          this.permisions[i].selected = true;
+          break; // Romper el bucle interno si se encuentra una coincidencia
+        }
+      }
+    }
+  }
+
+  GetPermisoById(id_rol: number, id_modulo: number) {
+    this.rolesSvc
+      .GetallRolesSeguridad(id_rol, id_modulo)
       .subscribe((data: responseRoles) => {
         if (data.result) {
           console.log(data);
 
-          console.log( this.permisions);
-          //this.permisions = data.result.map((element) => {
-
-          for (let i = 0; i < this.permisions.length; i++) {
-            console.log(this.permisions[i]);
-            for (let j = 0; j < data.result.length; j++) {
-              console.log(this.permisions[i], data.result[j].detalle)
-              if (this.permisions[i].detalle === data.result[j].detalle) {
-                this.permisions[i].selected = true;
-                break; // Romper el bucle interno si se encuentra una coincidencia
-              }
-            }
-          }
+          let ResultPermis = data.result;
+          this.agruparpermisos(ResultPermis);
         }
       });
 
     this.openDialogWithTemplate(this.asignarAccessoTemplate, '500px', '400px');
   }
 
-  changePermissions() {}
+  changePermissions() {
+    //console.log(this.moduloSelect);
+
+    if (this.action == 'asignarPermiso') {
+      this.dataSelect.idOpcion = this.moduloSelect.id;
+    }
+
+    this.insertPermissions();
+  }
 
   GetAllModules() {
-    this.modSvc.GetAllModulos().subscribe((data: responseRoles) => {
+    this.modSvc.GetAllModulos().subscribe((data: responseHttp) => {
       if (data.result) {
         this.dataModules = data.result.map((element) => {
-          return { descripcion: element.descripcion.trim(), id: element.idRol };
+          return {
+            descripcion: element.descripcion.trim(),
+            id: element.idOpciones,
+          };
         });
       }
     });

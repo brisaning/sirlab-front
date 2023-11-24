@@ -1,16 +1,36 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { Store } from '@ngxs/store';
+import { AuthService } from 'src/app/services/auth/auth.service';
+import { authsState } from 'src/app/state/auth/auth.state';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
-  styleUrls: ['./header.component.scss']
+  styleUrls: ['./header.component.scss'],
 })
 export class HeaderComponent {
-
   title = 'app';
+  isAdmin: boolean = false;
 
-  public onToggleSidenav = () => {
-   
+  constructor(
+    private store: Store,
+    private router: Router,
+    private authSvc: AuthService
+  ) {
+    const isAuthenticated = this.store.selectSnapshot(authsState);
+    let rols = isAuthenticated.result?.rols;
+    if (rols) {
+      const adminObjects = rols.filter(
+        (rol: { descripcion: string | string[] }) =>
+          rol.descripcion.includes('Administrador')
+      );
+
+      if (adminObjects.length > 0) {
+        this.isAdmin = true;
+      }
+    }
   }
 
+  public onToggleSidenav = () => {};
 }

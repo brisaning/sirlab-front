@@ -9,3 +9,12 @@ mat-sidenav {
     background-color: $principal_sirlab !important;
     border-top: 3px solid $verde_sirlab;
 }
+
+.custom-flex-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.custom-margin-auto {
+    margin-left: auto;
+}
