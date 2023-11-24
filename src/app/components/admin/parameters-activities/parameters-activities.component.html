@@ -1,7 +1,7 @@
 <div class="content">
     <div class="row">
       <div class="col">
-        <h2 class="title content-Form">Parámetros Matrices</h2>
+        <h2 class="title content-Form">Parámetros Actividadess</h2>
       </div>
       <div class="col"></div>
     </div>
@@ -26,7 +26,7 @@
         (click)="openDialogWithTemplate(template2)"
       >
         <mat-icon matPrefix>add</mat-icon>
-        <span>NUEVA MATRIZ</span>
+        <span>NUEVA ACTIVIDAD</span>
       </button>
     </p>
   
@@ -49,13 +49,13 @@
   </div>
   
   <ng-template #template2>
-    <h1 mat-dialog-title>Nueva Matriz</h1>
+    <h1 mat-dialog-title>Nueva Actividad</h1>
     <div mat-dialog-content>
       <form [formGroup]="formGroup">
         <mat-form-field>
           <input
             matInput
-            placeholder="Nombre nueva matriz"
+            placeholder="Nombre nueva actividad"
             formControlName="name"
           />
         </mat-form-field>

@@ -7,7 +7,6 @@ import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 
-
 @Component({
   selector: 'app-parameters-activities',
   templateUrl: './parameters-activities.component.html',

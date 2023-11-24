@@ -26,7 +26,7 @@
       (click)="openDialogWithTemplate(template2)"
     >
       <mat-icon matPrefix>add</mat-icon>
-      <span>NUEVA MATRIZ</span>
+      <span>NUEVA COMPONENTE</span>
     </button>
   </p>
 
@@ -49,13 +49,13 @@
 </div>
 
 <ng-template #template2>
-  <h1 mat-dialog-title>Nueva Matriz</h1>
+  <h1 mat-dialog-title>Nuevo Componente</h1>
   <div mat-dialog-content>
     <form [formGroup]="formGroup">
       <mat-form-field>
         <input
           matInput
-          placeholder="Nombre nueva matriz"
+          placeholder="Nombre nuevo componente"
           formControlName="name"
         />
       </mat-form-field>
