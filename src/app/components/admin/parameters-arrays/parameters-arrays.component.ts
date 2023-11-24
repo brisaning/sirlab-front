@@ -73,7 +73,7 @@ export class ParametersArraysComponent implements OnInit {
     console.log(actionElement);
     if (Action.create === actionElement.action) {
       this.router.navigate([
-        `/dashboard/parametros-componentes/${actionElement.element.idMatriz}`,
+        `/admin/parametros-componentes/${actionElement.element.idMatriz}`,
       ]);
     }
   }

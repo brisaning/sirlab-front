@@ -73,7 +73,7 @@ export class ParametersGroupsComponent {
     console.log(actionElement);
     if (Action.create === actionElement.action) {
       this.router.navigate([
-        `/dashboard/parametros-variables/${actionElement.element.idGrupo}`,
+        `/admin/parametros-variables/${actionElement.element.idGrupo}`,
       ]);
     }
   }
