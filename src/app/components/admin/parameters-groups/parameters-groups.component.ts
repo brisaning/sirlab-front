@@ -39,11 +39,11 @@ export class ParametersGroupsComponent {
 
   ngOnInit() {
     this.description = this.routeActive.snapshot.params['nameParametro'];
-    this.getAllMatriz();
+    this.getAllGrupo();
   }
 
-  getAllMatriz() {
-    this.parametersService.getAllArrays().subscribe((data) => {
+  getAllGrupo() {
+    this.parametersService.getAllGrupo().subscribe((data) => {
       if (data) {
         this.yourData = data;
         this.isLoading = true;

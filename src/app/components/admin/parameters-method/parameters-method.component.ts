@@ -39,11 +39,11 @@ export class ParametersMethodComponent {
 
   ngOnInit() {
     this.description = this.routeActive.snapshot.params['nameParametro'];
-    this.getAllMatriz();
+    this.getAllMetodo();
   }
 
-  getAllMatriz() {
-    this.parametersService.getAllArrays().subscribe((data) => {
+  getAllMetodo() {
+    this.parametersService.getAllMetodo().subscribe((data) => {
       if (data) {
         this.yourData = data;
         this.isLoading = true;
