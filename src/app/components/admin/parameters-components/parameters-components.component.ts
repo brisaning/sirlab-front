@@ -73,7 +73,7 @@ export class ParametersComponentsComponent {
     console.log(actionElement);
     if (Action.create === actionElement.action) {
       this.router.navigate([
-        `/dashboard/parametros-componentes/${actionElement.element.idMatriz}`,
+        `/dashboard/parametros-actividades/${actionElement.element.idComponente}`,
       ]);
     }
   }
