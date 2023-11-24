@@ -23,6 +23,8 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { RecaptchaModule } from 'ng-recaptcha';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
 
 const moduloAngularMaterial = [
   MatCardModule,
@@ -48,6 +50,8 @@ const moduloAngularMaterial = [
   MatTabsModule,
   MatSnackBarModule,
   MatCheckboxModule,
+  MatNativeDateModule,
+  MatDatepickerModule
 ];
 
 @NgModule({
@@ -55,4 +59,4 @@ const moduloAngularMaterial = [
   imports: [CommonModule, moduloAngularMaterial],
   exports: [moduloAngularMaterial],
 })
-export class MaterialModule {}
+export class MaterialModule { }
