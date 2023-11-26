@@ -1,7 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, TemplateRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ParametersService } from '../../../services/parameters/parameters.service';
-import { Action } from '../../../core/const/action';
+import { Action } from './../../../core/const/action';
+import { FormControl, FormGroup } from '@angular/forms';
+import { MatDialogRef } from '@angular/material/dialog';
+import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
+import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 
 @Component({
   selector: 'app-parameters-components',
@@ -9,41 +13,65 @@ import { Action } from '../../../core/const/action';
   styleUrls: ['./parameters-components.component.scss'],
 })
 export class ParametersComponentsComponent {
-  yourHeaders: any[] = [{ name: 'Matriz', descripcion: 'descripcion' }];
+  formGroup: FormGroup = new FormGroup({
+    name: new FormControl(),
+    lastname: new FormControl(),
+  });
+
+  yourHeaders: any[] = [{ name: 'COMPONENTE', descripcion: 'descripcion' }];
   yourData: any[] = [];
   yourActions: any[] = [
     { icon: 'edit', id: 2 },
     { icon: 'add_circle', id: 1 },
   ];
   isLoading: boolean = false;
+  description = '';
+  searchTerm = '';
+
+  private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
   constructor(
     private parametersService: ParametersService,
     private router: Router,
-    private routeActive: ActivatedRoute
+    private routeActive: ActivatedRoute,
+    private dialogService: DialogService
   ) {}
 
   ngOnInit() {
-    this.getAllComponents();
+    this.description = this.routeActive.snapshot.params['nameParametro'];
+    this.getAllActividad();
   }
 
-  getAllComponents() {
-    this.parametersService
-      .getComponentesPorMatriz(
-        this.routeActive.snapshot.params['idParametroMatriz']
-      )
-      .subscribe((data) => {
-        if (data) {
-          this.yourData = data;
-          this.isLoading = true;
-        } else {
-          alert('Error al realizar la consulta');
-        }
-      });
+  getAllActividad() {
+    this.parametersService.getAllActividad().subscribe((data) => {
+      if (data) {
+        this.yourData = data;
+        this.isLoading = true;
+      } else {
+        alert('Error al realizar la consulta');
+      }
+    });
+  }
+
+  onSearch() {}
+
+  onSave() {
+    console.log(this.formGroup.value);
+    this.formGroup.reset();
+    this.matDialogRef.close();
+  }
+
+  openDialogWithTemplate(template: TemplateRef<any>) {
+    this.matDialogRef = this.dialogService.openDialogTemplate({ template });
+
+    this.matDialogRef.afterClosed().subscribe((res) => {
+      console.log(res);
+    });
   }
 
   handleAction(actionElement: any) {
-    if (Action.create === actionElement.id) {
+    console.log(actionElement);
+    if (Action.create === actionElement.action) {
       this.router.navigate([
         `/dashboard/parametros-actividades/${actionElement.element.idComponente}`,
       ]);
