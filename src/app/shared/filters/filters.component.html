@@ -1,0 +1,81 @@
+<div id="divBtnCotizarMatriz">
+    <button mat-raised-button id="btnFiltroMatriz" (click)="onClickFilter($event)">
+        <mat-icon>filter_alt</mat-icon> FILTRAR BUSQUEDA
+    </button>
+</div>
+<div class="div-filtros" *ngIf="showFilters">
+    <mat-grid-list cols="5" rowHeight="50px">
+        <mat-grid-tile [colspan]="1" [rowspan]="1">
+            <mat-form-field class="select-field">
+                <mat-select placeholder="Matriz" [(ngModel)]="selectedMatriz"
+                    (ngModelChange)="onOptionMatrizChange($event)">
+                    <mat-option *ngFor="let option of options_matriz" value="{{ option.idMatriz }}">{{
+                        option.descripcion }}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </mat-grid-tile>
+        <mat-grid-tile [colspan]="1" [rowspan]="1">
+            <mat-form-field class="select-field">
+                <mat-select placeholder="Componente" [(ngModel)]="selectedComponent"
+                    (ngModelChange)="onOptionComponentChange($event)">
+                    <mat-option *ngFor="let option of options_componente" value="{{ option.idComponente }}">{{
+                        option.descripcion }}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </mat-grid-tile>
+        <mat-grid-tile [colspan]="1" [rowspan]="1">
+            <mat-form-field class="select-field">
+                <mat-select placeholder="Actividad" [(ngModel)]="selectedActividad"
+                    (ngModelChange)="onOptionActividadChange($event)">
+                    <mat-option *ngFor="let option of options_actividad"
+                        value="{{ option.idActividad }}">{{option.descripcion}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </mat-grid-tile>
+        <mat-grid-tile [colspan]="1" [rowspan]="1">
+            <mat-form-field class="select-field">
+                <mat-select placeholder="Grupo" [(ngModel)]="selectedGrupo" (ngModelChange)="onOptionGrupoChange($event)">
+                    <mat-option *ngFor="let option of options_grupo"
+                        value="{{ option.idGrupo }}">{{option.descripcion}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </mat-grid-tile>
+        <mat-grid-tile [colspan]="1" [rowspan]="1">
+            <mat-form-field class="select-field">
+                <mat-select placeholder="Variable" [(ngModel)]="selectedVariable"
+                    (ngModelChange)="onOptionVariableChange($event)">
+                    <mat-option *ngFor="let option of options_variable"
+                        value="{{ option.idVariable }}">{{option.descripcion}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </mat-grid-tile>
+        <mat-grid-tile [colspan]="1" [rowspan]="2">
+            <mat-form-field class="select-field">
+                <mat-select placeholder="Técnica" [(ngModel)]="selectedTecnica"
+                    (ngModelChange)="onOptionTecnicaChange($event)">
+                    <mat-option *ngFor="let option of options_tecnica"
+                        value="{{ option.idTecnica }}">{{option.descripcion}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </mat-grid-tile>
+        <mat-grid-tile [colspan]="1" [rowspan]="2">
+            <mat-form-field class="select-field">
+                <mat-select placeholder="Método" [(ngModel)]="selectedMetodo"
+                    (ngModelChange)="onOptionMetodoChange($event)">
+                    <mat-option *ngFor="let option of options_metodo"
+                        value="{{ option.idMetodo }}">{{option.descripcion}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </mat-grid-tile>
+        <mat-grid-tile [colspan]="1" [rowspan]="2"> </mat-grid-tile>
+        <mat-grid-tile [colspan]="1" [rowspan]="2"> </mat-grid-tile>
+        <mat-grid-tile [colspan]="1" [rowspan]="2">
+            <button mat-raised-button color="primary" id="btnLimpiar" (click)="cleanFilters()">
+                Limpiar
+            </button>
+            <button mat-raised-button color="primary" id="btnBuscar" (click)="onClickBuscar()">
+                Buscar
+            </button>
+        </mat-grid-tile>
+    </mat-grid-list>
+</div>

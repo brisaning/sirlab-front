@@ -7,9 +7,12 @@
   height: 96px;
   background-color: $azul_fondo !important;
   display: flex;
-  justify-content: space-between; /* Para separar el título y el botón */
-  align-items: center; /* Para centrar verticalmente los elementos */
-  padding: 10px; /* Espaciado interior para mejorar la apariencia */
+  justify-content: space-between;
+  /* Para separar el título y el botón */
+  align-items: center;
+  /* Para centrar verticalmente los elementos */
+  padding: 10px;
+  /* Espaciado interior para mejorar la apariencia */
 }
 
 .div-background {
@@ -25,26 +28,22 @@
   height: 53px;
   border-radius: 1%;
   display: flex;
-  justify-content: left; /* Alinea a la izquierda */
-  align-items: center; /* Centra verticalmente */
+  justify-content: left;
+  /* Alinea a la izquierda */
+  align-items: center;
+  /* Centra verticalmente */
   margin-bottom: 1%;
 }
 
 .div-avisoMatrizAdd {
   height: 24px;
   display: flex;
-  justify-content: left; /* Alinea a la izquierda */
-  align-items: center; /* Centra verticalmente */
+  justify-content: left;
+  /* Alinea a la izquierda */
+  align-items: center;
+  /* Centra verticalmente */
   margin-top: 1%;
   margin-bottom: 1%;
-}
-
-.div-filtros {
-  background-color: $fondo_gris;
-  height: 160px;
-  border-radius: 1%;
-  margin-bottom: 1%;
-  padding: 1%;
 }
 
 .title {
@@ -131,7 +130,8 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  margin: -15px 0 0 -15px; /* aplicar a top y al margen izquierdo un valor negativo para completar el centrado del elemento hijo */
+  margin: -15px 0 0 -15px;
+  /* aplicar a top y al margen izquierdo un valor negativo para completar el centrado del elemento hijo */
 }
 
 #iconInfoMatriz {
@@ -153,8 +153,10 @@ p {
 }
 
 h2 {
-  margin: 0; /* Elimina el margen predeterminado del título */
-  padding-left: 40px; /* Agrega padding a la izquierda del título */
+  margin: 0;
+  /* Elimina el margen predeterminado del título */
+  padding-left: 40px;
+  /* Agrega padding a la izquierda del título */
 }
 
 #btnSave {
@@ -165,16 +167,22 @@ h2 {
   color: #fff !important;
   width: 280px;
   height: 48px;
-  border: none; /* Sin borde */
+  border: none;
+  /* Sin borde */
   cursor: pointer;
-  margin-right: 5%; /* Agrega margen a la derecha del botón */
-  display: flex; /* Utiliza flexbox para centrar verticalmente */
-  align-items: center; /* Centra verticalmente los elementos dentro del botón */
+  margin-right: 5%;
+  /* Agrega margen a la derecha del botón */
+  display: flex;
+  /* Utiliza flexbox para centrar verticalmente */
+  align-items: center;
+  /* Centra verticalmente los elementos dentro del botón */
 }
 
 #btnSave mat-icon {
-  margin-left: 8px; /* Espacio entre el icono y el borde izquierdo del botón (ajusta según tus necesidades) */
-  margin-right: 5px; /* Espacio entre el icono y el texto (ajusta según tus necesidades) */
+  margin-left: 8px;
+  /* Espacio entre el icono y el borde izquierdo del botón (ajusta según tus necesidades) */
+  margin-right: 5px;
+  /* Espacio entre el icono y el texto (ajusta según tus necesidades) */
 }
 
 .container {
@@ -200,13 +208,17 @@ h2 {
 }
 
 .right {
-  flex: 2; /* El div right debe tener el doble de flex para ocupar el ancho de left y middle combinados */
-  align-items: center; /* Alinea verticalmente los elementos */
+  flex: 2;
+  /* El div right debe tener el doble de flex para ocupar el ancho de left y middle combinados */
+  align-items: center;
+  /* Alinea verticalmente los elementos */
 }
 
 .middle {
-  border-right: 1px solid #ccc; /* Agrega la raya gris al final del div middle como separador */
-  margin-right: 8px; /* Ajusta el margen del separador según tus necesidades */
+  border-right: 1px solid #ccc;
+  /* Agrega la raya gris al final del div middle como separador */
+  margin-right: 8px;
+  /* Ajusta el margen del separador según tus necesidades */
 }
 
 #container-cotizador-vacio {
@@ -221,7 +233,8 @@ h2 {
 
 .select-button {
   display: flex;
-  flex-direction: column; /* Alinea elementos verticalmente */
+  flex-direction: column;
+  /* Alinea elementos verticalmente */
   align-items: center;
 }
 
@@ -314,45 +327,6 @@ h2 {
   border-radius: 3%;
 }
 
-#btnFiltroMatriz {
-  font-family: "Roboto";
-  font-weight: 500;
-  font-size: 10pt;
-  width: 212px;
-  height: 48px;
-  border-radius: 3%;
-  text-align: right;
-  margin-right: 1%;
-  color: $principal_sirlab;
-  border: 1px solid $principal_sirlab; /* Establece un borde sólido de 2 píxeles de ancho de color azul */
-  background-color: transparent;
-}
-
-#btnLimpiar {
-  font-family: "Roboto";
-  font-weight: 500;
-  font-size: 14pt;
-  width: 96px;
-  height: 48px;
-  border-radius: 3%;
-  text-align: right;
-  margin-left: 15%;
-  color: $principal_sirlab;
-  border: 1px solid $principal_sirlab; /* Establece un borde sólido de 2 píxeles de ancho de color azul */
-  background-color: transparent;
-}
-
-#btnBuscar {
-  font-family: "Roboto";
-  font-weight: 500;
-  font-size: 14pt;
-  width: 98px;
-  height: 48px;
-  border-radius: 3%;
-  text-align: right;
-  margin-left: 3%;
-}
-
 #btnCerrarModal {
   font-family: "Roboto";
   font-weight: 500;
@@ -363,17 +337,18 @@ h2 {
   text-align: right;
   margin-right: 1%;
   color: $principal_sirlab;
-  border: 1px solid $principal_sirlab; /* Establece un borde sólido de 2 píxeles de ancho de color azul */
+  border: 1px solid $principal_sirlab;
+  /* Establece un borde sólido de 2 píxeles de ancho de color azul */
   background-color: transparent;
-}
-
-#divBtnCotizarMatriz {
-  height: 68px;
-  text-align: right;
 }
 
 #divBtnCerrarModal {
   margin-top: 2%;
+  text-align: right;
+}
+
+#divBtnCotizarMatriz {
+  height: 68px;
   text-align: right;
 }
 

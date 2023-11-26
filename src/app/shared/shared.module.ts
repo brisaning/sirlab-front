@@ -6,6 +6,8 @@ import { SnackbarComponent } from './snackbar/snackbar.component';
 import { LoadingComponent } from './loading/loading.component';
 import { DialogCustomComponent } from './dialogCustom/dialog-custom/dialog-custom.component';
 import { DialogCustomWithTemplateComponent } from './dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
+import { FiltersComponent } from './filters/filters.component';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -14,8 +16,10 @@ import { DialogCustomWithTemplateComponent } from './dialogCustom/dialog-custom-
     LoadingComponent,
     DialogCustomComponent,
     DialogCustomWithTemplateComponent,
+    FiltersComponent
   ],
-  imports: [CommonModule, MaterialModule],
-  exports: [TabletComponent, SnackbarComponent, LoadingComponent],
+  imports: [CommonModule, MaterialModule,
+    FormsModule],
+  exports: [TabletComponent, SnackbarComponent, LoadingComponent, FiltersComponent],
 })
-export class SharedModule {}
+export class SharedModule { }

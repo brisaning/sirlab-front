@@ -7,6 +7,7 @@ import { ParametersService } from '../../../services/parameters/parameters.servi
 import { SimulatorService } from 'src/app/services/simulator/simulator.service';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
+import { FiltersComponent } from 'src/app/shared/filters/filters.component';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 
@@ -21,6 +22,9 @@ const DATA_SEND: any[] = [];
 export class SimulatorComponent implements OnInit {
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
+
+  @ViewChild(FiltersComponent)
+  filterComp!: FiltersComponent;
 
   @ViewChild('modal', { static: true })
   modalTemplate!: TemplateRef<any>;
@@ -54,14 +58,11 @@ export class SimulatorComponent implements OnInit {
   isLoading: boolean = false;
   selectedOptionTipoSolicitud: string = '';
   selectedOptionTipoCotizacion: string = '';
-  selectedMatriz: string = '';
-  selectedComponent: string = '';
   showAviso: boolean = false;
   showFondo: boolean = true;
   showCotizador: boolean = false;
   showTableMatriz: boolean = false;
   showTableMatrizAdd: boolean = false;
-  showFilters: boolean = false;
 
   options_tipo_solicitud: any[] = [
     { value: 'option1', label: 'Acreditación' },
@@ -69,19 +70,12 @@ export class SimulatorComponent implements OnInit {
   ];
 
   options_tipo_org: any[] = [];
-  options_matriz: any[] = [];
-  options_componente: any[] = [];
-  options_actividad: any[] = [];
-  options_tecnica: any[] = [];
-  options_grupo: any[] = [];
-  options_variable: any[] = [];
-  options_metodo: any[] = [];
 
   constructor(
     private parametersService: ParametersService,
     private simulatorService: SimulatorService,
     private dialogService: DialogService
-  ) {}
+  ) { }
 
   ngOnInit() {
     this.getAllTipoOrganizaciones();
@@ -93,32 +87,6 @@ export class SimulatorComponent implements OnInit {
       .subscribe((response: any) => {
         if (response.result) {
           this.options_tipo_org = response.result;
-        }
-      });
-  }
-
-  getAllMatriz() {
-    this.parametersService.getAllMatriz().subscribe((response: any) => {
-      if (response.result) {
-        this.options_matriz = response.result;
-      }
-    });
-  }
-
-  getComponentesPorMatriz(idMatriz: any) {
-    this.parametersService.getComponentesPorMatriz(idMatriz).subscribe((response: any) => {
-        if (response.result) {
-          this.options_componente = response.result;
-        }
-      });
-  }
-
-  getActividadPorMatrizComponente(idMatriz: any, idComponente: any) {
-    this.parametersService
-      .getActividadPorMatrizComponente(idMatriz, idComponente)
-      .subscribe((response: any) => {
-        if (response.result) {
-          this.options_actividad = response.result;
         }
       });
   }
@@ -187,32 +155,6 @@ export class SimulatorComponent implements OnInit {
       this.showTableMatriz = true;
       this.showFondo = false;
     }
-  }
-
-  onOptionMatrizChange(event: any) {
-    this.selectedMatriz = event;
-    this.getComponentesPorMatriz(this.selectedMatriz);
-  }
-
-  onOptionComponentChange(event: any) {
-    this.selectedComponent = event;
-    this.getActividadPorMatrizComponente(
-      this.selectedMatriz,
-      this.selectedComponent
-    );
-  }
-
-  onClickFilter(event: any) {
-    if (event && this.showFilters == false) {
-      this.getAllMatriz();
-      this.showFilters = true;
-    } else {
-      this.showFilters = false;
-    }
-  }
-
-  cleanFilters() {
-    this.options_matriz = [];
   }
 
   handleAction(event: any) {
