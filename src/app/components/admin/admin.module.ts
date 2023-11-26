@@ -19,6 +19,10 @@ import { UsersComponent } from './users/users.component';
 import { SharedModule } from '../../shared/shared.module';
 
 import { ReactiveFormsModule } from '@angular/forms';
+import { ParametersVariableComponent } from './parameters-variable/parameters-variable.component';
+import { ParametersMethodComponent } from './parameters-method/parameters-method.component';
+import { ParametersTechnicalComponent } from './parameters-technical/parameters-technical.component';
+import { ParametersAccreditationComponent } from './parameters-accreditation/parameters-accreditation.component';
 @NgModule({
   declarations: [
     AdminComponent,
@@ -31,6 +35,10 @@ import { ReactiveFormsModule } from '@angular/forms';
     ParametersActivitiesComponent,
     ParametersGroupsComponent,
     UsersComponent,
+    ParametersVariableComponent,
+    ParametersMethodComponent,
+    ParametersTechnicalComponent,
+    ParametersAccreditationComponent,
   ],
   imports: [
     CommonModule,

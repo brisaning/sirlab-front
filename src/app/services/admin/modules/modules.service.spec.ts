@@ -1,7 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { ModulesService } from './modules.service';
-import { environment } from 'src/app/environment/environment ';
+import { environment } from 'src/app/environment/environment';
 
 describe('ModulesService', () => {
   let service: ModulesService;

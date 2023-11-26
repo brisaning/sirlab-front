@@ -49,6 +49,8 @@ export class RegisterComponent {
       ],
       locateexpidition: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
+      authorizemessages: [null, [Validators.requiredTrue]],
+      termsandconditions: [null, [Validators.requiredTrue]],
     });
     this.getParamEmail();
   }

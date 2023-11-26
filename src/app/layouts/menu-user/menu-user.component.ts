@@ -47,7 +47,6 @@ export class MenuUserComponent {
 
   logout() {
     this.authSvc.logout();
-
-    this.router.navigate(['/']);
+    this.router.navigate(['/auth/login']);
   }
 }

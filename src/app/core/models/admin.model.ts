@@ -11,10 +11,32 @@ export interface responseRolesResult {
   isSuccess: boolean;
   detalle?: string;
   activate?: number;
+  activo?: number;
   desOpcion?: string | '';
   desAcceso?: string | '';
   idAcceso: number;
+  idAccesos: number;
   idOpcion?: number;
+  permisos?: permisosResult[];
+}
+
+export interface permisosResult {
+  idAccesos: number;
+  descripcion: string;
+  detalle: string;
+  activo?: number;
+}
+
+export interface permiResponse {
+  idRolesSeguridad: number;
+  idRol: number;
+  idOpcion: number;
+  isSuccess: boolean | false;
+  descRol: string;
+  desOpcion: string;
+  messages: string;
+  detalleRol: string;
+  permisos: any[];
 }
 
 export interface showtabletRoles {
@@ -85,6 +107,7 @@ export interface showTableUsers {
   userName: string;
   idUsuario: number;
   activate?: number;
+  tipoDoc?:number;
 }
 
 export interface module {

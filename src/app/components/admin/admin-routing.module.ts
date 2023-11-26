@@ -8,6 +8,9 @@ import { ParametersArraysComponent } from './parameters-arrays/parameters-arrays
 import { ParametersComponentsComponent } from '../admin/parameters-components/parameters-components.component';
 import { ParametersActivitiesComponent } from '../admin/parameters-activities/parameters-activities.component';
 import { ParametersGroupsComponent } from '../admin/parameters-groups/parameters-groups.component';
+import { ParametersVariableComponent } from '../admin/parameters-variable/parameters-variable.component';
+import { ParametersTechnicalComponent } from '../admin/parameters-technical/parameters-technical.component';
+import { ParametersMethodComponent } from '../admin/parameters-method/parameters-method.component';
 import { RolesComponent } from './roles/roles.component';
 import { UsersComponent } from './users/users.component';
 
@@ -37,6 +40,18 @@ const routes: Routes = [
       {
         path: 'parametros-grupos/:idParametroActividad',
         component: ParametersGroupsComponent,
+      },
+      {
+        path: 'parametros-variables/:idParametroGrupo',
+        component: ParametersVariableComponent,
+      },
+      {
+        path: 'parametros-tecnica/:idParametroVariable',
+        component: ParametersTechnicalComponent,
+      },
+      {
+        path: 'parametros-metodo/:idParametroTecnica',
+        component: ParametersMethodComponent,
       },
     ],
   },

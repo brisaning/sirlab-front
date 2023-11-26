@@ -1,0 +1,58 @@
+@import "~@angular/material/prebuilt-themes/indigo-pink.css";
+@import "~bootstrap/dist/css/bootstrap.css";
+@import "bootstrap/scss/bootstrap";
+@import "src/app/utils/scss/variables";
+
+.div-filtros {
+    background-color: $fondo_gris;
+    height: 160px;
+    border-radius: 1%;
+    margin-bottom: 1%;
+    padding: 1%;
+}
+
+#divBtnCotizarMatriz {
+    height: 68px;
+    text-align: right;
+}
+
+#btnFiltroMatriz {
+    font-family: "Roboto";
+    font-weight: 500;
+    font-size: 10pt;
+    width: 212px;
+    height: 48px;
+    border-radius: 3%;
+    text-align: right;
+    margin-right: 1%;
+    color: $principal_sirlab;
+    border: 1px solid $principal_sirlab;
+    /* Establece un borde sólido de 2 píxeles de ancho de color azul */
+    background-color: transparent;
+}
+
+#btnLimpiar {
+    font-family: "Roboto";
+    font-weight: 500;
+    font-size: 14pt;
+    width: 96px;
+    height: 48px;
+    border-radius: 3%;
+    text-align: right;
+    margin-left: 15%;
+    color: $principal_sirlab;
+    border: 1px solid $principal_sirlab;
+    /* Establece un borde sólido de 2 píxeles de ancho de color azul */
+    background-color: transparent;
+}
+
+#btnBuscar {
+    font-family: "Roboto";
+    font-weight: 500;
+    font-size: 14pt;
+    width: 98px;
+    height: 48px;
+    border-radius: 3%;
+    text-align: right;
+    margin-left: 3%;
+}

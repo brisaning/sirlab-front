@@ -1,0 +1,23 @@
+@import "../../../utils/scss/variables";
+.content {
+    margin: 20px 10%;
+}
+
+.cardnotic {
+    background-color: #fff;
+    border-radius: 20px;
+    padding: 30px;
+}
+
+h3 {
+    font-weight: 500;
+}
+
+.marcaVerdeSecund {
+    border-left: 10px solid $verde_secundario_sirlab;
+}
+
+.marcoN {
+    margin-top: 20px;
+    margin-left: 10px;
+}

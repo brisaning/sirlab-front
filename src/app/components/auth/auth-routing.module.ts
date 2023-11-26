@@ -5,7 +5,6 @@ import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
 import { PreregisterComponent } from './preregister/preregister.component';
-import { UpdatepasswordComponent } from './updatepassword/updatepassword.component';
 
 const routes: Routes = [
   {
@@ -16,8 +15,7 @@ const routes: Routes = [
       { path: 'login', component: LoginComponent },
       { path: 'preregister', component: PreregisterComponent },
       { path: 'register', component: RegisterComponent },
-      { path: 'ForgotPassword', component: ForgotPasswordComponent },
-      { path: 'updatePassword', component: UpdatepasswordComponent },
+      { path: 'ForgotPassword', component: ForgotPasswordComponent }
     ],
   },
 ];

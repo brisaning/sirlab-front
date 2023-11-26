@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, catchError, map, of, throwError } from 'rxjs';
-import { environment } from 'src/app/environment/environment ';
+import { environment } from 'src/app/environment/environment';
 
 import { Store, Select } from '@ngxs/store';
-import { LoginAction, LogoutAction } from '../../state/auth/auth.actions';
-import { responseFormLogin as AuthStateModel, requestChangePassword, responseRegister } from '../../core/models/auth.model';
+import { LoginAction, LogoutAction, UpdateActivateAction } from '../../state/auth/auth.actions';
+import { reponseAuth as AuthStateModel, reponseAuth, requestChangePassword, responseRegister } from '../../core/models/auth.model';
 import { responsePreRegister } from '../../core/models/auth.model';
 
 import { ResponseTypeDocument } from 'src/app/core/models/general.model';
@@ -28,34 +28,68 @@ export class AuthService {
 
   constructor(private http: HttpClient, private store: Store) {
     this.auth = this.store.select((state) => state.auth.auth);
+
   }
 
-  login(email: string, password: string) {
-    return this.http
-      .get<AuthStateModel>(
-        `${this.apiUrl}Usuarios/Autentication/${email}/${password}/1`
-      )
-      .pipe(
-        map((result) => {
-          if (result.isSuccess) {
-            this.store.dispatch(new LoginAction(result));
-            return result;
-          } else {
-            return false;
-          }
-        })
-      );
+  login(email: string, password: string): Observable<reponseAuth> {
+    const data = { user:email, password:password };
+
+    return this.http.post<reponseAuth>(`${this.apiUrl}Usuarios/Autentication`, JSON.stringify(data), this.httpOptions).pipe(
+      map((result) => {
+        console.log(result);
+        if (result.isSuccess || result.messages == 'El usuario no esta activo') {
+          this.store.dispatch(new LoginAction(result));
+        }
+        return result;
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        throw error; // Lanza el error en lugar de retornar 'false'
+      })
+    );
   }
+
 
   // Método para cerrar sesión y desautenticar al usuario
   logout(): void {
-    let resetAuth = {
-      firstName: null,
-      username: null,
-      lastname: null,
-      accessRol: null,
-      isSuccess: null,
-      messages: null,
+    let resetAuth: AuthStateModel = {
+
+        token: "",
+        nombres: "",
+        apellidos: "",
+        messages: "",
+        idUser: 0,
+        isSuccess: true,
+        validado: 0,
+        activo: 0,
+        desActivo: "",
+        rols: "",
+        accesos: [],
+        oec: {
+          idOrganizacion: 2,
+          razonSocial: "",
+          direccionAtributo1: "",
+          direccionAtributo2: "",
+          direccionAtributo3: "",
+          direccionAtributo4: "",
+          direccionAtributo5: "",
+          direccionAtributo6: "",
+          direccionAtributo7: "",
+          direccionAtributo8: "",
+          direccionAtributo9: "",
+          direccionGenerada: "",
+          idCiudad: 0,
+          idDepartamento: null,
+          idTipoOrganizacion: null,
+          acreditacionAutorizacion: 0,
+          fechaCreacion: null,
+          usuarioCreacion: "",
+          fechaModificacion: null,
+          usuarioModificacion: "",
+          numeroDocumento: null
+        }
+
     };
     this.store.dispatch(new LogoutAction(resetAuth));
   }
@@ -109,21 +143,32 @@ export class AuthService {
       );
   }
 
+
   changePasswor_firstLogin(data:requestChangePassword) {
-    return this.http
-      .get<AuthStateModel>(
-        `${this.apiUrl}Usuarios/ChangePassword/${data.idUsuario}/${data.password}/${data.newPassword}/${data.reNewPasword}/`
-      )
-      .pipe(
-        map((result) => {
-          if (result.isSuccess) {
-            this.store.dispatch(new LoginAction(result));
-            return result;
-          } else {
-            return false;
-          }
-        })
-      );
+
+    let dataSend = {
+      Password : data.password,
+      NewPassword: data.newPassword,
+      ReNewPassword: data.reNewPasword,
+      idUser: data.idUsuario
+    }
+
+  return this.http.post<reponseAuth>(`${this.apiUrl}Usuarios/ChangePassword`, JSON.stringify(dataSend), this.httpOptions).pipe(
+    map((result) => {
+      console.log('Respuesta de la API:', result);
+      if (result.isSuccess) {
+       // this.store.dispatch(new LoginAction(result));
+       this.store.dispatch(new UpdateActivateAction(1));
+      }
+      return result;
+    }),
+    catchError((error) => {
+      console.error('Error en la solicitud:', error);
+      // Puedes manejar el error aquí si es necesario
+      return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+    })
+  );
+
   }
 
   editUser(data: any) {
