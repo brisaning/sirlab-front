@@ -1,14 +1,17 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class DataService {
-  private dataSubject = new BehaviorSubject<any>(null);
-  public data$ = this.dataSubject.asObservable();
+  private sharedDataSubject = new BehaviorSubject<any>(null);
 
-  sendData(data: any) {
-    this.dataSubject.next(data);
+  setSharedData(data: any): void {
+    this.sharedDataSubject.next(data);
+  }
+
+  getSharedData(): Observable<any> {
+    return this.sharedDataSubject.asObservable();
   }
 }

@@ -4,6 +4,7 @@ import { Action } from './../../../core/const/action';
 import { headerTable, actionTable } from 'src/app/core/models/general.model';
 import { ShowTable, ApiResponse } from '../../../models/parameters';
 import { ParametersService } from '../../../services/parameters/parameters.service';
+import { DataService } from 'src/app/services/common/data.service';
 import { SimulatorService } from 'src/app/services/simulator/simulator.service';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
@@ -74,11 +75,19 @@ export class SimulatorComponent implements OnInit {
   constructor(
     private parametersService: ParametersService,
     private simulatorService: SimulatorService,
-    private dialogService: DialogService
-  ) { }
+    private dialogService: DialogService,
+    private dataService: DataService
+  ) {
+  }
 
   ngOnInit() {
     this.getAllTipoOrganizaciones();
+    this.dataService.getSharedData().subscribe((data) => {
+      if (data === '') {
+        this.getParameters();
+      }
+      this.parameters = data;
+    });
   }
 
   getAllTipoOrganizaciones() {
