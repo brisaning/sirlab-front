@@ -151,6 +151,8 @@
             <mat-icon id="iconInfoMatriz">view_list</mat-icon><label class="label-matriz">Lista de variables
               agregadas</label>
           </div>
+          <!--<app-tablet [data]="parametersAdd" [headers]="headers" [actions]="actionsAdd"
+            (actionClicked)="handleAction($event)" *ngIf="showTableMatrizAdd"></app-tablet>-->
           <table class="table" *ngIf="showTableMatrizAdd" id="tableadd">
             <thead>
               <tr>
@@ -171,7 +173,7 @@
             <tbody>
               <tr *ngFor="let parameter of parametersAdd; index as i">
                 <td>
-                  <mat-icon style="color: red; cursor: pointer" (click)="deleteItem(i)">delete</mat-icon>
+                  <mat-icon style="color: red; cursor: pointer" (click)="deleteItem(parameter)">delete</mat-icon>
                 </td>
                 <td>
                   {{ parameter.matrizDescripcion }}

@@ -170,9 +170,10 @@ export class SimulatorComponent implements OnInit {
     if (Action.create === event.action) {
       this.parametersAdd.push(event.element);
       this.showTableMatrizAdd = true;
+      console.log(this.parametersAdd);
     }
     if (Action.delete === event.action) {
-      console.log('elim');
+      this.parametersAdd = this.parametersAdd.filter(e => e != event.element);
     }
   }
 
@@ -205,7 +206,7 @@ export class SimulatorComponent implements OnInit {
   }
 
   deleteItem(item: any) {
-    this.parametersAdd.splice(item);
+    this.parametersAdd = this.parametersAdd.filter(e => e != item);
   }
 
   openDialogWithTemplate(
