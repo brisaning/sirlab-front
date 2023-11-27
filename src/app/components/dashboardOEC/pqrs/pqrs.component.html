@@ -13,7 +13,7 @@
 
         <div class="setion">
             <h3 class="title">Tipo de solicitud:</h3>
-            <p>Solicitud de PQR, Seleccione el tipo de solicitud que corresponda a su situación: Petición, Queja, Reclamo o Sugerencia.</p>
+            <p>Solicitud de PQR, Seleccione el tipo de solicitud que corresponda a su situación: Petición, Queja ó Reclamo.</p>
         </div>
 
         <form [formGroup]="pqrsForm" (ngSubmit)="onSubmit()">
@@ -86,7 +86,7 @@
                             <div class="file-upload-button" (click)="fileInput.click()">
                                 <mat-icon>attach_file</mat-icon>
                                 <span>Adjuntar archivos</span>
-                                <input class="file-input" type="file" (change)="onFileSelected()" #fileInput multiple>
+                                <input class="file-input" type="file" accept="application/pdf" (change)="onFileSelected()" #fileInput multiple>
                             </div>
                         </div>
 
