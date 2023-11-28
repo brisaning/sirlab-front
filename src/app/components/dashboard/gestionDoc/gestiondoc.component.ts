@@ -1,9 +1,14 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, TemplateRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { ShowTable, ApiResponse } from '../../../models/parameters';
 import { headerTable, actionTable } from 'src/app/core/models/general.model';
 import { Action } from 'src/app/core/const/action';
+import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
+import { MatDialogRef } from '@angular/material/dialog';
+import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
+
+
 
 const ELEMENT_DATA: ShowTable[] = [];
 
@@ -15,6 +20,17 @@ const ELEMENT_DATA: ShowTable[] = [];
 export class GestiondocComponent {
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
+
+  @ViewChild('modal', { static: true })
+  modalTemplate!: TemplateRef<any>;
+
+  @ViewChild('modalObs', { static: true })
+  modalObsTemplate!: TemplateRef<any>;
+
+  @ViewChild('modalFile', { static: true })
+  modalFileTemplate!: TemplateRef<any>;
+
+  private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
   headers: headerTable[] = [
     { name: 'NO. SOLICITUD', descripcion: 'solicitud' },
@@ -31,6 +47,10 @@ export class GestiondocComponent {
 
   solicitud = ELEMENT_DATA;
 
+  constructor(
+    private dialogService: DialogService
+  ) { }
+
   handleAction(event: any) {
     if (Action.create === event.action) {
       console.log('add');
@@ -38,5 +58,33 @@ export class GestiondocComponent {
     if (Action.delete === event.action) {
       console.log('elim');
     }
+  }
+
+  openModalCalendar() {
+    this.openDialogWithTemplate(this.modalTemplate, '504px', '424px');
+  }
+
+  openModalObs() {
+    this.openDialogWithTemplate(this.modalObsTemplate, '504px', '401px');
+  }
+
+  openModalLoadFiles() {
+    this.openDialogWithTemplate(this.modalFileTemplate, '504px', '424px');
+  }
+
+  openDialogWithTemplate(
+    templateSelect: TemplateRef<any>,
+    height = '540px',
+    width = '400px'
+  ) {
+    this.matDialogRef = this.dialogService.openDialogTemplate(
+      { template: templateSelect },
+      height,
+      width
+    );
+
+    this.matDialogRef.afterClosed().subscribe((res) => {
+      //  console.log(res);
+    });
   }
 }

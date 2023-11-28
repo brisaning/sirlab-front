@@ -15,13 +15,11 @@ export class ParametersService {
     }),
   };
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
-  getAllParametros(pageIndex: number) {
+  getAllParametros() {
     return this.http
-      .get<ApiResponse>(
-        `${this.apiUrl}Parametros/GetParametrosDetallado?Paginas=${pageIndex}&Registros=10`
-      )
+      .get<ApiResponse>(`${this.apiUrl}Parametros/GetParametrosDetallado`)
       .pipe(
         map((dataResult) => {
           return dataResult;
@@ -54,14 +52,139 @@ export class ParametersService {
     );
   }
 
-  getAllComponents(idParametroMatriz: any) {
+  getComponentesPorMatriz(idMatriz: any) {
     return this.http
       .get<any>(
-        `${this.apiUrl}MatrizComponente/GetComponentesPorMatriz?IdMatriz=${idParametroMatriz}`
+        `${this.apiUrl}MatrizComponente/GetComponentesPorMatriz?IdMatriz=${idMatriz}`
       )
       .pipe(
         map((result) => {
-          console.log(result);
+          if (result.isSuccess) {
+            return result.result;
+          } else {
+            console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+            return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+          }
+        }),
+        catchError((error) => {
+          console.error(error); // Manejo de errores en la solicitud HTTP
+          return of(undefined); // Otra forma de devolver undefined en caso de error
+        })
+      );
+  }
+
+  getActividadPorMatrizComponente(idMatriz: any, idComponente: any) {
+    return this.http
+      .get<any>(
+        `${this.apiUrl}Actividad/GetActividadPorMatrizComponente?IdMatriz=${idMatriz}&IdComponente=${idComponente}`
+      )
+      .pipe(
+        map((result) => {
+          if (result.isSuccess) {
+            return result.result;
+          } else {
+            console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+            return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+          }
+        }),
+        catchError((error) => {
+          console.error(error); // Manejo de errores en la solicitud HTTP
+          return of(undefined); // Otra forma de devolver undefined en caso de error
+        })
+      );
+  }
+
+  getGrupoPorActividadMatrizComponente(idMatriz: any, idComponente: any, idActividad: any) {
+    return this.http
+      .get<any>(
+        `${this.apiUrl}Grupo/GetGrupoPorActividad?IdMatriz=${idMatriz}&IdComponente=${idComponente}&IdActividad=${idActividad}`
+      )
+      .pipe(
+        map((result) => {
+          if (result.isSuccess) {
+            return result.result;
+          } else {
+            console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+            return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+          }
+        }),
+        catchError((error) => {
+          console.error(error); // Manejo de errores en la solicitud HTTP
+          return of(undefined); // Otra forma de devolver undefined en caso de error
+        })
+      );
+  }
+
+  getVariablePorGrupo(idMatriz: any, idComponente: any, idActividad: any, idGrupo: any) {
+    return this.http
+      .get<any>(
+        `${this.apiUrl}Variable/GetVariablePorGrupo?IdMatriz=${idMatriz}&IdComponente=${idComponente}&IdActividad=${idActividad}&IdGrupo=${idGrupo}`
+      )
+      .pipe(
+        map((result) => {
+          if (result.isSuccess) {
+            return result.result;
+          } else {
+            console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+            return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+          }
+        }),
+        catchError((error) => {
+          console.error(error); // Manejo de errores en la solicitud HTTP
+          return of(undefined); // Otra forma de devolver undefined en caso de error
+        })
+      );
+  }
+
+  getTecnicaPorVariable(idMatriz: any, idComponente: any, idActividad: any, idGrupo: any, idVariable: any) {
+    return this.http
+      .get<any>(
+        `${this.apiUrl}Tecnica/GetTecnicaPorVariable?IdMatriz=${idMatriz}&IdComponente=${idComponente}&IdActividad=${idActividad}&IdGrupo=${idGrupo}&IdVariable=${idVariable}`
+      )
+      .pipe(
+        map((result) => {
+          if (result.isSuccess) {
+            return result.result;
+          } else {
+            console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+            return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+          }
+        }),
+        catchError((error) => {
+          console.error(error); // Manejo de errores en la solicitud HTTP
+          return of(undefined); // Otra forma de devolver undefined en caso de error
+        })
+      );
+  }
+
+  getMetodoPorTecnica(idMatriz: any, idComponente: any, idActividad: any, idGrupo: any, idVariable: any, idTecnica: any) {
+    return this.http
+      .get<any>(
+        `${this.apiUrl}Metodo/GetMetodoPorTecnica?IdMatriz=${idMatriz}&IdComponente=${idComponente}&IdActividad=${idActividad}&IdGrupo=${idGrupo}&IdVariable=${idVariable}&IdTecnica=${idTecnica}`
+      )
+      .pipe(
+        map((result) => {
+          if (result.isSuccess) {
+            return result.result;
+          } else {
+            console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+            return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+          }
+        }),
+        catchError((error) => {
+          console.error(error); // Manejo de errores en la solicitud HTTP
+          return of(undefined); // Otra forma de devolver undefined en caso de error
+        })
+      );
+  }
+
+  getParametrosByCriterio(idMatriz: any, idComponente: any, idActividad: any, idGrupo: any, idVariable: any, idTecnica: any, idMetodo: any) {
+    return this.http
+      .get<any>(
+        `${this.apiUrl}Parametros/GetParametrosByCriterio?IdMatriz=${idMatriz}&IdComponente=${idComponente}&IdActividad=${idActividad}&IdGrupo=${idGrupo}&IdVariable=${idVariable}&IdTecnica=${idTecnica}&IdMetodo=${idMetodo}`
+      )
+      .pipe(
+        map((result) => {
           if (result.isSuccess) {
             return result.result;
           } else {

@@ -7,10 +7,9 @@ import { ParametersService } from '../../../services/parameters/parameters.servi
 import { SimulatorService } from 'src/app/services/simulator/simulator.service';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
+import { FiltersComponent } from 'src/app/shared/filters/filters.component';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
-import { DataService } from 'src/app/services/common/data.service';
-import { empty } from 'rxjs';
 
 const ELEMENT_DATA: ShowTable[] = [];
 const DATA_SEND: any[] = [];
@@ -23,6 +22,9 @@ const DATA_SEND: any[] = [];
 export class SimulatorComponent implements OnInit {
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
+
+  @ViewChild(FiltersComponent)
+  filterComp!: FiltersComponent;
 
   @ViewChild('modal', { static: true })
   modalTemplate!: TemplateRef<any>;
@@ -54,7 +56,6 @@ export class SimulatorComponent implements OnInit {
   cost: number = 0;
 
   isLoading: boolean = false;
-  pageIndex: number = 1;
   selectedOptionTipoSolicitud: string = '';
   selectedOptionTipoCotizacion: string = '';
   showAviso: boolean = false;
@@ -62,7 +63,6 @@ export class SimulatorComponent implements OnInit {
   showCotizador: boolean = false;
   showTableMatriz: boolean = false;
   showTableMatrizAdd: boolean = false;
-  showFilters: boolean = false;
 
   options_tipo_solicitud: any[] = [
     { value: 'option1', label: 'Acreditación' },
@@ -70,22 +70,15 @@ export class SimulatorComponent implements OnInit {
   ];
 
   options_tipo_org: any[] = [];
-  options_matriz: any[] = [];
 
   constructor(
     private parametersService: ParametersService,
-    private dataService: DataService,
     private simulatorService: SimulatorService,
     private dialogService: DialogService
-  ) {}
+  ) { }
 
   ngOnInit() {
     this.getAllTipoOrganizaciones();
-    this.dataService.data$.subscribe((data) => {
-      if (!empty(data)) {
-        this.pageIndex = data.pageIndex;
-      }
-    });
   }
 
   getAllTipoOrganizaciones() {
@@ -98,18 +91,9 @@ export class SimulatorComponent implements OnInit {
       });
   }
 
-  getAllMatriz() {
-    this.parametersService.getAllMatriz().subscribe((response: any) => {
-      if (response.result) {
-        this.options_matriz = response.result;
-      }
-    });
-  }
-
   getParameters() {
-    console.log(this.pageIndex);
     this.parametersService
-      .getAllParametros(this.pageIndex)
+      .getAllParametros()
       .subscribe((response: ApiResponse) => {
         if (response.result.items) {
           this.parameters = response.result.items.map((element) => {
@@ -171,19 +155,6 @@ export class SimulatorComponent implements OnInit {
       this.showTableMatriz = true;
       this.showFondo = false;
     }
-  }
-
-  onClickFilter(event: any) {
-    if (event && this.showFilters == false) {
-      this.getAllMatriz();
-      this.showFilters = true;
-    } else {
-      this.showFilters = false;
-    }
-  }
-
-  cleanFilters() {
-    this.options_matriz = [];
   }
 
   handleAction(event: any) {

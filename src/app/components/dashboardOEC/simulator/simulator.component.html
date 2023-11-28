@@ -1,7 +1,6 @@
 <!-- dashboardOec.component.html -->
 
 <div class="row">
-  <app-header></app-header>
   <div class="div-title">
     <p class="title">Simulador de cotización</p>
     <button mat-stroked-button id="btnSave">
@@ -24,21 +23,21 @@
       </div>
       <div class="section" id="select-tipo" *ngIf="showAviso">
         <mat-grid-list cols="1" rowHeight="80px">
-          <mat-grid-tile [colspan]="1" [rowspan]="1" id="textoWarning"
-            ><div id="iconWarning">
+          <mat-grid-tile [colspan]="1" [rowspan]="1" id="textoWarning">
+            <div id="iconWarning">
               <mat-icon id="iconInfo">info</mat-icon>
             </div>
             ¿Qué significa 'radio cero'? ¿Está ubicada mi organización (OEC) en
             una zona de 'radio cero'? Te invito a hacer clic en el siguiente
             enlace para descubrir si tu ubicación está incluida en las áreas de
-            'radio cero'.</mat-grid-tile
-          >
+            'radio cero'.
+          </mat-grid-tile>
         </mat-grid-list>
       </div>
       <div class="section" id="select-tipo">
         <mat-grid-list cols="6" rowHeight="104px">
-          <mat-grid-tile [colspan]="2" [rowspan]="1"
-            ><p class="label-select">Seleccione el tipo de solicitud</p>
+          <mat-grid-tile [colspan]="2" [rowspan]="1">
+            <p class="label-select">Seleccione el tipo de solicitud</p>
             <!--<span class="sublabel-select">
               Indica el tipo de solicitud que deseas cotizar con nuestro
               simulador
@@ -46,59 +45,33 @@
           </mat-grid-tile>
           <mat-grid-tile [colspan]="1" [rowspan]="1">
             <mat-form-field class="select-field">
-              <mat-select
-                placeholder="Tipo de solicitud"
-                [(ngModel)]="selectedOptionTipoSolicitud"
-                (ngModelChange)="onOptionTipoSolicitudChange($event)"
-              >
-                <mat-option
-                  *ngFor="let option of options_tipo_solicitud"
-                  [value]="option.value"
-                  >{{ option.label }}</mat-option
-                >
+              <mat-select placeholder="Tipo de solicitud" [(ngModel)]="selectedOptionTipoSolicitud"
+                (ngModelChange)="onOptionTipoSolicitudChange($event)">
+                <mat-option *ngFor="let option of options_tipo_solicitud" [value]="option.value">{{ option.label
+                  }}</mat-option>
               </mat-select>
             </mat-form-field>
           </mat-grid-tile>
           <mat-grid-tile [colspan]="1" [rowspan]="1">
-            <mat-form-field
-              class="select-field"
-              *ngIf="selectedOptionTipoSolicitud === 'option2'"
-            >
+            <mat-form-field class="select-field" *ngIf="selectedOptionTipoSolicitud === 'option2'">
               <mat-select placeholder="Tipo de Organización">
-                <mat-option
-                  *ngFor="let option of options_tipo_org"
-                  value="option.idTipoOrganizacion"
-                  >{{ option.descripcion }}</mat-option
-                >
+                <mat-option *ngFor="let option of options_tipo_org" value="option.idTipoOrganizacion">{{
+                  option.descripcion }}</mat-option>
               </mat-select>
             </mat-form-field>
           </mat-grid-tile>
           <mat-grid-tile [colspan]="1" [rowspan]="1">
-            <mat-form-field
-              class="select-field"
-              *ngIf="selectedOptionTipoSolicitud !== ''"
-            >
-              <mat-select
-                placeholder="Ubicación OEC"
-                [(value)]="selectedLocation"
-              >
+            <mat-form-field class="select-field" *ngIf="selectedOptionTipoSolicitud !== ''">
+              <mat-select placeholder="Ubicación OEC" [(value)]="selectedLocation">
                 <mat-option value="Fuera de Bogotá">Fuera de Bogotá</mat-option>
-                <mat-option value="Dentro de Bogotá"
-                  >Dentro de Bogotá</mat-option
-                >
+                <mat-option value="Dentro de Bogotá">Dentro de Bogotá</mat-option>
               </mat-select>
             </mat-form-field>
           </mat-grid-tile>
           <mat-grid-tile [colspan]="1" [rowspan]="1">
-            <mat-form-field
-              class="select-field"
-              *ngIf="selectedOptionTipoSolicitud !== ''"
-            >
-              <mat-select
-                placeholder="Tipo de cotización"
-                [(ngModel)]="selectedOptionTipoCotizacion"
-                (ngModelChange)="onOptionTipoCotizacionChange($event)"
-              >
+            <mat-form-field class="select-field" *ngIf="selectedOptionTipoSolicitud !== ''">
+              <mat-select placeholder="Tipo de cotización" [(ngModel)]="selectedOptionTipoCotizacion"
+                (ngModelChange)="onOptionTipoCotizacionChange($event)">
                 <mat-option value="suboption3">Por Días</mat-option>
                 <mat-option value="suboption4">Por Matriz</mat-option>
               </mat-select>
@@ -106,11 +79,7 @@
           </mat-grid-tile>
         </mat-grid-list>
       </div>
-      <div
-        class="section"
-        id="container-cotizador-vacio"
-        *ngIf="showFondo"
-      ></div>
+      <div class="section" id="container-cotizador-vacio" *ngIf="showFondo"></div>
       <div class="section" id="container-cotizador" *ngIf="showCotizador">
         <mat-grid-list cols="6" rowHeight="60px"></mat-grid-list>
         <mat-grid-list cols="3" rowHeight="29px">
@@ -137,12 +106,7 @@
               <mat-label>Número de días</mat-label>
               <input matInput [formControl]="days" />
             </mat-form-field>
-            <button
-              mat-raised-button
-              color="primary"
-              id="btnCotizar"
-              (click)="getPriceXdays(selectedLocation)"
-            >
+            <button mat-raised-button color="primary" id="btnCotizar" (click)="getPriceXdays(selectedLocation)">
               COTIZAR
             </button>
           </mat-grid-tile>
@@ -174,122 +138,32 @@
             llevar a cabo la simulación de cotización. Utilice la herramienta de
             filtrado para realizar búsquedas de manera eficiente.
           </p>
-          <div id="divBtnCotizarMatriz">
-            <button
-              mat-raised-button
-              id="btnFiltroMatriz"
-              (click)="onClickFilter($event)"
-            >
-              <mat-icon>filter_alt</mat-icon> FILTRAR BUSQUEDA
-            </button>
-          </div>
-          <div class="div-filtros" *ngIf="showFilters">
-            <mat-grid-list cols="5" rowHeight="50px">
-              <mat-grid-tile [colspan]="1" [rowspan]="1">
-                <mat-form-field class="select-field">
-                  <mat-select placeholder="Matriz">
-                    <mat-option
-                      *ngFor="let option of options_matriz"
-                      value="option.idMatriz"
-                      >{{ option.descripcion }}</mat-option
-                    >
-                  </mat-select>
-                </mat-form-field>
-              </mat-grid-tile>
-              <mat-grid-tile [colspan]="1" [rowspan]="1">
-                <mat-form-field class="select-field">
-                  <mat-select placeholder="Componente">
-                    <mat-option value="suboption3">Seleccione...</mat-option>
-                  </mat-select>
-                </mat-form-field>
-              </mat-grid-tile>
-              <mat-grid-tile [colspan]="1" [rowspan]="1">
-                <mat-form-field class="select-field">
-                  <mat-select placeholder="Actividad">
-                    <mat-option value="suboption3">Seleccione...</mat-option>
-                  </mat-select>
-                </mat-form-field>
-              </mat-grid-tile>
-              <mat-grid-tile [colspan]="1" [rowspan]="1">
-                <mat-form-field class="select-field">
-                  <mat-select placeholder="Grupo">
-                    <mat-option value="suboption3">Seleccione...</mat-option>
-                  </mat-select>
-                </mat-form-field>
-              </mat-grid-tile>
-              <mat-grid-tile [colspan]="1" [rowspan]="1">
-                <mat-form-field class="select-field">
-                  <mat-select placeholder="Variable">
-                    <mat-option value="suboption3">Seleccione...</mat-option>
-                  </mat-select>
-                </mat-form-field>
-              </mat-grid-tile>
-              <mat-grid-tile [colspan]="1" [rowspan]="2">
-                <mat-form-field class="select-field">
-                  <mat-select placeholder="Técnica">
-                    <mat-option value="suboption3">Seleccione...</mat-option>
-                  </mat-select>
-                </mat-form-field>
-              </mat-grid-tile>
-              <mat-grid-tile [colspan]="1" [rowspan]="2">
-                <mat-form-field class="select-field">
-                  <mat-select placeholder="Método">
-                    <mat-option value="suboption3">Seleccione...</mat-option>
-                  </mat-select>
-                </mat-form-field>
-              </mat-grid-tile>
-              <mat-grid-tile [colspan]="1" [rowspan]="2"> </mat-grid-tile>
-              <mat-grid-tile [colspan]="1" [rowspan]="2"> </mat-grid-tile>
-              <mat-grid-tile [colspan]="1" [rowspan]="2">
-                <button
-                  mat-raised-button
-                  color="primary"
-                  id="btnLimpiar"
-                  (click)="cleanFilters()"
-                >
-                  Limpiar
-                </button>
-                <button mat-raised-button color="primary" id="btnBuscar">
-                  Buscar
-                </button>
-              </mat-grid-tile>
-            </mat-grid-list>
-          </div>
+          <app-filters></app-filters>
           <div class="div-avisoMatriz">
             <mat-icon id="iconInfoMatriz">info</mat-icon>
             Para registrar una nueva variable, simplemente haga clic en el botón
             con el símbolo "+" e indique el tipo de solicitud
           </div>
-          <app-tablet
-            [data]="parameters"
-            [headers]="headers"
-            [actions]="actions"
-            (actionClicked)="handleAction($event)"
-            *ngIf="isLoading"
-          ></app-tablet>
+          <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
+          <app-tablet [data]="parameters" [headers]="headers" [actions]="actions" (actionClicked)="handleAction($event)"
+            *ngIf="isLoading"></app-tablet>
           <div class="div-avisoMatrizAdd">
-            <mat-icon id="iconInfoMatriz">view_list</mat-icon
-            ><label class="label-matriz">Lista de variables agregadas</label>
+            <mat-icon id="iconInfoMatriz">view_list</mat-icon><label class="label-matriz">Lista de variables
+              agregadas</label>
           </div>
           <table class="table" *ngIf="showTableMatrizAdd" id="tableadd">
             <thead>
               <tr>
-                <th
-                  style="
-                    background-color: #5785A6;
+                <th style="
+                    background-color: #5785a6;
                     font-weight: bold;
                     color: #fff;
-                  "
-                ></th>
-                <th
-                  *ngFor="let title of headers"
-                  scope="col"
-                  style="
-                    background-color: #5785A6;
+                  "></th>
+                <th *ngFor="let title of headers" scope="col" style="
+                    background-color: #5785a6;
                     font-weight: bold;
                     color: #fff;
-                  "
-                >
+                  ">
                   {{ title.name }}
                 </th>
               </tr>
@@ -297,11 +171,7 @@
             <tbody>
               <tr *ngFor="let parameter of parametersAdd; index as i">
                 <td>
-                  <mat-icon
-                    style="color: red; cursor: pointer"
-                    (click)="deleteItem(i)"
-                    >delete</mat-icon
-                  >
+                  <mat-icon style="color: red; cursor: pointer" (click)="deleteItem(i)">delete</mat-icon>
                 </td>
                 <td>
                   {{ parameter.matrizDescripcion }}
@@ -318,24 +188,16 @@
         </div>
         <hr color="gray" width="100%" size="2" align="left" />
         <div id="divBtnCotizarMatriz">
-          <button
-            mat-raised-button
-            color="primary"
-            id="btnCotizarMatriz"
-            (click)="sendSimuladorPorMatrizAcreditacion()"
-          >
+          <button mat-raised-button color="primary" id="btnCotizarMatriz"
+            (click)="sendSimuladorPorMatrizAcreditacion()">
             COTIZAR
           </button>
         </div>
       </div>
     </div>
   </div>
-  <app-footer></app-footer>
-  <ng-template #modal
-    ><mat-icon>request_quote</mat-icon>
-    <label mat-dialog-title class="label-modal"
-      >&nbsp; Duración y costos de la evaluación</label
-    >
+  <ng-template #modal><mat-icon>request_quote</mat-icon>
+    <label mat-dialog-title class="label-modal">&nbsp; Duración y costos de la evaluación</label>
     <div mat-dialog-content>
       <table class="tablemodal">
         <th class="thtablemodal" colspan="3">
