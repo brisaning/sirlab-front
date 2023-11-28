@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
 import { UsersService } from 'src/app/services/admin/users/users.service';
 import {
   responseRoles,
+  responseRolesResult,
   responsegetAllUser,
   showTableUsers,
   showtabletRoles,
@@ -227,6 +228,7 @@ export class UsersComponent {
             idUsuario: element.idUsuario,
             locateexpidition: element.idCiudad,
             idTipoDocumento: element.idTipoDocumento,
+            activate:element.estado
           };
         });
         console.log(this.data);
@@ -309,6 +311,16 @@ export class UsersComponent {
         actionElement.element.nombres + ' ' + actionElement.element.apellidos;
       this.action = 'AddRol';
       this.openDialogWithTemplate(this.asignarRolesTemplate, '500px', '600px');
+
+      this.usrSvc.GetallUsuarioRoles(actionElement.element.idUsuario).subscribe((data) => {
+        if (data.isSuccess) {
+          this.relacionarRolesUser(data.result);
+        } else {
+          console.log(data);
+        }
+      });
+
+
     } else if (Action.lock === actionElement.action) {
       this.action = 'Activar';
       if (this.userSelect.activate) {
@@ -324,9 +336,24 @@ export class UsersComponent {
     }
   }
 
-  relacionarRolesUser(idUser: number) {
-    this.usrSvc.GetallUsuarioRoles(idUser).subscribe((data) => {});
+  relacionarRolesUser(permisosUser: responseRolesResult[]) {
+    //dataRoles
+    for (let i = 0; i < this.dataRoles.length; i++) {
+      //console.log(this.permisions[i]);
+      for (let j = 0; j < permisosUser.length; j++) {
+        // console.log(this.permisions[i], ResultPermis[j]);
+        if (
+          this.dataRoles[i].descripcion === permisosUser[j].descripcion &&
+          permisosUser[j].activo == 1
+        ) {
+          this.dataRoles[i].selected = true;
+          break; // Romper el bucle interno si se encuentra una coincidencia
+        }
+      }
+    }
   }
+
+
 
   createUser() {
     this.userForm.reset();
@@ -416,10 +443,10 @@ export class UsersComponent {
           this.getAllUser();
           this.showMsg(data.messages, 'success', 'success');
 
-          this.getAllUser();
         } else {
           this.showMsg(data.messages, 'error', 'error');
         }
+        this.closeDialog();
       });
     } else if (
       this.action == 'Activar' ||
@@ -431,10 +458,10 @@ export class UsersComponent {
           this.getAllUser();
           this.showMsg(data.messages, 'success', 'success');
 
-          this.getAllUser();
         } else {
           this.showMsg(data.messages, 'error', 'error');
         }
+        this.closeDialog();
       });
     }
   }
@@ -510,6 +537,13 @@ export class UsersComponent {
       } else {
         alert('Ha ocurrido un error');
       }
+      this.closeDialog();
     });
   }
+
+  closeDialog() {
+    this.dialogService.closeDialog(this.matDialogRef);
+  }
+
+
 }
