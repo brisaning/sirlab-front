@@ -396,12 +396,11 @@ export class UsersComponent {
     if (this.action == 'Crear' && this.userForm.valid) {
       this.authSvc.register(objRequestRegister).subscribe((data: any) => {
         if (data['isSuccess']) {
-          alert('Usuario creado exitosamente');
           this.getAllUser();
-          this.showMsg('Usuario creado correctamente', 'success', 'success');
+          this.showMsg(data.messages, 'success', 'success');
         } else {
           this.showMsg(
-            data.message,
+            data.messages,
             'error',
             'error'
           );
@@ -414,12 +413,11 @@ export class UsersComponent {
     ) {
       this.authSvc.editUser(objRequestRegister).subscribe((data: any) => {
         if (data['isSuccess']) {
-          alert('Usuario creado exitosamente');
           this.getAllUser();
-          this.showMsg('Usuario creado correctamente', 'success', 'success');
+          this.showMsg(data.messages, 'success', 'success');
         } else {
           this.showMsg(
-            'Ha ocurrido un error por favor intenta mas tarde',
+            data.messages,
             'error',
             'error'
           );
