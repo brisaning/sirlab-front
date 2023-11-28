@@ -24,6 +24,8 @@ import { MatCheckboxChange } from '@angular/material/checkbox';
 import { PermissionsService } from 'src/app/services/admin/permissions/permissions.service';
 import { ModulesService } from 'src/app/services/admin/modules/modules.service';
 import { responseHttp } from 'src/app/core/models/admin.model';
+import { Store } from '@ngxs/store';
+import { authsState } from 'src/app/state/auth/auth.state';
 
 @Component({
   selector: 'app-roles',
@@ -64,6 +66,7 @@ export class RolesComponent implements OnInit {
   actions: actionTable[] = [
     { icon: 'visibility', id: 4 },
     { icon: 'edit', id: 2 },
+    { icon: 'delete', id: 3 },
   ];
 
   rolSelect: responseRolesResult = {
@@ -92,7 +95,7 @@ export class RolesComponent implements OnInit {
   permisions: showtabletRoles[] = [];
 
   title: string = '';
-  detalle: string ='';
+  detalle: string = '';
   action: string = '';
   addAccessos: boolean = false;
   moduloSelect = {
@@ -100,13 +103,38 @@ export class RolesComponent implements OnInit {
     id: 0,
   };
 
+  dataAllRolesSeguridad: any[] = [];
+  headerAllRolesSeguridad: headerTable[] = [
+    { name: 'Módulo', descripcion: 'desOpcion' },
+    { name: 'Permiso', descripcion: 'desAcceso' },
+    { name: 'Estado', descripcion: 'activo' },
+  ];
+  actions2: actionTable[] = [];
+
+  title2 = '';
+
+  dataSelect = {
+    idOpcion: 0,
+    descRol: '',
+    desOpcion: '',
+    messages: '',
+    detalleRol: '',
+    idRol: 0,
+  };
+
+
+  isAuthenticated = this.store.selectSnapshot(authsState);
+  rolUser= '';
+  nameUser = '';
+
   constructor(
     private modSvc: ModulesService,
     private rolesSvc: RolesService,
     private cdr: ChangeDetectorRef,
     private dialogService: DialogService,
     private fb: FormBuilder,
-    private permSvc: PermissionsService
+    private permSvc: PermissionsService,
+    private store: Store,
   ) {
     this.roleForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(3)]],
@@ -119,9 +147,10 @@ export class RolesComponent implements OnInit {
     this.dataRol();
     this.getAllPermissions();
     this.GetAllModules();
+    this.getUserData();
   }
 
-  dataRol(){
+  dataRol() {
     this.rolesSvc.getRoles().subscribe((data: responseRoles) => {
       if (data.result) {
         this.data = data.result.map((element) => {
@@ -137,6 +166,22 @@ export class RolesComponent implements OnInit {
     });
   }
 
+  getUserData(){
+
+    let rols = this.isAuthenticated.result?.rols;
+    if (rols) {
+      const adminObjects = rols.filter(
+        (rol: { descripcion: string | string[] }) =>
+          rol.descripcion.includes('Administrador')
+      );
+
+      if (adminObjects.length > 0) {
+        this.rolUser = 'Administrador';
+      }
+    }
+    this.nameUser = this.isAuthenticated?.result?.nombres + ' ' + this.isAuthenticated?.result?.apellidos;
+  }
+
   onSearch() {
     this.data = this.dataStatic.filter((item) =>
       item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
@@ -147,6 +192,10 @@ export class RolesComponent implements OnInit {
 
   handleAction(actionElement: any) {
     this.rolSelect = actionElement.element;
+    if (Action.delete === actionElement.action) {
+      this.rolSelect.idRol = actionElement.element.id;
+      this.openDialogWithTemplate(this.deleteTemplate, '250px', '400px');
+    }
     if (Action.read === actionElement.action) {
       this.title = actionElement.element.descripcion;
       this.detalle = actionElement.element.detalle;
@@ -181,8 +230,6 @@ export class RolesComponent implements OnInit {
       this.cdr.detectChanges();
       this.tableComp.cargeData(); */
       this.openDialogWithTemplate(this.editTemplate, '600px', '80%');
-    } else if (Action.delete === actionElement.action) {
-      this.openDialogWithTemplate(this.deleteTemplate, '250px', '400px');
     }
   }
 
@@ -267,7 +314,7 @@ export class RolesComponent implements OnInit {
         detalle: this.roleForm.value.descripcion,
         fechaCreacion: new Date(),
         fechaModificacion: new Date(),
-        usuariocreacion: 'Admin',
+        usuariocreacion: this.rolUser + '-' + this.nameUser,
         messages: '',
         isSuccess: true,
       };
@@ -288,7 +335,7 @@ export class RolesComponent implements OnInit {
               detalle: this.roleForm.value.descripcion,
               fechaCreacion: new Date(),
               fechaModificacion: new Date(),
-              usuariocreacion: 'Admin',
+              usuariocreacion:  this.rolUser + '-' + this.nameUser,
               messages: '',
               isSuccess: true,
             };
@@ -296,12 +343,12 @@ export class RolesComponent implements OnInit {
             this.cdr.detectChanges();
             this.tableComp.cargeData();
           }
-          this.closeDialog()
+          this.closeDialog();
         });
     }
   }
 
-  closeDialog(){
+  closeDialog() {
     this.dialogService.closeDialog(this.matDialogRef);
   }
 
@@ -328,6 +375,7 @@ export class RolesComponent implements OnInit {
             } else {
               alert('ha ocurrido u error2');
             }
+            this.dataRol();
             this.closeDialog();
           });
         }
@@ -336,8 +384,6 @@ export class RolesComponent implements OnInit {
   }
 
   insertPermissions() {
-
-
     const nuevoArray = this.permisions.map((item) => ({
       idAccesos: item.id,
       descripcion: item.descripcion,
@@ -360,17 +406,16 @@ export class RolesComponent implements OnInit {
     //console.log(this.permisions);
     // console.log(this.dataAllRolesSeguridad);
 
-      this.rolesSvc.InsertRolesSeguridad(dataAccess).subscribe(
-        data=>{
-          console.log(data);
-          if (data) {
-            this.updatetablaPerm();
-            this.closeDialog();
-          } else {
-            alert('error');
-          }
-        }
-      );
+    this.rolesSvc.InsertRolesSeguridad(dataAccess).subscribe((data) => {
+      console.log(data);
+      if (data) {
+        this.updatetablaPerm();
+        this.closeDialog();
+      } else {
+        alert('error');
+      }
+      this.dataRol();
+    });
   }
 
   updatetablaPerm() {
@@ -408,30 +453,48 @@ export class RolesComponent implements OnInit {
         //console.log(this.dataAllRolesSeguridad);
         this.dataAllRolesSeguridad = arraAux;
         this.combinarArrModulos();
-
       }
     }
   }
 
-  deleteRol() {}
-  dataAllRolesSeguridad: any[] = [];
-  headerAllRolesSeguridad: headerTable[] = [
-    { name: 'Módulo', descripcion: 'desOpcion' },
-    { name: 'Permiso', descripcion: 'desAcceso' },
-    { name: 'Estado', descripcion: 'activo' },
-  ];
-  actions2: actionTable[] = [];
+  deleteRol() {
+    this.rolesSvc.deleteRoles(this.rolSelect.idRol).subscribe((data) => {
+      if (data) {
+        console.log(data);
+        if (data.isSuccess) {
+          alert('El rol se ha eliminado correctamente.');
+          this.dataRol();
+        }
+        if (
+          !data.isSuccess &&
+          data.messages ==
+            'Rol tiene permisos.. por favor elimine los permisos primero'
+        ) {
+          alert(data.messages);
+        }
+        this.closeDialog();
+      } else {
+        alert('Ha ocurrido Un error intenta mas tarde.');
+        this.closeDialog();
+      }
+    });
+  }
+
 
   combinarArrModulos() {
     /* combinar arrays */
 
     const resultado: any = [];
     this.dataAllRolesSeguridad.forEach((obj) => {
-      if (resultado[obj.idOpcion]) {
+      console.log(obj );
+      if (obj.activo =="Activo" ) {
+        if (resultado[obj.idOpcion]) {
         resultado[obj.idOpcion].desAcceso += `, ${obj.desAcceso}`;
       } else {
         resultado[obj.idOpcion] = { ...obj };
       }
+      }
+
     });
 
     this.dataAllRolesSeguridad = resultado.filter(
@@ -452,7 +515,7 @@ export class RolesComponent implements OnInit {
             return {
               desOpcion: element.desOpcion,
               desAcceso: element.desAcceso,
-              activo: element.activo == 0 ? 'Activo' : 'Inactivo',
+              activo: element.activo == 0 ? 'Inactivo' : 'Activo',
               idAcceso: element.activo,
               idOpcion: element.idOpcion,
               idRol: element.idRol,
@@ -468,16 +531,7 @@ export class RolesComponent implements OnInit {
     this.GetPermisoById(1, 1);
   }
 
-  title2 = '';
 
-  dataSelect = {
-    idOpcion: 0,
-    descRol: '',
-    desOpcion: '',
-    messages: '',
-    detalleRol: '',
-    idRol: 0,
-  };
 
   handleAction2(actionElement: any) {
     this.dataSelect.idOpcion = actionElement.element.idOpcion;

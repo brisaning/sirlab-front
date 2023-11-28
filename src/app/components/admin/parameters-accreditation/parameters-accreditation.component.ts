@@ -28,6 +28,8 @@ export class ParametersAccreditationComponent {
   description = '';
   searchTerm = '';
 
+  actividad ='';
+
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
   constructor(

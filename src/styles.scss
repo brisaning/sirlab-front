@@ -56,6 +56,11 @@
         font-family: Roboto, "Helvetica Neue", sans-serif;
     }
 
+    button,
+    .mat-mdc-button {
+        text-transform: uppercase !important;
+    }
+
     .title {
         font-weight: bold;
     }
@@ -118,9 +123,25 @@
     }
     /* table app table */
 
+    .mat-mdc-paginator {
+        margin-right: 30px !important;
+    }
+
     .mat-mdc-paginator-page-size-label {
         margin: 0 4px;
         min-width: 150px;
+    }
+
+    .mat-mdc-paginator-page-size-select {
+        width: auto !important;
+    }
+
+    .mat-mdc-select-value {
+        width: 60% !important;
+    }
+
+    .mat-mdc-paginator-range-label {
+        margin: 0 !important
     }
 
     app-tablet {
