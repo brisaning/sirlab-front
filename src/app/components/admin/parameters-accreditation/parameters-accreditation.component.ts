@@ -28,6 +28,8 @@ export class ParametersAccreditationComponent {
   description = '';
   searchTerm = '';
 
+  actividad ='';
+
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
   constructor(
@@ -73,7 +75,7 @@ export class ParametersAccreditationComponent {
     console.log(actionElement);
     if (Action.create === actionElement.action) {
       this.router.navigate([
-        `/dashboard/parametros-componentes/${actionElement.element.idMatriz}`,
+        `/admin/parametros-componentes/${actionElement.element.idMatriz}`,
       ]);
     }
   }

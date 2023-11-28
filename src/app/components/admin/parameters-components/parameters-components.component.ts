@@ -1,11 +1,15 @@
-import { Component, OnInit, TemplateRef } from '@angular/core';
+import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ParametersService } from '../../../services/parameters/parameters.service';
 import { Action } from './../../../core/const/action';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
+import { Store } from '@ngxs/store';
+
+import { authsState } from 'src/app/state/auth/auth.state';
+import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 
 @Component({
   selector: 'app-parameters-components',
@@ -13,13 +17,17 @@ import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
   styleUrls: ['./parameters-components.component.scss'],
 })
 export class ParametersComponentsComponent {
-  formGroup: FormGroup = new FormGroup({
-    name: new FormControl(),
-    lastname: new FormControl(),
-  });
+  parametersForm: FormGroup;
+
+  @ViewChild('template2', { static: true })
+  editTemplate!: TemplateRef<any>;
+
+  @ViewChild(TabletComponent)
+  tableComp!: TabletComponent;
 
   yourHeaders: any[] = [{ name: 'COMPONENTE', descripcion: 'descripcion' }];
   yourData: any[] = [];
+  dataStatic: any[] = [];
   yourActions: any[] = [
     { icon: 'edit', id: 2 },
     { icon: 'add_circle', id: 1 },
@@ -28,14 +36,25 @@ export class ParametersComponentsComponent {
   description = '';
   searchTerm = '';
 
+  isAuthenticated = this.store.selectSnapshot(authsState);
+  rolUser= '';
+  nameUser = '';
+  action = '';
+
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
   constructor(
     private parametersService: ParametersService,
     private router: Router,
     private routeActive: ActivatedRoute,
-    private dialogService: DialogService
-  ) {}
+    private dialogService: DialogService,
+    private fb: FormBuilder,
+    private store: Store
+  ) {
+    this.parametersForm = this.fb.group({
+      descripcion: ['', [Validators.required, Validators.minLength(6)]]
+    });
+  }
 
   ngOnInit() {
     this.description = this.routeActive.snapshot.params['nameParametro'];
@@ -46,6 +65,7 @@ export class ParametersComponentsComponent {
     this.parametersService.getAllActividad().subscribe((data) => {
       if (data) {
         this.yourData = data;
+        this.dataStatic = data;
         this.isLoading = true;
       } else {
         alert('Error al realizar la consulta');
@@ -53,19 +73,41 @@ export class ParametersComponentsComponent {
     });
   }
 
-  onSearch() {}
+  onSearch() {
+    console.log( this.dataStatic);
+    this.yourData = this.dataStatic.filter((item: any) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+    console.log(this.yourData);
+    this.tableComp.cargeData();
+  }
+
+  createComponent(){
+    this.parametersForm.reset();
+    this.action = 'Crear';
+
+    this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
+  }
 
   onSave() {
-    console.log(this.formGroup.value);
-    this.formGroup.reset();
+    console.log(this.parametersForm.value);
+    this.parametersForm.reset();
     this.matDialogRef.close();
   }
 
-  openDialogWithTemplate(template: TemplateRef<any>) {
-    this.matDialogRef = this.dialogService.openDialogTemplate({ template });
+  openDialogWithTemplate(
+    templateSelect: TemplateRef<any>,
+    height = '600px',
+    width = '600px'
+  ) {
+    this.matDialogRef = this.dialogService.openDialogTemplate(
+      { template: templateSelect },
+      height,
+      width
+    );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      console.log(res);
+      //  console.log(res);
     });
   }
 
@@ -73,8 +115,14 @@ export class ParametersComponentsComponent {
     console.log(actionElement);
     if (Action.create === actionElement.action) {
       this.router.navigate([
-        `/dashboard/parametros-actividades/${actionElement.element.idComponente}`,
+        `/admin/parametros-actividades/${actionElement.element.idComponente}`,
       ]);
-    }
+    }  else if (Action.update === actionElement.action) {
+      this.action = 'Editar';
+      this.parametersForm.patchValue({
+        descripcion: actionElement.element.descripcion,
+      });
+      this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
+  }
   }
 }
