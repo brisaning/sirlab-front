@@ -66,7 +66,6 @@ export class UsersComponent {
   @ViewChild('asignarRoles', { static: true })
   asignarRolesTemplate!: TemplateRef<any>;
 
-
   header: headerTable[] = [
     { name: 'Nombres', descripcion: 'nombres' },
     { name: 'Apellidos', descripcion: 'apellidos' },
@@ -133,8 +132,22 @@ export class UsersComponent {
   ) {
     this.userForm = this.fb.group({
       id: ['', Validators.nullValidator],
-      name: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
-      lastname: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
+      name: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(3),
+          Validators.maxLength(50),
+        ],
+      ],
+      lastname: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(3),
+          Validators.maxLength(50),
+        ],
+      ],
       typeDocument: ['', Validators.required],
       numdDocumento: [
         '',
@@ -147,7 +160,7 @@ export class UsersComponent {
       ],
       locateexpidition: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
-     /*  NewPassword: [
+      /*  NewPassword: [
         '',
         [
           Validators.required,
@@ -311,6 +324,10 @@ export class UsersComponent {
     }
   }
 
+  relacionarRolesUser(idUser: number) {
+    this.usrSvc.GetallUsuarioRoles(idUser).subscribe((data) => {});
+  }
+
   createUser() {
     this.userForm.reset();
     this.action = 'Crear';
@@ -398,12 +415,10 @@ export class UsersComponent {
         if (data['isSuccess']) {
           this.getAllUser();
           this.showMsg(data.messages, 'success', 'success');
+
+          this.getAllUser();
         } else {
-          this.showMsg(
-            data.messages,
-            'error',
-            'error'
-          );
+          this.showMsg(data.messages, 'error', 'error');
         }
       });
     } else if (
@@ -415,12 +430,10 @@ export class UsersComponent {
         if (data['isSuccess']) {
           this.getAllUser();
           this.showMsg(data.messages, 'success', 'success');
+
+          this.getAllUser();
         } else {
-          this.showMsg(
-            data.messages,
-            'error',
-            'error'
-          );
+          this.showMsg(data.messages, 'error', 'error');
         }
       });
     }
@@ -447,14 +460,16 @@ export class UsersComponent {
   }
 
   updatePassword() {
-    if ( this.updatePasswordForm.value.NewPassword == this.updatePasswordForm.value.RepetNewPassword ) {
+    if (
+      this.updatePasswordForm.value.NewPassword ==
+      this.updatePasswordForm.value.RepetNewPassword
+    ) {
       this.action = 'UpdatePassword';
       this.editUserSubmit();
     } else {
       alert('las contraseñas ingresadas no coinciden');
     }
   }
-
 
   onCheckboxChange(
     event: MatCheckboxChange,
@@ -473,22 +488,21 @@ export class UsersComponent {
     // console.log(this.permisions);
   }
 
-  changeRoles(){
-
+  changeRoles() {
     const now = new Date();
     const formattedDate = now.toISOString();
 
-    let roles:any=[];
+    let roles: any = [];
 
     let dataReq = {
-      "idUsuarioRol": this.userSelect.idUsuario,
-      "Roles": roles,
-      "idusuario": this.userSelect.idUsuario,
-      "descRol": "string",
-      "nombre": "string",
-      "messages": "string",
-      "isSuccess": true
-    }
+      idUsuarioRol: this.userSelect.idUsuario,
+      Roles: roles,
+      idusuario: this.userSelect.idUsuario,
+      descRol: 'string',
+      nombre: 'string',
+      messages: 'string',
+      isSuccess: true,
+    };
 
     this.usrSvc.AddRolUser(dataReq).subscribe((data: any) => {
       if (data) {
@@ -496,9 +510,6 @@ export class UsersComponent {
       } else {
         alert('Ha ocurrido un error');
       }
-    })
-
+    });
   }
-
-
 }

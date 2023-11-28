@@ -93,5 +93,15 @@ export class UsersService {
     );
   }
 
+  GetallUsuarioRoles(idUser:number){
+    return this.http
+      .get<responseHttp>(`${this.apiUrl}/api/Rol/GetallUsuarioRoles/${idUser}`)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
+
 
 }
