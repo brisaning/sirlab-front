@@ -194,6 +194,18 @@ export class RolesService {
       );
     }
 
+    deleteRoles(idRol:number){
+      return this.http
+      .get<responseHttp>(
+        `${this.apiUrl}Rol/DeleteRolById/${idRol}/`
+      )
+      .pipe(
+        map((dataResult) => {
+            return dataResult;
+        })
+      );
+    }
+
 
   EditRolesSeguridad(data: any){
     return this.http.post<responseRegister>(`${this.apiUrl}Rol/EditRol`, JSON.stringify(data), this.httpOptions).pipe(

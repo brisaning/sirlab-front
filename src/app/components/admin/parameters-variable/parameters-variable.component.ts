@@ -73,7 +73,7 @@ export class ParametersVariableComponent {
     console.log(actionElement);
     if (Action.create === actionElement.action) {
       this.router.navigate([
-        `/dashboard/parametros-tecnica/${actionElement.element.idVariable}`,
+        `/admin/parametros-tecnica/${actionElement.element.idVariable}`,
       ]);
     }
   }

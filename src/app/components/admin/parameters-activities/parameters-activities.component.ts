@@ -1,25 +1,38 @@
-import { Component, OnInit, TemplateRef } from '@angular/core';
+import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ParametersService } from '../../../services/parameters/parameters.service';
 import { Action } from './../../../core/const/action';
-import { FormControl, FormGroup } from '@angular/forms';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
+import { Store } from '@ngxs/store';
+import { authsState } from 'src/app/state/auth/auth.state';
+import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 
 @Component({
   selector: 'app-parameters-activities',
   templateUrl: './parameters-activities.component.html',
-  styleUrls: ['./parameters-activities.component.scss']
+  styleUrls: ['./parameters-activities.component.scss'],
 })
 export class ParametersActivitiesComponent {
-  formGroup: FormGroup = new FormGroup({
-    name: new FormControl(),
-    lastname: new FormControl(),
-  });
+  parametersForm: FormGroup;
 
-  yourHeaders: any[] = [{ name: 'ACTIVIDAD', descripcion: 'descripcion' }];
+  @ViewChild(TabletComponent)
+  tableComp!: TabletComponent;
+
+  @ViewChild('template2', { static: true })
+  editTemplate!: TemplateRef<any>;
+
+  yourHeaders: any[] = [{ name: 'MATRIZ', descripcion: 'descripcion' }];
   yourData: any[] = [];
+
+  dataStatic: any[] = [];
   yourActions: any[] = [
     { icon: 'edit', id: 2 },
     { icon: 'add_circle', id: 1 },
@@ -28,24 +41,55 @@ export class ParametersActivitiesComponent {
   description = '';
   searchTerm = '';
 
+  isAuthenticated = this.store.selectSnapshot(authsState);
+  rolUser = '';
+  nameUser = '';
+  action = '';
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
   constructor(
     private parametersService: ParametersService,
     private router: Router,
     private routeActive: ActivatedRoute,
-    private dialogService: DialogService
-  ) {}
+    private dialogService: DialogService,
+    private fb: FormBuilder,
+    private store: Store
+  ) {
+    this.parametersForm = this.fb.group({
+      descripcion: ['', [Validators.required, Validators.minLength(6)]],
+    });
+
+    this.getUserData();
+  }
 
   ngOnInit() {
     this.description = this.routeActive.snapshot.params['nameParametro'];
     this.getAllActividad();
   }
 
+  getUserData() {
+    let rols = this.isAuthenticated.result?.rols;
+    if (rols) {
+      const adminObjects = rols.filter(
+        (rol: { descripcion: string | string[] }) =>
+          rol.descripcion.includes('Administrador')
+      );
+
+      if (adminObjects.length > 0) {
+        this.rolUser = 'Administrador';
+      }
+    }
+    this.nameUser =
+      this.isAuthenticated?.result?.nombres +
+      ' ' +
+      this.isAuthenticated?.result?.apellidos;
+  }
+
   getAllActividad() {
     this.parametersService.getAllActividad().subscribe((data) => {
       if (data) {
         this.yourData = data;
+        this.dataStatic = data;
         this.isLoading = true;
       } else {
         alert('Error al realizar la consulta');
@@ -53,19 +97,72 @@ export class ParametersActivitiesComponent {
     });
   }
 
-  onSearch() {}
-
-  onSave() {
-    console.log(this.formGroup.value);
-    this.formGroup.reset();
-    this.matDialogRef.close();
+  onSearch() {
+    console.log(this.dataStatic);
+    this.yourData = this.dataStatic.filter((item: any) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+    console.log(this.yourData);
+    this.tableComp.cargeData();
   }
 
-  openDialogWithTemplate(template: TemplateRef<any>) {
-    this.matDialogRef = this.dialogService.openDialogTemplate({ template });
+  onSave() {
+    const data = {
+      idMatriz: 0,
+      descripcion: this.parametersForm.value.descripcion,
+      acreditacionAutorizacion: 1,
+      fechaCreacion: new Date(),
+      usuarioCreacion: this.rolUser + '-' + this.nameUser,
+      usuarioModificacion: this.rolUser + '-' + this.nameUser,
+      fechaModificacion: new Date(),
+    };
+
+    if (this.parametersForm.valid) {
+      if (this.action == 'Crear') {
+        this.parametersService.insertMatriz(data).subscribe((data) => {
+          if (data) {
+            console.log(data);
+            alert('Registro creado correctamente');
+          } else {
+            alert('Ha ocurrido un error, por favor intenta màs tarde');
+          }
+        });
+      } else if (this.action == 'Editar') {
+        this.parametersService.editMatriz(data).subscribe((data) => {
+          if (data) {
+            console.log(data);
+            alert('Registro creado correctamente');
+          } else {
+            alert('Ha ocurrido un error, por favor intenta màs tarde');
+          }
+        });
+      }
+
+      this.parametersForm.reset();
+      this.matDialogRef.close();
+    }
+  }
+
+  createActivity() {
+    this.parametersForm.reset();
+    this.action = 'Crear';
+
+    this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
+  }
+
+  openDialogWithTemplate(
+    templateSelect: TemplateRef<any>,
+    height = '600px',
+    width = '600px'
+  ) {
+    this.matDialogRef = this.dialogService.openDialogTemplate(
+      { template: templateSelect },
+      height,
+      width
+    );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      console.log(res);
+      //  console.log(res);
     });
   }
 
@@ -73,8 +170,14 @@ export class ParametersActivitiesComponent {
     console.log(actionElement);
     if (Action.create === actionElement.action) {
       this.router.navigate([
-        `/dashboard/parametros-grupos/${actionElement.element.idActividad}`,
+        `/admin/parametros-componentes/${actionElement.element.idMatriz}`,
       ]);
+    } else if (Action.update === actionElement.action) {
+      this.action = 'Editar';
+      this.parametersForm.patchValue({
+        descripcion: actionElement.element.descripcion,
+      });
+      this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
     }
   }
 }

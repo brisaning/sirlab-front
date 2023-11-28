@@ -102,6 +102,9 @@
             <h2>Rol {{title}} </h2>
             <p> {{detalle}} </p>
             <app-tablet [data]="dataAllRolesSeguridad" [headers]="headerAllRolesSeguridad" [actions]="actions2" (actionClicked)="handleAction($event)"></app-tablet>
+            <div mat-dialog-actions>
+                <button mat-button mat-dialog-close>Cerrar</button>
+            </div>
         </div>
     </ng-template>
 

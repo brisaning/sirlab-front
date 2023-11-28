@@ -43,7 +43,7 @@ export class PqrsComponent implements OnInit{
 
   ngOnInit(): void {
    this.getTipoQuejas();
-   console.log(this.isAuthenticated);
+  // console.log(this.isAuthenticated);
    this.pqrsForm.patchValue({
     email: this.isAuthenticated.result.correoElectronico,
     name: this.isAuthenticated.result.nombres + ' ' + this.isAuthenticated.result.apellidos,
@@ -57,7 +57,7 @@ export class PqrsComponent implements OnInit{
   getTipoQuejas(){
     this.gnrSrv.getAllTipoQuejas().subscribe(data=>{
       if (data) {
-        console.log(data);
+        //console.log(data);
         this.typeQueja = data.map((element) => {
           return {
             descripcion: element.descripcion.trim(),
@@ -69,32 +69,10 @@ export class PqrsComponent implements OnInit{
   }
 
 
-
-  fileValidator(control: FormControl): { [key: string]: any } | null {
-
-
-    const file = control.value;
-
-    console.log(file);
-
-    if (!file) {
-      return { required: false }; // Agregado: Control de archivo requerido
-    }
-
-    const allowedExtensions = ['.jpg', '.jpeg', '.png', '.pdf'];
-    const extension = file.name ? file.name.substring(file.name.lastIndexOf('.')).toLowerCase() : '';
-
-    if (allowedExtensions.indexOf(extension) === -1) {
-      return { accept: true }; // No es una extensión permitida
-    }
-
-    return null;
-  }
-
-
   onFileSelected() {
     this.dataFile = [];
     this.filesname = [];
+
 
     if (this.fileInput && this.fileInput.nativeElement.files) {
       const files = this.fileInput.nativeElement.files;
@@ -102,13 +80,18 @@ export class PqrsComponent implements OnInit{
       const promises = [];
 
       for (let i = 0; i < files.length; i++) {
-        promises.push(this.readFile(files[i], i));
+        if (files[i].type == "application/pdf") {
+          promises.push(this.readFile(files[i], i));
+        }
+        else {
+          alert('solo es posible subir archivos .pdf');
+        }
       }
 
       Promise.all(promises)
         .then(() => {
           // Aquí puedes manejar this.dataFile después de que se han cargado todos los archivos
-          console.log(this.dataFile);
+          //console.log(this.dataFile);
         })
         .catch(error => {
           console.error('Error al leer archivos:', error);
@@ -116,14 +99,16 @@ export class PqrsComponent implements OnInit{
     }
   }
 
-
   readFile(file: File, index: number): Promise<void> {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
 
       reader.onload = (e: any) => {
         this.filesname.push(file.name);
-        const base64Result = e.target.result;
+
+        // Convertir ArrayBuffer a base64 sin el encabezado
+        const base64Result = this.arrayBufferToBase64(e.target.result);
+
         const filesdata: cargeFile = {
           idDocumentosFlujo: index,
           idFlujoTrabajo: 1,
@@ -132,6 +117,7 @@ export class PqrsComponent implements OnInit{
           camino: '',
           docBase64: base64Result
         };
+
         this.dataFile.push(filesdata);
         resolve();
       };
@@ -140,9 +126,21 @@ export class PqrsComponent implements OnInit{
         reject(error);
       };
 
-      reader.readAsDataURL(file);
+      reader.readAsArrayBuffer(file);
     });
   }
+
+  arrayBufferToBase64(buffer: ArrayBuffer): string {
+    const binary = new Uint8Array(buffer);
+    let result = '';
+
+    for (let i = 0; i < binary.length; i++) {
+      result += String.fromCharCode(binary[i]);
+    }
+
+    return btoa(result);
+  }
+
 
 
   onSubmit(){
@@ -157,7 +155,7 @@ export class PqrsComponent implements OnInit{
       message:''
     }
 
-    console.log(this.pqrsForm);
+  //  console.log(this.pqrsForm);
     console.log(dataSentPqrs);
 
     if (this.pqrsForm.valid) {

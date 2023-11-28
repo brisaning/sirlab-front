@@ -3,11 +3,17 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, catchError, map, of, throwError } from 'rxjs';
 import { ApiResponse } from 'src/app/models/parameters';
 import { environment } from 'src/app/environment/environment';
+import { responseRegister } from 'src/app/core/models/auth.model';
 @Injectable({
   providedIn: 'root',
 })
 export class ParametersService {
   private apiUrl = environment.urlBaseAdmin;
+  httpOptions = {
+    headers: new HttpHeaders({
+      'Content-Type': 'application/json',
+    }),
+  };
 
   constructor(private http: HttpClient) { }
 
@@ -257,6 +263,44 @@ export class ParametersService {
       catchError((error) => {
         console.error(error); // Manejo de errores en la solicitud HTTP
         return of(undefined); // Otra forma de devolver undefined en caso de error
+      })
+    );
+  }
+
+  insertMatriz(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}Matriz/InsertMatriz`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  editMatriz(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}Matriz/EditMatriz`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
       })
     );
   }
