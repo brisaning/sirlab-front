@@ -119,6 +119,8 @@ export class UsersComponent {
   textoDialog: string = '';
   descripDialog: string = '';
 
+  coincidirPassword = false;
+
   constructor(
     private router: Router,
     private usrSvc: UsersService,
@@ -131,20 +133,21 @@ export class UsersComponent {
   ) {
     this.userForm = this.fb.group({
       id: ['', Validators.nullValidator],
-      name: ['', [Validators.required, Validators.minLength(6)]],
-      lastname: ['', [Validators.required, Validators.minLength(6)]],
+      name: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
+      lastname: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
       typeDocument: ['', Validators.required],
       numdDocumento: [
         '',
         [
           Validators.required,
           Validators.minLength(6),
+          Validators.maxLength(10),
           Validators.pattern('^[0-9]*$'),
         ],
       ],
       locateexpidition: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
-      NewPassword: [
+     /*  NewPassword: [
         '',
         [
           Validators.required,
@@ -161,7 +164,7 @@ export class UsersComponent {
           Validators.maxLength(10),
           Validators.pattern(/^[A-Za-z0-9%-.@]*$/),
         ],
-      ],
+      ], */
     });
 
     this.updatePasswordForm = this.fb.group({
@@ -270,6 +273,7 @@ export class UsersComponent {
         actionElement.element.descripcion
       );
     } else if (Action.update === actionElement.action) {
+      console.log(actionElement);
       this.action = 'Editar';
       this.userForm.patchValue({
         name: actionElement.element.nombres,
@@ -279,12 +283,12 @@ export class UsersComponent {
         locateexpidition: actionElement.element.idCiudad,
         email: actionElement.element.correoElectronico,
         tipoDoc: actionElement.element.idTipoDocumento,
-        id: actionElement.element.id,
+        id: actionElement.element.idUsuario,
       });
       this.title =
         actionElement.element.nombres + ' ' + actionElement.element.apellidos;
 
-      this.openDialogWithTemplate(this.editTemplate, '600px', '600px');
+      this.openDialogWithTemplate(this.editTemplate, '500px', '600px');
     } else if (Action.delete === actionElement.action) {
       this.openDialogWithTemplate(this.deleteTemplate);
     } else if (Action.AddRol === actionElement.action) {
@@ -310,8 +314,11 @@ export class UsersComponent {
   createUser() {
     this.userForm.reset();
     this.action = 'Crear';
+    this.userForm.patchValue({
+      id: 0,
+    });
     this.title = '';
-    this.openDialogWithTemplate(this.editTemplate, '600px', '600px');
+    this.openDialogWithTemplate(this.editTemplate, '500px', '600px');
   }
 
   openDialogWithTemplate(
@@ -357,11 +364,11 @@ export class UsersComponent {
         numeroDocumento: this.userForm.value.numdDocumento,
         correoElectronico: this.userForm.value.email,
         idCiudad: this.userForm.value.locateexpidition,
-        DescEstado: this.userSelect.activate,
+        DescEstado: 'Inactivo',
         estado: 1,
         messages: 'mensajw',
         isSuccess: true,
-        contrasena: '',
+        contraseña: 'x',
       };
     } else if (this.action == 'Activar' || this.action == 'UpdatePassword') {
       objRequestRegister = {
@@ -394,7 +401,7 @@ export class UsersComponent {
           this.showMsg('Usuario creado correctamente', 'success', 'success');
         } else {
           this.showMsg(
-            'Ha ocurrido un error por favor intenta mas tarde',
+            data.message,
             'error',
             'error'
           );
