@@ -1,18 +1,18 @@
 import { Component, OnInit, TemplateRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { ParametersService } from '../../../services/parameters/parameters.service';
-import { Action } from './../../../core/const/action';
+import { ParametersService } from '../../../../services/parameters/parameters.service';
+import { Action } from '../../../../core/const/action';
 import { FormControl, FormGroup } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 
 @Component({
-  selector: 'app-parameters-technical',
-  templateUrl: './parameters-technical.component.html',
-  styleUrls: ['./parameters-technical.component.scss'],
+  selector: 'app-parameters-variable',
+  templateUrl: './parameters-variable.component.html',
+  styleUrls: ['./parameters-variable.component.scss'],
 })
-export class ParametersTechnicalComponent {
+export class ParametersVariableComponent {
   formGroup: FormGroup = new FormGroup({
     name: new FormControl(),
     lastname: new FormControl(),
@@ -39,11 +39,11 @@ export class ParametersTechnicalComponent {
 
   ngOnInit() {
     this.description = this.routeActive.snapshot.params['nameParametro'];
-    this.getAllMatriz();
+    this.getAllVariable();
   }
 
-  getAllMatriz() {
-    this.parametersService.getAllArrays().subscribe((data) => {
+  getAllVariable() {
+    this.parametersService.getAllVariable().subscribe((data) => {
       if (data) {
         this.yourData = data;
         this.isLoading = true;
@@ -73,7 +73,7 @@ export class ParametersTechnicalComponent {
     console.log(actionElement);
     if (Action.create === actionElement.action) {
       this.router.navigate([
-        `/admin/parametros-metodo/${actionElement.element.idTecnica}`,
+        `/admin/parametros-tecnica/${actionElement.element.idVariable}`,
       ]);
     }
   }

@@ -1,18 +1,18 @@
 import { Component, OnInit, TemplateRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { ParametersService } from '../../../services/parameters/parameters.service';
-import { Action } from './../../../core/const/action';
+import { ParametersService } from '../../../../services/parameters/parameters.service';
+import { Action } from '../../../../core/const/action';
 import { FormControl, FormGroup } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 
 @Component({
-  selector: 'app-parameters-method',
-  templateUrl: './parameters-method.component.html',
-  styleUrls: ['./parameters-method.component.scss']
+  selector: 'app-parameters-technical',
+  templateUrl: './parameters-technical.component.html',
+  styleUrls: ['./parameters-technical.component.scss'],
 })
-export class ParametersMethodComponent {
+export class ParametersTechnicalComponent {
   formGroup: FormGroup = new FormGroup({
     name: new FormControl(),
     lastname: new FormControl(),
@@ -21,7 +21,8 @@ export class ParametersMethodComponent {
   yourHeaders: any[] = [{ name: 'Metodo', descripcion: 'descripcion' }];
   yourData: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2 }
+    { icon: 'edit', id: 2 },
+    { icon: 'add_circle', id: 1 },
   ];
   isLoading: boolean = false;
   description = '';
@@ -38,11 +39,11 @@ export class ParametersMethodComponent {
 
   ngOnInit() {
     this.description = this.routeActive.snapshot.params['nameParametro'];
-    this.getAllMetodo();
+    this.getAllMatriz();
   }
 
-  getAllMetodo() {
-    this.parametersService.getAllMetodo().subscribe((data) => {
+  getAllMatriz() {
+    this.parametersService.getAllArrays().subscribe((data) => {
       if (data) {
         this.yourData = data;
         this.isLoading = true;
@@ -69,5 +70,11 @@ export class ParametersMethodComponent {
   }
 
   handleAction(actionElement: any) {
+    console.log(actionElement);
+    if (Action.create === actionElement.action) {
+      this.router.navigate([
+        `/admin/parametros-metodo/${actionElement.element.idTecnica}`,
+      ]);
+    }
   }
 }

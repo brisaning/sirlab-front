@@ -1,7 +1,7 @@
 import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { ParametersService } from '../../../services/parameters/parameters.service';
-import { Action } from './../../../core/const/action';
+import { ParametersService } from '../../../../services/parameters/parameters.service';
+import { Action } from '../../../../core/const/action';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
@@ -11,11 +11,11 @@ import { authsState } from 'src/app/state/auth/auth.state';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 
 @Component({
-  selector: 'app-parameters-groups',
-  templateUrl: './parameters-groups.component.html',
-  styleUrls: ['./parameters-groups.component.scss'],
+  selector: 'app-parameters-arrays',
+  templateUrl: './parameters-arrays.component.html',
+  styleUrls: ['./parameters-arrays.component.scss'],
 })
-export class ParametersGroupsComponent {
+export class ParametersArraysComponent implements OnInit {
   parametersForm: FormGroup;
 
   @ViewChild(TabletComponent)
@@ -40,7 +40,6 @@ export class ParametersGroupsComponent {
   rolUser= '';
   nameUser = '';
   action = '';
-
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
   constructor(
@@ -59,9 +58,8 @@ export class ParametersGroupsComponent {
 
   ngOnInit() {
     this.description = this.routeActive.snapshot.params['nameParametro'];
-    this.getAllGrupo();
+    this.getAllMatriz();
   }
-
 
   getUserData(){
 
@@ -79,8 +77,8 @@ export class ParametersGroupsComponent {
     this.nameUser = this.isAuthenticated?.result?.nombres + ' ' + this.isAuthenticated?.result?.apellidos;
   }
 
-  getAllGrupo() {
-    this.parametersService.getAllGrupo().subscribe((data) => {
+  getAllMatriz() {
+    this.parametersService.getAllArrays().subscribe((data) => {
       if (data) {
         this.yourData = data;
         this.dataStatic = data;
@@ -144,8 +142,7 @@ export class ParametersGroupsComponent {
 
   }
 
-
-  createGrupo(){
+  createMatriz(){
     this.parametersForm.reset();
     this.action = 'Crear';
 

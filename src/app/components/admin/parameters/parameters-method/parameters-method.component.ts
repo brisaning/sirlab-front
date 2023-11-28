@@ -1,34 +1,31 @@
 import { Component, OnInit, TemplateRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { ParametersService } from '../../../services/parameters/parameters.service';
-import { Action } from './../../../core/const/action';
+import { ParametersService } from '../../../../services/parameters/parameters.service';
+import { Action } from '../../../../core/const/action';
 import { FormControl, FormGroup } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 
 @Component({
-  selector: 'app-parameters-accreditation',
-  templateUrl: './parameters-accreditation.component.html',
-  styleUrls: ['./parameters-accreditation.component.scss'],
+  selector: 'app-parameters-method',
+  templateUrl: './parameters-method.component.html',
+  styleUrls: ['./parameters-method.component.scss']
 })
-export class ParametersAccreditationComponent {
+export class ParametersMethodComponent {
   formGroup: FormGroup = new FormGroup({
     name: new FormControl(),
     lastname: new FormControl(),
   });
 
-  yourHeaders: any[] = [{ name: 'ACTIVIDAD', descripcion: 'descripcion' }];
+  yourHeaders: any[] = [{ name: 'Metodo', descripcion: 'descripcion' }];
   yourData: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2 },
-    { icon: 'add_circle', id: 1 },
+    { icon: 'edit', id: 2 }
   ];
   isLoading: boolean = false;
   description = '';
   searchTerm = '';
-
-  actividad ='';
 
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
@@ -41,11 +38,11 @@ export class ParametersAccreditationComponent {
 
   ngOnInit() {
     this.description = this.routeActive.snapshot.params['nameParametro'];
-    this.getAllActividad();
+    this.getAllMetodo();
   }
 
-  getAllActividad() {
-    this.parametersService.getAllActividad().subscribe((data) => {
+  getAllMetodo() {
+    this.parametersService.getAllMetodo().subscribe((data) => {
       if (data) {
         this.yourData = data;
         this.isLoading = true;
@@ -72,11 +69,5 @@ export class ParametersAccreditationComponent {
   }
 
   handleAction(actionElement: any) {
-    console.log(actionElement);
-    if (Action.create === actionElement.action) {
-      this.router.navigate([
-        `/admin/parametros-componentes/${actionElement.element.idMatriz}`,
-      ]);
-    }
   }
 }
