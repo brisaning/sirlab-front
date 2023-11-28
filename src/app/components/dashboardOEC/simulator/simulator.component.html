@@ -3,9 +3,6 @@
 <div class="row">
   <div class="div-title">
     <p class="title">Simulador de cotización</p>
-    <button mat-stroked-button id="btnSave">
-      <mat-icon>save</mat-icon>GUARDAR BORRADOR
-    </button>
   </div>
   <div class="div-background">
     <div class="container">
@@ -153,6 +150,121 @@
           </div>
           <!--<app-tablet [data]="parametersAdd" [headers]="headers" [actions]="actionsAdd"
             (actionClicked)="handleAction($event)" *ngIf="showTableMatrizAdd"></app-tablet>-->
+          <table class="table" *ngIf="showTableMatrizAdd" id="tableadd">
+            <thead>
+              <tr>
+                <th style="
+                    background-color: #5785a6;
+                    font-weight: bold;
+                    color: #fff;
+                  "></th>
+                <th *ngFor="let title of headers" scope="col" style="
+                    background-color: #5785a6;
+                    font-weight: bold;
+                    color: #fff;
+                  ">
+                  {{ title.name }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let parameter of parametersAdd; index as i">
+                <td>
+                  <mat-icon style="color: red; cursor: pointer" (click)="deleteItem(parameter)">delete</mat-icon>
+                </td>
+                <td>
+                  {{ parameter.matrizDescripcion }}
+                </td>
+                <td>{{ parameter.componenteDescripcion }}</td>
+                <td>{{ parameter.actividadDescripcion }}</td>
+                <td>{{ parameter.grupoDescripcion }}</td>
+                <td>{{ parameter.variableDescripcion }}</td>
+                <td>{{ parameter.tecnicaDescripcion }}</td>
+                <td>{{ parameter.metodoDescripcion }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <hr color="gray" width="100%" size="2" align="left" />
+        <div id="divBtnCotizarMatriz">
+          <button mat-raised-button color="primary" id="btnCotizarMatriz"
+            (click)="sendSimuladorPorMatrizAcreditacion()">
+            COTIZAR
+          </button>
+        </div>
+      </div>
+      <div class="section" *ngIf="showTablesAcred">
+        <div class="left">
+          <p class="sublabel-matriz">
+            A continuación, le proporcionamos una lista de las actividades asociadas al alcance que puede filtrar y
+            agregar para llevar a cabo la simulación de cotización.
+          </p><br>
+          <p class="label-matriz">Variables asociadas al alcance a incluir en la autorización</p><br>
+          <mat-grid-list cols="1" rowHeight="53px">
+            <mat-grid-tile [colspan]="1" [rowspan]="1" id="textoWarning">
+              <div id="iconWarningAut">
+                <mat-icon id="iconInfo">info</mat-icon>
+              </div>
+              Para registrar la actividad, simplemente haga clic en el botón con el símbolo "+" e indique el “número
+              de equipos” a evaluar.
+            </mat-grid-tile>
+          </mat-grid-list><br>
+          <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
+          <app-tablet [data]="parameters" [headers]="headers" [actions]="actions" (actionClicked)="handleAction($event)"
+            *ngIf="isLoading"></app-tablet>
+          <p class="label-matriz">Actividades asociadas al alcance a incluir en la autorización agregadas </p>
+          <mat-grid-list cols="1" rowHeight="53px">
+            <mat-grid-tile [colspan]="1" [rowspan]="1" id="textoWarning">
+              <div id="iconWarningAut2">
+                <mat-icon id="iconInfo">info</mat-icon>
+              </div>
+              Para registrar la actividad, simplemente haga clic en el botón con el símbolo "+"
+            </mat-grid-tile>
+          </mat-grid-list><br>
+          <app-tablet [data]="parameters" [headers]="headers" [actions]="actions" (actionClicked)="handleAction($event)"
+            *ngIf="isLoading"></app-tablet>
+          <div class="div-avisoMatrizAdd">
+            <mat-icon id="iconInfoMatriz">view_list</mat-icon><label class="label-matriz">Lista de variables asociadas
+              al alcance a incluir en la autorización agregadas</label>
+          </div><br>
+          <table class="table" *ngIf="showTableMatrizAdd" id="tableadd">
+            <thead>
+              <tr>
+                <th style="
+                    background-color: #5785a6;
+                    font-weight: bold;
+                    color: #fff;
+                  "></th>
+                <th *ngFor="let title of headers" scope="col" style="
+                    background-color: #5785a6;
+                    font-weight: bold;
+                    color: #fff;
+                  ">
+                  {{ title.name }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let parameter of parametersAdd; index as i">
+                <td>
+                  <mat-icon style="color: red; cursor: pointer" (click)="deleteItem(parameter)">delete</mat-icon>
+                </td>
+                <td>
+                  {{ parameter.matrizDescripcion }}
+                </td>
+                <td>{{ parameter.componenteDescripcion }}</td>
+                <td>{{ parameter.actividadDescripcion }}</td>
+                <td>{{ parameter.grupoDescripcion }}</td>
+                <td>{{ parameter.variableDescripcion }}</td>
+                <td>{{ parameter.tecnicaDescripcion }}</td>
+                <td>{{ parameter.metodoDescripcion }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="div-avisoMatrizAdd">
+            <mat-icon id="iconInfoMatriz">view_list</mat-icon><label class="label-matriz">Lista de actividades asociadas
+              al alcance a incluir en la autorización agregadas</label>
+          </div>
           <table class="table" *ngIf="showTableMatrizAdd" id="tableadd">
             <thead>
               <tr>

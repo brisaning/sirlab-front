@@ -64,6 +64,7 @@ export class SimulatorComponent implements OnInit {
   showCotizador: boolean = false;
   showTableMatriz: boolean = false;
   showTableMatrizAdd: boolean = false;
+  showTablesAcred: boolean = false;
 
   options_tipo_solicitud: any[] = [
     { value: 'option1', label: 'Acreditación' },
@@ -131,6 +132,7 @@ export class SimulatorComponent implements OnInit {
   }
 
   onOptionTipoSolicitudChange(event: any) {
+    console.log(event);
     if (event !== 'option1' || event !== 'option2') {
       this.showFondo = true;
       this.showAviso = false;
@@ -142,6 +144,8 @@ export class SimulatorComponent implements OnInit {
   }
 
   onOptionTipoCotizacionChange(event: any) {
+    console.log(event);
+    console.log(this.selectedOptionTipoSolicitud);
     if (
       event !== 'suboption3' ||
       event !== 'suboption4' ||
@@ -150,18 +154,29 @@ export class SimulatorComponent implements OnInit {
     ) {
       this.showCotizador = false;
       this.showTableMatriz = false;
+      this.showTablesAcred = false;
     }
     if (event === 'suboption3' || event === 'suboption5') {
       this.selectedOptionTipoCotizacion = event;
       this.showCotizador = true;
       this.showTableMatriz = false;
+      this.showTablesAcred = false;
       this.showFondo = false;
     }
-    if (event === 'suboption4' || event === 'suboption6') {
+    if (event === 'suboption4' && this.selectedOptionTipoSolicitud === 'option1') {
       this.getParameters();
       this.selectedOptionTipoCotizacion = event;
       this.showCotizador = false;
+      this.showTablesAcred = false;
       this.showTableMatriz = true;
+      this.showFondo = false;
+    }
+    if (event === 'suboption4' && this.selectedOptionTipoSolicitud === 'option2') {
+      this.getParameters();
+      this.selectedOptionTipoCotizacion = event;
+      this.showCotizador = false;
+      this.showTableMatriz = false;
+      this.showTablesAcred = true;
       this.showFondo = false;
     }
   }
