@@ -40,6 +40,7 @@ export class ParametersAccreditationComponent {
   ) {}
 
   ngOnInit() {
+    console.log('estoy en paramerCredeyditation');
     this.description = this.routeActive.snapshot.params['nameParametro'];
     this.getAllActividad();
   }
@@ -73,10 +74,10 @@ export class ParametersAccreditationComponent {
 
   handleAction(actionElement: any) {
     console.log(actionElement);
-    if (Action.create === actionElement.action) {
+   /*  if (Action.create === actionElement.action) {
       this.router.navigate([
         `/admin/parametros-componentes/${actionElement.element.idMatriz}`,
       ]);
-    }
+    } */
   }
 }

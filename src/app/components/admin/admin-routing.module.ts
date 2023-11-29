@@ -34,23 +34,23 @@ const routes: Routes = [
         component: ParametersComponentsComponent,
       },
       {
-        path: 'parametros-actividades/:idParametroComponente',
+        path: 'parametros-actividades/:idParametroMatriz/:idParametroComponente',
         component: ParametersActivitiesComponent,
       },
       {
-        path: 'parametros-grupos/:idParametroActividad',
+        path: 'parametros-grupos/:idParametroMatriz/:idParametroComponente/:idParametroActividad',
         component: ParametersGroupsComponent,
       },
       {
-        path: 'parametros-variables/:idParametroGrupo',
+        path: 'parametros-variables/:idParametroMatriz/:idParametroComponente/:idParametroActividad/:idParametroGrupo',
         component: ParametersVariableComponent,
       },
       {
-        path: 'parametros-tecnica/:idParametroVariable',
+        path: 'parametros-tecnica/:idParametroMatriz/:idParametroComponente/:idParametroActividad/:idParametroGrupo/:idParametroVariable',
         component: ParametersTechnicalComponent,
       },
       {
-        path: 'parametros-metodo/:idParametroTecnica',
+        path: 'parametros-metodo/:idParametroMatriz/:idParametroComponente/:idParametroActividad/:idParametroGrupo/:idParametroVariable/:idParametroTecnica',
         component: ParametersMethodComponent,
       },
     ],

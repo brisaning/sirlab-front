@@ -40,7 +40,9 @@ export class ParametersGroupsComponent {
   rolUser= '';
   nameUser = '';
   action = '';
-
+  idParametroMatriz='';
+  idComponente='';
+  idActividad ='';
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
   constructor(
@@ -55,6 +57,15 @@ export class ParametersGroupsComponent {
       descripcion: ['', [Validators.required, Validators.minLength(6)]]
     });
     this.getUserData();
+    this.routeActive.paramMap.subscribe((params) => {
+      const idParametroMatriz = params.get('idParametroMatriz');
+      this.idParametroMatriz = idParametroMatriz?idParametroMatriz:'';
+      const idComponente = params.get('idParametroComponente');
+      this.idComponente = idComponente?idComponente:'';
+      const idActividad = params.get('idParametroActividad');
+      this.idActividad = idActividad?idActividad:'';
+     // this.getAllActividad(idParametroMatriz, idComponente);
+    });
   }
 
   ngOnInit() {
@@ -80,7 +91,9 @@ export class ParametersGroupsComponent {
   }
 
   getAllGrupo() {
-    this.parametersService.getAllGrupo().subscribe((data) => {
+    this.parametersService.getGrupoPorActividadMatrizComponente(
+      this.idParametroMatriz,this.idComponente,this.idActividad)
+      .subscribe((data) => {
       if (data) {
         this.yourData = data;
         this.dataStatic = data;
@@ -172,7 +185,7 @@ export class ParametersGroupsComponent {
     console.log(actionElement);
     if (Action.create === actionElement.action) {
       this.router.navigate([
-        `/admin/parametros-componentes/${actionElement.element.idMatriz}`,
+        `/admin/parametros-variables/${this.idParametroMatriz}/${this.idComponente}/${this.idActividad}/${actionElement.element.idGrupo}`,
       ]);
     } else if (Action.update === actionElement.action) {
       this.action = 'Editar';

@@ -207,13 +207,12 @@ export class UsersComponent {
     this.getAllUser();
     this.getTypeDocuments();
     this.getCities();
-    this.getRoles();
   }
 
   getAllUser() {
     this.usrSvc.GetAllUser().subscribe((data: responsegetAllUser) => {
       if (data.result) {
-        console.log(data.result);
+        //console.log(data.result);
         this.data = data.result.map((element) => {
           return {
             nombres: element.nombres.trim(),
@@ -228,10 +227,10 @@ export class UsersComponent {
             idUsuario: element.idUsuario,
             locateexpidition: element.idCiudad,
             idTipoDocumento: element.idTipoDocumento,
-            activate:element.estado
+            activate: element.estado,
           };
         });
-        console.log(this.data);
+       // console.log(this.data);
         this.dataStatic = this.data;
         this.cdr.detectChanges();
         this.tableComp.cargeData();
@@ -263,7 +262,8 @@ export class UsersComponent {
     this.rolesSvc.getRoles().subscribe((data: responseRoles) => {
       if (data.result) {
         this.dataRoles = data.result.map((element) => {
-          return { descripcion: element.descripcion.trim(), id: element.idRol };
+          return {
+            descripcion: element.descripcion.trim(), id: element.idRol,  };
         });
       }
     });
@@ -280,7 +280,7 @@ export class UsersComponent {
   }
 
   handleAction(actionElement: any) {
-    console.log(actionElement);
+    //console.log(actionElement);
     this.userSelect = actionElement.element;
     if (Action.read === actionElement.action) {
       this.openDialogCustom(
@@ -288,7 +288,7 @@ export class UsersComponent {
         actionElement.element.descripcion
       );
     } else if (Action.update === actionElement.action) {
-      console.log(actionElement);
+      //console.log(actionElement);
       this.action = 'Editar';
       this.userForm.patchValue({
         name: actionElement.element.nombres,
@@ -310,17 +310,19 @@ export class UsersComponent {
       this.title =
         actionElement.element.nombres + ' ' + actionElement.element.apellidos;
       this.action = 'AddRol';
+
+    this.getRoles();
       this.openDialogWithTemplate(this.asignarRolesTemplate, '500px', '600px');
 
-      this.usrSvc.GetallUsuarioRoles(actionElement.element.idUsuario).subscribe((data) => {
-        if (data.isSuccess) {
-          this.relacionarRolesUser(data.result);
-        } else {
-          console.log(data);
-        }
-      });
-
-
+      this.usrSvc
+        .GetallUsuarioRoles(actionElement.element.idUsuario)
+        .subscribe((data) => {
+          if (data.isSuccess) {
+            this.relacionarRolesUser(data.result);
+          } else {
+            console.log(data);
+          }
+        });
     } else if (Action.lock === actionElement.action) {
       this.action = 'Activar';
       if (this.userSelect.activate) {
@@ -336,24 +338,18 @@ export class UsersComponent {
     }
   }
 
-  relacionarRolesUser(permisosUser: responseRolesResult[]) {
-    //dataRoles
+  relacionarRolesUser(rolesUser: responseRolesResult[]) {
     for (let i = 0; i < this.dataRoles.length; i++) {
       //console.log(this.permisions[i]);
-      for (let j = 0; j < permisosUser.length; j++) {
+      for (let j = 0; j < rolesUser.length; j++) {
         // console.log(this.permisions[i], ResultPermis[j]);
-        if (
-          this.dataRoles[i].descripcion === permisosUser[j].descripcion &&
-          permisosUser[j].activo == 1
-        ) {
+        if (this.dataRoles[i].id === rolesUser[j].idRol) {
           this.dataRoles[i].selected = true;
           break; // Romper el bucle interno si se encuentra una coincidencia
         }
       }
     }
   }
-
-
 
   createUser() {
     this.userForm.reset();
@@ -435,14 +431,13 @@ export class UsersComponent {
       };
     }
 
-    console.log(objRequestRegister);
+    //console.log(objRequestRegister);
 
     if (this.action == 'Crear' && this.userForm.valid) {
       this.authSvc.register(objRequestRegister).subscribe((data: any) => {
         if (data['isSuccess']) {
           this.getAllUser();
           this.showMsg(data.messages, 'success', 'success');
-
         } else {
           this.showMsg(data.messages, 'error', 'error');
         }
@@ -457,7 +452,6 @@ export class UsersComponent {
         if (data['isSuccess']) {
           this.getAllUser();
           this.showMsg(data.messages, 'success', 'success');
-
         } else {
           this.showMsg(data.messages, 'error', 'error');
         }
@@ -519,19 +513,23 @@ export class UsersComponent {
     const now = new Date();
     const formattedDate = now.toISOString();
 
-    let roles: any = [];
-
-    let dataReq = {
+  //  console.log(this.dataRoles);
+    //this.dataRoles
+    let roles: any[] = this.dataRoles
+    .filter((element) => element?.selected)
+    .map((element) => ({
       idUsuarioRol: this.userSelect.idUsuario,
-      Roles: roles,
+      idRol: element.id,
       idusuario: this.userSelect.idUsuario,
-      descRol: 'string',
+      descRol: element.descripcion,
       nombre: 'string',
       messages: 'string',
       isSuccess: true,
-    };
+    }));
 
-    this.usrSvc.AddRolUser(dataReq).subscribe((data: any) => {
+
+
+    this.usrSvc.AddRolUser(roles).subscribe((data: any) => {
       if (data) {
         alert('permisos guardados correctamente');
       } else {
@@ -544,6 +542,4 @@ export class UsersComponent {
   closeDialog() {
     this.dialogService.closeDialog(this.matDialogRef);
   }
-
-
 }

@@ -2,7 +2,12 @@ import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ParametersService } from '../../../../services/parameters/parameters.service';
 import { Action } from '../../../../core/const/action';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
@@ -37,11 +42,11 @@ export class ParametersComponentsComponent {
   searchTerm = '';
 
   isAuthenticated = this.store.selectSnapshot(authsState);
-  rolUser= '';
+  rolUser = '';
   nameUser = '';
   action = '';
-
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
+  idMatriz = '';
 
   constructor(
     private parametersService: ParametersService,
@@ -52,29 +57,37 @@ export class ParametersComponentsComponent {
     private store: Store
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(6)]]
+      descripcion: ['', [Validators.required, Validators.minLength(6)]],
+    });
+    this.routeActive.paramMap.subscribe((params) => {
+      const idParametroMatriz = params.get('idParametroMatriz');
+      if (idParametroMatriz) {
+        this.idMatriz= idParametroMatriz;
+      }
+      this.getAllActividad(idParametroMatriz);
     });
   }
 
   ngOnInit() {
     this.description = this.routeActive.snapshot.params['nameParametro'];
-    this.getAllActividad();
   }
 
-  getAllActividad() {
-    this.parametersService.getAllActividad().subscribe((data) => {
-      if (data) {
-        this.yourData = data;
-        this.dataStatic = data;
-        this.isLoading = true;
-      } else {
-        alert('Error al realizar la consulta');
-      }
-    });
+  getAllActividad(idMatriz: string | null) {
+    this.parametersService
+      .getComponentesPorMatriz(idMatriz)
+      .subscribe((data) => {
+        if (data) {
+          this.yourData = data;
+          this.dataStatic = data;
+          this.isLoading = true;
+        } else {
+          alert('Error al realizar la consulta');
+        }
+      });
   }
 
   onSearch() {
-    console.log( this.dataStatic);
+    console.log(this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>
       item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
@@ -82,7 +95,7 @@ export class ParametersComponentsComponent {
     this.tableComp.cargeData();
   }
 
-  createComponent(){
+  createComponent() {
     this.parametersForm.reset();
     this.action = 'Crear';
 
@@ -90,9 +103,42 @@ export class ParametersComponentsComponent {
   }
 
   onSave() {
-    console.log(this.parametersForm.value);
-    this.parametersForm.reset();
-    this.matDialogRef.close();
+    const data = {
+      idComponente: 0,
+      idMatriz: 0,
+      descripcion: this.parametersForm.value.descripcion,
+      fechaCreacion: new Date(),
+      usuarioCreacion: this.rolUser + '-' + this.nameUser,
+      usuarioModificacion: this.rolUser + '-' + this.nameUser,
+      fechaModificacion: new Date(),
+    };
+
+    if (this.parametersForm.valid) {
+      if (this.action == 'Crear') {
+        this.parametersService
+          .insertComponentesPorMatriz(data)
+          .subscribe((data) => {
+            if (data) {
+              console.log(data);
+              alert('Registro creado correctamente');
+            } else {
+              alert('Ha ocurrido un error, por favor intenta màs tarde');
+            }
+          });
+      } else if (this.action == 'Editar') {
+        this.parametersService.editMatriz(data).subscribe((data) => {
+          if (data) {
+            console.log(data);
+            alert('Registro Actualizado correctamente');
+          } else {
+            alert('Ha ocurrido un error, por favor intenta màs tarde');
+          }
+        });
+      }
+
+      this.parametersForm.reset();
+      this.matDialogRef.close();
+    }
   }
 
   openDialogWithTemplate(
@@ -115,14 +161,14 @@ export class ParametersComponentsComponent {
     console.log(actionElement);
     if (Action.create === actionElement.action) {
       this.router.navigate([
-        `/admin/parametros-actividades/${actionElement.element.idComponente}`,
+        `/admin/parametros-actividades/${this.idMatriz}/${actionElement.element.idComponente}`,
       ]);
-    }  else if (Action.update === actionElement.action) {
+    } else if (Action.update === actionElement.action) {
       this.action = 'Editar';
       this.parametersForm.patchValue({
         descripcion: actionElement.element.descripcion,
       });
       this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
-  }
+    }
   }
 }
