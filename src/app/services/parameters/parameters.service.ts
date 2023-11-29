@@ -286,6 +286,25 @@ export class ParametersService {
     );
   }
 
+  InsertComponente(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}Componente/InsertComponente`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
   insertComponentesPorMatriz(data:any){
     return this.http.post<responseRegister>(`${this.apiUrl}Matriz/ComponentesPorMatriz`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
@@ -306,7 +325,7 @@ export class ParametersService {
   }
 
   editMatriz(data:any){
-    return this.http.post<responseRegister>(`${this.apiUrl}Matriz/EditMatriz`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.put<responseRegister>(`${this.apiUrl}Matriz/EditMatriz/`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);

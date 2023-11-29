@@ -51,7 +51,8 @@ export class ParametersArraysComponent implements OnInit {
     private store: Store
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(6)]]
+      descripcion: ['', [Validators.required, Validators.minLength(6)]],
+      id: ['', [Validators.nullValidator]]
     });
     this.getUserData();
   }
@@ -100,12 +101,12 @@ export class ParametersArraysComponent implements OnInit {
 
   onSave() {
     const data={
-      "idMatriz": 0,
+      "idMatriz": this.parametersForm.value.id,
       "descripcion": this.parametersForm.value.descripcion,
       "acreditacionAutorizacion": 1,
       "fechaCreacion": new Date(),
       "usuarioCreacion": this.rolUser + '-' + this.nameUser,
-      "usuarioModificacion": this.rolUser + '-' + this.nameUser,
+      "usuarioModificacion": this.rolUser,
       "fechaModificacion": new Date(),
     }
 
@@ -116,7 +117,8 @@ export class ParametersArraysComponent implements OnInit {
             data=>{
               if (data) {
                 console.log(data);
-                alert('Registro creado correctamente')
+                alert('Registro creado correctamente');
+                this.getAllMatriz();
               } else {
                 alert('Ha ocurrido un error, por favor intenta màs tarde')
               }
@@ -127,14 +129,14 @@ export class ParametersArraysComponent implements OnInit {
           data=>{
             if (data) {
               console.log(data);
-              alert('Registro creado correctamente')
+              alert('Registro creado correctamente');
+              this.getAllMatriz();
             } else {
               alert('Ha ocurrido un error, por favor intenta màs tarde')
             }
           }
         );
       }
-
       this.parametersForm.reset();
       this.matDialogRef.close();
     }
@@ -144,6 +146,9 @@ export class ParametersArraysComponent implements OnInit {
 
   createMatriz(){
     this.parametersForm.reset();
+    this.parametersForm.patchValue({
+      id:  0
+    });
     this.action = 'Crear';
 
     this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
@@ -175,6 +180,7 @@ export class ParametersArraysComponent implements OnInit {
       this.action = 'Editar';
       this.parametersForm.patchValue({
         descripcion: actionElement.element.descripcion,
+        id:  actionElement.element.idMatriz
       });
       this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
   }

@@ -116,7 +116,7 @@ export class ParametersComponentsComponent {
     if (this.parametersForm.valid) {
       if (this.action == 'Crear') {
         this.parametersService
-          .insertComponentesPorMatriz(data)
+          .InsertComponente(data)
           .subscribe((data) => {
             if (data) {
               console.log(data);
