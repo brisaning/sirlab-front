@@ -1,7 +1,7 @@
 import { Component, OnInit, TemplateRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { ParametersService } from '../../../../services/parameters/parameters.service';
-import { Action } from '../../../../core/const/action';
+import { ParametersService } from '../../../../../services/parameters/parameters.service';
+import { Action } from '../../../../../core/const/action';
 import { FormControl, FormGroup } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';

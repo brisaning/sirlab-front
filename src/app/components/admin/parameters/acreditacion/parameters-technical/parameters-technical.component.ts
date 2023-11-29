@@ -1,7 +1,7 @@
 import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { ParametersService } from '../../../../services/parameters/parameters.service';
-import { Action } from '../../../../core/const/action';
+import { ParametersService } from '../../../../../services/parameters/parameters.service';
+import { Action } from '../../../../../core/const/action';
 import { FormControl, FormGroup } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
@@ -9,11 +9,11 @@ import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 
 @Component({
-  selector: 'app-parameters-method',
-  templateUrl: './parameters-method.component.html',
-  styleUrls: ['./parameters-method.component.scss']
+  selector: 'app-parameters-technical',
+  templateUrl: './parameters-technical.component.html',
+  styleUrls: ['./parameters-technical.component.scss'],
 })
-export class ParametersMethodComponent {
+export class ParametersTechnicalComponent {
 
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
@@ -27,7 +27,8 @@ export class ParametersMethodComponent {
   yourData: any[] = [];
   dataStatic: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2 }
+    { icon: 'edit', id: 2 },
+    { icon: 'add_circle', id: 1 },
   ];
   isLoading: boolean = false;
   description = '';
@@ -37,7 +38,6 @@ export class ParametersMethodComponent {
   idActividad = '';
   idParametroGrupo = '';
   idParametroVariable = '';
-  idParametroTecnica = '';
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
   constructor(
@@ -60,14 +60,18 @@ export class ParametersMethodComponent {
       this.idParametroGrupo = idParametroGrupo ? idParametroGrupo : '';
       const idParametroVariable = params.get('idParametroVariable');
       this.idParametroVariable = idParametroVariable ? idParametroVariable : '';
-      const idParametroTecnica = params.get('idParametroTecnica');
-      this.idParametroVariable = idParametroTecnica ? idParametroTecnica : '';
     });
-    this.getAllMetodo();
+    this.getAllMatriz();
   }
 
-  getAllMetodo() {
-    this.parametersService.getAllMetodo().subscribe((data) => {
+  getAllMatriz() {
+    this.parametersService.getTecnicaPorVariable(
+      this.idParametroMatriz,
+      this.idComponente,
+      this.idActividad,
+      this.idParametroGrupo,
+      this.idParametroVariable
+    ).subscribe((data) => {
       if (data) {
         this.yourData = data;
         this.dataStatic = data;
@@ -102,5 +106,11 @@ export class ParametersMethodComponent {
   }
 
   handleAction(actionElement: any) {
+    console.log(actionElement);
+    if (Action.create === actionElement.action) {
+      this.router.navigate([
+        `/admin/parametros-metodo/${this.idParametroMatriz}/${this.idComponente}/${this.idActividad}/${this.idParametroGrupo}/${this.idParametroVariable}/${actionElement.element.idTecnica}`,
+      ]);
+    }
   }
 }

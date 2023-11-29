@@ -1,5 +1,5 @@
 import { Component, ChangeDetectorRef, ViewChild } from '@angular/core';
-import { Action } from '../../../../core/const/action';
+import { Action } from '../../../../../core/const/action';
 import { Router } from '@angular/router';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 
