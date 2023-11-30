@@ -4,6 +4,7 @@ import { Action } from './../../../core/const/action';
 import { headerTable, actionTable } from 'src/app/core/models/general.model';
 import { ShowTable, ApiResponse } from '../../../models/parameters';
 import { ParametersService } from '../../../services/parameters/parameters.service';
+import { DataService } from 'src/app/services/common/data.service';
 import { SimulatorService } from 'src/app/services/simulator/simulator.service';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
@@ -63,6 +64,7 @@ export class SimulatorComponent implements OnInit {
   showCotizador: boolean = false;
   showTableMatriz: boolean = false;
   showTableMatrizAdd: boolean = false;
+  showTablesAcred: boolean = false;
 
   options_tipo_solicitud: any[] = [
     { value: 'option1', label: 'Acreditación' },
@@ -74,11 +76,19 @@ export class SimulatorComponent implements OnInit {
   constructor(
     private parametersService: ParametersService,
     private simulatorService: SimulatorService,
-    private dialogService: DialogService
-  ) { }
+    private dialogService: DialogService,
+    private dataService: DataService
+  ) {
+  }
 
   ngOnInit() {
     this.getAllTipoOrganizaciones();
+    this.dataService.getSharedData().subscribe((data) => {
+      if (data === '') {
+        this.getParameters();
+      }
+      this.parameters = data;
+    });
   }
 
   getAllTipoOrganizaciones() {
@@ -122,6 +132,7 @@ export class SimulatorComponent implements OnInit {
   }
 
   onOptionTipoSolicitudChange(event: any) {
+    console.log(event);
     if (event !== 'option1' || event !== 'option2') {
       this.showFondo = true;
       this.showAviso = false;
@@ -133,6 +144,8 @@ export class SimulatorComponent implements OnInit {
   }
 
   onOptionTipoCotizacionChange(event: any) {
+    console.log(event);
+    console.log(this.selectedOptionTipoSolicitud);
     if (
       event !== 'suboption3' ||
       event !== 'suboption4' ||
@@ -141,18 +154,29 @@ export class SimulatorComponent implements OnInit {
     ) {
       this.showCotizador = false;
       this.showTableMatriz = false;
+      this.showTablesAcred = false;
     }
     if (event === 'suboption3' || event === 'suboption5') {
       this.selectedOptionTipoCotizacion = event;
       this.showCotizador = true;
       this.showTableMatriz = false;
+      this.showTablesAcred = false;
       this.showFondo = false;
     }
-    if (event === 'suboption4' || event === 'suboption6') {
+    if (event === 'suboption4' && this.selectedOptionTipoSolicitud === 'option1') {
       this.getParameters();
       this.selectedOptionTipoCotizacion = event;
       this.showCotizador = false;
+      this.showTablesAcred = false;
       this.showTableMatriz = true;
+      this.showFondo = false;
+    }
+    if (event === 'suboption4' && this.selectedOptionTipoSolicitud === 'option2') {
+      this.getParameters();
+      this.selectedOptionTipoCotizacion = event;
+      this.showCotizador = false;
+      this.showTableMatriz = false;
+      this.showTablesAcred = true;
       this.showFondo = false;
     }
   }
@@ -161,9 +185,10 @@ export class SimulatorComponent implements OnInit {
     if (Action.create === event.action) {
       this.parametersAdd.push(event.element);
       this.showTableMatrizAdd = true;
+      console.log(this.parametersAdd);
     }
     if (Action.delete === event.action) {
-      console.log('elim');
+      this.parametersAdd = this.parametersAdd.filter(e => e != event.element);
     }
   }
 
@@ -196,7 +221,7 @@ export class SimulatorComponent implements OnInit {
   }
 
   deleteItem(item: any) {
-    this.parametersAdd.splice(item);
+    this.parametersAdd = this.parametersAdd.filter(e => e != item);
   }
 
   openDialogWithTemplate(

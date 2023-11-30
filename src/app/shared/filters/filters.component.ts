@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { ParametersService } from 'src/app/services/parameters/parameters.service';
+import { DataService } from 'src/app/services/common/data.service';
 
 @Component({
   selector: 'app-filters',
@@ -7,6 +8,7 @@ import { ParametersService } from 'src/app/services/parameters/parameters.servic
   styleUrls: ['./filters.component.scss']
 })
 export class FiltersComponent {
+
   selectedMatriz: string = '';
   selectedComponent: string = '';
   selectedActividad: string = '';
@@ -15,15 +17,17 @@ export class FiltersComponent {
   selectedTecnica: string = '';
   selectedMetodo: string = '';
   showFilters: boolean = false;
-  options_matriz: any[] = [];
-  options_componente: any[] = [];
-  options_actividad: any[] = [];
-  options_tecnica: any[] = [];
-  options_grupo: any[] = [];
-  options_variable: any[] = [];
-  options_metodo: any[] = [];
+  options_matriz: any[] = [{ idMatriz: '', descripcion: 'Seleccione..' }];
+  options_componente: any[] = [{ idComponente: '', descripcion: 'Seleccione..' }];
+  options_actividad: any[] = [{ idActividad: '', descripcion: 'Seleccione..' }];
+  options_tecnica: any[] = [{ idTecnica: '', descripcion: 'Seleccione..' }];
+  options_grupo: any[] = [{ idGrupo: '', descripcion: 'Seleccione..' }];
+  options_variable: any[] = [{ idVariable: '', descripcion: 'Seleccione..' }];
+  options_metodo: any[] = [{ idMetodo: '', descripcion: 'Seleccione..' }];
+
   constructor(
-    private parametersService: ParametersService
+    private parametersService: ParametersService,
+    private dataService: DataService
   ) { }
 
   onClickFilter(event: any) {
@@ -98,11 +102,12 @@ export class FiltersComponent {
       });
   }
 
-  getParametrosByCriterio(idMatriz: any, idComponente: any, idActividad: any, idGrupo: any, idVariable: any, idTecnica: any, idMetodo: any) {
+  getParametrosByCriterio(idMatriz: any, idComponente: any, idActividad: any, idGrupo: any, idVariable: any, idTecnica: any, idMetodo: any): void {
     this.parametersService.getParametrosByCriterio(idMatriz, idComponente, idActividad, idGrupo, idVariable, idTecnica, idMetodo)
       .subscribe((response: any) => {
         if (response) {
-          return response;
+          const data = response;
+          this.dataService.setSharedData(data);
         }
       });
   }
@@ -172,11 +177,22 @@ export class FiltersComponent {
 
   cleanFilters() {
     this.options_componente = [];
+    this.options_componente = [{ idComponente: '', descripcion: 'Seleccione..' }];
     this.options_actividad = [];
+    this.options_actividad = [{ idActividad: '', descripcion: 'Seleccione..' }];
     this.options_grupo = [];
+    this.options_grupo = [{ idGrupo: '', descripcion: 'Seleccione..' }];
     this.options_variable = [];
+    this.options_variable = [{ idVariable: '', descripcion: 'Seleccione..' }];
     this.options_metodo = [];
+    this.options_metodo = [{ idMetodo: '', descripcion: 'Seleccione..' }];
     this.options_tecnica = [];
+    this.options_tecnica = [{ idTecnica: '', descripcion: 'Seleccione..' }];
+    this.options_matriz = [];
+    this.options_matriz = [{ idMatriz: '', descripcion: 'Seleccione..' }];
+    this.getAllMatriz();
+    const data = '';
+    this.dataService.setSharedData(data);
   }
 
 }
