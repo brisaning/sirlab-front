@@ -2,10 +2,12 @@ import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ParametersService } from '../../../../../services/parameters/parameters.service';
 import { Action } from '../../../../../core/const/action';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
+import { Store } from '@ngxs/store';
+import { authsState } from 'src/app/state/auth/auth.state';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 
 @Component({
@@ -14,17 +16,17 @@ import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
   styleUrls: ['./parameters-method.component.scss']
 })
 export class ParametersMethodComponent {
+  parametersForm: FormGroup;
 
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
 
-  formGroup: FormGroup = new FormGroup({
-    name: new FormControl(),
-    lastname: new FormControl(),
-  });
+  @ViewChild('template2', { static: true })
+  editTemplate!: TemplateRef<any>;
 
-  yourHeaders: any[] = [{ name: 'Metodo', descripcion: 'descripcion' }];
+  yourHeaders: any[] = [{ name: 'MATRIZ', descripcion: 'descripcion' }];
   yourData: any[] = [];
+
   dataStatic: any[] = [];
   yourActions: any[] = [
     { icon: 'edit', id: 2 }
@@ -32,9 +34,14 @@ export class ParametersMethodComponent {
   isLoading: boolean = false;
   description = '';
   searchTerm = '';
-  idParametroMatriz = '';
-  idComponente = '';
-  idActividad = '';
+
+  isAuthenticated = this.store.selectSnapshot(authsState);
+  rolUser= '';
+  nameUser = '';
+  action = '';
+  idParametroMatriz='';
+  idComponente='';
+  idActividad ='';
   idParametroGrupo = '';
   idParametroVariable = '';
   idParametroTecnica = '';
@@ -44,8 +51,15 @@ export class ParametersMethodComponent {
     private parametersService: ParametersService,
     private router: Router,
     private routeActive: ActivatedRoute,
-    private dialogService: DialogService
-  ) {}
+    private dialogService: DialogService,
+    private fb: FormBuilder,
+    private store: Store
+  ) {
+    this.parametersForm = this.fb.group({
+      descripcion: ['', [Validators.required, Validators.minLength(6)]],
+      id: ['', [Validators.nullValidator]]
+    });
+  }
 
   ngOnInit() {
     this.description = this.routeActive.snapshot.params['nameParametro'];
@@ -56,18 +70,25 @@ export class ParametersMethodComponent {
       this.idComponente = idComponente ? idComponente : '';
       const idActividad = params.get('idParametroActividad');
       this.idActividad = idActividad ? idActividad : '';
-      const idParametroGrupo = params.get('idParametroActividad');
+      const idParametroGrupo = params.get('idParametroGrupo');
       this.idParametroGrupo = idParametroGrupo ? idParametroGrupo : '';
       const idParametroVariable = params.get('idParametroVariable');
       this.idParametroVariable = idParametroVariable ? idParametroVariable : '';
       const idParametroTecnica = params.get('idParametroTecnica');
-      this.idParametroVariable = idParametroTecnica ? idParametroTecnica : '';
+      this.idParametroTecnica = idParametroTecnica ? idParametroTecnica : '';
     });
     this.getAllMetodo();
   }
 
   getAllMetodo() {
-    this.parametersService.getAllMetodo().subscribe((data) => {
+    this.parametersService.getMetodoPorTecnica(
+      this.idParametroMatriz ,
+this.idComponente,
+this.idActividad,
+this.idParametroGrupo,
+this.idParametroVariable,
+this.idParametroTecnica
+    ).subscribe((data) => {
       if (data) {
         this.yourData = data;
         this.dataStatic = data;
@@ -76,6 +97,22 @@ export class ParametersMethodComponent {
         alert('Error al realizar la consulta');
       }
     });
+  }
+
+  getUserData(){
+
+    let rols = this.isAuthenticated.result?.rols;
+    if (rols) {
+      const adminObjects = rols.filter(
+        (rol: { descripcion: string | string[] }) =>
+          rol.descripcion.includes('Administrador')
+      );
+
+      if (adminObjects.length > 0) {
+        this.rolUser = 'Administrador';
+      }
+    }
+    this.nameUser = this.isAuthenticated?.result?.nombres + ' ' + this.isAuthenticated?.result?.apellidos;
   }
 
   onSearch() {
@@ -87,20 +124,88 @@ export class ParametersMethodComponent {
     this.tableComp.cargeData();
   }
 
-  onSave() {
-    console.log(this.formGroup.value);
-    this.formGroup.reset();
-    this.matDialogRef.close();
+  createMetodo(){
+    this.parametersForm.patchValue({
+      descripcion: '',
+      id: 0,
+    });
+    this.action = 'Crear';
+
+    this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
   }
 
-  openDialogWithTemplate(template: TemplateRef<any>) {
-    this.matDialogRef = this.dialogService.openDialogTemplate({ template });
+  onSave() {
+    const data = {
+      idMetodo: this.parametersForm.value.id,
+      idTecnica: this.idParametroTecnica,
+      idVariable: this.idParametroVariable,
+      idGrupo: this.idParametroGrupo,
+      idMatriz: this.idParametroMatriz,
+      idComponent: this.idComponente,
+      idActividad: this.idActividad,
+      descripcion: this.parametersForm.value.descripcion,
+      acreditacionAutorizacion: 1,
+      fechaCreacion: new Date(),
+      usuarioCreacion: this.rolUser + '-' + this.nameUser,
+      usuarioModificacion: this.rolUser + '-' + this.nameUser,
+      fechaModificacion: new Date(),
+    };
+
+    console.log(data);
+
+    if (this.parametersForm.valid) {
+      if (this.action == 'Crear') {
+        this.parametersService.InsertMetodo(data).subscribe((data) => {
+          if (data) {
+            console.log(data);
+            alert('Registro creado correctamente');
+            this.getAllMetodo();
+          } else {
+            alert('Ha ocurrido un error, por favor intenta màs tarde');
+          }
+        });
+      } else if (this.action == 'Editar') {
+        this.parametersService.EditMetodo(data).subscribe((data) => {
+          if (data) {
+            console.log(data);
+            alert('Registro creado correctamente');
+            this.getAllMetodo();
+          } else {
+            alert('Ha ocurrido un error, por favor intenta màs tarde');
+          }
+        });
+      }
+
+      this.parametersForm.reset();
+      this.matDialogRef.close();
+    }
+  }
+
+  openDialogWithTemplate(
+    templateSelect: TemplateRef<any>,
+    height = '600px',
+    width = '600px'
+  ) {
+    this.matDialogRef = this.dialogService.openDialogTemplate(
+      { template: templateSelect },
+      height,
+      width
+    );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      console.log(res);
+      //  console.log(res);
     });
   }
 
   handleAction(actionElement: any) {
+    if (Action.update === actionElement.action) {
+      this.action = 'Editar';
+      this.parametersForm.patchValue({
+        descripcion: actionElement.element.descripcion,
+        id: actionElement.element.idMetodo,
+      });
+      console.log(this.parametersForm);
+      this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
+    }
   }
 }

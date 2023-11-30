@@ -54,7 +54,8 @@ export class ParametersGroupsComponent {
     private store: Store
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(6)]]
+      descripcion: ['', [Validators.required, Validators.minLength(6)]],
+      id: ['', [Validators.nullValidator]]
     });
     this.getUserData();
     this.routeActive.paramMap.subscribe((params) => {
@@ -115,34 +116,39 @@ export class ParametersGroupsComponent {
 
   onSave() {
     const data={
-      "idMatriz": 0,
-      "descripcion": this.parametersForm.value.descripcion,
-      "acreditacionAutorizacion": 1,
-      "fechaCreacion": new Date(),
-      "usuarioCreacion": this.rolUser + '-' + this.nameUser,
-      "usuarioModificacion": this.rolUser + '-' + this.nameUser,
-      "fechaModificacion": new Date(),
+      idGrupo: this.parametersForm.value.id,
+      idMatriz: this.idParametroMatriz,
+      idComponent: this.idComponente,
+      idActividad: this.idActividad,
+      descripcion: this.parametersForm.value.descripcion,
+      acreditacionAutorizacion: 1,
+      fechaCreacion: new Date(),
+      usuarioCreacion: this.rolUser + '-' + this.nameUser,
+      usuarioModificacion: this.rolUser + '-' + this.nameUser,
+      fechaModificacion: new Date(),
     }
 
     if (this.parametersForm.valid) {
 
       if (this.action == "Crear") {
-        this.parametersService.insertMatriz(data).subscribe(
+        this.parametersService.InsertGrupo(data).subscribe(
             data=>{
               if (data) {
                 console.log(data);
-                alert('Registro creado correctamente')
+                alert('Registro creado correctamente');
+                this.getAllGrupo();
               } else {
                 alert('Ha ocurrido un error, por favor intenta màs tarde')
               }
             }
           );
       } else if (this.action == "Editar") {
-        this.parametersService.editMatriz(data).subscribe(
+        this.parametersService.EditGrupo(data).subscribe(
           data=>{
             if (data) {
               console.log(data);
-              alert('Registro creado correctamente')
+              alert('Registro creado correctamente');
+              this.getAllGrupo();
             } else {
               alert('Ha ocurrido un error, por favor intenta màs tarde')
             }
@@ -159,7 +165,10 @@ export class ParametersGroupsComponent {
 
 
   createGrupo(){
-    this.parametersForm.reset();
+    this.parametersForm.patchValue({
+      descripcion: '',
+      id: 0,
+    });
     this.action = 'Crear';
 
     this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
@@ -191,6 +200,7 @@ export class ParametersGroupsComponent {
       this.action = 'Editar';
       this.parametersForm.patchValue({
         descripcion: actionElement.element.descripcion,
+        id: actionElement.element.idGrupo,
       });
       this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
   }

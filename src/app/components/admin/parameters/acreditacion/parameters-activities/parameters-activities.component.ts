@@ -59,6 +59,7 @@ idComponente='';
   ) {
     this.parametersForm = this.fb.group({
       descripcion: ['', [Validators.required, Validators.minLength(6)]],
+      id:['', [Validators.nullValidator]]
     });
 
     this.getUserData();
@@ -116,7 +117,9 @@ idComponente='';
 
   onSave() {
     const data = {
-      idMatriz: 0,
+      idMatriz: this.idParametroMatriz,
+      idComponent: this.idComponente,
+      idActividad: this.parametersForm.value.id,
       descripcion: this.parametersForm.value.descripcion,
       acreditacionAutorizacion: 1,
       fechaCreacion: new Date(),
@@ -127,19 +130,21 @@ idComponente='';
 
     if (this.parametersForm.valid) {
       if (this.action == 'Crear') {
-        this.parametersService.insertMatriz(data).subscribe((data) => {
+        this.parametersService.InsertActividad(data).subscribe((data) => {
           if (data) {
             console.log(data);
             alert('Registro creado correctamente');
+             this.getAllActividad(this.idParametroMatriz, this.idComponente);
           } else {
             alert('Ha ocurrido un error, por favor intenta màs tarde');
           }
         });
       } else if (this.action == 'Editar') {
-        this.parametersService.editMatriz(data).subscribe((data) => {
+        this.parametersService.EditActividad(data).subscribe((data) => {
           if (data) {
             console.log(data);
             alert('Registro creado correctamente');
+             this.getAllActividad(this.idParametroMatriz, this.idComponente);
           } else {
             alert('Ha ocurrido un error, por favor intenta màs tarde');
           }
@@ -152,7 +157,10 @@ idComponente='';
   }
 
   createActivity() {
-    this.parametersForm.reset();
+    this.parametersForm.patchValue({
+      descripcion: '',
+      id:0
+    });
     this.action = 'Crear';
 
     this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
@@ -184,6 +192,7 @@ idComponente='';
       this.action = 'Editar';
       this.parametersForm.patchValue({
         descripcion: actionElement.element.descripcion,
+        id:actionElement.element.idActividad
       });
       this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
     }

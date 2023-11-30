@@ -52,5 +52,10 @@ export class ParametersComponent {
         `/admin/parametros-matrices/${actionElement.element.name}`,
       ]);
     }
+    else if( Action.update === actionElement.action && actionElement.element.id === 2 ){
+      this.router.navigate([
+        `/admin/parametros-filtros/`,
+      ]);
+    }
   }
 }

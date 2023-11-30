@@ -94,6 +94,29 @@ export class ParametersService {
       );
   }
 
+
+
+  GetParametrosAllDetallado() {
+    return this.http
+      .get<any>(
+        `${this.apiUrl}Parametros/GetParametrosDetallado?Paginas=1&Registros=1000`
+      )
+      .pipe(
+        map((result) => {
+          if (result.isSuccess) {
+            return result.result.items;
+          } else {
+            console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+            return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+          }
+        }),
+        catchError((error) => {
+          console.error(error); // Manejo de errores en la solicitud HTTP
+          return of(undefined); // Otra forma de devolver undefined en caso de error
+        })
+      );
+  }
+
   getGrupoPorActividadMatrizComponente(idMatriz: any, idComponente: any, idActividad: any) {
     return this.http
       .get<any>(
@@ -295,7 +318,204 @@ export class ParametersService {
         } else {
           return of(false);
         }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
 
+  EditComponente(data:any){
+    return this.http.put<responseRegister>(`${this.apiUrl}Componente/EditComponente`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  InsertActividad(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}Actividad/InsertActividad`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  EditActividad(data:any){
+    return this.http.put<responseRegister>(`${this.apiUrl}Actividad/EditActividad`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  InsertGrupo(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}Grupo/InsertGrupo`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  EditGrupo(data:any){
+    return this.http.put<responseRegister>(`${this.apiUrl}Grupo/EditGrupo`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  InsertVariable(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}Variable/InsertVariable`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  EditVariable(data:any){
+    return this.http.put<responseRegister>(`${this.apiUrl}Variable/EditVariable`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  InsertTecnica(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}Tecnica/InsertTecnica`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  EditTecnica(data:any){
+    return this.http.put<responseRegister>(`${this.apiUrl}Tecnica/EditTecnica`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  InsertMetodo(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}Metodo/InsertMetodo`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  EditMetodo(data:any){
+    return this.http.put<responseRegister>(`${this.apiUrl}Metodo/EditMetodo`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
       }),
       catchError((error) => {
         console.error('Error en la solicitud:', error);

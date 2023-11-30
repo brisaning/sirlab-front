@@ -29,7 +29,7 @@ export class TabletComponent implements OnInit, AfterViewInit, OnChanges {
   @Output() actionClicked: EventEmitter<any> = new EventEmitter<any>();
   @Output() actionPaginator: EventEmitter<any> = new EventEmitter<any>();
   pageIndex: number | undefined;
-  pageSizeOptions = [10, 15, 30, 50];
+  pageSizeOptions = [10, 15, 30, 50, 100, 500];
   filterForm: any;
 
   constructor(private dataService: DataService, private matPaginatorIntl: MatPaginatorIntl) {

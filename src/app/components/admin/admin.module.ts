@@ -23,6 +23,7 @@ import { ParametersVariableComponent } from './parameters/acreditacion/parameter
 import { ParametersMethodComponent } from './parameters/acreditacion/parameters-method/parameters-method.component';
 import { ParametersTechnicalComponent } from './parameters/acreditacion/parameters-technical/parameters-technical.component';
 import { ParametersAccreditationComponent } from './parameters/acreditacion/parameters-accreditation/parameters-accreditation.component';
+import { ParametersAllComponent } from './parameters/acreditacion/parameters-all/parameters-all.component';
 @NgModule({
   declarations: [
     AdminComponent,
@@ -39,6 +40,7 @@ import { ParametersAccreditationComponent } from './parameters/acreditacion/para
     ParametersMethodComponent,
     ParametersTechnicalComponent,
     ParametersAccreditationComponent,
+    ParametersAllComponent
   ],
   imports: [
     CommonModule,

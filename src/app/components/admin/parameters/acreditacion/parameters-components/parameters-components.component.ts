@@ -58,6 +58,7 @@ export class ParametersComponentsComponent {
   ) {
     this.parametersForm = this.fb.group({
       descripcion: ['', [Validators.required, Validators.minLength(6)]],
+      id: ['', [Validators.nullValidator]]
     });
     this.routeActive.paramMap.subscribe((params) => {
       const idParametroMatriz = params.get('idParametroMatriz');
@@ -66,10 +67,27 @@ export class ParametersComponentsComponent {
       }
       this.getAllActividad(idParametroMatriz);
     });
+    this.getUserData();
   }
 
   ngOnInit() {
     this.description = this.routeActive.snapshot.params['nameParametro'];
+  }
+
+  getUserData(){
+
+    let rols = this.isAuthenticated.result?.rols;
+    if (rols) {
+      const adminObjects = rols.filter(
+        (rol: { descripcion: string | string[] }) =>
+          rol.descripcion.includes('Administrador')
+      );
+
+      if (adminObjects.length > 0) {
+        this.rolUser = 'Administrador';
+      }
+    }
+    this.nameUser = this.isAuthenticated?.result?.nombres + ' ' + this.isAuthenticated?.result?.apellidos;
   }
 
   getAllActividad(idMatriz: string | null) {
@@ -90,6 +108,7 @@ export class ParametersComponentsComponent {
     console.log(this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>
       item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+
     );
     console.log(this.yourData);
     this.tableComp.cargeData();
@@ -104,8 +123,8 @@ export class ParametersComponentsComponent {
 
   onSave() {
     const data = {
-      idComponente: 0,
-      idMatriz: 0,
+      idComponente: this.parametersForm.value.id,
+      idMatriz: this.idMatriz,
       descripcion: this.parametersForm.value.descripcion,
       fechaCreacion: new Date(),
       usuarioCreacion: this.rolUser + '-' + this.nameUser,
@@ -124,15 +143,19 @@ export class ParametersComponentsComponent {
             } else {
               alert('Ha ocurrido un error, por favor intenta màs tarde');
             }
+
+      this.getAllActividad(this.idMatriz);
           });
       } else if (this.action == 'Editar') {
-        this.parametersService.editMatriz(data).subscribe((data) => {
+        this.parametersService.EditComponente(data).subscribe((data) => {
           if (data) {
             console.log(data);
             alert('Registro Actualizado correctamente');
           } else {
             alert('Ha ocurrido un error, por favor intenta màs tarde');
           }
+
+      this.getAllActividad(this.idMatriz);
         });
       }
 
@@ -167,6 +190,7 @@ export class ParametersComponentsComponent {
       this.action = 'Editar';
       this.parametersForm.patchValue({
         descripcion: actionElement.element.descripcion,
+        id: actionElement.element.idComponente
       });
       this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
     }

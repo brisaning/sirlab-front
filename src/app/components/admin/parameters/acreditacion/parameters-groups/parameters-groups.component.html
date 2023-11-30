@@ -38,10 +38,11 @@
     <div mat-dialog-content>
         <form [formGroup]="parametersForm">
             <mat-form-field>
-                <input matInput placeholder="Nombre nueva matriz" formControlName="descripcion" />
+                <input matInput placeholder="Nombre nuevo grupo" formControlName="descripcion" />
                 <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('required')">Campo requerido</mat-error>
                 <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
             </mat-form-field>
+            <input type="hidden" formControlName="id">
         </form>
     </div>
     <div mat-dialog-actions>

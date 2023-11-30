@@ -11,6 +11,7 @@ import { ParametersGroupsComponent } from './parameters/acreditacion/parameters-
 import { ParametersVariableComponent } from './parameters/acreditacion/parameters-variable/parameters-variable.component';
 import { ParametersTechnicalComponent } from './parameters/acreditacion/parameters-technical/parameters-technical.component';
 import { ParametersMethodComponent } from './parameters/acreditacion/parameters-method/parameters-method.component';
+import { ParametersAllComponent } from './parameters/acreditacion/parameters-all/parameters-all.component';
 import { RolesComponent } from './roles/roles.component';
 import { UsersComponent } from './users/users.component';
 
@@ -25,6 +26,10 @@ const routes: Routes = [
       { path: 'permissions', component: PermissionsComponent },
       { path: 'roles', component: RolesComponent },
       { path: 'parametros', component: ParametersComponent },
+      {
+        path: 'parametros-filtros',
+        component: ParametersAllComponent,
+      },
       {
         path: 'parametros-matrices/:nameParametro',
         component: ParametersArraysComponent,
