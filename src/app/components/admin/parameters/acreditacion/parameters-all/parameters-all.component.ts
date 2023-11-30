@@ -250,7 +250,7 @@ export class ParametersAllComponent {
     } else if (Action.delete === actionElement.action) {
       this.openDialogWithTemplate(this.eliminarTemplate, '400px', '400px');
     } else if (Action.lock === actionElement.action) {
-      this.openDialogWithTemplate(this.activateTemplate, '400px', '400px');
+      this.openDialogWithTemplate(this.activateTemplate, '250px', '400px');
     }
   }
 
