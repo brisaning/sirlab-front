@@ -290,6 +290,44 @@ export class ParametersService {
     );
   }
 
+  DeleteMatrizllena(data:any){
+    return this.http.put<responseRegister>(`${this.apiUrl}Matriz/DeleteMatrizllena`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  ActiveMatrizllena(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}Matriz/ActiveMatrizllena`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
   insertMatriz(data:any){
     return this.http.post<responseRegister>(`${this.apiUrl}Matriz/InsertMatriz`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {

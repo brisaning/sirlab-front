@@ -14,8 +14,9 @@ import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { Store } from '@ngxs/store';
 import { authsState } from 'src/app/state/auth/auth.state';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
-
+import { DataService } from 'src/app/services/common/data.service';
 import { FiltersComponent } from 'src/app/shared/filters/filters.component';
+import { matrizllenaModel } from 'src/app/core/models/parameters';
 
 @Component({
   selector: 'app-parameters-all',
@@ -49,11 +50,10 @@ export class ParametersAllComponent {
     { name: 'Técnica', descripcion: 'tecnicaDescripcion' },
     { name: 'Método', descripcion: 'metodoDescripcion' },
   ];
-  yourData: any[] = [];
+  parameters: any[] = [];
 
   dataStatic: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2 },
     { icon: 'delete', id: 3 },
     { icon: 'lock', id: 5 },
   ];
@@ -68,21 +68,23 @@ export class ParametersAllComponent {
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
   idParametroMatriz = '';
   idComponente = '';
-
-  options_matriz: any[] = [];
-  options_componente: any[] = [];
-  options_actividad: any[] = [];
-  options_tecnica: any[] = [];
-  options_grupo: any[] = [];
-  options_variable: any[] = [];
-  options_metodo: any[] = [];
-
+  dataSelect : matrizllenaModel = {
+    idActividad: 0,
+    idComponente: 0,
+    idGrupo: 0,
+    idMatriz: 0,
+    idMetodo: 0,
+    idParametrosAcreditacion: 0,
+    idTecnica: 0,
+    idVariable: 0
+  }
   constructor(
     private parametersService: ParametersService,
     private router: Router,
     private routeActive: ActivatedRoute,
     private dialogService: DialogService,
     private fb: FormBuilder,
+    private dataService: DataService,
     private store: Store
   ) {
     this.parametersForm = this.fb.group({
@@ -99,16 +101,14 @@ export class ParametersAllComponent {
   }
 
   ngOnInit() {
-    this.description = this.routeActive.snapshot.params['nameParametro'];
-    this.routeActive.paramMap.subscribe((params) => {
-      const idParametroMatriz = params.get('idParametroMatriz');
-      this.idParametroMatriz = idParametroMatriz ? idParametroMatriz : '';
-      const idComponente = params.get('idParametroComponente');
-      this.idComponente = idComponente ? idComponente : '';
-      this.GetParametrosAllDetallado();
+    this.dataService.getSharedData().subscribe((data) => {
+      if (!data) {
 
-      this.getAllMatriz();
+      } else {
+        this.parameters = data;
+      }
     });
+    this.GetParametrosAllDetallado();
   }
 
   getUserData() {
@@ -130,20 +130,22 @@ export class ParametersAllComponent {
   }
 
   GetParametrosAllDetallado() {
+    this.isLoading = true;
     this.parametersService.GetParametrosAllDetallado().subscribe((data) => {
       if (data) {
-        this.yourData = data;
+        this.parameters = data;
         this.dataStatic = data;
         this.isLoading = true;
       } else {
         alert('Error al realizar la consulta');
       }
     });
+    this.isLoading = false;
   }
 
   onSearch() {
-    //console.log(this.dataStatic);
-    this.yourData = this.dataStatic.filter(
+    console.log(this.searchTerm.toLowerCase());
+    this.parameters = this.dataStatic.filter(
       (item: any) =>
         item.matrizDescripcion
           .toLowerCase()
@@ -167,46 +169,12 @@ export class ParametersAllComponent {
           .toLowerCase()
           .includes(this.searchTerm.toLowerCase())
     );
-    console.log(this.yourData);
+ console.log(this.parameters);
     this.tableComp.cargeData();
+
   }
 
-  onSave() {
-    const data = {
-      idMatriz: 0,
-      descripcion: this.parametersForm.value.descripcion,
-      acreditacionAutorizacion: 1,
-      fechaCreacion: new Date(),
-      usuarioCreacion: this.rolUser + '-' + this.nameUser,
-      usuarioModificacion: this.rolUser + '-' + this.nameUser,
-      fechaModificacion: new Date(),
-    };
 
-    if (this.parametersForm.valid) {
-      if (this.action == 'Crear') {
-        this.parametersService.insertMatriz(data).subscribe((data) => {
-          if (data) {
-            console.log(data);
-            alert('Registro creado correctamente');
-          } else {
-            alert('Ha ocurrido un error, por favor intenta màs tarde');
-          }
-        });
-      } else if (this.action == 'Editar') {
-        this.parametersService.editMatriz(data).subscribe((data) => {
-          if (data) {
-            console.log(data);
-            alert('Registro creado correctamente');
-          } else {
-            alert('Ha ocurrido un error, por favor intenta màs tarde');
-          }
-        });
-      }
-
-      this.parametersForm.reset();
-      this.matDialogRef.close();
-    }
-  }
 
   asginarparametro() {
     this.openDialogWithTemplate(this.editTemplate, '70%', '80%');
@@ -236,7 +204,7 @@ export class ParametersAllComponent {
   }
 
   handleAction(actionElement: any) {
-    console.log(actionElement);
+
     if (Action.create === actionElement.action) {
       this.router.navigate([
         `/admin/parametros-grupos/${this.idParametroMatriz}/${this.idComponente}/${actionElement.element.idActividad}`,
@@ -254,136 +222,27 @@ export class ParametersAllComponent {
     }
   }
 
-  delecteComponent() {}
-
-  activeComponent() {}
-
-  getAllMatriz() {
-    this.parametersService.getAllMatriz().subscribe((response: any) => {
-      if (response.result) {
-        this.options_matriz = response.result;
+  deleteComponent() {
+    this.parametersService.DeleteMatrizllena(this.dataSelect).subscribe((data) => {
+      if (data) {
+        console.log(data);
+        alert('Registro creado correctamente');
+      } else {
+        alert('Ha ocurrido un error, por favor intenta màs tarde');
       }
     });
   }
 
-  getComponentesPorMatriz(idMatriz: any) {
-    this.parametersService
-      .getComponentesPorMatriz(idMatriz)
-      .subscribe((response: any) => {
-        if (response) {
-          this.options_componente = response;
-        }
-      });
+  activeComponent() {
+    this.parametersService.DeleteMatrizllena(this.dataSelect).subscribe((data) => {
+      if (data) {
+        console.log(data);
+        alert('Registro creado correctamente');
+      } else {
+        alert('Ha ocurrido un error, por favor intenta màs tarde');
+      }
+    });
   }
 
-  getActividadPorMatrizComponente(idMatriz: any, idComponente: any) {
-    this.parametersService
-      .getActividadPorMatrizComponente(idMatriz, idComponente)
-      .subscribe((response: any) => {
-        if (response) {
-          this.options_actividad = response;
-        }
-      });
-  }
 
-  getGrupoPorMatrizComponenteActividad(
-    idMatriz: any,
-    idComponente: any,
-    idActividad: any
-  ) {
-    this.parametersService
-      .getGrupoPorActividadMatrizComponente(idMatriz, idComponente, idActividad)
-      .subscribe((response: any) => {
-        if (response) {
-          this.options_grupo = response;
-        }
-      });
-  }
-
-  getVariablePorGrupo(
-    idMatriz: any,
-    idComponente: any,
-    idActividad: any,
-    idGrupo: any
-  ) {
-    this.parametersService
-      .getVariablePorGrupo(idMatriz, idComponente, idActividad, idGrupo)
-      .subscribe((response: any) => {
-        if (response) {
-          this.options_variable = response;
-        }
-      });
-  }
-
-  getTecnicaPorVariable(
-    idMatriz: any,
-    idComponente: any,
-    idActividad: any,
-    idGrupo: any,
-    idVariable: any
-  ) {
-    this.parametersService
-      .getTecnicaPorVariable(
-        idMatriz,
-        idComponente,
-        idActividad,
-        idGrupo,
-        idVariable
-      )
-      .subscribe((response: any) => {
-        if (response) {
-          this.options_tecnica = response;
-        }
-      });
-  }
-
-  getMetodoPorTecnica(
-    idMatriz: any,
-    idComponente: any,
-    idActividad: any,
-    idGrupo: any,
-    idVariable: any,
-    idTecnica: any
-  ) {
-    this.parametersService
-      .getMetodoPorTecnica(
-        idMatriz,
-        idComponente,
-        idActividad,
-        idGrupo,
-        idVariable,
-        idTecnica
-      )
-      .subscribe((response: any) => {
-        if (response) {
-          this.options_metodo = response;
-        }
-      });
-  }
-
-  getParametrosByCriterio(
-    idMatriz: any,
-    idComponente: any,
-    idActividad: any,
-    idGrupo: any,
-    idVariable: any,
-    idTecnica: any,
-    idMetodo: any
-  ) {
-    this.parametersService
-      .getParametrosByCriterio(
-        idMatriz,
-        idComponente,
-        idActividad,
-        idGrupo,
-        idVariable,
-        idTecnica,
-        idMetodo
-      )
-      .subscribe((response: any) => {
-        if (response) {
-          return response;
-        }
-      });
-  }
 }
