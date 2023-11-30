@@ -6,13 +6,19 @@
     </div>
 
     <div class="row">
-        <div class="col">
+        <div class="col-10">
             <mat-form-field appearance="outline">
                 <mat-label>Buscar</mat-label>
                 <mat-icon matPrefix>search</mat-icon>
                 <!-- Icono al inicio -->
-                <input matInput type="text" placeholder="Buscar" [(ngModel)]="searchTerm" (input)="onSearch()" />
+                <input matInput type="text" placeholder="Buscar" formControlName="searchTerm" (input)="onSearch()" />
             </mat-form-field>
+        </div>
+        <div class="col-2">
+            <button mat-button color="primary" class="btn-primary" (click)="asginarparametro()">
+              <mat-icon matPrefix>add</mat-icon>
+              <span>ASIGNAR PARÁMETRO</span>
+            </button>
         </div>
     </div>
 
@@ -33,18 +39,93 @@
 </div>
 
 <ng-template #template2>
-    <h1 mat-dialog-title>Nueva Actividad</h1>
+    <h1 mat-dialog-title>Asignar parámetro acreditación</h1>
+    <p style="margin-left: 10px;">A dialog is a type of modal window that appears in front of app content to provide critical information, or prompt for a decision to be made. </p>
     <div mat-dialog-content>
         <form [formGroup]="parametersForm">
-            <mat-form-field>
-                <input matInput placeholder="Nombre nueva matriz" formControlName="descripcion" />
-                <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('required')">Campo requerido</mat-error>
-                <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
-            </mat-form-field>
+            <div class="row">
+                <div class="col-6">
+                    <mat-form-field class="select-field">
+                        <mat-select placeholder="Matriz" formControlName="matriz">
+                            <mat-option *ngFor="let option of options_matriz" value="{{ option.idMatriz }}">{{ option.descripcion }}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="col-6">
+                    <mat-form-field class="select-field">
+                        <mat-select placeholder="Componente" formControlName="componente">
+                            <mat-option *ngFor="let option of options_componente" value="{{ option.idComponente }}">{{ option.descripcion }}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="col-6">
+                    <mat-form-field class="select-field">
+                        <mat-select placeholder="Actividad" formControlName="actividad">
+                            <mat-option *ngFor="let option of options_actividad" value="{{ option.idActividad }}">{{option.descripcion}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="col-6">
+                    <mat-form-field class="select-field">
+                        <mat-select placeholder="Grupo" formControlName="tecnica">
+                            <mat-option *ngFor="let option of options_grupo" value="{{ option.idGrupo }}">{{option.descripcion}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="col-6">
+                    <mat-form-field class="select-field">
+                        <mat-select placeholder="Variable" formControlName="grupo">
+                            <mat-option *ngFor="let option of options_variable" value="{{ option.idVariable }}">{{option.descripcion}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="col-6">
+                    <mat-form-field class="select-field">
+                        <mat-select placeholder="Técnica" formControlName="variable">
+                            <mat-option *ngFor="let option of options_tecnica" value="{{ option.idTecnica }}">{{option.descripcion}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="col-6">
+                    <mat-form-field class="select-field">
+                        <mat-select placeholder="Método" formControlName="metodo">
+                            <mat-option *ngFor="let option of options_metodo" value="{{ option.idMetodo }}">{{option.descripcion}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
         </form>
     </div>
     <div mat-dialog-actions>
         <button mat-button (click)="onSave()">Guardar</button>
         <button mat-button mat-dialog-close>Cancelar</button>
+    </div>
+</ng-template>
+
+<ng-template #eliminar>
+    <h1 mat-dialog-title> Eliminar </h1>
+    <div mat-dialog-content>
+        <h1>¿Está seguro que desea eliminar este componente? </h1>
+        <p>Tenga en cuenta que una vez elimine el componente, el sistema se verá afectado, así como todos los elementos relacionados con dicho componente y matriz.</p>
+    </div>
+    <div mat-dialog-actions>
+        <button mat-button (click)="delecteComponent()">Aceptar</button>
+        <button mat-button mat-dialog-close>Cerrar</button>
+    </div>
+
+</ng-template>
+
+<ng-template #activate>
+    <h1 mat-dialog-title style="text-transform: capitalize;"> {{action}} </h1>
+    <div mat-dialog-content> ¿Está seguro que desea activar este componente?</div>
+    <p *ngIf="action=='activar'">
+        Tenga en cuenta que una vez active el componente, el componente estará nuevamente disponible en el sistema.
+    </p>
+    <p *ngIf="action=='desactivar'">
+        Tenga en cuenta que una vez desactive el componente, el componente ya no estará disponible en el sistema.
+    </p>
+    <div mat-dialog-actions>
+        <button mat-button (click)="activeComponent()">Aceptar</button>
+        <button mat-button mat-dialog-close>Cerrar</button>
     </div>
 </ng-template>

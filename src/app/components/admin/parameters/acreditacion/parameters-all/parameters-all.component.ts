@@ -20,7 +20,7 @@ import { FiltersComponent } from 'src/app/shared/filters/filters.component';
 @Component({
   selector: 'app-parameters-all',
   templateUrl: './parameters-all.component.html',
-  styleUrls: ['./parameters-all.component.scss']
+  styleUrls: ['./parameters-all.component.scss'],
 })
 export class ParametersAllComponent {
   parametersForm: FormGroup;
@@ -31,24 +31,31 @@ export class ParametersAllComponent {
   @ViewChild('template2', { static: true })
   editTemplate!: TemplateRef<any>;
 
+  @ViewChild('eliminar', { static: true })
+  eliminarTemplate!: TemplateRef<any>;
+
+  @ViewChild('activate', { static: true })
+  activateTemplate!: TemplateRef<any>;
+
   @ViewChild(FiltersComponent)
   filterComp!: FiltersComponent;
 
   yourHeaders: any[] = [
-    {name: 'Matriz', descripcion: 'matrizDescripcion'},
-    {name: 'Componentes', descripcion: 'componenteDescripcion'},
-    {name: 'Actividad', descripcion: 'actividadDescripcion'},
-    {name: 'Grupo', descripcion: 'grupoDescripcion'},
-    {name: 'Variable', descripcion: 'variableDescripcion'},
-    {name: 'Técnica', descripcion: 'tecnicaDescripcion'},
-    {name: 'Método', descripcion: 'metodoDescripcion'}
-   ];
+    { name: 'Matriz', descripcion: 'matrizDescripcion' },
+    { name: 'Componentes', descripcion: 'componenteDescripcion' },
+    { name: 'Actividad', descripcion: 'actividadDescripcion' },
+    { name: 'Grupo', descripcion: 'grupoDescripcion' },
+    { name: 'Variable', descripcion: 'variableDescripcion' },
+    { name: 'Técnica', descripcion: 'tecnicaDescripcion' },
+    { name: 'Método', descripcion: 'metodoDescripcion' },
+  ];
   yourData: any[] = [];
 
   dataStatic: any[] = [];
   yourActions: any[] = [
     { icon: 'edit', id: 2 },
-    { icon: 'add_circle', id: 1 },
+    { icon: 'delete', id: 3 },
+    { icon: 'lock', id: 5 },
   ];
   isLoading: boolean = false;
   description = '';
@@ -59,8 +66,16 @@ export class ParametersAllComponent {
   nameUser = '';
   action = '';
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
-  idParametroMatriz='';
-idComponente='';
+  idParametroMatriz = '';
+  idComponente = '';
+
+  options_matriz: any[] = [];
+  options_componente: any[] = [];
+  options_actividad: any[] = [];
+  options_tecnica: any[] = [];
+  options_grupo: any[] = [];
+  options_variable: any[] = [];
+  options_metodo: any[] = [];
 
   constructor(
     private parametersService: ParametersService,
@@ -71,7 +86,13 @@ idComponente='';
     private store: Store
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(6)]],
+      matriz: ['', [Validators.required]],
+      componente: ['', [Validators.required]],
+      actividad: ['', [Validators.required]],
+      tecnica: ['', [Validators.required]],
+      grupo: ['', [Validators.required]],
+      variable: ['', [Validators.required]],
+      metodo: ['', [Validators.required]],
     });
 
     this.getUserData();
@@ -81,10 +102,12 @@ idComponente='';
     this.description = this.routeActive.snapshot.params['nameParametro'];
     this.routeActive.paramMap.subscribe((params) => {
       const idParametroMatriz = params.get('idParametroMatriz');
-      this.idParametroMatriz = idParametroMatriz?idParametroMatriz:'';
+      this.idParametroMatriz = idParametroMatriz ? idParametroMatriz : '';
       const idComponente = params.get('idParametroComponente');
-      this.idComponente = idComponente?idComponente:'';
+      this.idComponente = idComponente ? idComponente : '';
       this.GetParametrosAllDetallado();
+
+      this.getAllMatriz();
     });
   }
 
@@ -120,14 +143,29 @@ idComponente='';
 
   onSearch() {
     //console.log(this.dataStatic);
-    this.yourData = this.dataStatic.filter((item: any) =>
-      item.matrizDescripcion.toLowerCase().includes(this.searchTerm.toLowerCase())||
-      item.componenteDescripcion.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-      item.actividadDescripcion.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-      item.grupoDescripcion.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-      item.variableDescripcion.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-      item.tecnicaDescripcion.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-      item.metodoDescripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    this.yourData = this.dataStatic.filter(
+      (item: any) =>
+        item.matrizDescripcion
+          .toLowerCase()
+          .includes(this.searchTerm.toLowerCase()) ||
+        item.componenteDescripcion
+          .toLowerCase()
+          .includes(this.searchTerm.toLowerCase()) ||
+        item.actividadDescripcion
+          .toLowerCase()
+          .includes(this.searchTerm.toLowerCase()) ||
+        item.grupoDescripcion
+          .toLowerCase()
+          .includes(this.searchTerm.toLowerCase()) ||
+        item.variableDescripcion
+          .toLowerCase()
+          .includes(this.searchTerm.toLowerCase()) ||
+        item.tecnicaDescripcion
+          .toLowerCase()
+          .includes(this.searchTerm.toLowerCase()) ||
+        item.metodoDescripcion
+          .toLowerCase()
+          .includes(this.searchTerm.toLowerCase())
     );
     console.log(this.yourData);
     this.tableComp.cargeData();
@@ -170,6 +208,10 @@ idComponente='';
     }
   }
 
+  asginarparametro() {
+    this.openDialogWithTemplate(this.editTemplate, '70%', '80%');
+  }
+
   createActivity() {
     this.parametersForm.reset();
     this.action = 'Crear';
@@ -204,7 +246,144 @@ idComponente='';
       this.parametersForm.patchValue({
         descripcion: actionElement.element.descripcion,
       });
-      this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
+      this.openDialogWithTemplate(this.editTemplate, '70%', '80%');
+    } else if (Action.delete === actionElement.action) {
+      this.openDialogWithTemplate(this.eliminarTemplate, '400px', '400px');
+    } else if (Action.lock === actionElement.action) {
+      this.openDialogWithTemplate(this.activateTemplate, '400px', '400px');
     }
+  }
+
+  delecteComponent() {}
+
+  activeComponent() {}
+
+  getAllMatriz() {
+    this.parametersService.getAllMatriz().subscribe((response: any) => {
+      if (response.result) {
+        this.options_matriz = response.result;
+      }
+    });
+  }
+
+  getComponentesPorMatriz(idMatriz: any) {
+    this.parametersService
+      .getComponentesPorMatriz(idMatriz)
+      .subscribe((response: any) => {
+        if (response) {
+          this.options_componente = response;
+        }
+      });
+  }
+
+  getActividadPorMatrizComponente(idMatriz: any, idComponente: any) {
+    this.parametersService
+      .getActividadPorMatrizComponente(idMatriz, idComponente)
+      .subscribe((response: any) => {
+        if (response) {
+          this.options_actividad = response;
+        }
+      });
+  }
+
+  getGrupoPorMatrizComponenteActividad(
+    idMatriz: any,
+    idComponente: any,
+    idActividad: any
+  ) {
+    this.parametersService
+      .getGrupoPorActividadMatrizComponente(idMatriz, idComponente, idActividad)
+      .subscribe((response: any) => {
+        if (response) {
+          this.options_grupo = response;
+        }
+      });
+  }
+
+  getVariablePorGrupo(
+    idMatriz: any,
+    idComponente: any,
+    idActividad: any,
+    idGrupo: any
+  ) {
+    this.parametersService
+      .getVariablePorGrupo(idMatriz, idComponente, idActividad, idGrupo)
+      .subscribe((response: any) => {
+        if (response) {
+          this.options_variable = response;
+        }
+      });
+  }
+
+  getTecnicaPorVariable(
+    idMatriz: any,
+    idComponente: any,
+    idActividad: any,
+    idGrupo: any,
+    idVariable: any
+  ) {
+    this.parametersService
+      .getTecnicaPorVariable(
+        idMatriz,
+        idComponente,
+        idActividad,
+        idGrupo,
+        idVariable
+      )
+      .subscribe((response: any) => {
+        if (response) {
+          this.options_tecnica = response;
+        }
+      });
+  }
+
+  getMetodoPorTecnica(
+    idMatriz: any,
+    idComponente: any,
+    idActividad: any,
+    idGrupo: any,
+    idVariable: any,
+    idTecnica: any
+  ) {
+    this.parametersService
+      .getMetodoPorTecnica(
+        idMatriz,
+        idComponente,
+        idActividad,
+        idGrupo,
+        idVariable,
+        idTecnica
+      )
+      .subscribe((response: any) => {
+        if (response) {
+          this.options_metodo = response;
+        }
+      });
+  }
+
+  getParametrosByCriterio(
+    idMatriz: any,
+    idComponente: any,
+    idActividad: any,
+    idGrupo: any,
+    idVariable: any,
+    idTecnica: any,
+    idMetodo: any
+  ) {
+    this.parametersService
+      .getParametrosByCriterio(
+        idMatriz,
+        idComponente,
+        idActividad,
+        idGrupo,
+        idVariable,
+        idTecnica,
+        idMetodo
+      )
+      .subscribe((response: any) => {
+        if (response) {
+          return response;
+        }
+      });
   }
 }

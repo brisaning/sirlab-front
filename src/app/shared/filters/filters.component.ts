@@ -102,7 +102,7 @@ export class FiltersComponent {
     this.parametersService.getParametrosByCriterio(idMatriz, idComponente, idActividad, idGrupo, idVariable, idTecnica, idMetodo)
       .subscribe((response: any) => {
         if (response) {
-          //this.parameters = response;
+          return response;
         }
       });
   }
