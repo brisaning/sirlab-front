@@ -26,8 +26,8 @@
             </div>
             ¿Qué significa 'radio cero'? ¿Está ubicada mi organización (OEC) en
             una zona de 'radio cero'? Te invito a hacer clic en el siguiente
-            enlace para descubrir si tu ubicación está incluida en las áreas de
-            'radio cero'.
+            enlace para descubrir si tu ubicación está incluida en las áreas de&nbsp;<u style="cursor: pointer;"
+              (click)="showModalRadioCero()">'radio cero'</u>.
           </mat-grid-tile>
         </mat-grid-list>
       </div>
@@ -362,6 +362,102 @@
     </div>
     <div mat-dialog-actions id="divBtnCerrarModal">
       <button mat-raised-button id="btnCerrarModal" mat-dialog-close>
+        CERRAR
+      </button>
+    </div>
+  </ng-template>
+  <ng-template #modalRadioCero>
+    <label mat-dialog-title class="label-modal" style="margin-left: -2%;">Zona radio cero</label>
+    <p>¿Qué significa 'radio cero'?
+      Una "zona radio cero" es un término que se utiliza para describir un área que aún se encuentra dentro del radio de
+      influencia de una ciudad, en este caso, Bogotá. La importancia de esta zona radica en que también influye en el
+      costo final estimado de una cotización, ya que las tarifas y costos pueden variar según la proximidad a la ciudad
+      principal.</p>
+    <p><b>Lista radio cero: </b></p>
+    <div mat-dialog-content style="height: 260px;">
+      <table class="table">
+        <tbody>
+          <tr>
+            <td>Chia</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>La Calera</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Choachi</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Ubaque</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Sipaque</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Une</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Gutiérrez</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Cota</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Funza</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Mosquera</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Soacha</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Pasca</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Arbeláez</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>San Bernardo</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Cabrera</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Guamal</td>
+            <td>Meta</td>
+          </tr>
+          <tr>
+            <td>Cubarral</td>
+            <td>Meta</td>
+          </tr>
+          <tr>
+            <td>Uribe</td>
+            <td>Meta</td>
+          </tr>
+          <tr>
+            <td>Colombia</td>
+            <td>Huila</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div mat-dialog-actions id="divBtnCerrarModal">
+      <button mat-stroked-button color="primary" mat-dialog-close>
         CERRAR
       </button>
     </div>
