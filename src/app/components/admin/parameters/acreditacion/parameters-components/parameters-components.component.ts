@@ -123,7 +123,9 @@ export class ParametersComponentsComponent {
   createComponent() {
     this.parametersForm.reset();
     this.action = 'Crear';
-
+    this.parametersForm.patchValue({
+      id: 0
+    });
     this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
   }
 
