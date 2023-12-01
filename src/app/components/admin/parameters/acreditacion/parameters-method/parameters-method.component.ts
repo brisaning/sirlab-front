@@ -34,7 +34,7 @@ export class ParametersMethodComponent {
   isLoading: boolean = false;
   description = '';
   searchTerm = '';
-
+  idParametro =  '';
   isAuthenticated = this.store.selectSnapshot(authsState);
   rolUser= '';
   nameUser = '';
@@ -62,7 +62,13 @@ export class ParametersMethodComponent {
   }
 
   ngOnInit() {
-    this.description = this.routeActive.snapshot.params['nameParametro'];
+    this.idParametro = this.routeActive.snapshot.params['idParametro'];
+
+    if (this.idParametro == '1') {
+       this.description = 'Acreditación';
+    } else if (this.idParametro == '2') {
+      this.description = 'Autorización';
+    }
     this.routeActive.paramMap.subscribe((params) => {
       const idParametroMatriz = params.get('idParametroMatriz');
       this.idParametroMatriz = idParametroMatriz ? idParametroMatriz : '';
@@ -144,7 +150,7 @@ this.idParametroTecnica
       idComponent: this.idComponente,
       idActividad: this.idActividad,
       descripcion: this.parametersForm.value.descripcion,
-      acreditacionAutorizacion: 1,
+      acreditacionAutorizacion: this.idParametro,
       fechaCreacion: new Date(),
       usuarioCreacion: this.rolUser + '-' + this.nameUser,
       usuarioModificacion: this.rolUser + '-' + this.nameUser,

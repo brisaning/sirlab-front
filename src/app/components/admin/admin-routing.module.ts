@@ -12,8 +12,13 @@ import { ParametersVariableComponent } from './parameters/acreditacion/parameter
 import { ParametersTechnicalComponent } from './parameters/acreditacion/parameters-technical/parameters-technical.component';
 import { ParametersMethodComponent } from './parameters/acreditacion/parameters-method/parameters-method.component';
 import { ParametersAllComponent } from './parameters/acreditacion/parameters-all/parameters-all.component';
+import { ParametersTipofuentemovilComponent } from './parameters/autorizacion/parameters-tipofuentemovil/parameters-tipofuentemovil.component';
+import { ParametersActividadesAutorizacionComponent } from './parameters/autorizacion/parameters-actividades-autorizacion/parameters-actividades-autorizacion.component';
+import { ParametersMetodosAutorizacionComponent } from './parameters/autorizacion/parameters-metodos-autorizacion/parameters-metodos-autorizacion.component';
+import { ParametersAllAutorizacionComponent } from './parameters/autorizacion/parameters-all-autorizacion/parameters-all-autorizacion.component';
 import { RolesComponent } from './roles/roles.component';
 import { UsersComponent } from './users/users.component';
+import { ParametersTarifasComponent } from './parameters/administracion/parameters-tarifas/parameters-tarifas.component';
 
 const routes: Routes = [
   {
@@ -31,31 +36,51 @@ const routes: Routes = [
         component: ParametersAllComponent,
       },
       {
-        path: 'parametros-matrices/:nameParametro',
+        path: 'parametros-filtros-autorizacion',
+        component: ParametersAllAutorizacionComponent,
+      },
+      {
+        path: 'parametros-tarifas',
+        component: ParametersTarifasComponent,
+      },
+      {
+        path: 'parametros-matrices/:idParametro',
         component: ParametersArraysComponent,
       },
       {
-        path: 'parametros-componentes/:idParametroMatriz',
+        path: 'parametros-componentes/:idParametro/:idParametroMatriz',
         component: ParametersComponentsComponent,
       },
       {
-        path: 'parametros-actividades/:idParametroMatriz/:idParametroComponente',
+        path: 'parametros-actividades/:idParametro/:idParametroMatriz/:idParametroComponente',
         component: ParametersActivitiesComponent,
       },
       {
-        path: 'parametros-grupos/:idParametroMatriz/:idParametroComponente/:idParametroActividad',
+        path: 'parametros-actividades-autorizacion/:idParametro/:idParametroMatriz/:idParametroComponente',
+        component: ParametersActividadesAutorizacionComponent,
+      },
+      {
+        path: 'parametros-tipofuentemovil/:idParametro/:idParametroMatriz/:idParametroComponente/:idParametroActividad',
+        component: ParametersTipofuentemovilComponent,
+      },
+      {
+        path: 'parametros-grupos/:idParametro/:idParametroMatriz/:idParametroComponente/:idParametroActividad',
         component: ParametersGroupsComponent,
       },
       {
-        path: 'parametros-variables/:idParametroMatriz/:idParametroComponente/:idParametroActividad/:idParametroGrupo',
+        path: 'parametros-variables/:idParametro/:idParametroMatriz/:idParametroComponente/:idParametroActividad/:idParametroGrupo',
         component: ParametersVariableComponent,
       },
       {
-        path: 'parametros-tecnica/:idParametroMatriz/:idParametroComponente/:idParametroActividad/:idParametroGrupo/:idParametroVariable',
+        path: 'parametros-metodo-autorizacion/:idParametro/:idParametroMatriz/:idParametroComponente/:idParametroActividad/:idParametroGrupo',
+        component: ParametersMetodosAutorizacionComponent,
+      },
+      {
+        path: 'parametros-tecnica/:idParametro/:idParametroMatriz/:idParametroComponente/:idParametroActividad/:idParametroGrupo/:idParametroVariable',
         component: ParametersTechnicalComponent,
       },
       {
-        path: 'parametros-metodo/:idParametroMatriz/:idParametroComponente/:idParametroActividad/:idParametroGrupo/:idParametroVariable/:idParametroTecnica',
+        path: 'parametros-metodo/:idParametro/:idParametroMatriz/:idParametroComponente/:idParametroActividad/:idParametroGrupo/:idParametroVariable/:idParametroTecnica',
         component: ParametersMethodComponent,
       },
     ],

@@ -40,7 +40,7 @@ export class ParametersTechnicalComponent {
   isLoading: boolean = false;
   description = '';
   searchTerm = '';
-
+  idParametro = '';
   isAuthenticated = this.store.selectSnapshot(authsState);
   rolUser = '';
   nameUser = '';
@@ -67,7 +67,13 @@ export class ParametersTechnicalComponent {
   }
 
   ngOnInit() {
-    this.description = this.routeActive.snapshot.params['nameParametro'];
+    this.idParametro = this.routeActive.snapshot.params['idParametro'];
+
+    if (this.idParametro == '1') {
+       this.description = 'Acreditación';
+    } else if (this.idParametro == '2') {
+      this.description = 'Autorización';
+    }
     this.routeActive.paramMap.subscribe((params) => {
       const idParametroMatriz = params.get('idParametroMatriz');
       this.idParametroMatriz = idParametroMatriz ? idParametroMatriz : '';
@@ -150,7 +156,7 @@ export class ParametersTechnicalComponent {
       idComponent: this.idComponente,
       idActividad: this.idActividad,
       descripcion: this.parametersForm.value.descripcion,
-      acreditacionAutorizacion: 1,
+      acreditacionAutorizacion: this.idParametro,
       fechaCreacion: new Date(),
       usuarioCreacion: this.rolUser + '-' + this.nameUser,
       usuarioModificacion: this.rolUser + '-' + this.nameUser,
@@ -206,7 +212,7 @@ export class ParametersTechnicalComponent {
   handleAction(actionElement: any) {
     if (Action.create === actionElement.action) {
       this.router.navigate([
-        `/admin/parametros-metodo/${this.idParametroMatriz}/${this.idComponente}/${this.idActividad}/${this.idParametroGrupo}/${this.idParametroVariable}/${actionElement.element.idTecnica}`,
+        `/admin/parametros-metodo/${this.idParametro}/${this.idParametroMatriz}/${this.idComponente}/${this.idActividad}/${this.idParametroGrupo}/${this.idParametroVariable}/${actionElement.element.idTecnica}`,
       ]);
     } else if (Action.update === actionElement.action) {
       this.action = 'Editar';

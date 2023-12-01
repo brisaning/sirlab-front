@@ -35,7 +35,7 @@ export class ParametersArraysComponent implements OnInit {
   isLoading: boolean = false;
   description = '';
   searchTerm = '';
-
+  idParametro=';'
   isAuthenticated = this.store.selectSnapshot(authsState);
   rolUser= '';
   nameUser = '';
@@ -58,7 +58,13 @@ export class ParametersArraysComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.description = this.routeActive.snapshot.params['nameParametro'];
+    this.idParametro = this.routeActive.snapshot.params['idParametro'];
+
+    if (this.idParametro == '1') {
+       this.description = 'Acreditación';
+    } else if (this.idParametro == '2') {
+      this.description = 'Autorización';
+    }
     this.getAllMatriz();
   }
 
@@ -103,7 +109,7 @@ export class ParametersArraysComponent implements OnInit {
     const data={
       "idMatriz": this.parametersForm.value.id,
       "descripcion": this.parametersForm.value.descripcion,
-      "acreditacionAutorizacion": 1,
+      "acreditacionAutorizacion": parseInt(this.idParametro),
       "fechaCreacion": new Date(),
       "usuarioCreacion": this.rolUser + '-' + this.nameUser,
       "usuarioModificacion": this.rolUser,
@@ -174,7 +180,7 @@ export class ParametersArraysComponent implements OnInit {
     console.log(actionElement);
     if (Action.create === actionElement.action) {
       this.router.navigate([
-        `/admin/parametros-componentes/${actionElement.element.idMatriz}`,
+        `/admin/parametros-componentes/${this.idParametro}/${actionElement.element.idMatriz}`,
       ]);
     } else if (Action.update === actionElement.action) {
       this.action = 'Editar';

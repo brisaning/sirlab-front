@@ -24,6 +24,12 @@ import { ParametersMethodComponent } from './parameters/acreditacion/parameters-
 import { ParametersTechnicalComponent } from './parameters/acreditacion/parameters-technical/parameters-technical.component';
 import { ParametersAccreditationComponent } from './parameters/acreditacion/parameters-accreditation/parameters-accreditation.component';
 import { ParametersAllComponent } from './parameters/acreditacion/parameters-all/parameters-all.component';
+import { ParametersTipofuentemovilComponent } from './parameters/autorizacion/parameters-tipofuentemovil/parameters-tipofuentemovil.component';
+import { ParametersActividadesAutorizacionComponent } from './parameters/autorizacion/parameters-actividades-autorizacion/parameters-actividades-autorizacion.component';
+import { ParametersMetodosAutorizacionComponent } from './parameters/autorizacion/parameters-metodos-autorizacion/parameters-metodos-autorizacion.component';
+import { ParametersAllAutorizacionComponent } from './parameters/autorizacion/parameters-all-autorizacion/parameters-all-autorizacion.component';
+import { ParametersTarifasComponent } from './parameters/administracion/parameters-tarifas/parameters-tarifas.component';
+
 @NgModule({
   declarations: [
     AdminComponent,
@@ -40,7 +46,12 @@ import { ParametersAllComponent } from './parameters/acreditacion/parameters-all
     ParametersMethodComponent,
     ParametersTechnicalComponent,
     ParametersAccreditationComponent,
-    ParametersAllComponent
+    ParametersAllComponent,
+    ParametersTipofuentemovilComponent,
+    ParametersActividadesAutorizacionComponent,
+    ParametersMetodosAutorizacionComponent,
+    ParametersAllAutorizacionComponent,
+    ParametersTarifasComponent
   ],
   imports: [
     CommonModule,

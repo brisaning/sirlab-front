@@ -27,7 +27,7 @@ export class ParametersAccreditationComponent {
   isLoading: boolean = false;
   description = '';
   searchTerm = '';
-
+  idParametro = '';
   actividad ='';
 
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
@@ -41,7 +41,14 @@ export class ParametersAccreditationComponent {
 
   ngOnInit() {
     console.log('estoy en paramerCredeyditation');
-    this.description = this.routeActive.snapshot.params['nameParametro'];
+    this.idParametro = this.routeActive.snapshot.params['idParametro'];
+
+    if (this.idParametro == '1') {
+       this.description = 'Acreditación';
+    } else if (this.idParametro == '2') {
+      this.description = 'Autorización';
+    }
+
     this.getAllActividad();
   }
 

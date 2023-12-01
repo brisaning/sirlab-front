@@ -1,0 +1,90 @@
+<div class="content">
+    <div class="row">
+        <div class="col">
+            <h2 class="title content-Form">Parámetros Actividades</h2>
+        </div>
+        <div class="col">
+            <button mat-button color="primary" class="btn-primary" (click)="createActivity()">
+      <mat-icon matPrefix>add</mat-icon>
+      <span>NUEVA ACTIVIDAD</span>
+    </button>
+        </div>
+    </div>
+
+    <p>
+        <mat-form-field appearance="outline">
+            <mat-label>Buscar</mat-label>
+            <mat-icon matPrefix>search</mat-icon>
+            <!-- Icono al inicio -->
+            <input matInput type="text" placeholder="Buscar" [(ngModel)]="searchTerm" (input)="onSearch()" />
+        </mat-form-field>
+
+    </p>
+
+    <div class="row">
+        <div class="col">
+            <h2 class="title content-Form">{{ description }}</h2>
+        </div>
+        <div class="col"></div>
+    </div>
+
+    <div class="row">
+        <app-tablet [data]="yourData" [headers]="yourHeaders" [actions]="yourActions" (actionClicked)="handleAction($event)" *ngIf="isLoading"></app-tablet>
+    </div>
+
+    <div style="margin: 90px 0;">
+        <hr>
+    </div>
+
+    <!-- Actividad 2 -->
+    <div class="row">
+        <div class="col">
+            <h2 class="title content-Form">Clases de Equipo</h2>
+        </div>
+        <div class="col">
+            <button mat-button color="primary" class="btn-primary" (click)="createActivity2()">
+    <mat-icon matPrefix>add</mat-icon>
+    <span>NUEVA ACTIVIDAD</span>
+  </button>
+        </div>
+    </div>
+
+    <p>
+        <mat-form-field appearance="outline">
+            <mat-label>Buscar</mat-label>
+            <mat-icon matPrefix>search</mat-icon>
+            <!-- Icono al inicio -->
+            <input matInput type="text" placeholder="Buscar" [(ngModel)]="searchTerm2" (input)="onSearch2()" />
+        </mat-form-field>
+
+    </p>
+
+    <div class="row">
+        <div class="col">
+            <h2 class="title content-Form">{{ description }}</h2>
+        </div>
+        <div class="col"></div>
+    </div>
+
+    <div class="row">
+        <app-tablet [data]="yourData2" [headers]="yourHeaders2" [actions]="yourActions2" (actionClicked)="handleAction($event)" *ngIf="isLoading"></app-tablet>
+    </div>
+</div>
+
+<ng-template #template2>
+    <h1 mat-dialog-title>Nueva Actividad</h1>
+    <div mat-dialog-content>
+        <form [formGroup]="parametersForm">
+            <mat-form-field>
+                <input matInput placeholder="Nombre nueva matriz" formControlName="descripcion" />
+                <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('required')">Campo requerido</mat-error>
+                <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+            </mat-form-field>
+            <input type="hidden" formControlName="id">
+        </form>
+    </div>
+    <div mat-dialog-actions>
+        <button mat-button (click)="onSave()">Guardar</button>
+        <button mat-button mat-dialog-close>Cancelar</button>
+    </div>
+</ng-template>
