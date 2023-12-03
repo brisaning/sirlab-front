@@ -15,7 +15,13 @@ import { AutorizacionComponent } from './autorizacion/autorizacion.component';
 import { ConsultasComponent } from './consultas/consultas.component';
 import { DecimalPipe, NgFor } from '@angular/common';
 import { PqrsComponent } from './pqrs/pqrs.component';
-
+import { RepresentanteLegalComponent } from './forms/representante-legal/representante-legal.component';
+import { TalentoHumanoComponent } from './forms/talento-humano/talento-humano.component';
+import { PrevencionConflictosInteresComponent } from './forms/prevencion-conflictos-interes/prevencion-conflictos-interes.component';
+import { MatricesInscripciondeVariablesComponent } from './forms/matrices-inscripcionde-variables/matrices-inscripcionde-variables.component';
+import { IdentificacionOrganimoComponent } from './forms/identificacion-organimo/identificacion-organimo.component';
+import { FirmayEnvioComponent } from './forms/firmay-envio/firmay-envio.component';
+import { AlcanceComponent } from './forms/alcance/alcance.component';
 @NgModule({
   declarations: [
     dashboardOecComponent,
@@ -25,7 +31,14 @@ import { PqrsComponent } from './pqrs/pqrs.component';
     AcreditacionComponent,
     AutorizacionComponent,
     ConsultasComponent,
-    PqrsComponent
+    PqrsComponent,
+    RepresentanteLegalComponent,
+    TalentoHumanoComponent,
+    PrevencionConflictosInteresComponent,
+    MatricesInscripciondeVariablesComponent,
+    IdentificacionOrganimoComponent,
+    FirmayEnvioComponent,
+    AlcanceComponent,
   ],
   imports: [
     CommonModule,
