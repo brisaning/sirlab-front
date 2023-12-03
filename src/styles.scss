@@ -700,8 +700,20 @@ body {
         background-color: $background_warning !important;
     }
     
-    app-parameters-all #btnFiltroMatriz {
-        float: left !important;
+    app-parameters-all #btnFiltroMatriz,
+    app-parameters-all-autorizacion #btnFiltroMatriz {
+        float: right !important;
+        margin-top: -73px;
+    }
+    
+    app-parameters-all app-filters #divBtnCotizarMatriz,
+    app-parameters-all-autorizacion #divBtnCotizarMatriz {
+        height: 0px !important;
+    }
+    
+    #btnLimpiar,
+    #btnBuscar {
+        font-size: 0.8rem !important;
     }
     
     html,
