@@ -24,7 +24,7 @@ export class ParametersGroupsComponent {
   @ViewChild('template2', { static: true })
   editTemplate!: TemplateRef<any>;
 
-  yourHeaders: any[] = [{ name: 'MATRIZ', descripcion: 'descripcion' }];
+  yourHeaders: any[] = [{ name: 'GRUPO', descripcion: 'descripcion' }];
   yourData: any[] = [];
 
   dataStatic: any[] = [];

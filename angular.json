@@ -48,6 +48,10 @@
                                     "maximumError": "10mb"
                                 }
                             ],
+                            "fileReplacements": [{
+                                "replace": "src/app/environment/environment.ts",
+                                "with": "src/app/environment/environment.prod.ts"
+                            }],
                             "outputHashing": "all"
                         },
                         "development": {
@@ -57,6 +61,23 @@
                             "extractLicenses": false,
                             "sourceMap": true,
                             "namedChunks": true
+                        },
+                        "qa": {
+                            "budgets": [{
+                                    "type": "initial",
+                                    "maximumError": "5mb"
+                                },
+                                {
+                                    "type": "anyComponentStyle",
+                                    "maximumWarning": "8mb",
+                                    "maximumError": "10mb"
+                                }
+                            ],
+                            "fileReplacements": [{
+                                "replace": "src/app/environment/environment.ts",
+                                "with": "src/app/environment/environment.qa.ts"
+                            }],
+                            "outputHashing": "all"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -69,6 +90,9 @@
                         },
                         "development": {
                             "browserTarget": "sirlab:build:development"
+                        },
+                        "qa": {
+                            "browserTarget": "sirlab:build:qa"
                         }
                     },
                     "defaultConfiguration": "development"
