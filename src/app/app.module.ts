@@ -28,7 +28,7 @@ import { environment } from './environment/environment';
 import { LocationStrategy, HashLocationStrategy } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { UpdatepasswordComponent } from './components/updatepassword/updatepassword.component';
-import { AddressFormatPipe } from './shared/pipes/address-format.pipe';
+import { AddressFormatPipe } from './diectives/pipes/address-format.pipe';
 
 @NgModule({
   declarations: [
