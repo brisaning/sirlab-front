@@ -30,6 +30,9 @@ export class SimulatorComponent implements OnInit {
   @ViewChild('modal', { static: true })
   modalTemplate!: TemplateRef<any>;
 
+  @ViewChild('modalRadioCero', { static: true })
+  modalRadioCeroTemplate!: TemplateRef<any>;
+
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
   days = new FormControl('');
@@ -200,6 +203,10 @@ export class SimulatorComponent implements OnInit {
           this.cost = response.result.valor;
         }
       });
+  }
+
+  showModalRadioCero() {
+    this.openDialogWithTemplate(this.modalRadioCeroTemplate, '560px', '709px');
   }
 
   // Método para enviar datos al servidor
