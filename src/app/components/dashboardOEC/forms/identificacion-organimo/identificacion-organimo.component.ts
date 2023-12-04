@@ -20,6 +20,10 @@ export class IdentificacionOrganimoComponent implements OnInit {
   formIdentificacionOrganismo: FormGroup;
   typeDocumentList: Item[] = [];
   locateexpiditionList: Cities[] = [];
+
+
+  
+
 constructor(
     private gnralSrv: GeneralhttpService,
     private route: Router,

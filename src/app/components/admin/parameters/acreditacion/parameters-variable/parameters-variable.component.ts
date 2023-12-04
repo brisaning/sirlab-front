@@ -29,7 +29,7 @@ export class ParametersVariableComponent {
   @ViewChild('template2', { static: true })
   editTemplate!: TemplateRef<any>;
 
-  yourHeaders: any[] = [{ name: 'MATRIZ', descripcion: 'descripcion' }];
+  yourHeaders: any[] = [{ name: 'VARIABLE ', descripcion: 'descripcion' }];
   yourData: any[] = [];
 
   dataStatic: any[] = [];
