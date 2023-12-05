@@ -22,9 +22,9 @@ export class IdentificacionOrganimoComponent implements OnInit {
   locateexpiditionList: Cities[] = [];
 
 
-  
 
-constructor(
+
+  constructor(
     private gnralSrv: GeneralhttpService,
     private route: Router,
     private fb: FormBuilder,
@@ -48,12 +48,49 @@ constructor(
       termsandconditions: [null, [Validators.requiredTrue]],
     });
   }
+  form_1 = true;
+  form_2 = false;
+  form_3 = false;
+  contador = 0;
 
   ngOnInit(): void {
     throw new Error('Method not implemented.');
   }
 
-  onSubmit(){
+  onSubmit() {
+
+  }
+
+  formChange(event: any) {
+    if (event === 'siguiente') {
+      this.contador++;
+      if (this.contador === 1) {
+        this.form_1 = false;
+        this.form_2 = true;
+        this.form_3 = false
+      }
+      if (this.contador === 2) {
+        this.form_1 = false;
+        this.form_2 = false;
+        this.form_3 = true
+      }
+    }
+    if (event === 'atras') {
+      this.contador--;
+      if (this.contador === 0) {
+        this.form_1 = true;
+        this.form_2 = false;
+        this.form_3 = false
+      }
+      if (this.contador === 1) {
+        this.form_1 = false;
+        this.form_2 = true;
+        this.form_3 = false
+      }
+    }
+
+    if (event === 'continuar') {
+    }
 
   }
 
