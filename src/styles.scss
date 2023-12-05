@@ -82,12 +82,12 @@
     .carousel-control-prev-icon {
         background-image: url('./assets/img/flecha_izquierda.png') !important;
         position: absolute;
-        margin-right: 245px;
+        margin-right: 170%;
     }
 
     .carousel-control-next-icon {
         background-image: url('./assets/img/flecha_derecha.png') !important;
-        margin-right: -215px;
+        margin-right: -170%;
     }
 
     /*estilo dialog modal*/
