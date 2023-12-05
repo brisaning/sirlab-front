@@ -73,69 +73,38 @@ export interface dataAuditoriaConsultoria {
   representanteLegal?: string;
 }
 
-
-
-
-/*
------------Registrar Identificación organismo de evaluación de la conformidad
-post:  registerSolicitud
-
-data {
-   tipoSolicitud?: string; //autorizacion o acreditacion
-  razonsocial?: string;
-  laboratorio: string;
-  nit: number;
-  direccion: string;
-  departamento: number;
-  ciudad: number;
-  telefono:[
-    {tlefono: 1234},
-    {tlefono: 3455}
-  ];
-  email: email[
-    {email: uehu@fji},
-    {email: ijeijie@ojvo}
-  ];
-  paso: 1; // 1, 2 o 3
-  date: Date;
-  updateDate: Date;
-   sedes?: {
-      laboratorio: string;
-  direccion: string;
-  departamento: number;
-  ciudad: number;
-  telefono: telefono[];
-  email: email[];
-   };
-  file?: file[
-    {
-      id:number
-  name:string;
-  base64: string;
-    }
-  ];
+export interface ActiveMatrizllena {
+  idSolicitud:number;
+  matrices : MatrizllenaItem;
 }
 
-e el paso 2
-con el id de la solicitud
-registrar sede :
+export interface MatrizllenaItem {
+  idMatriz: number;
+  idComponente: number;
+  idActividad: number;
+  idGrupo: number;
+  idVariable: number;
+  idTecnica: number;
+  idMetodo: number;
+}
 
-post register_sede  :
-{
+export interface talentoHumano {
   idSolicitud: number;
-  sede: [
-    {
-       laboratorio: string;
-        direccion: string;
-      departamento: number;
-      ciudad: number;
-      telefono: telefono[];
-      email: email[];
-    }
-  ]
+  persons: person[]
 }
 
-post register_files;
+export interface person {
+  idUsuario: string;
+  nombre: string;
+  idCargo: string;
+  cargo: string;
+  fechaAUTORIZACIÓN: Date
+}
 
+export interface firmaYenvio {
+  idSolicitud: number;
+  responsable:string;
+  cargo: string
+  DocumentoSolicitud: file
+}
 
-*/
