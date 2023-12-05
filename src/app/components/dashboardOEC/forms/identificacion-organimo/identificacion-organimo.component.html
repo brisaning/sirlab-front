@@ -1,72 +1,163 @@
 <div class="row">
     <div class="col">
         <div>
-            <h2>Identificación organismo de evaluación de la conformidad</h2>
-            <p>1 de 3</p>
+            <div class="title">
+                Identificación organismo de evaluación de la conformidad
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pag
+                1 de 3
+            </div>
             <div>
                 <form [formGroup]="formIdentificacionOrganismo" (ngSubmit)="onSubmit()">
-
+                    <h3>Tipo de solicitud</h3>
                     <p>
-                        <mat-form-field appearance="outline">
-                            <mat-label>Tipo de solicitud</mat-label>
-                            <mat-select formControlName="typeDocument">
-                                <mat-option *ngFor="let TypeDoc of typeDocumentList" [value]="TypeDoc.id">{{TypeDoc.descripcion}}</mat-option>
-                            </mat-select>
-                            <mat-error *ngIf="formIdentificacionOrganismo.get('typeDocument')?.hasError('required')">Campo requerido</mat-error>
-                        </mat-form-field>
+                        <mat-grid-list cols="6" rowHeight="100px">
+                            <mat-grid-tile colspan="1" rowspan="1">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Tipo de solicitud</mat-label>
+                                    <mat-select formControlName="typeDocument">
+                                        <mat-option *ngFor="let TypeDoc of typeDocumentList"
+                                            [value]="TypeDoc.id">{{TypeDoc.descripcion}}</mat-option>
+                                    </mat-select>
+                                    <mat-error
+                                        *ngIf="formIdentificacionOrganismo.get('typeDocument')?.hasError('required')">Campo
+                                        requerido</mat-error>
+                                </mat-form-field>
+                            </mat-grid-tile>
+                        </mat-grid-list>
                     </p>
 
                     <h3>Información general</h3>
 
                     <p>
-                        <mat-form-field appearance="outline">
-                            <mat-label>Razón social</mat-label>
-                            <input matInput type="text" placeholder="Nombre" formControlName="name">
-                            <mat-error *ngIf="formIdentificacionOrganismo.get('name')?.hasError('required')">Campo requerido</mat-error>
-                        </mat-form-field>
-                    </p>
+                        <mat-grid-list cols="6" rowHeight="100px">
+                            <mat-grid-tile colspan="1" rowspan="1">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Razón social</mat-label>
+                                    <input matInput type="text" placeholder="Nombre" formControlName="name">
+                                    <mat-error
+                                        *ngIf="formIdentificacionOrganismo.get('name')?.hasError('required')">Campo
+                                        requerido</mat-error>
+                                </mat-form-field>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="1" rowspan="1">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>NIT</mat-label>
+                                    <input matInput type="text" placeholder="Apellidos" formControlName="lastname">
+                                    <mat-error
+                                        *ngIf="formIdentificacionOrganismo.get('lastname')?.hasError('required')">Campo
+                                        requerido</mat-error>
+                                </mat-form-field>
+                            </mat-grid-tile>
+                        </mat-grid-list>
 
-                    <p>
-                        <mat-form-field appearance="outline">
-                            <mat-label>NIT</mat-label>
-                            <input matInput type="text" placeholder="Apellidos" formControlName="lastname">
-                            <mat-error *ngIf="formIdentificacionOrganismo.get('lastname')?.hasError('required')">Campo requerido</mat-error>
-                        </mat-form-field>
                     </p>
 
                     <h3>DIrección de correspondencia</h3>
 
-
-
-                    <p>
-                        <mat-form-field appearance="outline">
-                            <mat-label>Numero de documento</mat-label>
-                            <input matInput type="text" placeholder="123456" formControlName="numdDocumento">
-                            <mat-error *ngIf="formIdentificacionOrganismo.get('numdDocumento')?.hasError('required')">Campo requerido</mat-error>
-                            <mat-error *ngIf="formIdentificacionOrganismo.get('numdDocumento')?.hasError('pattern')">Solo se permiten caracteres númericos</mat-error>
-                            <mat-error *ngIf="formIdentificacionOrganismo.get('numdDocumento')?.hasError('minlength')">El documento debe tener mínimo 6 caracteres</mat-error>
-                        </mat-form-field>
-                    </p>
+                    <h4>Vía Principal</h4>
 
                     <p>
-                        <mat-form-field appearance="outline">
-                            <mat-label>Lugar de expedición</mat-label>
-                            <mat-select formControlName="locateexpidition">
-                                <mat-option *ngFor="let cities of locateexpiditionList" [value]="cities.idCiudad">{{cities.nombre}}</mat-option>
-                            </mat-select>
-                            <mat-error *ngIf="formIdentificacionOrganismo.get('locateexpidition')?.hasError('required')">Campo requerido</mat-error>
-                        </mat-form-field>
+                        <mat-grid-list cols="6" rowHeight="100px">
+                            <mat-grid-tile colspan="1" rowspan="1">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Label</mat-label>
+                                    <input matInput type="text" placeholder="Nombre" formControlName="name">
+                                    <mat-error
+                                        *ngIf="formIdentificacionOrganismo.get('name')?.hasError('required')">Campo
+                                        requerido</mat-error>
+                                </mat-form-field>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="1" rowspan="1">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Label</mat-label>
+                                    <input matInput type="text" placeholder="Apellidos" formControlName="lastname">
+                                    <mat-error
+                                        *ngIf="formIdentificacionOrganismo.get('lastname')?.hasError('required')">Campo
+                                        requerido</mat-error>
+                                </mat-form-field>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="1" rowspan="1">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Label</mat-label>
+                                    <input matInput type="text" placeholder="Apellidos" formControlName="lastname">
+                                    <mat-error
+                                        *ngIf="formIdentificacionOrganismo.get('lastname')?.hasError('required')">Campo
+                                        requerido</mat-error>
+                                </mat-form-field>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="1" rowspan="1">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Label</mat-label>
+                                    <input matInput type="text" placeholder="Apellidos" formControlName="lastname">
+                                    <mat-error
+                                        *ngIf="formIdentificacionOrganismo.get('lastname')?.hasError('required')">Campo
+                                        requerido</mat-error>
+                                </mat-form-field>
+                            </mat-grid-tile>
+                        </mat-grid-list>
                     </p>
+
+
+                    <h4>Vía secundaria</h4>
 
                     <p>
-                        <mat-form-field appearance="outline">
-                            <mat-label>Correo</mat-label>
-                            <input readonly matInput type="email" placeholder="Ex. Pizza" formControlName="email" placeholder="mail@ejemplo.com">
-                            <mat-error *ngIf="formIdentificacionOrganismo.get('email')?.hasError('required')">Campo requerido</mat-error>
-                            <mat-error *ngIf="formIdentificacionOrganismo.get('email')?.hasError('email')">Correo electrónico inválido</mat-error>
-                        </mat-form-field>
+                        <mat-grid-list cols="6" rowHeight="100px">
+                            <mat-grid-tile colspan="1" rowspan="1">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Label</mat-label>
+                                    <input matInput type="text" placeholder="Nombre" formControlName="name">
+                                    <mat-error
+                                        *ngIf="formIdentificacionOrganismo.get('name')?.hasError('required')">Campo
+                                        requerido</mat-error>
+                                </mat-form-field>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="2" rowspan="1">
+                                <b>N°</b>&nbsp;&nbsp;
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Label</mat-label>
+                                    <input matInput type="text" placeholder="Apellidos" formControlName="lastname">
+                                    <mat-error
+                                        *ngIf="formIdentificacionOrganismo.get('lastname')?.hasError('required')">Campo
+                                        requerido</mat-error>
+                                </mat-form-field>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="1" rowspan="1">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Label</mat-label>
+                                    <input matInput type="text" placeholder="Apellidos" formControlName="lastname">
+                                    <mat-error
+                                        *ngIf="formIdentificacionOrganismo.get('lastname')?.hasError('required')">Campo
+                                        requerido</mat-error>
+                                </mat-form-field>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="1" rowspan="1">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Label</mat-label>
+                                    <input matInput type="text" placeholder="Apellidos" formControlName="lastname">
+                                    <mat-error
+                                        *ngIf="formIdentificacionOrganismo.get('lastname')?.hasError('required')">Campo
+                                        requerido</mat-error>
+                                </mat-form-field>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="1" rowspan="1">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Label</mat-label>
+                                    <input matInput type="text" placeholder="Apellidos" formControlName="lastname">
+                                    <mat-error
+                                        *ngIf="formIdentificacionOrganismo.get('lastname')?.hasError('required')">Campo
+                                        requerido</mat-error>
+                                </mat-form-field>
+                            </mat-grid-tile>
+                        </mat-grid-list>
                     </p>
-
+                    <mat-grid-list cols="1" rowHeight="100px">
+                        <mat-grid-tile colspan="1" rowspan="1">
+                            <mat-form-field appearance="outline">
+                                <mat-label>Dirección generada</mat-label>
+                                <input matInput type="text" placeholder="Seleccione" formControlName="lastname">
+                            </mat-form-field>
+                        </mat-grid-tile>
+                    </mat-grid-list>
 
                     <button mat-stroked-button class="btncolorGreenSirlab" type="submit">Siguiente</button>
                 </form>

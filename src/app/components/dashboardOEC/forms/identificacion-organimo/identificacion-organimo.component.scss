@@ -1,0 +1,28 @@
+@import "src/app/utils/scss/_variables.scss";
+
+.title {
+    height: 67px;
+    background-color: $bg-Section-c1;
+    display: grid;
+    place-items: center;
+    margin-bottom: 2%;
+    font-family: 'LibreFranklin-Medium';
+    font-size: 18pt;
+}
+
+p {
+    margin-left: 2%;
+}
+
+h3 {
+    margin-left: 2%;
+    font-family: 'LibreFranklin-Medium';
+    font-size: 16pt;
+}
+
+h4 {
+    margin-left: 2%;
+    font-family: 'Lato';
+    font-weight: bold;
+    font-size: 14pt;
+}
