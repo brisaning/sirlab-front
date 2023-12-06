@@ -193,7 +193,7 @@ export class AuthService {
       .pipe(
         map((result) => {
           if (result.isSuccess) {
-            return result.result.estado;
+            return result;
           } else {
             return false;
           }
