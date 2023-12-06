@@ -185,8 +185,20 @@ export class AuthService {
     );
   }
 
-  ActivateUser(){
-
+  remenber(email: string) {
+    return this.http
+      .get<responsePreRegister>(
+        `${this.apiUrl}Usuarios/remenber/${email}`
+      )
+      .pipe(
+        map((result) => {
+          if (result.isSuccess) {
+            return result.result.estado;
+          } else {
+            return false;
+          }
+        })
+      );
   }
 
 }

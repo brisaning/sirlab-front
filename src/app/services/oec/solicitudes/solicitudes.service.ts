@@ -78,7 +78,7 @@ export class SolicitudesService {
         return dataResult;
       })
     );
-  }
+  }  
 
   getSolicitudById(id:number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getSolicitudById?id=${id}`).pipe(
