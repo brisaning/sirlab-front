@@ -2,7 +2,7 @@ import { Component, ViewChild, OnInit, TemplateRef } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Action } from './../../../core/const/action';
 import { headerTable, actionTable } from 'src/app/core/models/general.model';
-import { ShowTable, ApiResponse } from '../../../models/parameters';
+import { ParametroAcreditacion, Equipos, Actividades, ApiResponseAcreditacion, ApiResponseAutorizacion } from '../../../models/parameters';
 import { ParametersService } from '../../../services/parameters/parameters.service';
 import { DataService } from 'src/app/services/common/data.service';
 import { SimulatorService } from 'src/app/services/simulator/simulator.service';
@@ -12,8 +12,9 @@ import { FiltersComponent } from 'src/app/shared/filters/filters.component';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 
-const ELEMENT_DATA: ShowTable[] = [];
-const DATA_SEND: any[] = [];
+const ELEMENT_DATA: ParametroAcreditacion[] = [];
+const ELEMENT_DATA_AUT: Equipos[] = [];
+const ELEMENT_DATA_AUT2: Actividades[] = [];
 
 @Component({
   selector: 'app-simulator',
@@ -33,16 +34,24 @@ export class SimulatorComponent implements OnInit {
   @ViewChild('modalRadioCero', { static: true })
   modalRadioCeroTemplate!: TemplateRef<any>;
 
+  @ViewChild('modalCantidad', { static: true })
+  modalCantidadTemplate!: TemplateRef<any>;
+
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
   days = new FormControl('');
   selectedLocation = '';
   parameters = ELEMENT_DATA;
   parametersAdd = ELEMENT_DATA;
-  dataSendAcredit = DATA_SEND;
+  parametersAut = ELEMENT_DATA_AUT;
+  parametersAut2 = ELEMENT_DATA_AUT2;
+  elementEquipo!: any;
+  elementsEquipos = ELEMENT_DATA_AUT;
+  elementActividad = ELEMENT_DATA_AUT2;
   daysModalInSitu: number = 0;
   daysModalTotal: number = 0;
   cantParameters: number = 0;
+  cantidadEquipos: number = 0;
 
   headers: headerTable[] = [
     { name: 'MATRIZ', descripcion: 'matrizDescripcion' },
@@ -52,6 +61,29 @@ export class SimulatorComponent implements OnInit {
     { name: 'VARIABLE', descripcion: 'variableDescripcion' },
     { name: 'TÉCNICA', descripcion: 'tecnicaDescripcion' },
     { name: 'MÉTODO', descripcion: 'metodoDescripcion' },
+  ];
+
+  headersAutorizacion: headerTable[] = [
+    { name: 'MATRIZ', descripcion: 'matriz' },
+    { name: 'COMPONENTE', descripcion: 'componente' },
+    { name: 'CLASE DE EQUIPO', descripcion: 'claseEquipo' },
+    { name: 'TIPO DE FUENTE MÓVIL', descripcion: 'tipoFuente' },
+    { name: 'MÉTODO', descripcion: 'metodo' },
+  ];
+
+  headersAutorizacionAdd: headerTable[] = [
+    { name: 'MATRIZ', descripcion: 'matriz' },
+    { name: 'COMPONENTE', descripcion: 'componente' },
+    { name: 'CLASE DE EQUIPO', descripcion: 'claseEquipo' },
+    { name: 'TIPO DE FUENTE MÓVIL', descripcion: 'tipoFuente' },
+    { name: 'MÉTODO', descripcion: 'metodo' },
+    { name: 'EQUIPOS', descripcion: 'cantidad' },
+  ];
+
+  headersAutorizacion2: headerTable[] = [
+    { name: 'MATRIZ', descripcion: 'matriz' },
+    { name: 'COMPONENTE', descripcion: 'componente' },
+    { name: 'ACTIVIDAD REALIZADA', descripcion: 'actividad' }
   ];
 
   actions: actionTable[] = [{ icon: 'add_circle', id: 1 }];
@@ -68,6 +100,7 @@ export class SimulatorComponent implements OnInit {
   showTableMatriz: boolean = false;
   showTableMatrizAdd: boolean = false;
   showTablesAcred: boolean = false;
+  idTipoOrganizacion: number = 0;
 
   options_tipo_solicitud: any[] = [
     { value: 'option1', label: 'Acreditación' },
@@ -107,7 +140,7 @@ export class SimulatorComponent implements OnInit {
   getParameters() {
     this.parametersService
       .getAllParametros()
-      .subscribe((response: ApiResponse) => {
+      .subscribe((response: ApiResponseAcreditacion) => {
         if (response.result.items) {
           this.parameters = response.result.items.map((element) => {
             return {
@@ -132,6 +165,16 @@ export class SimulatorComponent implements OnInit {
           this.isLoading = true;
         }
       });
+  }
+
+  getParametersAut() {
+    this.simulatorService.getAllParametrosAutor(this.idTipoOrganizacion).subscribe((response: ApiResponseAutorizacion) => {
+      if (response.result.equipos) {
+        this.parametersAut = response.result.equipos;
+        this.parametersAut2 = response.result.actividades;
+        this.isLoading = true;
+      }
+    })
   }
 
   onOptionTipoSolicitudChange(event: any) {
@@ -195,6 +238,17 @@ export class SimulatorComponent implements OnInit {
     }
   }
 
+  handleActionAutActividad(event: any) {
+    if (Action.create === event.action) {
+      this.elementActividad.push(event.element);
+      this.showTableMatrizAdd = true;
+      console.log(this.elementActividad);
+    }
+    if (Action.delete === event.action) {
+      this.elementActividad = this.elementActividad.filter(e => e != event.element);
+    }
+  }
+
   getPriceXdays(location: string) {
     this.simulatorService
       .getXdays(this.days.value, location)
@@ -207,6 +261,18 @@ export class SimulatorComponent implements OnInit {
 
   showModalRadioCero() {
     this.openDialogWithTemplate(this.modalRadioCeroTemplate, '560px', '709px');
+  }
+
+  showModalCantidadEquipos(e: any) {
+    this.elementEquipo = e.element;
+    this.openDialogWithTemplate(this.modalCantidadTemplate, '398px', '305px');
+  }
+
+  addEquipos() {
+    this.elementEquipo.cantidad = this.cantidadEquipos;
+    this.elementsEquipos.push(this.elementEquipo);
+    this.showTableMatrizAdd = true;
+    this.elementEquipo = null;
   }
 
   // Método para enviar datos al servidor
@@ -230,6 +296,38 @@ export class SimulatorComponent implements OnInit {
   deleteItem(item: any) {
     this.parametersAdd = this.parametersAdd.filter(e => e != item);
   }
+
+  deleteItemEquipo(item: any) {
+    this.elementsEquipos = this.elementsEquipos.filter(e => e != item);
+  }
+
+  deleteItemActividad(item: any) {
+    this.elementActividad = this.elementActividad.filter(e => e != item);
+  }
+
+  // Método para enviar datos al servidor
+  sendSimuladorPorMatrizAutorizacion() {
+    const datos = {
+      idtipoOrganizacion: this.idTipoOrganizacion,
+      tipoLugar: this.selectedLocation,
+      equipos: this.elementsEquipos,
+      actividades: this.elementActividad
+    }
+    this.simulatorService.setSimuladorPorMatrizAutoriacion(datos).subscribe(
+      (respuesta: any) => {
+        this.cantParameters = respuesta.result.cantidad;
+        this.daysModalInSitu = respuesta.result.diasVisita;
+        this.daysModalTotal = respuesta.result.diasEvaluacion;
+        this.cost = respuesta.result.valor;
+        this.openDialogWithTemplate(this.modalTemplate, '515px', '604px');
+        console.log('Solicitud POST exitosa', respuesta);
+      },
+      (error) => {
+        console.error('Error en la solicitud POST', error);
+      }
+    );
+  }
+
 
   openDialogWithTemplate(
     templateSelect: TemplateRef<any>,

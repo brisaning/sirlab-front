@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, catchError, map, of, throwError } from 'rxjs';
-import { ApiResponse } from 'src/app/models/parameters';
+import { ApiResponseAcreditacion } from 'src/app/models/parameters';
 import { environment } from 'src/app/environment/environment';
 import { responseRegister } from 'src/app/core/models/auth.model';
 @Injectable({
@@ -19,7 +19,7 @@ export class ParametersService {
 
   getAllParametros() {
     return this.http
-      .get<ApiResponse>(`${this.apiUrl}Parametros/GetParametrosDetallado`)
+      .get<ApiResponseAcreditacion>(`${this.apiUrl}Parametros/GetParametrosDetallado`)
       .pipe(
         map((dataResult) => {
           return dataResult;
@@ -28,7 +28,7 @@ export class ParametersService {
   }
 
   getAllMatriz() {
-    return this.http.get<ApiResponse>(`${this.apiUrl}Matriz/GetAllMatriz`).pipe(
+    return this.http.get<ApiResponseAcreditacion>(`${this.apiUrl}Matriz/GetAllMatriz`).pipe(
       map((dataResult) => {
         return dataResult;
       })

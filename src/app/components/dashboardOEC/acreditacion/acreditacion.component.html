@@ -1,5 +1,5 @@
 <div class="content">
-    <div class="row">
+    <div class="row" style="background-color: #EEF8FF;">
         <div class="col title">
             <h1>Solicitud de acreditación</h1>
         </div>
@@ -8,11 +8,13 @@
         <div class="col-3">
 
             <ul class="list-group">
-                <li class="list-group-item active">
+                <li class="list-group-item {{active_step_1}}">
                     <a [routerLink]="" routerLinkActive="active-link">
-                        <span class="ico">1</span> Identificación organismo de evaluación de la conformidad </a>
+                        <span class="ico" *ngIf="step1">1</span><span class="ico" *ngIf="step2"
+                            style="background-color: green !important;">✔</span> Identificación
+                        organismo de evaluación de la conformidad </a>
                 </li>
-                <li class="list-group-item disabled">
+                <li class="list-group-item {{active_step_2}}">
                     <a [routerLink]="" routerLinkActive="active-link">
                         <span class="ico">2</span> Represente legal/ suplente o apoderado </a>
                 </li>
@@ -34,20 +36,20 @@
                 </li>
                 <li class="list-group-item disabled">
                     <a [routerLink]="" routerLinkActive="active-link">
-                        <span class="ico">6</span> Firma y envio de la solicitud</a>
+                        <span class="ico">7</span> Firma y envio de la solicitud</a>
                 </li>
             </ul>
 
         </div>
         <div class="col">
             <div class="main">
-                <app-identificacion-organimo></app-identificacion-organimo>
-                <app-representante-legal></app-representante-legal>
-                <app-prevencion-conflictos-interes></app-prevencion-conflictos-interes>
-                <app-matrices-inscripcionde-variables></app-matrices-inscripcionde-variables>
-                <app-alcance></app-alcance>
-                <app-talento-humano></app-talento-humano>
-                <app-firmay-envio></app-firmay-envio>
+                <app-identificacion-organimo *ngIf="step1"></app-identificacion-organimo>
+                <app-representante-legal *ngIf="step2"></app-representante-legal>
+                <app-prevencion-conflictos-interes *ngIf="step3"></app-prevencion-conflictos-interes>
+                <app-matrices-inscripcionde-variables *ngIf="step4"></app-matrices-inscripcionde-variables>
+                <app-alcance *ngIf="step5"></app-alcance>
+                <app-talento-humano *ngIf="step6"></app-talento-humano>
+                <app-firmay-envio *ngIf="step7"></app-firmay-envio>
             </div>
         </div>
     </div>

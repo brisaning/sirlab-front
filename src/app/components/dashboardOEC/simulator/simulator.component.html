@@ -51,8 +51,9 @@
           </mat-grid-tile>
           <mat-grid-tile [colspan]="1" [rowspan]="1">
             <mat-form-field class="select-field" *ngIf="selectedOptionTipoSolicitud === 'option2'">
-              <mat-select placeholder="Tipo de Organización">
-                <mat-option *ngFor="let option of options_tipo_org" value="option.idTipoOrganizacion">{{
+              <mat-select placeholder="Tipo de Organización" [(ngModel)]="idTipoOrganizacion"
+                (ngModelChange)="getParametersAut()">
+                <mat-option *ngFor="let option of options_tipo_org" [value]="option.idTipoOrganizacion">{{
                   option.descripcion }}</mat-option>
               </mat-select>
             </mat-form-field>
@@ -210,8 +211,8 @@
             </mat-grid-tile>
           </mat-grid-list><br>
           <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
-          <app-tablet [data]="parameters" [headers]="headers" [actions]="actions" (actionClicked)="handleAction($event)"
-            *ngIf="isLoading"></app-tablet>
+          <app-tablet [data]="parametersAut" [headers]="headersAutorizacion" [actions]="actions"
+            (actionClicked)="showModalCantidadEquipos($event)" *ngIf="isLoading"></app-tablet>
           <p class="label-matriz">Actividades asociadas al alcance a incluir en la autorización agregadas </p>
           <mat-grid-list cols="1" rowHeight="53px">
             <mat-grid-tile [colspan]="1" [rowspan]="1" id="textoWarning">
@@ -221,8 +222,8 @@
               Para registrar la actividad, simplemente haga clic en el botón con el símbolo "+"
             </mat-grid-tile>
           </mat-grid-list><br>
-          <app-tablet [data]="parameters" [headers]="headers" [actions]="actions" (actionClicked)="handleAction($event)"
-            *ngIf="isLoading"></app-tablet>
+          <app-tablet [data]="parametersAut2" [headers]="headersAutorizacion2" [actions]="actions"
+            (actionClicked)="handleActionAutActividad($event)" *ngIf="isLoading"></app-tablet>
           <div class="div-avisoMatrizAdd">
             <mat-icon id="iconInfoMatriz">view_list</mat-icon><label class="label-matriz">Lista de variables asociadas
               al alcance a incluir en la autorización agregadas</label>
@@ -235,7 +236,7 @@
                     font-weight: bold;
                     color: #fff;
                   "></th>
-                <th *ngFor="let title of headers" scope="col" style="
+                <th *ngFor="let title of headersAutorizacionAdd" scope="col" style="
                     background-color: #5785a6;
                     font-weight: bold;
                     color: #fff;
@@ -245,19 +246,18 @@
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let parameter of parametersAdd; index as i">
+              <tr *ngFor="let parameter of elementsEquipos; index as i">
                 <td>
-                  <mat-icon style="color: red; cursor: pointer" (click)="deleteItem(parameter)">delete</mat-icon>
+                  <mat-icon style="color: red; cursor: pointer" (click)="deleteItemEquipo(parameter)">delete</mat-icon>
                 </td>
                 <td>
-                  {{ parameter.matrizDescripcion }}
+                  {{ parameter.matriz }}
                 </td>
-                <td>{{ parameter.componenteDescripcion }}</td>
-                <td>{{ parameter.actividadDescripcion }}</td>
-                <td>{{ parameter.grupoDescripcion }}</td>
-                <td>{{ parameter.variableDescripcion }}</td>
-                <td>{{ parameter.tecnicaDescripcion }}</td>
-                <td>{{ parameter.metodoDescripcion }}</td>
+                <td>{{ parameter.componente }}</td>
+                <td>{{ parameter.claseEquipo }}</td>
+                <td>{{ parameter.tipoFuente }}</td>
+                <td>{{ parameter.metodo }}</td>
+                <td>{{ parameter.cantidad }}</td>
               </tr>
             </tbody>
           </table>
@@ -273,7 +273,7 @@
                     font-weight: bold;
                     color: #fff;
                   "></th>
-                <th *ngFor="let title of headers" scope="col" style="
+                <th *ngFor="let title of headersAutorizacion2" scope="col" style="
                     background-color: #5785a6;
                     font-weight: bold;
                     color: #fff;
@@ -283,19 +283,16 @@
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let parameter of parametersAdd; index as i">
+              <tr *ngFor="let parameter of elementActividad; index as i">
                 <td>
-                  <mat-icon style="color: red; cursor: pointer" (click)="deleteItem(parameter)">delete</mat-icon>
+                  <mat-icon style="color: red; cursor: pointer"
+                    (click)="deleteItemActividad(parameter)">delete</mat-icon>
                 </td>
                 <td>
-                  {{ parameter.matrizDescripcion }}
+                  {{ parameter.matriz }}
                 </td>
-                <td>{{ parameter.componenteDescripcion }}</td>
-                <td>{{ parameter.actividadDescripcion }}</td>
-                <td>{{ parameter.grupoDescripcion }}</td>
-                <td>{{ parameter.variableDescripcion }}</td>
-                <td>{{ parameter.tecnicaDescripcion }}</td>
-                <td>{{ parameter.metodoDescripcion }}</td>
+                <td>{{ parameter.componente }}</td>
+                <td>{{ parameter.actividad }}</td>
               </tr>
             </tbody>
           </table>
@@ -303,7 +300,7 @@
         <hr color="gray" width="100%" size="2" align="left" />
         <div id="divBtnCotizarMatriz">
           <button mat-raised-button color="primary" id="btnCotizarMatriz"
-            (click)="sendSimuladorPorMatrizAcreditacion()">
+            (click)="sendSimuladorPorMatrizAutorizacion()">
             COTIZAR
           </button>
         </div>
@@ -459,6 +456,24 @@
     <div mat-dialog-actions id="divBtnCerrarModal">
       <button mat-stroked-button color="primary" mat-dialog-close>
         CERRAR
+      </button>
+    </div>
+  </ng-template>
+  <ng-template #modalCantidad><mat-icon style="color: blue">work</mat-icon>
+    <label mat-dialog-title class="label-modal">&nbsp; Agregar Número de equipos</label>
+    <br>
+    <div mat-dialog-content>
+      <mat-form-field appearance="outline">
+        <mat-label>Cantidad de equipos</mat-label>
+        <input matInput [(ngModel)]="cantidadEquipos" placeholder="Cantidad de equipos">
+      </mat-form-field>
+    </div>
+    <div mat-dialog-actions>
+      <button mat-stroked-button color="primary" mat-dialog-close>
+        CANCELAR
+      </button>
+      <button mat-raised-button color="primary" mat-dialog-close (click)="addEquipos()">
+        AGREGAR
       </button>
     </div>
   </ng-template>

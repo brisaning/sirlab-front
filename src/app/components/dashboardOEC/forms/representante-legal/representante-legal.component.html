@@ -1,1 +1,32 @@
-<p>representante-legal works!</p>
+<div class="row">
+    <div class="col">
+        <div>
+            <div class="title">
+                Representante legal/ suplente o apoderado
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pag
+                {{contador + 1}} de 2
+            </div>
+            <div>
+
+                <p>
+                    <mat-grid-list cols="6" rowHeight="100px">
+                        <mat-grid-tile colspan="1" rowspan="1">
+                            <button mat-stroked-button color="primary" class="btnCancel" *ngIf="form_1"
+                                (click)="formChange('cancelar')">CANCELAR</button>
+                            <button mat-stroked-button color="primary" class="btnCancel" *ngIf="form_2"
+                                (click)="formChange('atras')">ATRÁS</button>
+                        </mat-grid-tile>
+                        <mat-grid-tile colspan="4" rowspan="1">
+                        </mat-grid-tile>
+                        <mat-grid-tile colspan="1" rowspan="1">
+                            <button mat-raised-button color="primary" class="btnSgt" (click)="formChange('siguiente')"
+                                *ngIf="form_1">SIGUIENTE ></button>
+                            <button mat-raised-button color="primary" class="btnSgt" (click)="formChange('continuar')"
+                                *ngIf="form_2">CONTINUAR ></button>
+                        </mat-grid-tile>
+                    </mat-grid-list>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
