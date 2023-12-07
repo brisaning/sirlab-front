@@ -51,10 +51,19 @@ export class ParametersArraysComponent implements OnInit {
     private store: Store
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(6)]],
+      descripcion: ['', [Validators.required, Validators.minLength(6), this.noSpecialCharsValidator()]],
       id: ['', [Validators.nullValidator]]
     });
     this.getUserData();
+  }
+
+  noSpecialCharsValidator() {
+    return (control: { value: string; }) => {
+      const regex = /^[a-zA-ZñÑáéíóúÁÉÍÓÚüÜ]+$/;;
+      const isValid = regex.test(control.value);
+
+      return isValid ? null : { invalidChars: true };
+    };
   }
 
   ngOnInit() {

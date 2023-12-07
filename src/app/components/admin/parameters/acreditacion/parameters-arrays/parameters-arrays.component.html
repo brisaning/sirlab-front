@@ -41,6 +41,7 @@
                 <input matInput placeholder="Nombre nueva matriz" formControlName="descripcion" />
                 <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('required')">Campo requerido</mat-error>
                 <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
             </mat-form-field>
             <input type="hidden" formControlName="id" />
         </form>
