@@ -67,7 +67,7 @@
     }
     
     .title {
-        font-weight: bold;
+        font-weight: bold !important;
     }
     
     .btn-primary {
@@ -409,6 +409,21 @@ body {
     margin-right: 1%;
 } */
     
+    .buttonFullStyle {
+        width: 100%;
+        border-bottom: 1px solid #1268b3;
+        border: 1px solid #ccc;
+        padding: 15px;
+        text-align: center;
+        color: #1268b3;
+    }
+    
+    .buttonFullStyle .textoSecundario {
+        position: absolute;
+        right: 52px;
+        margin-top: 6px;
+    }
+    
     .alineadoIzquierda {
         display: table;
         float: left;
@@ -714,6 +729,10 @@ body {
     app-parameters-all app-filters #divBtnCotizarMatriz,
     app-parameters-all-autorizacion #divBtnCotizarMatriz {
         height: 0px !important;
+    }
+    
+    .mat-mdc-icon-button svg {
+        margin-left: -31px !important;
     }
     
     #btnLimpiar,

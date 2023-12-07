@@ -21,15 +21,20 @@
             </div>
         </div>
 
-        <button (click)="agregarNuevoFormulario()">Agregar Nuevo</button>
-
         <div class="row" *ngIf="servcioConsultoriaSelect.name=='Si'">
-            <div class="col">
+            <div class="col-12">
+                <h3 class="title">De ser positiva su respuesta por favor indique la información siguiente desde tres años atrás</h3>
                 <div *ngFor="let formulario of formulariosDinamicos; let i = index">
-                    <h3>Formulario {{ i + 1 }}</h3>
+                    <div class="row">
+                        <div class="col">
+                            <h3 style="float: left;">Empresa auditora {{ i + 1 }}</h3>
+                            <mat-icon class="alineadoIzquierda" (click)="eliminarFormulario(i)">delete</mat-icon>
+                        </div>
+
+                    </div>
                     <form [formGroup]="formulario">
                         <div class="row">
-                            <div class="col-12">
+                            <div class="col-6">
                                 <mat-form-field appearance="outline">
                                     <mat-label>Representante legal</mat-label>
                                     <input matInput type="text" placeholder="Nombre" formControlName="nombre">
@@ -45,22 +50,31 @@
                                     <mat-error *ngIf="formulariosDinamicos[i].get('tipoRepresentante')?.hasError('required')">Campo requerido</mat-error>
                                 </mat-form-field>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-6">
                                 <mat-form-field appearance="outline">
-                                    <mat-label>Número de identificación</mat-label>
-                                    <input matInput type="text" placeholder="Nombre" formControlName="contacto">
-                                    <mat-error *ngIf="formulariosDinamicos[i].get('numeroIdentificacion')?.hasError('required')">Campo requerido</mat-error>
+                                    <mat-label>Nombre asesor/consultor</mat-label>
+                                    <input matInput type="text" placeholder="Nombre" formControlName="nombreAsesor">
+                                    <mat-error *ngIf="formulariosDinamicos[i].get('nombreAsesor')?.hasError('required')">Campo requerido</mat-error>
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-6">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Fecha informe final</mat-label>
+                                    <input matInput [matDatepicker]="picker" formControlName="fechaRadicado">
+                                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                                    <mat-datepicker #picker></mat-datepicker>
                                 </mat-form-field>
                             </div>
                         </div>
-
-
-
-
                     </form>
-
-                    <button (click)="eliminarFormulario(i)">Eliminar</button>
                 </div>
+            </div>
+            <div class="col-12 buttonFullStyle">
+                <a mat-button (click)="agregarNuevoFormulario()">Agregar Nuevo</a>
+                <span class="textoSecundario">máximo 4 veces</span>
             </div>
         </div>
 
@@ -85,11 +99,74 @@
 
         <div class="row">
             <div class="col">
-                <form [formGroup]="conflictosForm" (ngSubmit)="onSubmit()" *ngIf="auditoriaInternaSelect.name=='Si'">
+                <div class="row" *ngIf="auditoriaInternaSelect.name=='Si'">
+                    <div class="col-12">
+                        <h3 class="title">De ser positiva su respuesta por favor indique la información siguiente desde tres años atrás</h3>
+                        <div *ngFor="let formulario2 of formulariosDinamicos2; let i = index">
+                            <div class="row">
+                                <div class="col">
+                                    <h3 style="float: left;">Empresa auditora {{ i + 1 }}</h3>
+                                    <mat-icon class="alineadoIzquierda" (click)="eliminarFormulario2(i)">delete</mat-icon>
+                                </div>
+
+                            </div>
+                            <form [formGroup]="formulario2">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>Representante legal</mat-label>
+                                            <input matInput type="text" placeholder="Nombre" formControlName="nombre2">
+                                            <mat-error *ngIf="formulariosDinamicos2[i].get('nombre2')?.hasError('required')">Campo requerido</mat-error>
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-6">
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>Tipo de representante</mat-label>
+                                            <mat-select formControlName="tipoRepresentante2">
+                                                <mat-option *ngFor="let TypeDoc of tipoRepresentante" [value]="TypeDoc.id">{{TypeDoc.name}}</mat-option>
+                                            </mat-select>
+                                            <mat-error *ngIf="formulariosDinamicos[i].get('tipoRepresentante2')?.hasError('required')">Campo requerido</mat-error>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>Nombre asesor/consultor</mat-label>
+                                            <input matInput type="text" placeholder="Nombre asesor/consultor" formControlName="nombreAsesor2">
+                                            <mat-error *ngIf="formulariosDinamicos2[i].get('nombreAsesor2')?.hasError('required')">Campo requerido</mat-error>
+                                        </mat-form-field>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>Fecha informe final</mat-label>
+                                            <input matInput [matDatepicker]="picker" formControlName="fechaRadicado2">
+                                            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                                            <mat-datepicker #picker></mat-datepicker>
+                                            <mat-error *ngIf="formulariosDinamicos2[i].get('fechaRadicado2')?.hasError('required')">Campo requerido</mat-error>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-12 buttonFullStyle">
+                        <a mat-button (click)="agregarNuevoFormulario2()">Agregar Nuevo</a>
+                        <span class="textoSecundario">máximo 4 veces</span>
+                    </div>
+                </div>
 
 
-                    <button mat-stroked-button class="btncolorGreenSirlab" type="submit">Registrarse</button>
-                </form>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-6">
+                <button mat-stroked-button color="primary">ATRÀS</button>
+            </div>
+            <div class="col-6">
+                <button mat-stroked-button color="primary" (click)="next()">CONTINUAR</button>
             </div>
         </div>
 

@@ -19,6 +19,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
 
   conflictosForm: FormGroup;
   formulariosDinamicos: FormGroup[] = [];
+  formulariosDinamicos2: FormGroup[] = [];
 
   servcioConsultoriaSelect = {
     name: '',
@@ -69,6 +70,7 @@ tipoRepresentante = [
 
   ngOnInit(): void {
     this.agregarNuevoFormulario();
+    this.agregarNuevoFormulario2();
   }
 
   onChangePregunta() {
@@ -81,15 +83,30 @@ tipoRepresentante = [
   agregarNuevoFormulario() {
     if (this.formulariosDinamicos.length < 4) { // Máximo de 4 formularios
       const nuevoFormulario = this.fb.group({
-        contacto: ['', Validators.required],
-        nombres: ['', Validators.required],
-        telefonos: ['', Validators.required],
-        contacto1: ['', Validators.required],
-        nombres2: ['', Validators.required],
-        telefonos3: ['', Validators.required],
+        nombre: ['', Validators.required],
+        tipoRepresentante: ['', Validators.required],
+        nombreAsesor: ['', Validators.required],
+        fechaRadicado: ['', Validators.required],
       });
 
       this.formulariosDinamicos.push(nuevoFormulario);
+    } else {
+      alert(
+        'Solo se permiten 4 formularios.'
+        )
+    }
+  }
+
+  agregarNuevoFormulario2() {
+    if (this.formulariosDinamicos2.length < 4) { // Máximo de 4 formularios
+      const nuevoFormulario = this.fb.group({
+        nombre2: ['', Validators.required],
+        tipoRepresentante2: ['', Validators.required],
+        nombreAsesor2: ['', Validators.required],
+        fechaRadicado2: ['', Validators.required],
+      });
+
+      this.formulariosDinamicos2.push(nuevoFormulario);
     } else {
       alert(
         'Solo se permiten 4 formularios.'
@@ -103,8 +120,18 @@ tipoRepresentante = [
     }
   }
 
-  onSubmit() {
+  eliminarFormulario2(index: number) {
+    if (this.formulariosDinamicos2.length > 1) {
+      this.formulariosDinamicos2.splice(index, 1);
+    }
+  }
 
+  onSubmit() {
+    console.log(this.formulariosDinamicos);
+  }
+
+  next() {
+    console.log(this.formulariosDinamicos);
   }
 
 }
