@@ -22,9 +22,6 @@ export class IdentificacionOrganimoComponent implements OnInit {
   typeDocumentList: Item[] = [];
   locateexpiditionList: Cities[] = [];
 
-
-
-
   constructor(
     private gnralSrv: GeneralhttpService,
     private route: Router,

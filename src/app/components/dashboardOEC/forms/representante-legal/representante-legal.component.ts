@@ -10,9 +10,6 @@ import { DataService } from 'src/app/services/common/data.service';
   styleUrls: ['./representante-legal.component.scss']
 })
 export class RepresentanteLegalComponent {
-  formIdentificacionOrganismo: FormGroup;
-  typeDocumentList: Item[] = [];
-  locateexpiditionList: Cities[] = [];
 
 
 
@@ -22,23 +19,6 @@ export class RepresentanteLegalComponent {
     private ActiveRouter: ActivatedRoute,
     private dataService: DataService
   ) {
-    this.formIdentificacionOrganismo = this.fb.group({
-      name: ['', [Validators.required, Validators.minLength(6)]],
-      lastname: ['', [Validators.required, Validators.minLength(6)]],
-      typeDocument: ['', Validators.required],
-      numdDocumento: [
-        '',
-        [
-          Validators.required,
-          Validators.minLength(6),
-          Validators.pattern('^[0-9]*$'),
-        ],
-      ],
-      locateexpidition: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
-      authorizemessages: [null, [Validators.requiredTrue]],
-      termsandconditions: [null, [Validators.requiredTrue]],
-    });
   }
   form_1 = true;
   form_2 = false;

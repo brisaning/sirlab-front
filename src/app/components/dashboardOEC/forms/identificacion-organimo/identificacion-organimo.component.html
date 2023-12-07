@@ -37,20 +37,46 @@
                     <h4 *ngIf="form_3">Por favor, considere que toda la documentación proporcionada debe presentarse en
                         formato PDF,
                         estar al día y actualizada.</h4>
-                    <h3 *ngIf="form_1">Tipo de solicitud</h3>
-                    <p *ngIf="form_1">
-                        <mat-grid-list cols="2" rowHeight="100px">
+                    <p *ngIf="form_3">
+                        <mat-grid-list cols="6" rowHeight="100px">
                             <mat-grid-tile colspan="1" rowspan="1">
-                                <mat-form-field appearance="outline">
-                                    <mat-label>Tipo de solicitud</mat-label>
-                                    <mat-select formControlName="typeDocument">
-                                        <mat-option *ngFor="let TypeDoc of typeDocumentList"
-                                            [value]="TypeDoc.id">{{TypeDoc.descripcion}}</mat-option>
-                                    </mat-select>
-                                    <mat-error
-                                        *ngIf="formIdentificacionOrganismo.get('typeDocument')?.hasError('required')">Campo
-                                        requerido</mat-error>
-                                </mat-form-field>
+                                <mat-icon style="color: blue;">insert_drive_file</mat-icon>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="3" rowspan="1">
+                                <label>RUT</label><br><label>Nombre del documento guardado.pdf</label>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="2" rowspan="1">
+                                <button mat-stroked-button color="primary">CARGAR DOCUMENTO</button>
+                            </mat-grid-tile>
+                        </mat-grid-list>
+                    </p>
+
+                    <p *ngIf="form_3">
+                        <mat-grid-list cols="6" rowHeight="100px">
+                            <mat-grid-tile colspan="1" rowspan="1">
+                                <mat-icon style="color: blue;">insert_drive_file</mat-icon>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="3" rowspan="1">
+                                <label>Cámara y comercio / certificado de representación legal</label><br><label>Nombre
+                                    del documento guardado.pdf</label>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="2" rowspan="1">
+                                <button mat-stroked-button color="primary">CARGAR DOCUMENTO</button>
+                            </mat-grid-tile>
+                        </mat-grid-list>
+                    </p>
+
+                    <p *ngIf="form_3">
+                        <mat-grid-list cols="6" rowHeight="100px">
+                            <mat-grid-tile colspan="1" rowspan="1">
+                                <mat-icon style="color: blue;">insert_drive_file</mat-icon>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="3" rowspan="1">
+                                <label>Certificado de matricula mercantil de establecimiento de
+                                    comercio</label><br><label>Nombre del documento guardado.pdf</label>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="2" rowspan="1">
+                                <button mat-stroked-button color="primary">CARGAR DOCUMENTO</button>
                             </mat-grid-tile>
                         </mat-grid-list>
                     </p>
@@ -187,9 +213,9 @@
                             </mat-form-field>
                         </mat-grid-tile>
                     </mat-grid-list>
-                    <mat-divider></mat-divider>
+                    <mat-divider *ngIf="!form_3"></mat-divider>
                     <br>
-                    <h3>Ubicación</h3>
+                    <h3 *ngIf="!form_3">Ubicación</h3>
 
                     <p *ngIf="!form_3">
                         <mat-grid-list cols="2" rowHeight="100px">
@@ -243,7 +269,7 @@
                             </mat-grid-tile>
                         </mat-grid-list>
                     </p>
-                    <mat-divider></mat-divider>
+                    <mat-divider *ngIf="!form_3"></mat-divider>
                     <br>
                     <h4 *ngIf="!form_3">Correo electrónico</h4>
                     <p *ngIf="!form_3"><mat-checkbox color='primary' checked="checked">Autorizo las comunicaciones

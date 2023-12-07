@@ -97,12 +97,14 @@
           </mat-grid-tile>
           <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
         </mat-grid-list>
-        <mat-grid-list cols="3" rowHeight="80px">
+        <mat-grid-list cols="3" rowHeight="100px">
           <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
           <mat-grid-tile colspan="1" rowspan="1">
             <mat-form-field appearance="outline" id="input">
               <mat-label>Número de días</mat-label>
-              <input matInput [formControl]="days" />
+              <input matInput [formControl]="days" required />
+              <mat-error *ngIf="days.invalid">{{getErrorMessage()}}</mat-error>
+              <mat-hint style="color: red;">{{msnErrorDays}}</mat-hint>
             </mat-form-field>
             <button mat-raised-button color="primary" id="btnCotizar" (click)="getPriceXdays(selectedLocation)">
               COTIZAR

@@ -7,22 +7,52 @@
                 {{contador + 1}} de 2
             </div>
             <div>
-
+                <h3>Información general</h3>
                 <p>
                     <mat-grid-list cols="6" rowHeight="100px">
-                        <mat-grid-tile colspan="1" rowspan="1">
-                            <button mat-stroked-button color="primary" class="btnCancel" *ngIf="form_1"
-                                (click)="formChange('cancelar')">CANCELAR</button>
-                            <button mat-stroked-button color="primary" class="btnCancel" *ngIf="form_2"
-                                (click)="formChange('atras')">ATRÁS</button>
+                        <mat-grid-tile colspan="3" rowspan="1">
+                            <mat-form-field appearance="outline">
+                                <mat-label>Nombre completo</mat-label>
+                                <input matInput type="text" placeholder="Nombre completo" formControlName="lab">
+                            </mat-form-field>
                         </mat-grid-tile>
-                        <mat-grid-tile colspan="4" rowspan="1">
+                        <mat-grid-tile colspan="3" rowspan="1">
+                            <mat-form-field appearance="outline">
+                                <mat-label>Tipo de representante</mat-label>
+                                <mat-select formControlName="typeDocument">
+                                    <mat-option></mat-option>
+                                </mat-select>
+                            </mat-form-field>
                         </mat-grid-tile>
-                        <mat-grid-tile colspan="1" rowspan="1">
-                            <button mat-raised-button color="primary" class="btnSgt" (click)="formChange('siguiente')"
-                                *ngIf="form_1">SIGUIENTE ></button>
-                            <button mat-raised-button color="primary" class="btnSgt" (click)="formChange('continuar')"
-                                *ngIf="form_2">CONTINUAR ></button>
+                    </mat-grid-list>
+                </p>
+                <p>
+                    <mat-grid-list cols="6" rowHeight="100px">
+                        <mat-grid-tile colspan="3" rowspan="1">
+                            <mat-form-field appearance="outline">
+                                <mat-label>Número de identificación</mat-label>
+                                <input matInput type="text" placeholder="Nombre completo" formControlName="lab">
+                            </mat-form-field>
+                        </mat-grid-tile>
+                        <mat-grid-tile colspan="3" rowspan="1">
+                            <mat-form-field appearance="outline">
+                                <mat-label>Lugar de expedición</mat-label>
+                                <mat-select formControlName="typeDocument">
+                                    <mat-option></mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </mat-grid-tile>
+                    </mat-grid-list>
+                </p>
+                <p>
+                    <mat-grid-list cols="6" rowHeight="100px">
+                        <mat-grid-tile colspan="3" rowspan="1">
+                            <mat-form-field appearance="outline">
+                                <mat-label>Ciudad / municipio</mat-label>
+                                <mat-select formControlName="typeDocument">
+                                    <mat-option></mat-option>
+                                </mat-select>
+                            </mat-form-field>
                         </mat-grid-tile>
                     </mat-grid-list>
                 </p>
