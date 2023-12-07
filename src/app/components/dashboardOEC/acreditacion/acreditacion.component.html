@@ -1,7 +1,9 @@
 <div class="content">
     <div class="row" style="background-color: #EEF8FF;">
-        <div class="col title">
+        <div class="col title" style="display: table; height: 96px;">
             <h1>Solicitud de acreditación</h1>
+            <button mat-button color="primary" class="btncolorGreenSirlab"><mat-icon>save</mat-icon>GUARDAR
+                BORRADOR</button>
         </div>
     </div>
     <div class="row">
@@ -16,7 +18,9 @@
                 </li>
                 <li class="list-group-item {{active_step_2}}">
                     <a [routerLink]="" routerLinkActive="active-link">
-                        <span class="ico">2</span> Represente legal/ suplente o apoderado </a>
+                        <span class="ico" *ngIf="step1 || step2">2</span><span class="ico" *ngIf="step3"
+                            style="background-color: green !important;">✔</span> Represente legal/ suplente o apoderado
+                    </a>
                 </li>
                 <li class="list-group-item disabled">
                     <a [routerLink]="" routerLinkActive="active-link">
