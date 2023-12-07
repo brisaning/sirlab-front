@@ -1,78 +1,97 @@
 <div class="row">
+    <div class="col-12">
+        <h1>Información para prevenir posibles conflictos de interés</h1>
+    </div>
     <div class="col">
-        <form [formGroup]="conflictosForm" (ngSubmit)="onSubmit()">
 
-            <p>
-                <mat-form-field appearance="outline">
-                    <mat-label>Nombres</mat-label>
-                    <input matInput type="text" placeholder="Nombre" formControlName="name">
-                    <mat-error *ngIf="conflictosForm.get('name')?.hasError('required')">Campo requerido</mat-error>
-                </mat-form-field>
-            </p>
 
-            <p>
-                <mat-form-field appearance="outline">
-                    <mat-label>Apellidos</mat-label>
-                    <input matInput type="text" placeholder="Apellidos" formControlName="lastname">
-                    <mat-error *ngIf="conflictosForm.get('lastname')?.hasError('required')">Campo requerido</mat-error>
-                </mat-form-field>
-            </p>
+        <div class="row">
+            <div class="col-6">
+                <h3>
+                    ¿Ha utilizado servicios de consultoría/asesoría para el establecimiento, mantenimiento, mejora del Sistema de Gestión?
+                </h3>
+            </div>
+            <div class="col-6">
+                <div appearance="outline">
+                    <label></label>
+                    <select class="form-select" [(ngModel)]="servcioConsultoriaSelect" (change)="onChangePregunta()">
+                <option *ngFor="let pregunta of selectOption" [ngValue]="pregunta">{{pregunta.name}}</option>
+            </select>
+                </div>
+            </div>
+        </div>
 
-            <p>
-                <mat-form-field appearance="outline">
-                    <mat-label>Tipo de identificación</mat-label>
-                    <mat-select formControlName="typeDocument">
-                        <mat-option *ngFor="let TypeDoc of selectOption" [value]="TypeDoc.id">{{TypeDoc.name}}</mat-option>
-                    </mat-select>
-                    <mat-error *ngIf="conflictosForm.get('typeDocument')?.hasError('required')">Campo requerido</mat-error>
-                </mat-form-field>
-            </p>
+        <button (click)="agregarNuevoFormulario()">Agregar Nuevo</button>
 
-            <p>
-                <mat-form-field appearance="outline">
-                    <mat-label>Numero de documento</mat-label>
-                    <input matInput type="text" placeholder="123456" formControlName="numdDocumento">
-                    <mat-error *ngIf="conflictosForm.get('numdDocumento')?.hasError('required')">Campo requerido</mat-error>
-                    <mat-error *ngIf="conflictosForm.get('numdDocumento')?.hasError('pattern')">Solo se permiten caracteres númericos</mat-error>
-                    <mat-error *ngIf="conflictosForm.get('numdDocumento')?.hasError('minlength')">El documento debe tener mínimo 6 caracteres</mat-error>
-                </mat-form-field>
-            </p>
+        <div class="row" *ngIf="servcioConsultoriaSelect.name=='Si'">
+            <div class="col">
+                <div *ngFor="let formulario of formulariosDinamicos; let i = index">
+                    <h3>Formulario {{ i + 1 }}</h3>
+                    <form [formGroup]="formulario">
+                        <div class="row">
+                            <div class="col-12">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Representante legal</mat-label>
+                                    <input matInput type="text" placeholder="Nombre" formControlName="nombre">
+                                    <mat-error *ngIf="formulariosDinamicos[i].get('nombre')?.hasError('required')">Campo requerido</mat-error>
+                                </mat-form-field>
+                            </div>
+                            <div class="col-6">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Tipo de representante</mat-label>
+                                    <mat-select formControlName="tipoRepresentante">
+                                        <mat-option *ngFor="let TypeDoc of tipoRepresentante" [value]="TypeDoc.id">{{TypeDoc.name}}</mat-option>
+                                    </mat-select>
+                                    <mat-error *ngIf="formulariosDinamicos[i].get('tipoRepresentante')?.hasError('required')">Campo requerido</mat-error>
+                                </mat-form-field>
+                            </div>
+                            <div class="col-6">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Número de identificación</mat-label>
+                                    <input matInput type="text" placeholder="Nombre" formControlName="contacto">
+                                    <mat-error *ngIf="formulariosDinamicos[i].get('numeroIdentificacion')?.hasError('required')">Campo requerido</mat-error>
+                                </mat-form-field>
+                            </div>
+                        </div>
 
-            <p>
-                <mat-form-field appearance="outline">
-                    <mat-label>Lugar de expedición</mat-label>
-                    <mat-select formControlName="locateexpidition">
-                        <mat-option *ngFor="let cities of selectOption" [value]="cities.id">{{cities.name}}</mat-option>
-                    </mat-select>
-                    <mat-error *ngIf="conflictosForm.get('locateexpidition')?.hasError('required')">Campo requerido</mat-error>
-                </mat-form-field>
-            </p>
 
-            <p>
-                <mat-form-field appearance="outline">
-                    <mat-label>Correo</mat-label>
-                    <input readonly matInput type="email" placeholder="Ex. Pizza" formControlName="email" placeholder="mail@ejemplo.com">
-                    <mat-error *ngIf="conflictosForm.get('email')?.hasError('required')">Campo requerido</mat-error>
-                    <mat-error *ngIf="conflictosForm.get('email')?.hasError('email')">Correo electrónico inválido</mat-error>
-                </mat-form-field>
-            </p>
 
-            <p class="check-authorize">
-                <mat-checkbox color="primary" formControlName="authorizemessages">
-                    Autorizo el envio de comunicaciones resultantes del proceso sean enviados al correo registrado.
-                </mat-checkbox>
-            </p>
 
-            <p>
-                <mat-checkbox color="primary" formControlName="termsandconditions">
-                    Aceptar
-                    <a class="check-terms" href="https://seguimiento.agoraparticipa.org/docs/PDF_TEXT-CA4Bn.pdf" target="_blank">
-                  términos y condiciones.
-              </a>
-                </mat-checkbox>
-            </p>
+                    </form>
 
-            <button mat-stroked-button class="btncolorGreenSirlab" type="submit">Registrarse</button>
-        </form>
+                    <button (click)="eliminarFormulario(i)">Eliminar</button>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div class="row">
+            <div class="col-6">
+                <h3>
+                    ¿La auditoría interna del Sistema de Gestión la ha realizado por medio de auditor externo?
+                </h3>
+            </div>
+            <div class="col-6">
+                <div appearance="outline">
+                    <label></label>
+                    <select class="form-select" [(ngModel)]="auditoriaInternaSelect" (change)="onChangePregunta()">
+              <option *ngFor="let pregunta of selectOption" [ngValue]="pregunta">{{pregunta.name}}</option>
+          </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <form [formGroup]="conflictosForm" (ngSubmit)="onSubmit()" *ngIf="auditoriaInternaSelect.name=='Si'">
+
+
+                    <button mat-stroked-button class="btncolorGreenSirlab" type="submit">Registrarse</button>
+                </form>
+            </div>
+        </div>
+
     </div>
 </div>

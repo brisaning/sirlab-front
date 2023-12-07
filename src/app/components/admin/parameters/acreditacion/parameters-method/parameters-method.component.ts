@@ -88,12 +88,13 @@ export class ParametersMethodComponent {
 
   getAllMetodo() {
     this.parametersService.getMetodoPorTecnica(
+      parseInt(this.idParametro),
       this.idParametroMatriz ,
-this.idComponente,
-this.idActividad,
-this.idParametroGrupo,
-this.idParametroVariable,
-this.idParametroTecnica
+      this.idComponente,
+      this.idActividad,
+      this.idParametroGrupo,
+      this.idParametroVariable,
+      this.idParametroTecnica
     ).subscribe((data) => {
       if (data) {
         this.yourData = data;

@@ -92,6 +92,7 @@ export class ParametersTechnicalComponent {
   getAllMatriz() {
     this.parametersService
       .getTecnicaPorVariable(
+        parseInt(this.idParametro),
         this.idParametroMatriz,
         this.idComponente,
         this.idActividad,

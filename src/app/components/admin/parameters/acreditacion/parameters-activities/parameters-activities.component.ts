@@ -101,7 +101,7 @@ idComponente='';
   }
 
   getAllActividad(idMatriz:string|null, idComponente:string|null) {
-    this.parametersService.getActividadPorMatrizComponente(idMatriz, idComponente).subscribe((data) => {
+    this.parametersService.getActividadPorMatrizComponente(parseInt(this.idParametro), idMatriz, idComponente).subscribe((data) => {
       if (data) {
         this.yourData = data;
         this.dataStatic = data;

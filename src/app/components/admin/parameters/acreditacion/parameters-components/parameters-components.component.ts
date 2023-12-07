@@ -65,7 +65,6 @@ export class ParametersComponentsComponent {
       if (idParametroMatriz) {
         this.idMatriz= idParametroMatriz;
       }
-      this.getAllActividad(idParametroMatriz);
     });
     this.getUserData();
   }
@@ -78,6 +77,8 @@ export class ParametersComponentsComponent {
     } else if (this.idParametro == '2') {
       this.description = 'Autorización';
     }
+
+    this.getAllActividad(this.idMatriz);
   }
 
   getUserData(){
@@ -97,8 +98,9 @@ export class ParametersComponentsComponent {
   }
 
   getAllActividad(idMatriz: string | null) {
+    console.log(this.idParametro);
     this.parametersService
-      .getComponentesPorMatriz(idMatriz)
+      .getComponentesPorMatriz(parseInt(this.idParametro), idMatriz)
       .subscribe((data) => {
         if (data) {
           this.yourData = data;

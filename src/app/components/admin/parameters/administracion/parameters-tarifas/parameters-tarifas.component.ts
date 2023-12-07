@@ -84,7 +84,7 @@ export class ParametersTarifasComponent {
   }
 
   getAllMatriz() {
-    this.parametersService.getAllArrays().subscribe((data) => {
+    this.parametersService.getAllArrays(parseInt(this.idParametro)).subscribe((data) => {
       if (data) {
         this.yourData = data;
         this.dataStatic = data;

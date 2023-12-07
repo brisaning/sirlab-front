@@ -99,7 +99,7 @@ export class ParametersGroupsComponent {
 
   getAllGrupo() {
     this.parametersService.getGrupoPorActividadMatrizComponente(
-      this.idParametroMatriz,this.idComponente,this.idActividad)
+      parseInt(this.idParametro), this.idParametroMatriz,this.idComponente,this.idActividad)
       .subscribe((data) => {
       if (data) {
         this.yourData = data;

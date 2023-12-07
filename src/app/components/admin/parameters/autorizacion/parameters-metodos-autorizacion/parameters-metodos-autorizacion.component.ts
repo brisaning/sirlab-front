@@ -88,10 +88,11 @@ export class ParametersMetodosAutorizacionComponent {
 
   getAllMetodo() {
     this.parametersService.getMetodoPorTecnica(
+      parseInt(this.idParametro),
       this.idParametroMatriz ,
-this.idComponente,
-this.idActividad,
-this.idParametroGrupo,
+      this.idComponente,
+      this.idActividad,
+      this.idParametroGrupo,
 1,
 1
     ).subscribe((data) => {

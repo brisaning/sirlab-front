@@ -109,6 +109,7 @@ export class ParametersVariableComponent {
   getAllVariable() {
     this.parametersService
       .getVariablePorGrupo(
+        parseInt(this.idParametro),
         this.idParametroMatriz,
         this.idComponente,
         this.idActividad,

@@ -18,15 +18,41 @@ import { responseRegister } from 'src/app/core/models/auth.model';
 export class PrevencionConflictosInteresComponent implements OnInit {
 
   conflictosForm: FormGroup;
+  formulariosDinamicos: FormGroup[] = [];
+
+  servcioConsultoriaSelect = {
+    name: '',
+    id: 0,
+  };
+
+  auditoriaInternaSelect = {
+    name: '',
+    id: 0,
+  };
 
 selectOption = [
   {
-    id:0,
+    id:1,
     name: 'Si'
   },
   {
-    id:1,
+    id:2,
     name: 'No'
+  }
+];
+
+tipoRepresentante = [
+  {
+    id:1,
+    name: 'Principal Titular'
+  },
+  {
+    id:2,
+    name: 'Suplente'
+  },
+  {
+    id:3,
+    name: 'Apoderado'
   }
 ];
 
@@ -42,9 +68,40 @@ selectOption = [
   }
 
   ngOnInit(): void {
-    throw new Error('Method not implemented.');
+    this.agregarNuevoFormulario();
   }
 
+  onChangePregunta() {
+    // Lógica para manejar el cambio de la opción seleccionada
+    console.log('Opción seleccionada:', this.servcioConsultoriaSelect);
+    // Puedes llamar a la función 'change(pregunta)' aquí si es necesario.
+    // change(this.servcioConsultoriaSelect);
+  }
+
+  agregarNuevoFormulario() {
+    if (this.formulariosDinamicos.length < 4) { // Máximo de 4 formularios
+      const nuevoFormulario = this.fb.group({
+        contacto: ['', Validators.required],
+        nombres: ['', Validators.required],
+        telefonos: ['', Validators.required],
+        contacto1: ['', Validators.required],
+        nombres2: ['', Validators.required],
+        telefonos3: ['', Validators.required],
+      });
+
+      this.formulariosDinamicos.push(nuevoFormulario);
+    } else {
+      alert(
+        'Solo se permiten 4 formularios.'
+        )
+    }
+  }
+
+  eliminarFormulario(index: number) {
+    if (this.formulariosDinamicos.length > 1) {
+      this.formulariosDinamicos.splice(index, 1);
+    }
+  }
 
   onSubmit() {
 

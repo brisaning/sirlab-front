@@ -99,6 +99,7 @@ export class ParametersTipofuentemovilComponent {
 
   getAllGrupo() {
     this.parametersService.getGrupoPorActividadMatrizComponente(
+      parseInt(this.idParametro),
       this.idParametroMatriz,this.idComponente,this.idActividad)
       .subscribe((data) => {
       if (data) {

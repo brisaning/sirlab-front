@@ -85,7 +85,7 @@ export class ParametersArraysComponent implements OnInit {
   }
 
   getAllMatriz() {
-    this.parametersService.getAllArrays().subscribe((data) => {
+    this.parametersService.getAllArrays(parseInt(this.idParametro)).subscribe((data: any[]) => {
       if (data) {
         this.yourData = data;
         this.dataStatic = data;
