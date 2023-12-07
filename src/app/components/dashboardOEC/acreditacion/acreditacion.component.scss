@@ -5,7 +5,22 @@
 }
 
 .title h1 {
-    margin: 20px 50px;
+    display: table-cell;
+    vertical-align: middle;
+    padding-left: 2%;
+    font-family: 'LibreFranklin-Regular';
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 31px;
+}
+
+.title button {
+    display: table-cell;
+    vertical-align: middle;
+    margin-top: 3%;
+    margin-left: 65%;
+    width: 212px !important;
+    height: 48px;
 }
 
 ul li a span.ico {

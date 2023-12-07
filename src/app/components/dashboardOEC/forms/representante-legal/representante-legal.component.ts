@@ -1,24 +1,45 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Cities, Item } from 'src/app/core/models/general.model';
 import { DataService } from 'src/app/services/common/data.service';
+import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
 
 @Component({
   selector: 'app-representante-legal',
   templateUrl: './representante-legal.component.html',
   styleUrls: ['./representante-legal.component.scss']
 })
-export class RepresentanteLegalComponent {
+export class RepresentanteLegalComponent implements OnInit {
 
 
+  formRepresentanteLegal: FormGroup;
+  typeDocumentList: Item[] = [];
+  locateexpiditionList: Cities[] = [];
 
 
   constructor(
+    private gnralSrv: GeneralhttpService,
+    private route: Router,
     private fb: FormBuilder,
     private ActiveRouter: ActivatedRoute,
     private dataService: DataService
   ) {
+    this.formRepresentanteLegal = this.fb.group({
+      name: ['', [Validators.required, Validators.minLength(6)]],
+      typeRep: ['', [Validators.required, Validators.minLength(6)]],
+      expLocation: ['', Validators.required],
+      identificationNumber: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(6),
+          Validators.pattern('^[0-9]*$'),
+        ],
+      ],
+      locateExpidition: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]]
+    });
   }
   form_1 = true;
   form_2 = false;
