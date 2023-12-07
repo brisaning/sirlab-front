@@ -34,13 +34,14 @@
 </div>
 
 <ng-template #template2>
-    <h1 mat-dialog-title>Nuevo Grupo</h1>
+    <h1 mat-dialog-title>Nueva Variable</h1>
     <div mat-dialog-content>
         <form [formGroup]="parametersForm">
             <mat-form-field>
                 <input matInput placeholder="Nombre nueva variable" formControlName="descripcion" />
                 <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('required')">Campo requerido</mat-error>
                 <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
             </mat-form-field>
             <input type="hidden" formControlName="id">
         </form>
