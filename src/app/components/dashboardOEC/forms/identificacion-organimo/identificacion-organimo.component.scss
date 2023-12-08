@@ -39,8 +39,10 @@ p {
 
 h3 {
     margin-left: 2%;
-    font-family: 'LibreFranklin-Medium';
+    font-family: 'Lato';
     font-size: 16pt;
+    font-weight: 700;
+    line-height: 19.2px;
 }
 
 h4 {
@@ -48,6 +50,14 @@ h4 {
     font-family: 'Lato';
     font-weight: bold;
     font-size: 14pt;
+}
+
+h5 {
+    margin-left: 2%;
+    font-family: 'LibreFranklin-Regular';
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 16.97px;
 }
 
 .btnCancel {

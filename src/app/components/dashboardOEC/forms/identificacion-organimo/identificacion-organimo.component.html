@@ -34,23 +34,49 @@
                     </p>
                     <h3 *ngIf="form_3">Adjuntar documentación</h3>
 
-                    <h4 *ngIf="form_3">Por favor, considere que toda la documentación proporcionada debe presentarse en
+                    <h5 *ngIf="form_3">Por favor, considere que toda la documentación proporcionada debe presentarse en
                         formato PDF,
-                        estar al día y actualizada.</h4>
-                    <h3 *ngIf="form_1">Tipo de solicitud</h3>
-                    <p *ngIf="form_1">
-                        <mat-grid-list cols="2" rowHeight="100px">
+                        estar al día y actualizada.</h5>
+                    <p *ngIf="form_3">
+                        <mat-grid-list cols="6" rowHeight="100px">
                             <mat-grid-tile colspan="1" rowspan="1">
-                                <mat-form-field appearance="outline">
-                                    <mat-label>Tipo de solicitud</mat-label>
-                                    <mat-select formControlName="typeDocument">
-                                        <mat-option *ngFor="let TypeDoc of typeDocumentList"
-                                            [value]="TypeDoc.id">{{TypeDoc.descripcion}}</mat-option>
-                                    </mat-select>
-                                    <mat-error
-                                        *ngIf="formIdentificacionOrganismo.get('typeDocument')?.hasError('required')">Campo
-                                        requerido</mat-error>
-                                </mat-form-field>
+                                <mat-icon style="color: blue;">insert_drive_file</mat-icon>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="3" rowspan="1">
+                                <label>RUT</label><br><label>Nombre del documento guardado.pdf</label>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="2" rowspan="1">
+                                <button mat-stroked-button color="primary">CARGAR DOCUMENTO</button>
+                            </mat-grid-tile>
+                        </mat-grid-list>
+                    </p>
+
+                    <p *ngIf="form_3">
+                        <mat-grid-list cols="6" rowHeight="100px">
+                            <mat-grid-tile colspan="1" rowspan="1">
+                                <mat-icon style="color: blue;">insert_drive_file</mat-icon>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="3" rowspan="1">
+                                <label>Cámara y comercio / certificado de representación legal</label><br><label>Nombre
+                                    del documento guardado.pdf</label>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="2" rowspan="1">
+                                <button mat-stroked-button color="primary">CARGAR DOCUMENTO</button>
+                            </mat-grid-tile>
+                        </mat-grid-list>
+                    </p>
+
+                    <p *ngIf="form_3">
+                        <mat-grid-list cols="6" rowHeight="100px">
+                            <mat-grid-tile colspan="1" rowspan="1">
+                                <mat-icon style="color: blue;">insert_drive_file</mat-icon>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="3" rowspan="1">
+                                <label>Certificado de matricula mercantil de establecimiento de
+                                    comercio</label><br><label>Nombre del documento guardado.pdf</label>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="2" rowspan="1">
+                                <button mat-stroked-button color="primary">CARGAR DOCUMENTO</button>
                             </mat-grid-tile>
                         </mat-grid-list>
                     </p>
@@ -187,11 +213,11 @@
                             </mat-form-field>
                         </mat-grid-tile>
                     </mat-grid-list>
-                    <mat-divider></mat-divider>
+                    <mat-divider *ngIf="form_1 || form_2"></mat-divider>
                     <br>
-                    <h3>Ubicación</h3>
+                    <h3 *ngIf="form_1">Ubicación</h3>
 
-                    <p *ngIf="!form_3">
+                    <p *ngIf="form_1">
                         <mat-grid-list cols="2" rowHeight="100px">
                             <mat-grid-tile colspan="1" rowspan="1">
                                 <mat-form-field appearance="outline">
@@ -214,11 +240,11 @@
                         </mat-grid-list>
                     </p>
 
-                    <h3 *ngIf="!form_3">Datos de contacto</h3>
+                    <h3 *ngIf="form_1">Datos de contacto</h3>
 
-                    <h4 *ngIf="!form_3">indicativo + Teléfono</h4>
+                    <h4 *ngIf="form_1">indicativo + Teléfono</h4>
 
-                    <p *ngIf="!form_3">
+                    <p *ngIf="form_1">
                         <mat-grid-list cols="3" rowHeight="100px">
                             <mat-grid-tile colspan="1" rowspan="1">
                                 <mat-form-field appearance="outline">
@@ -243,14 +269,14 @@
                             </mat-grid-tile>
                         </mat-grid-list>
                     </p>
-                    <mat-divider></mat-divider>
+                    <mat-divider *ngIf="form_1"></mat-divider>
                     <br>
-                    <h4 *ngIf="!form_3">Correo electrónico</h4>
-                    <p *ngIf="!form_3"><mat-checkbox color='primary' checked="checked">Autorizo las comunicaciones
+                    <h4 *ngIf="form_1">Correo electrónico</h4>
+                    <p *ngIf="form_1"><mat-checkbox color='primary' checked="checked">Autorizo las comunicaciones
                             restantes del proceso
                             sean
                             enviados al (los) siguiente(s) correo(s):</mat-checkbox></p>
-                    <p *ngIf="!form_3">
+                    <p *ngIf="form_1">
                         <mat-grid-list cols="2" rowHeight="100px">
                             <mat-grid-tile colspan="1" rowspan="1">
                                 <mat-form-field appearance="outline">
@@ -266,6 +292,70 @@
                             </mat-grid-tile>
                         </mat-grid-list>
                     </p>
+                    <!--form2-->
+                    <h3 *ngIf="form_2">Ubicación</h3>
+
+                    <p *ngIf="form_2">
+                        <mat-grid-list cols="2" rowHeight="100px">
+                            <mat-grid-tile colspan="1" rowspan="1">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Departamento</mat-label>
+                                    <mat-select formControlName="typeDocument">
+                                        <mat-option *ngFor="let TypeDoc of typeDocumentList"
+                                            [value]="TypeDoc.id">{{TypeDoc.descripcion}}</mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="1" rowspan="1">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Ciudad / municipio</mat-label>
+                                    <mat-select formControlName="typeDocument">
+                                        <mat-option *ngFor="let TypeDoc of typeDocumentList"
+                                            [value]="TypeDoc.id">{{TypeDoc.descripcion}}</mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </mat-grid-tile>
+                        </mat-grid-list>
+                    </p>
+
+                    <h3 *ngIf="form_2">Datos de contacto</h3>
+
+                    <h4 *ngIf="form_2">indicativo +
+                        Teléfono&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        Correo electrónico contacto laboratorio</h4>
+                    <p *ngIf="form_2">
+                        <mat-grid-list cols="3" rowHeight="100px">
+                            <mat-grid-tile colspan="1" rowspan="1">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Número teléfonico</mat-label>
+                                    <input matInput type="text" placeholder="Nombre" formControlName="name">
+                                    <mat-error
+                                        *ngIf="formIdentificacionOrganismo.get('name')?.hasError('required')">Campo
+                                        requerido</mat-error>
+                                </mat-form-field>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="1" rowspan="1">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Extensión</mat-label>
+                                    <input matInput type="text" placeholder="Apellidos" formControlName="lastname">
+                                    <mat-error
+                                        *ngIf="formIdentificacionOrganismo.get('lastname')?.hasError('required')">Campo
+                                        requerido</mat-error>
+                                </mat-form-field>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="1" rowspan="1">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Correo electrónico</mat-label>
+                                    <input matInput type="text" placeholder="Nombre" formControlName="name">
+                                    <mat-error
+                                        *ngIf="formIdentificacionOrganismo.get('name')?.hasError('required')">Campo
+                                        requerido</mat-error>
+                                </mat-form-field>
+                            </mat-grid-tile>
+                        </mat-grid-list>
+                    </p>
+                    <br>
+                    <!--/form2-->
                     <mat-divider></mat-divider>
                     <p *ngIf="form_2">
                         <mat-grid-list cols="1" rowHeight="100px">

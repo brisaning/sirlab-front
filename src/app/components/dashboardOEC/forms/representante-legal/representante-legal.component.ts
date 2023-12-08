@@ -1,32 +1,35 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Cities, Item } from 'src/app/core/models/general.model';
 import { DataService } from 'src/app/services/common/data.service';
+import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
 
 @Component({
   selector: 'app-representante-legal',
   templateUrl: './representante-legal.component.html',
   styleUrls: ['./representante-legal.component.scss']
 })
-export class RepresentanteLegalComponent {
-  formIdentificacionOrganismo: FormGroup;
+export class RepresentanteLegalComponent implements OnInit {
+
+
+  formRepresentanteLegal: FormGroup;
   typeDocumentList: Item[] = [];
   locateexpiditionList: Cities[] = [];
 
 
-
-
   constructor(
+    private gnralSrv: GeneralhttpService,
+    private route: Router,
     private fb: FormBuilder,
     private ActiveRouter: ActivatedRoute,
     private dataService: DataService
   ) {
-    this.formIdentificacionOrganismo = this.fb.group({
+    this.formRepresentanteLegal = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(6)]],
-      lastname: ['', [Validators.required, Validators.minLength(6)]],
-      typeDocument: ['', Validators.required],
-      numdDocumento: [
+      typeRep: ['', [Validators.required, Validators.minLength(6)]],
+      expLocation: ['', Validators.required],
+      identificationNumber: [
         '',
         [
           Validators.required,
@@ -34,10 +37,8 @@ export class RepresentanteLegalComponent {
           Validators.pattern('^[0-9]*$'),
         ],
       ],
-      locateexpidition: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
-      authorizemessages: [null, [Validators.requiredTrue]],
-      termsandconditions: [null, [Validators.requiredTrue]],
+      locateExpidition: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]]
     });
   }
   form_1 = true;

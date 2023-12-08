@@ -1,5 +1,5 @@
 import { Component, ViewChild, OnInit, TemplateRef } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { FormControl, Validators } from '@angular/forms';
 import { Action } from './../../../core/const/action';
 import { headerTable, actionTable } from 'src/app/core/models/general.model';
 import { ParametroAcreditacion, Equipos, Actividades, ApiResponseAcreditacion, ApiResponseAutorizacion } from '../../../models/parameters';
@@ -39,8 +39,9 @@ export class SimulatorComponent implements OnInit {
 
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
-  days = new FormControl('');
+  days = new FormControl('', Validators.required);
   selectedLocation = '';
+  msnErrorDays = '';
   parameters = ELEMENT_DATA;
   parametersAdd = ELEMENT_DATA;
   parametersAut = ELEMENT_DATA_AUT;
@@ -125,6 +126,10 @@ export class SimulatorComponent implements OnInit {
       }
       this.parameters = data;
     });
+  }
+
+  getErrorMessage() {
+    return this.days.hasError('required') ? '¡Debes digitar un valor!' : '';
   }
 
   getAllTipoOrganizaciones() {
@@ -250,13 +255,19 @@ export class SimulatorComponent implements OnInit {
   }
 
   getPriceXdays(location: string) {
-    this.simulatorService
-      .getXdays(this.days.value, location)
-      .subscribe((response: any) => {
-        if (response.result) {
-          this.cost = response.result.valor;
-        }
-      });
+    if (this.days.value! < '2') {
+      this.msnErrorDays = '¡Debes digitar un valor númerico mayor a 1!';
+      this.cost = 0;
+    } else {
+      this.msnErrorDays = '';
+      this.simulatorService
+        .getXdays(this.days.value, location)
+        .subscribe((response: any) => {
+          if (response.result) {
+            this.cost = response.result.valor;
+          }
+        });
+    }
   }
 
   showModalRadioCero() {

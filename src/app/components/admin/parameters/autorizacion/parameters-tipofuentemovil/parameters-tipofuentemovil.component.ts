@@ -54,7 +54,7 @@ export class ParametersTipofuentemovilComponent {
     private store: Store
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(6)]],
+      descripcion: ['', [Validators.required, Validators.minLength(6), this.noSpecialCharsValidator()]],
       id: ['', [Validators.nullValidator]]
     });
     this.getUserData();
@@ -67,6 +67,15 @@ export class ParametersTipofuentemovilComponent {
       this.idActividad = idActividad?idActividad:'';
      // this.getAllActividad(idParametroMatriz, idComponente);
     });
+  }
+
+  noSpecialCharsValidator() {
+    return (control: { value: string; }) => {
+      const regex = /^[a-zA-ZñÑáéíóúÁÉÍÓÚüÜ]+$/;;
+      const isValid = regex.test(control.value);
+
+      return isValid ? null : { invalidChars: true };
+    };
   }
 
   ngOnInit() {
