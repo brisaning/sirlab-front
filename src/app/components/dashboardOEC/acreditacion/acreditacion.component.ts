@@ -18,9 +18,9 @@ export class AcreditacionComponent {
   step5: boolean = false;
   step6: boolean = false;
   step7: boolean = false;
-  active_step_1: string = 'disabled';
+  active_step_1: string = 'active';
   active_step_2: string = 'disabled';
-  active_step_3: string = 'active';
+  active_step_3: string = 'disabled';
   active_step_4: string = 'disabled';
   active_step_5: string = 'disabled';
   active_step_6: string = 'disabled';

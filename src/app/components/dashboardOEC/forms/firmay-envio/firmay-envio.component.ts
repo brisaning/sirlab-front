@@ -20,6 +20,10 @@ export class FirmayEnvioComponent {
     });
   }
 
+  onFileSelected() {
+
+  }
+
   onSubmit(){
 
   }

@@ -52,6 +52,15 @@
 
                 <p>A continuación, le invitamos a descargar el documento a través de la siguiente opción:</p> <br>
                 <p>Haga clic en el botón <span class="title">"Generar PDF".</span> </p>
+
+                <div>
+                    <mat-label>Seleccionar archivos</mat-label>
+                    <div class="file-upload-button" (click)="fileInput.click()">
+                        <mat-icon>attach_file</mat-icon>
+                        <span>Adjuntar archivos</span>
+                        <input class="file-input" type="file" accept="application/pdf" (change)="onFileSelected()" #fileInput multiple>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
