@@ -6,17 +6,14 @@ import {
   FormControl,
 } from '@angular/forms';
 import { Router } from '@angular/router';
-import { Item, Cities } from 'src/app/core/models/general.model';
-import { responseRegister } from 'src/app/core/models/auth.model';
-
+import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 
 @Component({
   selector: 'app-prevencion-conflictos-interes',
   templateUrl: './prevencion-conflictos-interes.component.html',
-  styleUrls: ['./prevencion-conflictos-interes.component.scss']
+  styleUrls: ['./prevencion-conflictos-interes.component.scss'],
 })
 export class PrevencionConflictosInteresComponent implements OnInit {
-
   conflictosForm: FormGroup;
   formulariosDinamicos: FormGroup[] = [];
   formulariosDinamicos2: FormGroup[] = [];
@@ -31,40 +28,47 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     id: 0,
   };
 
-selectOption = [
-  {
-    id:1,
-    name: 'Si'
-  },
-  {
-    id:2,
-    name: 'No'
-  }
-];
+  selectOption = [
+    {
+      id: 1,
+      name: 'Si',
+    },
+    {
+      id: 2,
+      name: 'No',
+    },
+  ];
 
-tipoRepresentante = [
-  {
-    id:1,
-    name: 'Principal Titular'
-  },
-  {
-    id:2,
-    name: 'Suplente'
-  },
-  {
-    id:3,
-    name: 'Apoderado'
-  }
-];
+  tipoRepresentante = [
+    {
+      id: 1,
+      name: 'Principal Titular',
+    },
+    {
+      id: 2,
+      name: 'Suplente',
+    },
+    {
+      id: 3,
+      name: 'Apoderado',
+    },
+  ];
 
   constructor(
     private route: Router,
     private fb: FormBuilder,
+    private solicitudesSrv: SolicitudesService
   ) {
     this.conflictosForm = this.fb.group({
       idSolicitud: ['', [Validators.required]],
       lastname: ['', [Validators.required]],
       typeDocument: ['', Validators.required],
+    });
+
+    this.conflictosForm.valueChanges.subscribe(() => {
+      // Cuando cambian los valores del formulario, valida y comunica la validez
+      const isValid = this.conflictosForm.valid;
+      this.solicitudesSrv.setFormValidity(isValid);
     });
   }
 
@@ -78,10 +82,14 @@ tipoRepresentante = [
     console.log('Opción seleccionada:', this.servcioConsultoriaSelect);
     // Puedes llamar a la función 'change(pregunta)' aquí si es necesario.
     // change(this.servcioConsultoriaSelect);
+    if (this.servcioConsultoriaSelect.name=='Si') {
+      this.solicitudesSrv.setFormValidity(true);
+    }
   }
 
   agregarNuevoFormulario() {
-    if (this.formulariosDinamicos.length < 4) { // Máximo de 4 formularios
+    if (this.formulariosDinamicos.length < 4) {
+      // Máximo de 4 formularios
       const nuevoFormulario = this.fb.group({
         nombre: ['', Validators.required],
         tipoRepresentante: ['', Validators.required],
@@ -91,14 +99,13 @@ tipoRepresentante = [
 
       this.formulariosDinamicos.push(nuevoFormulario);
     } else {
-      alert(
-        'Solo se permiten 4 formularios.'
-        )
+      alert('Solo se permiten 4 formularios.');
     }
   }
 
   agregarNuevoFormulario2() {
-    if (this.formulariosDinamicos2.length < 4) { // Máximo de 4 formularios
+    if (this.formulariosDinamicos2.length < 4) {
+      // Máximo de 4 formularios
       const nuevoFormulario = this.fb.group({
         nombre2: ['', Validators.required],
         tipoRepresentante2: ['', Validators.required],
@@ -108,9 +115,7 @@ tipoRepresentante = [
 
       this.formulariosDinamicos2.push(nuevoFormulario);
     } else {
-      alert(
-        'Solo se permiten 4 formularios.'
-        )
+      alert('Solo se permiten 4 formularios.');
     }
   }
 
@@ -134,5 +139,4 @@ tipoRepresentante = [
     console.log(this.formulariosDinamicos);
     console.log(this.formulariosDinamicos2);
   }
-
 }

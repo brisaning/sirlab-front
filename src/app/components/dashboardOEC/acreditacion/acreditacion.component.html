@@ -10,16 +10,15 @@
         <div class="col-3">
 
             <ul class="list-group">
-                <li class="list-group-item {{active_step_1}}">
+                <li class="list-group-item active">
                     <a [routerLink]="" routerLinkActive="active-link">
-                        <span class="ico" *ngIf="step1">1</span><span class="ico" *ngIf="step2"
-                            style="background-color: green !important;">✔</span> Identificación
-                        organismo de evaluación de la conformidad </a>
+                        <span class="ico" *ngIf="currentStep==1">1</span><span class="ico" *ngIf="currentStep==1" style="background-color: green !important;">✔</span> Identificación organismo de evaluación de la conformidad
+                    </a>
                 </li>
-                <li class="list-group-item {{active_step_2}}">
+
+                <li class="list-group-item">
                     <a [routerLink]="" routerLinkActive="active-link">
-                        <span class="ico" *ngIf="step1 || step2">2</span><span class="ico" *ngIf="step3"
-                            style="background-color: green !important;">✔</span> Represente legal/ suplente o apoderado
+                        <span class="ico" *ngIf="currentStep==1">1</span><span class="ico" *ngIf="currentStep==1" style="background-color: green !important;">✔</span> Represente legal/ suplente o apoderado
                     </a>
                 </li>
                 <li class="list-group-item disabled">
@@ -47,13 +46,33 @@
         </div>
         <div class="col">
             <div class="main">
-                <app-identificacion-organimo *ngIf="step1"></app-identificacion-organimo>
-                <app-representante-legal *ngIf="step2"></app-representante-legal>
-                <app-prevencion-conflictos-interes *ngIf="step3"></app-prevencion-conflictos-interes>
-                <app-matrices-inscripcionde-variables *ngIf="step4"></app-matrices-inscripcionde-variables>
-                <app-alcance *ngIf="step5"></app-alcance>
-                <app-talento-humano *ngIf="step6"></app-talento-humano>
-                <app-firmay-envio *ngIf="step7"></app-firmay-envio>
+
+                <div>
+                    <ng-container *ngIf="currentStep === 1">
+                        <app-identificacion-organimo></app-identificacion-organimo>
+                    </ng-container>
+                    <ng-container *ngIf="currentStep === 2">
+                        <app-representante-legal></app-representante-legal>
+                    </ng-container>
+                    <ng-container *ngIf="currentStep === 3">
+                        <app-prevencion-conflictos-interes></app-prevencion-conflictos-interes>
+                    </ng-container>
+                    <ng-container *ngIf="currentStep === 4">
+                        <app-matrices-inscripcionde-variables></app-matrices-inscripcionde-variables>
+                    </ng-container>
+                    <ng-container *ngIf="currentStep === 5">
+                        <app-alcance></app-alcance>
+                    </ng-container>
+                    <ng-container *ngIf="currentStep === 6">
+                        <app-talento-humano></app-talento-humano>
+                    </ng-container>
+                    <ng-container *ngIf="currentStep === 7">
+                        <app-firmay-envio></app-firmay-envio>
+                    </ng-container>
+
+                    <button (click)="atras()" [disabled]="currentStep === 1">Atrás</button>
+                    <button (click)="siguiente()" [disabled]="currentStep === 8">Siguiente</button>
+                </div>
             </div>
         </div>
     </div>

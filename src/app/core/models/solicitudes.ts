@@ -1,3 +1,9 @@
+export interface ApiResponse{
+  messages: string;
+  result: {
+  };
+}
+
 
 export interface evaluacionConformidadRequest {
   idSolicitud: number;

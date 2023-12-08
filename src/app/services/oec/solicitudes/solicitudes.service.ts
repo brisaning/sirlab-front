@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, catchError, map, of, throwError } from 'rxjs';
+import { Observable, Subject, catchError, map, of, throwError } from 'rxjs';
 import { environment } from 'src/app/environment/environment';
 
-import { ApiResponse } from 'src/app/models/parameters';
 import { responseRegister } from 'src/app/core/models/auth.model';
 import {
+  ApiResponse,
   evaluacionConformidadRequest,
   dataSede,
   identificacionOrganismo,
@@ -29,9 +29,27 @@ export class SolicitudesService {
     }),
   };
 
+  private currentStep = 1;
+  private formValidSubject = new Subject<boolean>();
 
   constructor(private http: HttpClient) {
 
+  }
+
+  getCurrentStep() {
+    return this.currentStep;
+  }
+
+  setCurrentStep(step: number) {
+    this.currentStep = step;
+  }
+
+  setFormValidity(valid: boolean) {
+    this.formValidSubject.next(valid);
+  }
+
+  getFormValidity(): Observable<boolean> {
+    return this.formValidSubject.asObservable();
   }
 
    InsertSolicitud(data:evaluacionConformidadRequest){
@@ -78,7 +96,7 @@ export class SolicitudesService {
         return dataResult;
       })
     );
-  }  
+  }
 
   getSolicitudById(id:number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getSolicitudById?id=${id}`).pipe(

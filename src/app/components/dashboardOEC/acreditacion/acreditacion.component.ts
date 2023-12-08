@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { DataService } from 'src/app/services/common/data.service';
+import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 
 @Component({
   selector: 'app-acreditacion',
@@ -8,32 +9,40 @@ import { DataService } from 'src/app/services/common/data.service';
 })
 export class AcreditacionComponent {
 
-  constructor(private dataService: DataService) {
+  constructor(
+    private solicitudesSrv: SolicitudesService,
+    private dataService: DataService) {
 
   }
-  step1: boolean = true;
-  step2: boolean = false;
-  step3: boolean = false;
-  step4: boolean = false;
-  step5: boolean = false;
-  step6: boolean = false;
-  step7: boolean = false;
-  active_step_1: string = 'active';
-  active_step_2: string = 'disabled';
-  active_step_3: string = 'disabled';
-  active_step_4: string = 'disabled';
-  active_step_5: string = 'disabled';
-  active_step_6: string = 'disabled';
-  active_step_7: string = 'disabled';
+
+
+  currentStep= 3;
+
+  isFormValid = false;
 
   ngOnInit() {
     this.dataService.getSharedData().subscribe((data) => {
       if (data === 'step1_complete') {
-        this.step1 = false;
-        this.step2 = true;
-        this.active_step_1 = 'disabled';
-        this.active_step_2 = 'active';
       }
     });
+    this.solicitudesSrv.getFormValidity().subscribe(validity => {
+      this.isFormValid = validity;
+    });
+  }
+
+  atras() {
+    if (this.currentStep > 1) {
+      this.currentStep--;
+      this.solicitudesSrv.setCurrentStep(this.currentStep);
+    }
+  }
+
+  siguiente() {
+    if (this.currentStep < 8 && this.isFormValid) {
+      this.currentStep++;
+      this.solicitudesSrv.setCurrentStep(this.currentStep);
+    } else {
+      alert('eror');
+    }
   }
 }
