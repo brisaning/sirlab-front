@@ -1,5 +1,5 @@
 <div class="row">
-    <div class="col-12">
+    <div class="col-12 headerForm">
         <h1>Información para prevenir posibles conflictos de interés</h1>
     </div>
     <div class="col">
@@ -125,7 +125,7 @@
                                             <mat-select formControlName="tipoRepresentante2">
                                                 <mat-option *ngFor="let TypeDoc of tipoRepresentante" [value]="TypeDoc.id">{{TypeDoc.name}}</mat-option>
                                             </mat-select>
-                                            <mat-error *ngIf="formulariosDinamicos[i].get('tipoRepresentante2')?.hasError('required')">Campo requerido</mat-error>
+                                            <mat-error *ngIf="formulariosDinamicos2[i].get('tipoRepresentante2')?.hasError('required')">Campo requerido</mat-error>
                                         </mat-form-field>
                                     </div>
                                 </div>

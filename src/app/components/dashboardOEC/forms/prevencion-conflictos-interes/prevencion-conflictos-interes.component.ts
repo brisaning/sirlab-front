@@ -132,6 +132,7 @@ tipoRepresentante = [
 
   next() {
     console.log(this.formulariosDinamicos);
+    console.log(this.formulariosDinamicos2);
   }
 
 }

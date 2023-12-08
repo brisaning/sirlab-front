@@ -11,9 +11,9 @@ export class AcreditacionComponent {
   constructor(private dataService: DataService) {
 
   }
-  step1: boolean = false;
+  step1: boolean = true;
   step2: boolean = false;
-  step3: boolean = true;
+  step3: boolean = false;
   step4: boolean = false;
   step5: boolean = false;
   step6: boolean = false;

@@ -1,4 +1,9 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
+import { showtabletRoles } from 'src/app/core/models/admin.model';
+import { actionTable, headerTable } from 'src/app/core/models/general.model';
+import { ModulesService } from 'src/app/services/admin/modules/modules.service';
+import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
+import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 
 @Component({
   selector: 'app-matrices-inscripcionde-variables',
@@ -6,5 +11,42 @@ import { Component } from '@angular/core';
   styleUrls: ['./matrices-inscripcionde-variables.component.scss']
 })
 export class MatricesInscripciondeVariablesComponent {
+
+  @ViewChild(TabletComponent)
+  tableComp!: TabletComponent;
+
+  header: headerTable[] = [
+    { name: 'MATRIZ', descripcion: 'descripcion' }
+  ];
+
+  data: showtabletRoles[] = [];
+
+  actions: actionTable[] = [{ icon: 'visibility', id: 3 }];
+  name: string = '';
+  descr: string = '';
+
+  constructor(
+    private modSvc: ModulesService,
+    private cdr: ChangeDetectorRef,
+    private dialogService: DialogService
+  ) {}
+
+  handleAction(actionElement: any) {
+    this.name = actionElement.element.descripcion;
+    this.descr = actionElement.element.descripcion;
+    this.openDialogCustom(this.name, this.descr);
+  }
+
+  openDialogCustom(name: string, descr: string) {
+    this.dialogService
+      .openDialog({
+        title: name,
+        content: descr,
+      })
+      .afterClosed()
+      .subscribe((res) => {
+        //console.log(res);
+      });
+  }
 
 }
