@@ -154,6 +154,13 @@ export class ParametersVariableComponent {
     this.tableComp.cargeData();
   }
 
+  clearSearch() {
+    this.searchTerm = '';
+    this.yourData = this.dataStatic.filter((item) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+  }
+
   onSave() {
     const data = {
       idVariable: this.parametersForm.value.id,

@@ -140,6 +140,13 @@ export class ParametersMethodComponent {
     this.tableComp.cargeData();
   }
 
+  clearSearch() {
+    this.searchTerm = '';
+    this.yourData = this.dataStatic.filter((item) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+  }
+
   createMetodo(){
     this.parametersForm.patchValue({
       descripcion: '',

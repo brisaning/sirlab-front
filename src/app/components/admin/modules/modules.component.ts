@@ -79,6 +79,12 @@ export class ModulesComponent implements OnInit {
     this.cdr.detectChanges();
     this.tableComp.cargeData();
   }
+  clearSearch() {
+    this.searchTerm = '';
+    this.data = this.dataStatic.filter((item) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+  }
 
   handleAction(actionElement: any) {
     this.name = actionElement.element.descripcion;

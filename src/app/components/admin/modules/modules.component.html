@@ -16,7 +16,10 @@
             <mat-label>Buscar</mat-label>
             <mat-icon matPrefix>search</mat-icon>
             <!-- Icono al inicio -->
-            <input matInput type="text" placeholder="Buscar" [(ngModel)]="searchTerm" (input)="onSearch()">
+            <input matInput type="text" placeholder="Buscar" [(ngModel)]="searchTerm" (input)="onSearch()" />
+            <button mat-button *ngIf="searchTerm" matSuffix (click)="clearSearch()">
+              <mat-icon>clear</mat-icon>
+            </button>
         </mat-form-field>
     </p>
 

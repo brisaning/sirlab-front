@@ -114,6 +114,13 @@ export class ParametersArraysComponent implements OnInit {
     this.tableComp.cargeData();
   }
 
+  clearSearch() {
+    this.searchTerm = '';
+    this.yourData = this.dataStatic.filter((item) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+  }
+
   onSave() {
     const data={
       "idMatriz": this.parametersForm.value.id,

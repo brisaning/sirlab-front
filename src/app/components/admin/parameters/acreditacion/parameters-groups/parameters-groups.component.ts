@@ -129,6 +129,13 @@ export class ParametersGroupsComponent {
     this.tableComp.cargeData();
   }
 
+  clearSearch() {
+    this.searchTerm = '';
+    this.yourData = this.dataStatic.filter((item) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+  }
+
   onSave() {
     const data={
       idGrupo: this.parametersForm.value.id,

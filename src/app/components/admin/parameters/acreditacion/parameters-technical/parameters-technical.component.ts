@@ -157,6 +157,13 @@ export class ParametersTechnicalComponent {
     this.tableComp.cargeData();
   }
 
+  clearSearch() {
+    this.searchTerm = '';
+    this.yourData = this.dataStatic.filter((item) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+  }
+
   onSave() {
     const data = {
       idTecnica: this.parametersForm.value.id,
