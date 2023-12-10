@@ -6,7 +6,7 @@ import { ParametersService } from 'src/app/services/parameters/parameters.servic
 import { SimulatorService } from 'src/app/services/simulator/simulator.service';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
-
+import { Action } from 'src/app/core/const/action';
 
 const ELEMENT_DATA: ParametroAcreditacion[] = [];
 const ELEMENT_DATA_AUT: Equipos[] = [];
@@ -36,9 +36,11 @@ export class MatricesInscripciondeVariablesComponent {
   ];
 
   parameters = ELEMENT_DATA;
+  parametersAdd = ELEMENT_DATA;
   options_tipo_org: any[] = [];
   selectedLocation = '';
-  actions: actionTable[] = [{ icon: 'visibility', id: 3 }];
+  actions: actionTable[] = [{ icon: 'add_circle', id: 1 }];
+  actionsAdd: actionTable[] = [{ icon: 'delete', id: 3 }];
   name: string = '';
   descr: string = '';
   isLoading: boolean = false;
@@ -52,12 +54,7 @@ export class MatricesInscripciondeVariablesComponent {
 
   ngOnInit() {
     this.getAllTipoOrganizaciones();
-    this.dataService.getSharedData().subscribe((data) => {
-      if (data === '') {
-        this.getParameters();
-      }
-      this.parameters = data;
-    });
+    this.getParameters();
   }
 
   getAllTipoOrganizaciones() {
@@ -100,11 +97,36 @@ export class MatricesInscripciondeVariablesComponent {
       });
   }
 
+  selectedOptionTipoSolicitud: string = '';
+  showFondo: boolean = true;
+  showCotizador: boolean = false;
+  showTableMatriz: boolean = false;
+  showTableMatrizAdd: boolean = false;
+  showTablesAcred: boolean = false;
+  selectedOptionTipoCotizacion: string = '';
 
-  handleAction(actionElement: any) {
-    this.name = actionElement.element.descripcion;
-    this.descr = actionElement.element.descripcion;
-    this.openDialogCustom(this.name, this.descr);
+  onOptionTipoCotizacionChange() {
+
+    console.log(this.selectedOptionTipoSolicitud);
+    this.getParameters();
+      this.showCotizador = false;
+      this.showTablesAcred = false;
+      this.showTableMatriz = true;
+      this.showFondo = false;
+  }
+
+
+  handleAction(event: any) {
+    if (Action.create === event.action) {
+      this.parametersAdd.push(event.element);
+      this.showTableMatrizAdd = true;
+      console.log(this.parametersAdd);
+
+    this.tableComp.cargeData();
+    }
+    if (Action.delete === event.action) {
+      this.parametersAdd = this.parametersAdd.filter(e => e != event.element);
+    }
   }
 
   openDialogCustom(name: string, descr: string) {

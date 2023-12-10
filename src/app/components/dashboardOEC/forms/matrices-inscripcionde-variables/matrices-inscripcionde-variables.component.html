@@ -17,10 +17,18 @@
     </div>
 </div>
 
-<ng-container>
-    <app-tablet [data]="parameters" [headers]="headers" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>
+<div class="row mb-5">
+    <div class="col">
+        <app-tablet [data]="parameters" [headers]="headers" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>
 
-</ng-container>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <app-tablet [data]="parametersAdd" [headers]="headers" [actions]="actionsAdd" (actionClicked)="handleAction($event)" *ngIf="showTableMatrizAdd"></app-tablet>
+    </div>
+</div>
 
 <div class="row">
     <div class="col-12">

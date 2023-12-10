@@ -28,6 +28,7 @@
                 </div>
 
             </div>
+
             <div class="row">
                 <div class="col-6">
                     <mat-form-field appearance="outline">
@@ -45,54 +46,46 @@
                 </div>
             </div>
 
+            <div class="row">
+                <div class="col-12">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Ciudad / municipio</mat-label>
+                        <mat-select formControlName="typeDocument">
+                            <mat-option></mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
 
-            <p>
-                <mat-grid-list cols="6" rowHeight="100px">
-                    <mat-grid-tile colspan="3" rowspan="1">
-                        <mat-form-field appearance="outline">
-                            <mat-label>Ciudad / municipio</mat-label>
-                            <mat-select formControlName="typeDocument">
-                                <mat-option></mat-option>
-                            </mat-select>
-                        </mat-form-field>
-                    </mat-grid-tile>
-                </mat-grid-list>
-            </p>
             <mat-divider></mat-divider>
-            <br>
-            <h5>Correo electrónico</h5>
-            <p>
-                <mat-checkbox color='primary' checked="checked">Autorizo las comunicaciones restantes del proceso sean enviados al (los) siguiente(s) correo(s):</mat-checkbox>
-            </p>
-            <p>
-                <mat-grid-list cols="2" rowHeight="100px">
-                    <mat-grid-tile colspan="1" rowspan="1">
-                        <mat-form-field appearance="outline">
-                            <mat-label>Correo electrónico</mat-label>
-                            <input matInput type="email" placeholder="Correo electrónico" formControlName="email" required>
-                            <mat-error *ngIf="formRepresentanteLegal.get('email')?.hasError('email')">Campo requerido
-                            </mat-error>
-                        </mat-form-field>
-                    </mat-grid-tile>
-                    <mat-grid-tile colspan="1" rowspan="1">
-                        <button mat-stroked-button color="primary">AGREGAR OTRO CORREO ELECTRÓNICO +</button>
-                    </mat-grid-tile>
-                </mat-grid-list>
-            </p>
-            <p>
-                <mat-grid-list cols="6" rowHeight="100px">
-                    <mat-grid-tile colspan="1" rowspan="1">
-                        <button mat-stroked-button color="primary" class="btnCancel" (click)="formChange('atras')">ATRÁS</button>
-                    </mat-grid-tile>
-                    <mat-grid-tile colspan="4" rowspan="1">
-                    </mat-grid-tile>
-                    <mat-grid-tile colspan="1" rowspan="1">
-                        <button mat-raised-button color="primary" class="btnSgt" (click)="formChange('siguiente')">SIGUIENTE ></button>
-                    </mat-grid-tile>
-                </mat-grid-list>
-            </p>
-        </form>
 
+            <div class="row">
+                <h5>Correo electrónico</h5>
+                <p>
+                    <mat-checkbox color='primary' checked="checked">Autorizo las comunicaciones restantes del proceso sean enviados al (los) siguiente(s) correo(s):</mat-checkbox>
+                </p>
+                <div class="col-8">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Correo electrónico</mat-label>
+                        <input matInput type="email" placeholder="Correo electrónico" formControlName="email" required>
+                        <mat-error *ngIf="formRepresentanteLegal.get('email')?.hasError('email')">Campo requerido
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div class="col-4">
+                    <button mat-stroked-button color="primary">AGREGAR OTRO CORREO ELECTRÓNICO +</button>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-6">
+                    <button mat-stroked-button color="primary" class="btnCancel" (click)="formChange('atras')">ATRÁS</button>
+                </div>
+                <div class="col-6">
+                    <button mat-raised-button color="primary" class="btnSgt" (click)="formChange('siguiente')">SIGUIENTE ></button>
+                </div>
+            </div>
+        </form>
 
     </div>
 </div>

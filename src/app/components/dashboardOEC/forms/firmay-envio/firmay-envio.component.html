@@ -37,9 +37,9 @@
                         <div class="col-6">
                             <mat-form-field appearance="outline">
                                 <mat-label>Cargo</mat-label>
-                                <input matInput type="text" placeholder="Ex. Pizza" formControlName="password" placeholder="Contraseña">
-                                <mat-error *ngIf="responsableForm.get('password')?.hasError('required')">Campo requerido</mat-error>
-                                <mat-error *ngIf="responsableForm.get('password')?.hasError('minlength')">La contraseña debe tener al menos 6 caracteres</mat-error>
+                                <input matInput type="text" placeholder="Ex. Pizza" formControlName="cargo" placeholder="Contraseña">
+                                <mat-error *ngIf="responsableForm.get('cargo')?.hasError('required')">Campo requerido</mat-error>
+                                <mat-error *ngIf="responsableForm.get('cargo')?.hasError('minlength')">La contraseña debe tener al menos 6 caracteres</mat-error>
                             </mat-form-field>
                         </div>
                     </div>

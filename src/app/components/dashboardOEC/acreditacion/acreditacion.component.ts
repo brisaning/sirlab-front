@@ -14,6 +14,8 @@ export class AcreditacionComponent {
   currentStep= 1;
   isFormValid = false;
   btnFInalPaso1Valid = false;
+  textoBtnAtras = 'ATRÁS';
+  textBtnSiguiente = 'SIGUIENTE';
 
   tabs: { id: number, label: string, disabled: boolean }[] = [
     { id: 1, label: 'Identificación organismo de evaluación de la conformidad', disabled: false },
@@ -65,6 +67,8 @@ export class AcreditacionComponent {
     this.tabs.forEach(tab => {
       tab.disabled = tab.id > this.currentStep + 1 || tab.id <= this.currentStep - 3;
     });
+    this.textoBtnAtras =  idTab==1? 'CANCELAR' : 'ATRÁS';
+    this.textBtnSiguiente =  idTab==7? 'FINALIZAR' : 'SIGUIENTE';
   }
 
   atras() {
@@ -72,6 +76,9 @@ export class AcreditacionComponent {
       this.currentStep--;
       this.solicitudesSrv.setCurrentStep(this.currentStep);
     }
+    console.log(this.currentStep);
+    this.textoBtnAtras =  this.currentStep==1? 'CANCELAR' : 'ATRÁS';
+    this.textBtnSiguiente =  this.currentStep==7? 'FINALIZAR' : 'SIGUIENTE';
   }
 
   siguiente() {
@@ -81,5 +88,8 @@ export class AcreditacionComponent {
     } else {
       alert('eror');
     }
+    console.log(this.currentStep);
+    this.textoBtnAtras =  this.currentStep==1? 'CANCELAR' : 'ATRÁS';
+    this.textBtnSiguiente =  this.currentStep==7? 'FINALIZAR' : 'SIGUIENTE';
   }
 }

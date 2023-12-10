@@ -19,7 +19,7 @@ export class FirmayEnvioComponent {
     private fb: FormBuilder,
   ) {
     this.responsableForm = this.fb.group({
-      name: ['', [Validators.required, Validators.email]],
+      email: ['', [Validators.required, Validators.email]],
       cargo: ['', [Validators.required, Validators.minLength(6)]],
     });
   }
