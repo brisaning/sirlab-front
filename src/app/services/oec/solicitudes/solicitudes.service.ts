@@ -98,7 +98,7 @@ export class SolicitudesService {
     );
   }
 
-  getSolicitudById(id:number) {
+  getSolicitudById(id:string = '0') {
     return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getSolicitudById?id=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
@@ -144,7 +144,7 @@ export class SolicitudesService {
     );
   }
 
-  getSedesSolicitud(id:number) {
+  getSedesSolicitud(id:string) {
     return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getSedesSolicitud?id=${id}`).pipe(
       map((dataResult) => {
         return dataResult;

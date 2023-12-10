@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
 import { ActivatedRoute } from '@angular/router';
 import { DataService } from 'src/app/services/common/data.service';
@@ -18,6 +18,10 @@ import { Item, Cities } from 'src/app/core/models/general.model';
   styleUrls: ['./identificacion-organimo.component.scss']
 })
 export class IdentificacionOrganimoComponent implements OnInit {
+
+  @Input()
+  idSolicitud!: string;
+
   formIdentificacionOrganismo: FormGroup;
   typeDocumentList: Item[] = [];
   locateexpiditionList: Cities[] = [];

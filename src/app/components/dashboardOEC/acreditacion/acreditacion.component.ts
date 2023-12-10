@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { DataService } from 'src/app/services/common/data.service';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 
@@ -9,24 +10,56 @@ import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes
 })
 export class AcreditacionComponent {
 
+  idSolicitud:string = '';
+  currentStep= 1;
+  isFormValid = false;
+
+  tabs: { id: number, label: string, disabled: boolean }[] = [
+    { id: 1, label: 'Identificación organismo de evaluación de la conformidad', disabled: false },
+    { id: 2, label: 'Represente legal/ suplente o apoderado', disabled: true },
+    { id: 3, label: 'Información para prevenir posibles conflictos de interés', disabled: true },
+    { id: 4, label: 'Selección de Matrices e inscripción de variables', disabled: true },
+    { id: 5, label: 'Alcance', disabled: true },
+    { id: 6, label: 'Talento humano', disabled: true },
+    { id: 7, label: 'Firma y envio de la solicitud', disabled: true }
+  ];
+
   constructor(
     private solicitudesSrv: SolicitudesService,
-    private dataService: DataService) {
+    private dataService: DataService,
+    private routeActive: ActivatedRoute,) {
+      this.routeActive.paramMap.subscribe((params) => {
+        const idsol= params.get('idSolicitud')
+        this.idSolicitud = idsol?idsol:'';
+        if (this.idSolicitud !== '0') {
+          this.getSolicitudById();
+        }
+      });
+  }
+
+  ngOnInit() {
+    this.solicitudesSrv.getFormValidity().subscribe(validity => {
+      this.isFormValid = validity;
+    });
+  }
+
+  getSolicitudById(){
+   if (this.idSolicitud) {
+    this.solicitudesSrv.getSolicitudById(this.idSolicitud).subscribe(solicitud => {
+      if (solicitud.isSuccess){
+
+      } else {
+        alert(solicitud.messages);
+      }
+    });
+   }
 
   }
 
-
-  currentStep= 3;
-
-  isFormValid = false;
-
-  ngOnInit() {
-    this.dataService.getSharedData().subscribe((data) => {
-      if (data === 'step1_complete') {
-      }
-    });
-    this.solicitudesSrv.getFormValidity().subscribe(validity => {
-      this.isFormValid = validity;
+  changeTab(idTab:number){
+    this.currentStep = idTab;
+    this.tabs.forEach(tab => {
+      tab.disabled = tab.id > this.currentStep + 1 || tab.id <= this.currentStep - 3;
     });
   }
 

@@ -1,5 +1,6 @@
 export interface ApiResponse{
-  messages: string;
+  isSuccess: boolean | null;
+  messages: string | null;
   result: {
   };
 }

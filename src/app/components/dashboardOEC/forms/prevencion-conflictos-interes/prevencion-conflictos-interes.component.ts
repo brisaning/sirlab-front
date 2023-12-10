@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import {
   FormGroup,
   FormBuilder,
@@ -14,6 +14,10 @@ import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes
   styleUrls: ['./prevencion-conflictos-interes.component.scss'],
 })
 export class PrevencionConflictosInteresComponent implements OnInit {
+
+  @Input()
+  idSolicitud!: string;
+
   conflictosForm: FormGroup;
   formulariosDinamicos: FormGroup[] = [];
   formulariosDinamicos2: FormGroup[] = [];
@@ -64,17 +68,17 @@ export class PrevencionConflictosInteresComponent implements OnInit {
       lastname: ['', [Validators.required]],
       typeDocument: ['', Validators.required],
     });
-
-    this.conflictosForm.valueChanges.subscribe(() => {
-      // Cuando cambian los valores del formulario, valida y comunica la validez
-      const isValid = this.conflictosForm.valid;
-      this.solicitudesSrv.setFormValidity(isValid);
-    });
   }
 
   ngOnInit(): void {
     this.agregarNuevoFormulario();
     this.agregarNuevoFormulario2();
+    this.conflictosForm.valueChanges.subscribe(() => {
+      // Cuando cambian los valores del formulario, valida y comunica la validez
+      const isValid = this.conflictosForm.valid;
+      this.solicitudesSrv.setFormValidity(isValid);
+    });
+    console.log(this.idSolicitud);
   }
 
   onChangePregunta() {
@@ -82,9 +86,15 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     console.log('Opción seleccionada:', this.servcioConsultoriaSelect);
     // Puedes llamar a la función 'change(pregunta)' aquí si es necesario.
     // change(this.servcioConsultoriaSelect);
-    if (this.servcioConsultoriaSelect.name=='Si') {
+    if (this.servcioConsultoriaSelect.name=='No' && this.auditoriaInternaSelect.name =='No') {
       this.solicitudesSrv.setFormValidity(true);
+    } else {
+      this.solicitudesSrv.setFormValidity(false);
     }
+  }
+
+  changeForm(){
+    console.log(this.formulariosDinamicos);
   }
 
   agregarNuevoFormulario() {

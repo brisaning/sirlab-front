@@ -60,7 +60,7 @@ export class ParametersVariableComponent {
     private store: Store
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(6), this.noSpecialCharsValidator()]],
+      descripcion: ['', [Validators.required, Validators.minLength(4), this.noSpecialCharsValidator()]],
       id: ['', [Validators.nullValidator]],
     });
     this.getUserData();
@@ -68,7 +68,7 @@ export class ParametersVariableComponent {
 
   noSpecialCharsValidator() {
     return (control: { value: string; }) => {
-      const regex = /^[a-zA-ZñÑáéíóúÁÉÍÓÚüÜ]+$/;;
+      const regex = /^[a-zA]+$/;
       const isValid = regex.test(control.value);
 
       return isValid ? null : { invalidChars: true };

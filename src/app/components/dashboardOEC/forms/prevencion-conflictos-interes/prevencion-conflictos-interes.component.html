@@ -91,8 +91,8 @@
                 <div appearance="outline">
                     <label></label>
                     <select class="form-select" [(ngModel)]="auditoriaInternaSelect" (change)="onChangePregunta()">
-              <option *ngFor="let pregunta of selectOption" [ngValue]="pregunta">{{pregunta.name}}</option>
-          </select>
+                        <option *ngFor="let pregunta of selectOption" [ngValue]="pregunta">{{pregunta.name}}</option>
+                    </select>
                 </div>
             </div>
         </div>
@@ -115,14 +115,14 @@
                                     <div class="col-6">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Representante legal</mat-label>
-                                            <input matInput type="text" placeholder="Nombre" formControlName="nombre2">
+                                            <input matInput type="text" placeholder="Nombre" formControlName="nombre2" (blur)="changeForm()">
                                             <mat-error *ngIf="formulariosDinamicos2[i].get('nombre2')?.hasError('required')">Campo requerido</mat-error>
                                         </mat-form-field>
                                     </div>
                                     <div class="col-6">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Tipo de representante</mat-label>
-                                            <mat-select formControlName="tipoRepresentante2">
+                                            <mat-select formControlName="tipoRepresentante2" (blur)="changeForm()">
                                                 <mat-option *ngFor="let TypeDoc of tipoRepresentante" [value]="TypeDoc.id">{{TypeDoc.name}}</mat-option>
                                             </mat-select>
                                             <mat-error *ngIf="formulariosDinamicos2[i].get('tipoRepresentante2')?.hasError('required')">Campo requerido</mat-error>
@@ -133,7 +133,7 @@
                                     <div class="col-6">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Nombre asesor/consultor</mat-label>
-                                            <input matInput type="text" placeholder="Nombre asesor/consultor" formControlName="nombreAsesor2">
+                                            <input matInput type="text" placeholder="Nombre asesor/consultor" formControlName="nombreAsesor2" (blur)="changeForm()">
                                             <mat-error *ngIf="formulariosDinamicos2[i].get('nombreAsesor2')?.hasError('required')">Campo requerido</mat-error>
                                         </mat-form-field>
                                     </div>
@@ -141,7 +141,7 @@
                                     <div class="col-6">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Fecha informe final</mat-label>
-                                            <input matInput [matDatepicker]="picker" formControlName="fechaRadicado2">
+                                            <input matInput [matDatepicker]="picker" formControlName="fechaRadicado2" (dateChange)="changeForm()">
                                             <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
                                             <mat-datepicker #picker></mat-datepicker>
                                             <mat-error *ngIf="formulariosDinamicos2[i].get('fechaRadicado2')?.hasError('required')">Campo requerido</mat-error>
@@ -161,14 +161,7 @@
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-6">
-                <button mat-stroked-button color="primary">ATRÀS</button>
-            </div>
-            <div class="col-6">
-                <button mat-stroked-button color="primary" (click)="next()">CONTINUAR</button>
-            </div>
-        </div>
+
 
     </div>
 </div>

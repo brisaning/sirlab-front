@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, ViewChild } from '@angular/core';
 import { showtabletRoles } from 'src/app/core/models/admin.model';
 import { actionTable, headerTable } from 'src/app/core/models/general.model';
 import { ModulesService } from 'src/app/services/admin/modules/modules.service';
@@ -11,6 +11,9 @@ import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
   styleUrls: ['./talento-humano.component.scss']
 })
 export class TalentoHumanoComponent {
+
+  @Input()
+  idSolicitud!: string;
 
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;

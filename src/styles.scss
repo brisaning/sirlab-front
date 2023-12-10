@@ -67,7 +67,7 @@
     }
     
     .title {
-        font-weight: bold !important;
+        font-weight: 500 !important;
     }
     
     .btn-primary {
@@ -742,6 +742,8 @@ body {
     
     .headerForm {
         background-color: #e9eef1;
+        padding: 20px 0 5px 0;
+        margin-bottom: 30px;
     }
     
     html,

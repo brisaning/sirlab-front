@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-alcance',
@@ -6,5 +6,8 @@ import { Component } from '@angular/core';
   styleUrls: ['./alcance.component.scss']
 })
 export class AlcanceComponent {
+
+  @Input()
+  idSolicitud!: string;
 
 }

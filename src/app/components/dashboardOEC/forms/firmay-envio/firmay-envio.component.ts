@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -8,6 +8,10 @@ import { Router } from '@angular/router';
   styleUrls: ['./firmay-envio.component.scss']
 })
 export class FirmayEnvioComponent {
+
+  @Input()
+  idSolicitud!: string;
+
   responsableForm: FormGroup;
 
   constructor(

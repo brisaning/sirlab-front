@@ -8,7 +8,7 @@ import { LogoutAction } from 'src/app/state/auth/auth.actions'; // Importa las a
 @Injectable({
   providedIn: 'root'
 })
-export class AuthGuardIsAdmin implements CanActivate {
+export class OecGuard implements CanActivate {
   constructor(private store: Store, private router: Router) {}
 
   canActivate(

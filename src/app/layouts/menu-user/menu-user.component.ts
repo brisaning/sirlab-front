@@ -30,7 +30,7 @@ export class MenuUserComponent {
       this.isAdmin = true;
     }
 
-    this.nombre = isAuthenticated?.result?.nombres.toString() + isAuthenticated?.result?.apellidos.toString();
+    this.nombre = isAuthenticated?.result?.nombres.toString() + ' ' + isAuthenticated?.result?.apellidos.toString();
 
   }
 

@@ -41,7 +41,6 @@
     <ng-template #edit>
         <form [formGroup]="userForm" (ngSubmit)="editUserSubmit()">
             <h2> {{action}} usuario {{title}} </h2>
-            <p>A dialog is a type of modal window that appears in front of app content to provide critical information, or prompt for a decision to be made. </p>
             <br>
             <div class="row">
                 <div class="col-lg-6 col-md-6 col-sm-12">
@@ -201,10 +200,6 @@
 
 
         <h2>Asignar Rol {{userSelect.nombres}} {{userSelect.apellidos}} </h2>
-
-
-        <p>A dialog is a type of modal window that appears in front of app content to provide critical information, or prompt for a decision to be made. </p>
-
 
         <section class="setion-list">
             <div *ngFor="let permission of dataRoles">

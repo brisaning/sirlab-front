@@ -56,7 +56,7 @@ export class ParametersMethodComponent {
     private store: Store
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(6), this.noSpecialCharsValidator()]],
+      descripcion: ['', [Validators.required, Validators.minLength(4)]],
       id: ['', [Validators.nullValidator]]
     });
   }
