@@ -31,6 +31,7 @@ export class SolicitudesService {
 
   private currentStep = 1;
   private formValidSubject = new Subject<boolean>();
+  private btnFInalPaso1ValidSubject = new Subject<boolean>();
 
   constructor(private http: HttpClient) {
 
@@ -50,6 +51,14 @@ export class SolicitudesService {
 
   getFormValidity(): Observable<boolean> {
     return this.formValidSubject.asObservable();
+  }
+
+  setbtnFInalPaso1(valid: boolean) {
+    this.btnFInalPaso1ValidSubject.next(valid);
+  }
+
+  getbtnFInalPaso1(): Observable<boolean> {
+    return this.btnFInalPaso1ValidSubject.asObservable();
   }
 
    InsertSolicitud(data:evaluacionConformidadRequest){

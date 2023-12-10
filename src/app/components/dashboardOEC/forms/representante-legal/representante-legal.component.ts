@@ -47,8 +47,8 @@ export class RepresentanteLegalComponent implements OnInit {
   form_2 = false;
   contador = 0;
 
-  ngOnInit(): void {
-    throw new Error('Method not implemented.');
+  ngOnInit() {
+
   }
 
   onSubmit() {

@@ -17,6 +17,12 @@
     </div>
 </div>
 
+<ng-container>
+    <app-tablet [data]="parameters" [headers]="headers" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>
+
+</ng-container>
+
 <div class="row">
-    <app-tablet [data]="data" [headers]="header" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>
+    <div class="col-12">
+    </div>
 </div>

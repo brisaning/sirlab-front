@@ -44,15 +44,21 @@
                         <app-firmay-envio [idSolicitud]="idSolicitud"></app-firmay-envio>
                     </ng-container>
                 </div>
-                <div class="row">
-                    <div class="col-6">
-                        <button mat-stroked-button color="primary" (click)="atras()" [disabled]="currentStep === 1">ATRÀS</button>
-                    </div>
-                    <div class="col-6">
-                        <button mat-stroked-button color="primary" (click)="siguiente()" [disabled]="currentStep === 8">CONTINUAR</button>
-                    </div>
-                </div>
+
+
             </div>
+        </div>
+    </div>
+
+    <div class="row" *ngIf="currentStep !== 1 || (currentStep ===1 && btnFInalPaso1Valid)">
+        <div class="col-4">
+
+        </div>
+        <div class="col-4">
+            <button mat-stroked-button color="primary" (click)="atras()">ATRÀS</button>
+        </div>
+        <div class="col-4">
+            <button mat-stroked-button color="primary" (click)="siguiente()" [disabled]="currentStep === 8">CONTINUAR</button>
         </div>
     </div>
 

@@ -1,4 +1,4 @@
-@import "src/app/utils/scss/_variables.scss";
+@import "../../../../utils/scss/variables"; //src\app\utils\scss\_variables.scss
 .mat-mdc-form-field {
     width: 100% !important;
 }
@@ -32,6 +32,11 @@
     left: 50%;
     margin: -15px 0 0 -15px;
     /* aplicar a top y al margen izquierdo un valor negativo para completar el centrado del elemento hijo */
+}
+
+#descripcionWarning {
+    background-color: $bg-rosaFondo;
+    padding-top: 20px;
 }
 
 p {

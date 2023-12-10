@@ -11,6 +11,7 @@ import {
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Item, Cities } from 'src/app/core/models/general.model';
+import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 
 @Component({
   selector: 'app-identificacion-organimo',
@@ -27,7 +28,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
   locateexpiditionList: Cities[] = [];
 
   constructor(
-    private gnralSrv: GeneralhttpService,
+    private solicitudesSrv: SolicitudesService,
     private route: Router,
     private fb: FormBuilder,
     private ActiveRouter: ActivatedRoute,
@@ -64,6 +65,10 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
   }
 
+  cancelar(){
+    this.formIdentificacionOrganismo.reset();
+  }
+
   formChange(event: any) {
     if (event === 'siguiente') {
       this.contador++;
@@ -76,6 +81,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
         this.form_1 = false;
         this.form_2 = false;
         this.form_3 = true
+        this.solicitudesSrv.setbtnFInalPaso1(true);
+        this.solicitudesSrv.setFormValidity(true);
       }
     }
     if (event === 'atras') {

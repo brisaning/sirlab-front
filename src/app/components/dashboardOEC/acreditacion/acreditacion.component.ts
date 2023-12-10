@@ -13,6 +13,7 @@ export class AcreditacionComponent {
   idSolicitud:string = '';
   currentStep= 1;
   isFormValid = false;
+  btnFInalPaso1Valid = false;
 
   tabs: { id: number, label: string, disabled: boolean }[] = [
     { id: 1, label: 'Identificación organismo de evaluación de la conformidad', disabled: false },
@@ -40,6 +41,9 @@ export class AcreditacionComponent {
   ngOnInit() {
     this.solicitudesSrv.getFormValidity().subscribe(validity => {
       this.isFormValid = validity;
+    });
+    this.solicitudesSrv.getbtnFInalPaso1().subscribe(validity => {
+      this.btnFInalPaso1Valid = validity;
     });
   }
 
@@ -71,7 +75,7 @@ export class AcreditacionComponent {
   }
 
   siguiente() {
-    if (this.currentStep < 8 && this.isFormValid) {
+    if (this.currentStep < 7 && this.isFormValid) {
       this.currentStep++;
       this.solicitudesSrv.setCurrentStep(this.currentStep);
     } else {
