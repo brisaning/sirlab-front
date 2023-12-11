@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: ideam-sirlab-front
-        image: $(ACRContainerId)/ideam-sirlab/front:$(Build.BuildId)
+        image: $(ACRContainerId)/front:$(Build.BuildId)
         imagePullPolicy: Always
         ports:
           - containerPort: 4100
