@@ -14,27 +14,27 @@ export class AdminComponent {
       {
         title: "Módulos",
         path: "modules",
-        icon: "home"
+        icon: "dashboard"
       },
       {
         title: "Permisos",
         path: "permissions",
-        icon: "home"
+        icon: "lock"
       },
       {
         title: "Roles",
         path: "roles",
-        icon: "home"
+        icon: "supervisor_account"
       },
       {
         title: "Usuarios",
         path: "users",
-        icon: "home"
+        icon: "person"
       },
       {
-        title: "Parametros",
+        title: "Parámetros",
         path: "parametros",
-        icon: "home"
+        icon: "vertical_split"
       }
 
     ],

@@ -1,0 +1,72 @@
+<div class="content">
+    <div class="row">
+        <div class="col">
+            <h2 class="title content-Form">Parámetros Acreditación</h2>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-9">
+            <mat-form-field appearance="outline">
+                <mat-label>Buscar</mat-label>
+                <mat-icon matPrefix>search</mat-icon>
+                <!-- Icono al inicio -->
+                <input matInput type="text" placeholder="Buscar" [(ngModel)]="searchTerm" (input)="onSearch()" />
+            </mat-form-field>
+        </div>
+        <!-- <div class="col-2">
+            <button mat-button color="primary" class="btn-primary" (click)="asginarparametro()">
+              <mat-icon matPrefix>add</mat-icon>
+              <span>ASIGNAR PARÁMETRO</span>
+            </button>
+        </div> -->
+    </div>
+
+    <div class="row">
+        <app-filters></app-filters>
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <h2 class="title content-Form">{{ description }}</h2>
+        </div>
+        <div class="col"></div>
+    </div>
+
+    <div class="row">
+        <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
+        <app-tablet [data]="parameters" [headers]="yourHeaders" [actions]="yourActions" (actionClicked)="handleAction($event)" *ngIf="isLoading"></app-tablet>
+    </div>
+</div>
+
+<ng-template #template2>
+
+</ng-template>
+
+<ng-template #eliminar>
+    <h1 mat-dialog-title> Eliminar </h1>
+    <div mat-dialog-content>
+        <h1>¿Está seguro que desea eliminar este componente? </h1>
+        <p>Tenga en cuenta que una vez elimine el componente, el sistema se verá afectado, así como todos los elementos relacionados con dicho componente y matriz.</p>
+    </div>
+    <div mat-dialog-actions>
+        <button mat-button (click)="deleteComponent()">Aceptar</button>
+        <button mat-button mat-dialog-close>Cerrar</button>
+    </div>
+
+</ng-template>
+
+<ng-template #activate>
+    <h1 mat-dialog-title style="text-transform: capitalize;"> {{action}} </h1>
+    <div mat-dialog-content> ¿Está seguro que desea activar este componente?</div>
+    <p *ngIf="action=='activar'">
+        Tenga en cuenta que una vez active el componente, el componente estará nuevamente disponible en el sistema.
+    </p>
+    <p *ngIf="action=='desactivar'">
+        Tenga en cuenta que una vez desactive el componente, el componente ya no estará disponible en el sistema.
+    </p>
+    <div mat-dialog-actions>
+        <button mat-button (click)="activeComponent()">Aceptar</button>
+        <button mat-button mat-dialog-close>Cerrar</button>
+    </div>
+</ng-template>

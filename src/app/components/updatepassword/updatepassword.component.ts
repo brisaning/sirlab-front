@@ -10,6 +10,7 @@ import {
   FormBuilder,
   Validators,
   FormControl,
+  AbstractControl,
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { requestChangePassword } from 'src/app/core/models/auth.model';
@@ -17,7 +18,7 @@ import { requestChangePassword } from 'src/app/core/models/auth.model';
 @Component({
   selector: 'app-updatepassword',
   templateUrl: './updatepassword.component.html',
-  styleUrls: ['./updatepassword.component.scss']
+  styleUrls: ['./updatepassword.component.scss'],
 })
 export class UpdatepasswordComponent {
   updatePasswordForm: FormGroup;
@@ -28,6 +29,7 @@ export class UpdatepasswordComponent {
 
   emailInit = '';
   idUser = 0;
+  coincidirPassword = false;
 
   constructor(
     private authSvc: AuthService,
@@ -40,47 +42,75 @@ export class UpdatepasswordComponent {
   ) {
     this.updatePasswordForm = this.fb.group({
       NowPassword: ['', [Validators.required]],
-      NewPassword: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(10), Validators.pattern(/^[A-Za-z0-9%-.@]*$/)]],
-      RepetNewPassword: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(10), Validators.pattern(/^[A-Za-z0-9%-.@]*$/)]]
+      NewPassword: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(8),
+          Validators.maxLength(10),
+          Validators.pattern(/^[A-Za-z0-9%-.@]*$/),
+        ],
+      ],
+      RepetNewPassword: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(8),
+          Validators.maxLength(10),
+          Validators.pattern(/^[A-Za-z0-9%-.@]*$/),
+        ],
+      ],
     });
   }
-
-
 
   ngOnInit() {
     console.log(this.AuthUserState);
     this.idUser = this.AuthUserState.result?.idUser;
+    if (!this.idUser) {
+      this.router.navigate(['/auth/login/']);
+    }
   }
-
 
   onSubmit() {
     const now = new Date();
     const formattedDate = now.toISOString();
 
-    console.log('Formulario válido:', formattedDate, this.updatePasswordForm.value);
+    console.log(
+      'Formulario válido:',
+      formattedDate,
+      this.updatePasswordForm.value
+    );
 
     const objRequestRegister: requestChangePassword = {
       idUsuario: this.idUser,
       password: this.updatePasswordForm.value.NowPassword,
       newPassword: this.updatePasswordForm.value.NewPassword,
-      reNewPasword: this.updatePasswordForm.value.RepetNewPassword
+      reNewPasword: this.updatePasswordForm.value.RepetNewPassword,
+    };
+
+    if (
+      this.updatePasswordForm.value.NewPassword !==
+      this.updatePasswordForm.value.RepetNewPassword
+    ) {
+      this.coincidirPassword = false;
+    } else {
+      this.coincidirPassword = true;
     }
 
-
-
     if (this.updatePasswordForm.valid) {
-      this.authSvc.changePasswor_firstLogin(objRequestRegister).subscribe(
-        (data: any)=>{
-          console.log(data);
-          if (data['isSuccess']) {
-            alert('Tu clave se ha actualizado exitosamente');
-            this.route.navigate(['/dashboard']);
-          }
-          else {
-            alert(data['messages']);
-          }
-        }
-        )
+
+       this.authSvc
+          .changePasswor_firstLogin(objRequestRegister)
+          .subscribe((data: any) => {
+            console.log(data);
+            if (data['isSuccess']) {
+              alert('Tu clave se ha actualizado exitosamente');
+              this.route.navigate(['/dashboard']);
+            } else {
+              alert(data['messages']);
+            }
+          });
+
     }
   }
 }

@@ -3,9 +3,6 @@
 <div class="row">
   <div class="div-title">
     <p class="title">Simulador de cotización</p>
-    <button mat-stroked-button id="btnSave">
-      <mat-icon>save</mat-icon>GUARDAR BORRADOR
-    </button>
   </div>
   <div class="div-background">
     <div class="container">
@@ -29,8 +26,8 @@
             </div>
             ¿Qué significa 'radio cero'? ¿Está ubicada mi organización (OEC) en
             una zona de 'radio cero'? Te invito a hacer clic en el siguiente
-            enlace para descubrir si tu ubicación está incluida en las áreas de
-            'radio cero'.
+            enlace para descubrir si tu ubicación está incluida en las áreas de&nbsp;<u style="cursor: pointer;"
+              (click)="showModalRadioCero()">'radio cero'</u>.
           </mat-grid-tile>
         </mat-grid-list>
       </div>
@@ -54,8 +51,9 @@
           </mat-grid-tile>
           <mat-grid-tile [colspan]="1" [rowspan]="1">
             <mat-form-field class="select-field" *ngIf="selectedOptionTipoSolicitud === 'option2'">
-              <mat-select placeholder="Tipo de Organización">
-                <mat-option *ngFor="let option of options_tipo_org" value="option.idTipoOrganizacion">{{
+              <mat-select placeholder="Tipo de Organización" [(ngModel)]="idTipoOrganizacion"
+                (ngModelChange)="getParametersAut()">
+                <mat-option *ngFor="let option of options_tipo_org" [value]="option.idTipoOrganizacion">{{
                   option.descripcion }}</mat-option>
               </mat-select>
             </mat-form-field>
@@ -99,12 +97,14 @@
           </mat-grid-tile>
           <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
         </mat-grid-list>
-        <mat-grid-list cols="3" rowHeight="80px">
+        <mat-grid-list cols="3" rowHeight="100px">
           <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
           <mat-grid-tile colspan="1" rowspan="1">
             <mat-form-field appearance="outline" id="input">
               <mat-label>Número de días</mat-label>
-              <input matInput [formControl]="days" />
+              <input matInput [formControl]="days" required />
+              <mat-error *ngIf="days.invalid">{{getErrorMessage()}}</mat-error>
+              <mat-hint style="color: red;">{{msnErrorDays}}</mat-hint>
             </mat-form-field>
             <button mat-raised-button color="primary" id="btnCotizar" (click)="getPriceXdays(selectedLocation)">
               COTIZAR
@@ -151,6 +151,8 @@
             <mat-icon id="iconInfoMatriz">view_list</mat-icon><label class="label-matriz">Lista de variables
               agregadas</label>
           </div>
+          <!--<app-tablet [data]="parametersAdd" [headers]="headers" [actions]="actionsAdd"
+            (actionClicked)="handleAction($event)" *ngIf="showTableMatrizAdd"></app-tablet>-->
           <table class="table" *ngIf="showTableMatrizAdd" id="tableadd">
             <thead>
               <tr>
@@ -171,7 +173,7 @@
             <tbody>
               <tr *ngFor="let parameter of parametersAdd; index as i">
                 <td>
-                  <mat-icon style="color: red; cursor: pointer" (click)="deleteItem(i)">delete</mat-icon>
+                  <mat-icon style="color: red; cursor: pointer" (click)="deleteItem(parameter)">delete</mat-icon>
                 </td>
                 <td>
                   {{ parameter.matrizDescripcion }}
@@ -190,6 +192,117 @@
         <div id="divBtnCotizarMatriz">
           <button mat-raised-button color="primary" id="btnCotizarMatriz"
             (click)="sendSimuladorPorMatrizAcreditacion()">
+            COTIZAR
+          </button>
+        </div>
+      </div>
+      <div class="section" *ngIf="showTablesAcred">
+        <div class="left">
+          <p class="sublabel-matriz">
+            A continuación, le proporcionamos una lista de las actividades asociadas al alcance que puede filtrar y
+            agregar para llevar a cabo la simulación de cotización.
+          </p><br>
+          <p class="label-matriz">Variables asociadas al alcance a incluir en la autorización</p><br>
+          <mat-grid-list cols="1" rowHeight="53px">
+            <mat-grid-tile [colspan]="1" [rowspan]="1" id="textoWarning">
+              <div id="iconWarningAut">
+                <mat-icon id="iconInfo">info</mat-icon>
+              </div>
+              Para registrar la actividad, simplemente haga clic en el botón con el símbolo "+" e indique el “número
+              de equipos” a evaluar.
+            </mat-grid-tile>
+          </mat-grid-list><br>
+          <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
+          <app-tablet [data]="parametersAut" [headers]="headersAutorizacion" [actions]="actions"
+            (actionClicked)="showModalCantidadEquipos($event)" *ngIf="isLoading"></app-tablet>
+          <p class="label-matriz">Actividades asociadas al alcance a incluir en la autorización agregadas </p>
+          <mat-grid-list cols="1" rowHeight="53px">
+            <mat-grid-tile [colspan]="1" [rowspan]="1" id="textoWarning">
+              <div id="iconWarningAut2">
+                <mat-icon id="iconInfo">info</mat-icon>
+              </div>
+              Para registrar la actividad, simplemente haga clic en el botón con el símbolo "+"
+            </mat-grid-tile>
+          </mat-grid-list><br>
+          <app-tablet [data]="parametersAut2" [headers]="headersAutorizacion2" [actions]="actions"
+            (actionClicked)="handleActionAutActividad($event)" *ngIf="isLoading"></app-tablet>
+          <div class="div-avisoMatrizAdd">
+            <mat-icon id="iconInfoMatriz">view_list</mat-icon><label class="label-matriz">Lista de variables asociadas
+              al alcance a incluir en la autorización agregadas</label>
+          </div><br>
+          <table class="table" *ngIf="showTableMatrizAdd" id="tableadd">
+            <thead>
+              <tr>
+                <th style="
+                    background-color: #5785a6;
+                    font-weight: bold;
+                    color: #fff;
+                  "></th>
+                <th *ngFor="let title of headersAutorizacionAdd" scope="col" style="
+                    background-color: #5785a6;
+                    font-weight: bold;
+                    color: #fff;
+                  ">
+                  {{ title.name }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let parameter of elementsEquipos; index as i">
+                <td>
+                  <mat-icon style="color: red; cursor: pointer" (click)="deleteItemEquipo(parameter)">delete</mat-icon>
+                </td>
+                <td>
+                  {{ parameter.matriz }}
+                </td>
+                <td>{{ parameter.componente }}</td>
+                <td>{{ parameter.claseEquipo }}</td>
+                <td>{{ parameter.tipoFuente }}</td>
+                <td>{{ parameter.metodo }}</td>
+                <td>{{ parameter.cantidad }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="div-avisoMatrizAdd">
+            <mat-icon id="iconInfoMatriz">view_list</mat-icon><label class="label-matriz">Lista de actividades asociadas
+              al alcance a incluir en la autorización agregadas</label>
+          </div>
+          <table class="table" *ngIf="showTableMatrizAdd" id="tableadd">
+            <thead>
+              <tr>
+                <th style="
+                    background-color: #5785a6;
+                    font-weight: bold;
+                    color: #fff;
+                  "></th>
+                <th *ngFor="let title of headersAutorizacion2" scope="col" style="
+                    background-color: #5785a6;
+                    font-weight: bold;
+                    color: #fff;
+                  ">
+                  {{ title.name }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let parameter of elementActividad; index as i">
+                <td>
+                  <mat-icon style="color: red; cursor: pointer"
+                    (click)="deleteItemActividad(parameter)">delete</mat-icon>
+                </td>
+                <td>
+                  {{ parameter.matriz }}
+                </td>
+                <td>{{ parameter.componente }}</td>
+                <td>{{ parameter.actividad }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <hr color="gray" width="100%" size="2" align="left" />
+        <div id="divBtnCotizarMatriz">
+          <button mat-raised-button color="primary" id="btnCotizarMatriz"
+            (click)="sendSimuladorPorMatrizAutorizacion()">
             COTIZAR
           </button>
         </div>
@@ -249,6 +362,120 @@
     <div mat-dialog-actions id="divBtnCerrarModal">
       <button mat-raised-button id="btnCerrarModal" mat-dialog-close>
         CERRAR
+      </button>
+    </div>
+  </ng-template>
+  <ng-template #modalRadioCero>
+    <label mat-dialog-title class="label-modal" style="margin-left: -2%;">Zona radio cero</label>
+    <p>¿Qué significa 'radio cero'?
+      Una "zona radio cero" es un término que se utiliza para describir un área que aún se encuentra dentro del radio de
+      influencia de una ciudad, en este caso, Bogotá. La importancia de esta zona radica en que también influye en el
+      costo final estimado de una cotización, ya que las tarifas y costos pueden variar según la proximidad a la ciudad
+      principal.</p>
+    <p><b>Lista radio cero: </b></p>
+    <div mat-dialog-content style="height: 260px;">
+      <table class="table">
+        <tbody>
+          <tr>
+            <td>Chia</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>La Calera</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Choachi</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Ubaque</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Sipaque</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Une</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Gutiérrez</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Cota</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Funza</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Mosquera</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Soacha</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Pasca</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Arbeláez</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>San Bernardo</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Cabrera</td>
+            <td>Cundinamarca</td>
+          </tr>
+          <tr>
+            <td>Guamal</td>
+            <td>Meta</td>
+          </tr>
+          <tr>
+            <td>Cubarral</td>
+            <td>Meta</td>
+          </tr>
+          <tr>
+            <td>Uribe</td>
+            <td>Meta</td>
+          </tr>
+          <tr>
+            <td>Colombia</td>
+            <td>Huila</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div mat-dialog-actions id="divBtnCerrarModal">
+      <button mat-stroked-button color="primary" mat-dialog-close>
+        CERRAR
+      </button>
+    </div>
+  </ng-template>
+  <ng-template #modalCantidad><mat-icon style="color: blue">work</mat-icon>
+    <label mat-dialog-title class="label-modal">&nbsp; Agregar Número de equipos</label>
+    <br>
+    <div mat-dialog-content>
+      <mat-form-field appearance="outline">
+        <mat-label>Cantidad de equipos</mat-label>
+        <input matInput [(ngModel)]="cantidadEquipos" placeholder="Cantidad de equipos">
+      </mat-form-field>
+    </div>
+    <div mat-dialog-actions>
+      <button mat-stroked-button color="primary" mat-dialog-close>
+        CANCELAR
+      </button>
+      <button mat-raised-button color="primary" mat-dialog-close (click)="addEquipos()">
+        AGREGAR
       </button>
     </div>
   </ng-template>

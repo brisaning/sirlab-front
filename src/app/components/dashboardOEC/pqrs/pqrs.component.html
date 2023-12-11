@@ -1,26 +1,26 @@
 <div class="content">
     <div class="div-title">
-        <h2 class="title">Solicitud PQR</h2>
+        <h2 class="title">Solicitud PQRS</h2>
     </div>
 
     <div class="container">
         <div class="section" id="texto-inicial">
             <p>
-                A continuación, por favor, complete el formulario de PQR (Peticiones, Quejas, Reclamos y Sugerencias). Primero, identifique el tipo de PQR que corresponde, luego complete los datos requeridos, describa el asunto en detalle, explique el motivo de su solicitud
-                y, si es necesario, adjunte los documentos pertinentes.
+                A continuación, por favor, complete el formulario de PQRS (Peticiones, Quejas, Reclamos y Sugerencias). Primero, identifique el tipo de PQRS que corresponde, luego complete los datos requeridos, describa el asunto en detalle, explique el motivo de su
+                solicitud y, si es necesario, adjunte los documentos pertinentes.
             </p>
         </div>
 
         <div class="setion">
             <h3 class="title">Tipo de solicitud:</h3>
-            <p>Solicitud de PQR, Seleccione el tipo de solicitud que corresponda a su situación: Petición, Queja, Reclamo o Sugerencia.</p>
+            <p>Solicitud de PQRS, Seleccione el tipo de solicitud que corresponda a su situación: Petición, Queja Reclamo ó Sugerencia.</p>
         </div>
 
         <form [formGroup]="pqrsForm" (ngSubmit)="onSubmit()">
             <div class="row">
                 <div class="col-6">
                     <mat-form-field appearance="outline">
-                        <mat-label>Tipo de PQR</mat-label>
+                        <mat-label>Tipo de PQRS</mat-label>
                         <mat-select formControlName="type">
                             <mat-option *ngFor="let type of typeQueja" [value]="type.id">{{type.descripcion}}</mat-option>
                         </mat-select>
@@ -57,7 +57,7 @@
                 </div>
                 <div class="col-12">
                     <h3 class="title">Descripción del asunto:</h3>
-                    <p>Exponga de manera clara y completa el motivo de su PQR, incluyendo nombres, fechas, lugares y cualquier otro detalle relevante.</p>
+                    <p>Exponga de manera clara y completa el motivo de su PQRS, incluyendo nombres, fechas, lugares y cualquier otro detalle relevante.</p>
                     <mat-form-field appearance="outline">
                         <mat-label>Descripción </mat-label>
                         <textarea matInput type="text" formControlName="descripcion" placeholder="Descripción"></textarea>
@@ -86,7 +86,7 @@
                             <div class="file-upload-button" (click)="fileInput.click()">
                                 <mat-icon>attach_file</mat-icon>
                                 <span>Adjuntar archivos</span>
-                                <input class="file-input" type="file" (change)="onFileSelected()" #fileInput multiple>
+                                <input class="file-input" type="file" accept="application/pdf" (change)="onFileSelected()" #fileInput multiple>
                             </div>
                         </div>
 

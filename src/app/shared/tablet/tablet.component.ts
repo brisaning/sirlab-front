@@ -12,7 +12,6 @@ import {
 import { MatPaginator, MatPaginatorIntl, PageEvent } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatSort } from '@angular/material/sort';
-import { DataService } from 'src/app/services/common/data.service';
 import { FormGroup, FormControl } from '@angular/forms';
 
 @Component({
@@ -29,10 +28,10 @@ export class TabletComponent implements OnInit, AfterViewInit, OnChanges {
   @Output() actionClicked: EventEmitter<any> = new EventEmitter<any>();
   @Output() actionPaginator: EventEmitter<any> = new EventEmitter<any>();
   pageIndex: number | undefined;
-  pageSizeOptions = [10, 15, 30, 50];
+  pageSizeOptions = [10, 15, 30, 50, 100, 500];
   filterForm: any;
 
-  constructor(private dataService: DataService, private matPaginatorIntl: MatPaginatorIntl) {
+  constructor(private matPaginatorIntl: MatPaginatorIntl) {
     this.filterForm = new FormGroup({});
   }
 
@@ -45,13 +44,11 @@ export class TabletComponent implements OnInit, AfterViewInit, OnChanges {
   ngOnInit() {
     this.matPaginatorIntl.itemsPerPageLabel = 'Elementos por página';
     this.cargeData();
-    this.sendData();
   }
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['data']) {
       this.cargeData();
-      this.sendData();
     }
   }
 
@@ -60,7 +57,6 @@ export class TabletComponent implements OnInit, AfterViewInit, OnChanges {
   handlePageEvent(e: PageEvent) {
     this.pageEvent = e;
     this.pageIndex = e.pageIndex;
-    this.sendData();
   }
 
   cargeData() {
@@ -91,13 +87,6 @@ export class TabletComponent implements OnInit, AfterViewInit, OnChanges {
       element: element,
     };
     this.actionClicked.emit(actionElement);
-  }
-
-  sendData() {
-    const paginatorElement = {
-      pageIndex: this.pageIndex,
-    };
-    this.dataService.sendData(paginatorElement);
   }
 
   applyFilter() {

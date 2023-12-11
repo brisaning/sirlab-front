@@ -1,0 +1,98 @@
+import { Component, ChangeDetectorRef, ViewChild } from '@angular/core';
+import { Action } from '../../../../../core/const/action';
+import { Router } from '@angular/router';
+import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
+
+const ELEMENT_DATA: any[] = [
+  { id: 1, name: 'Oficios y plantillas' },
+  { id: 2, name: 'Acreditación' },
+  { id: 3, name: 'Autorización' },
+  { id: 4, name: 'Alertas' },
+  { id: 5, name: 'Comunicados' },
+  { id: 6, name: 'Tarifas' },
+];
+
+@Component({
+  selector: 'app-parameters',
+  templateUrl: './parameters.component.html',
+  styleUrls: ['./parameters.component.scss'],
+})
+export class ParametersComponent {
+  title: any = 'Módulo Parámetros';
+  yourHeaders: any[] = [
+    { name: 'Parametrizacion del sistema', descripcion: 'name' },
+  ];
+  yourData = ELEMENT_DATA;
+  dataStatic = ELEMENT_DATA;
+  yourActions: any[] = [
+    { icon: 'add_circle', id: 1 },
+    { icon: 'settings', id: 2 },
+  ];
+  yourFilters: any[] = [{ label: 'Buscar parametro', name: 'name' }];
+  searchTerm = '';
+  @ViewChild(TabletComponent)
+  tableComp!: TabletComponent;
+
+  constructor(private router: Router, private cdr: ChangeDetectorRef) {}
+
+  onSearch() {
+    this.yourData = this.dataStatic.filter((item: any) =>
+      item.name.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+    console.log(this.yourData);
+    this.cdr.detectChanges();
+    this.tableComp.cargeData();
+  }
+
+  handleAction(actionElement: any) {
+    //console.log(actionElement);
+    let IdParametro = 0;
+    switch (actionElement.action) {
+      case Action.create :
+
+        if (actionElement.element.id === 2 || actionElement.element.id === 3) {
+          IdParametro = actionElement.element.id === 2? 1 : 2;
+          this.router.navigate([
+            `/admin/parametros-matrices/${IdParametro}`,
+          ]);
+        }
+        if (actionElement.element.id === 6 ) {
+          alert('No hay parametros para añadir');
+          break;
+        }
+        break;
+      case Action.update :
+        if (actionElement.element.id === 2) {
+          this.router.navigate([
+          `/admin/parametros-filtros/`,
+        ]);
+        }
+        else if (actionElement.element.id === 3) {
+          this.router.navigate([
+            `/admin/parametros-filtros-autorizacion/`,
+          ]);
+        } else if (actionElement.element.id === 6 ) {
+          this.router.navigate([
+            `/admin/parametros-tarifas/`,
+          ]);
+        }
+
+      break;
+
+      default:
+        break;
+    }
+
+
+    if (
+      Action.create === actionElement.action &&
+      actionElement.element.id === 2
+    ) {
+
+
+    }
+    else if( Action.update === actionElement.action && actionElement.element.id === 2 ){
+
+    }
+  }
+}

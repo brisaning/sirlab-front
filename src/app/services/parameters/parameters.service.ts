@@ -1,19 +1,25 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, catchError, map, of, throwError } from 'rxjs';
-import { ApiResponse } from 'src/app/models/parameters';
+import { ApiResponseAcreditacion } from 'src/app/models/parameters';
 import { environment } from 'src/app/environment/environment';
+import { responseRegister } from 'src/app/core/models/auth.model';
 @Injectable({
   providedIn: 'root',
 })
 export class ParametersService {
   private apiUrl = environment.urlBaseAdmin;
+  httpOptions = {
+    headers: new HttpHeaders({
+      'Content-Type': 'application/json',
+    }),
+  };
 
   constructor(private http: HttpClient) { }
 
   getAllParametros() {
     return this.http
-      .get<ApiResponse>(`${this.apiUrl}Parametros/GetParametrosDetallado`)
+      .get<ApiResponseAcreditacion>(`${this.apiUrl}Parametros/GetParametrosDetallado`)
       .pipe(
         map((dataResult) => {
           return dataResult;
@@ -22,7 +28,7 @@ export class ParametersService {
   }
 
   getAllMatriz() {
-    return this.http.get<ApiResponse>(`${this.apiUrl}Matriz/GetAllMatriz`).pipe(
+    return this.http.get<ApiResponseAcreditacion>(`${this.apiUrl}Matriz/GetAllMatriz`).pipe(
       map((dataResult) => {
         return dataResult;
       })
@@ -76,6 +82,29 @@ export class ParametersService {
         map((result) => {
           if (result.isSuccess) {
             return result.result;
+          } else {
+            console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+            return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+          }
+        }),
+        catchError((error) => {
+          console.error(error); // Manejo de errores en la solicitud HTTP
+          return of(undefined); // Otra forma de devolver undefined en caso de error
+        })
+      );
+  }
+
+
+
+  GetParametrosAllDetallado() {
+    return this.http
+      .get<any>(
+        `${this.apiUrl}Parametros/GetParametrosDetallado?Paginas=1&Registros=1000`
+      )
+      .pipe(
+        map((result) => {
+          if (result.isSuccess) {
+            return result.result.items;
           } else {
             console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
             return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
@@ -257,6 +286,317 @@ export class ParametersService {
       catchError((error) => {
         console.error(error); // Manejo de errores en la solicitud HTTP
         return of(undefined); // Otra forma de devolver undefined en caso de error
+      })
+    );
+  }
+
+  DeleteMatrizllena(data:any){
+    return this.http.put<responseRegister>(`${this.apiUrl}Matriz/DeleteMatrizllena`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  ActiveMatrizllena(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}Matriz/ActiveMatrizllena`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  insertMatriz(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}Matriz/InsertMatriz`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  InsertComponente(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}Componente/InsertComponente`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  EditComponente(data:any){
+    return this.http.put<responseRegister>(`${this.apiUrl}Componente/EditComponente`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  InsertActividad(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}Actividad/InsertActividad`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  EditActividad(data:any){
+    return this.http.put<responseRegister>(`${this.apiUrl}Actividad/EditActividad`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  InsertGrupo(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}Grupo/InsertGrupo`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  EditGrupo(data:any){
+    return this.http.put<responseRegister>(`${this.apiUrl}Grupo/EditGrupo`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  InsertVariable(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}Variable/InsertVariable`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  EditVariable(data:any){
+    return this.http.put<responseRegister>(`${this.apiUrl}Variable/EditVariable`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  InsertTecnica(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}Tecnica/InsertTecnica`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  EditTecnica(data:any){
+    return this.http.put<responseRegister>(`${this.apiUrl}Tecnica/EditTecnica`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  InsertMetodo(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}Metodo/InsertMetodo`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  EditMetodo(data:any){
+    return this.http.put<responseRegister>(`${this.apiUrl}Metodo/EditMetodo`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  insertComponentesPorMatriz(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}Matriz/ComponentesPorMatriz`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  editMatriz(data:any){
+    return this.http.put<responseRegister>(`${this.apiUrl}Matriz/EditMatriz/`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
       })
     );
   }

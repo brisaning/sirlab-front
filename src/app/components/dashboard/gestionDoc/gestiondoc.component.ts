@@ -1,7 +1,7 @@
 import { Component, ViewChild, TemplateRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
-import { ShowTable, ApiResponse } from '../../../models/parameters';
+import { ParametroAcreditacion, ApiResponseAcreditacion } from '../../../models/parameters';
 import { headerTable, actionTable } from 'src/app/core/models/general.model';
 import { Action } from 'src/app/core/const/action';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
@@ -10,7 +10,7 @@ import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/d
 
 
 
-const ELEMENT_DATA: ShowTable[] = [];
+const ELEMENT_DATA: ParametroAcreditacion[] = [];
 
 @Component({
   selector: 'app-gestiondoc',

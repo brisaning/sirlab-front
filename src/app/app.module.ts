@@ -24,16 +24,18 @@ import { NgxsReduxDevtoolsPluginModule } from '@ngxs/devtools-plugin';
 import { NgxsStoragePluginModule } from '@ngxs/storage-plugin';
 import { authsState } from 'src/app/state/auth/auth.state';
 
-import { environment } from './environment/environment ';
+import { environment } from './environment/environment';
 import { LocationStrategy, HashLocationStrategy } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { UpdatepasswordComponent } from './components/updatepassword/updatepassword.component';
+import { AddressFormatPipe } from './diectives/pipes/address-format.pipe';
 
 @NgModule({
   declarations: [
     AppComponent,
     RoleDirective,
-    UpdatepasswordComponent
+    UpdatepasswordComponent,
+    AddressFormatPipe
   ],
   imports: [
     BrowserModule,

@@ -1,0 +1,404 @@
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable, catchError, map, of, throwError } from 'rxjs';
+import { environment } from 'src/app/environment/environment';
+
+import { ApiResponse } from 'src/app/models/parameters';
+import { responseRegister } from 'src/app/core/models/auth.model';
+import {
+  evaluacionConformidadRequest,
+  dataSede,
+  identificacionOrganismo,
+  representanteLegal,
+  ActiveMatrizllena,
+  talentoHumano,
+  firmaYenvio,
+  conflictosInteres
+} from 'src/app/core/models/solicitudes';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class SolicitudesService {
+
+  private apiUrl = environment.urlBaseSolicitud;
+
+  httpOptions = {
+    headers: new HttpHeaders({
+      'Content-Type': 'application/json',
+    }),
+  };
+
+
+  constructor(private http: HttpClient) {
+
+  }
+
+   InsertSolicitud(data:evaluacionConformidadRequest){
+    return this.http.post<responseRegister>(`${this.apiUrl}Solicitud/InsertSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  editSolicitud(data:evaluacionConformidadRequest){
+    return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/editSolicitud/`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  getSolicitud() {
+    return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getSolicitud`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  getSolicitudById(id:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getSolicitudById?id=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  InsertSedesSolicitud(data:dataSede){
+    return this.http.post<responseRegister>(`${this.apiUrl}Solicitud/InsertSedesSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  EditSedesSolicitud(data:dataSede){
+    return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/EditSedesSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  getSedesSolicitud(id:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getSedesSolicitud?id=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  InsertIdentificacionOrganismoSolicitud(data:identificacionOrganismo){
+    return this.http.post<responseRegister>(`${this.apiUrl}Solicitud/InsertIdentificacionOrganismoSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  EditIdentificacionOrganismoSolicitud(data:identificacionOrganismo){
+    return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/EditIdentificacionOrganismoSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  getIdentificacionOrganismoSolicitud(id:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getIdentificacionOrganismoSolicitud?id=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  InsertRepresentanteLegalSolicitud(data:representanteLegal){
+    return this.http.post<responseRegister>(`${this.apiUrl}Solicitud/InsertSedesSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  EditRepresentanteLegalSolicitud(data:representanteLegal){
+    return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/EditSedesSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  getRepresentanteLegalSolicitud(id:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getRepresentanteLegalSolicitud?id=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  InsertconflictosInteresSolicitud(data:conflictosInteres){
+    return this.http.post<responseRegister>(`${this.apiUrl}Solicitud/InsertSedesSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  EditconflictosInteresSolicitud(data:conflictosInteres){
+    return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/EditSedesSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  getconflictosInteresSolicitud(id:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getconflictosInteresSolicitud?id=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  InsertconMatrizSolicitud(data:ActiveMatrizllena){
+    return this.http.post<responseRegister>(`${this.apiUrl}Solicitud/InsertconMatrizSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  EditMatrizSolicitud(data:ActiveMatrizllena){
+    return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/EditMatrizSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  InsertTalentoHumanoSolicitud(data:talentoHumano){
+    return this.http.post<responseRegister>(`${this.apiUrl}Solicitud/InsertTalentoHumanoSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  getTalentoHumanoSolicitud(id:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getTalentoHumanoSolicitud?id=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  EditTalentoHumanoSolicitud(data:talentoHumano){
+    return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/InsertTalentoHumanoSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  InsertFirmaYenvioSolicitud(data:firmaYenvio){
+    return this.http.post<responseRegister>(`${this.apiUrl}Solicitud/InsertFirmaYenvioSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  EditFirmaYenvioSolicitud(data:firmaYenvio){
+    return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/InsertFirmaYenvioSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  getFirmaYenvioSolicitud(id:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getFirmaYenvioSolicitud?id=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+}

@@ -79,6 +79,7 @@
                                 <mat-error *ngIf="userForm.get('numdDocumento')?.hasError('required')">Campo requerido</mat-error>
                                 <mat-error *ngIf="userForm.get('numdDocumento')?.hasError('pattern')">Solo se permiten caracteres númericos</mat-error>
                                 <mat-error *ngIf="userForm.get('numdDocumento')?.hasError('minlength')">El documento debe tener mínimo 6 caracteres</mat-error>
+                                <mat-error *ngIf="userForm.get('numdDocumento')?.hasError('maxlength')">El documento debe tener máximo 10 caracteres</mat-error>
                             </mat-form-field>
                         </p>
                     </div>
@@ -107,7 +108,7 @@
                     </div>
                 </div>
 
-                <div class="row" *ngIf="action == 'Crear'">
+                <!--   <div class="row" *ngIf="action == 'Crear'">
                     <div class="col-12">
                         <p>Crear contraseña: </p>
                         <p>Tenga en cuenta estas características al crear la contraseña <br> Debe incluir tanto letras mayúsculas como minúsculas. <br> Debe contener números y signos especiales como: <br> '%' , '-' , '.' , y "&#64;". <br> La longitud ideal
@@ -115,11 +116,11 @@
                         </p>
                     </div>
                 </div>
-                <div class="row" *ngIf="action == 'Crear'">
+               <div class="row" *ngIf="action == 'Crear'">
                     <div class="col-lg-6 col-md-6 col-sm-12">
                         <p>
                             <mat-form-field appearance="outline">
-                                <mat-label>Nueva contrasña</mat-label>
+                                <mat-label>Nueva contraseña</mat-label>
                                 <input matInput type="password" placeholder="******" formControlName="NewPassword">
                                 <mat-error *ngIf="userForm.get('NewPassword')?.hasError('required')">Campo requerido</mat-error>
                                 <mat-error *ngIf="userForm.get('NewPassword')?.hasError('pattern')">Debe contener números y signos especiales como: '%' , '-' , '.' , y "&#64;".</mat-error>
@@ -138,7 +139,8 @@
                             <mat-error *ngIf="userForm.get('RepetNewPassword')?.hasError('maxlength')">El campo debe tener máximo 10 caracteres</mat-error>
                         </mat-form-field>
                     </div>
-                </div>
+                    <mat-error *ngIf="!coincidirPassword">Las contraseñas no coinciden</mat-error>
+                </div> -->
                 <div class="row" *ngIf="action == 'Editar'" style="margin: 20px 0;">
                     <button mat-stroked-button mat-dialog-close (click)="openChangePassword()">Cambiar contraseña</button>
                 </div>

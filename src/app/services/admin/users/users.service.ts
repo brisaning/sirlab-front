@@ -80,7 +80,7 @@ export class UsersService {
   }
 
   AddRolUser(data: any) {
-    return this.http.post<responseRegister>(`${this.apiUrl}Usuarios/Insertusuario`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<responseRegister>(`${this.apiUrl}Rol/InsertUsuarioRol`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         console.log('Respuesta de la API:', response);
         return response; // Devuelve la respuesta exitosa
@@ -91,6 +91,16 @@ export class UsersService {
         return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
       })
     );
+  }
+
+  GetallUsuarioRoles(idUser:number){
+    return this.http
+      .get<responseHttp>(`${this.apiUrl}Rol/GetallUsuarioRoles/${idUser}`)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
   }
 
 

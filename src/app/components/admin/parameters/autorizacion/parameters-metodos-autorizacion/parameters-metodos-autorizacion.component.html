@@ -1,0 +1,53 @@
+<div class="content">
+    <div class="row">
+        <div class="col">
+            <h2 class="title content-Form">Parámetros Metodos</h2>
+        </div>
+        <div class="col">
+            <button mat-button color="primary" class="btn-primary" (click)="createMetodo()">
+          <mat-icon matPrefix>add</mat-icon>
+          <span>NUEVO Metodo</span>
+        </button>
+        </div>
+    </div>
+
+    <p>
+        <mat-form-field appearance="outline">
+            <mat-label>Buscar</mat-label>
+            <mat-icon matPrefix>search</mat-icon>
+            <!-- Icono al inicio -->
+            <input matInput type="text" placeholder="Buscar" [(ngModel)]="searchTerm" (input)="onSearch()" />
+        </mat-form-field>
+
+    </p>
+
+    <div class="row">
+        <div class="col">
+            <h2 class="title content-Form">{{ description }}</h2>
+        </div>
+        <div class="col"></div>
+    </div>
+
+    <div class="row">
+        <app-tablet [data]="yourData" [headers]="yourHeaders" [actions]="yourActions" (actionClicked)="handleAction($event)" *ngIf="isLoading"></app-tablet>
+    </div>
+</div>
+
+<ng-template #template2>
+    <h1 mat-dialog-title>Nuevo método</h1>
+    <div mat-dialog-content>
+        <form [formGroup]="parametersForm">
+            <mat-form-field>
+                <input matInput placeholder="Nombre nuevo método" formControlName="descripcion" />
+                <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('required')">Campo requerido</mat-error>
+                <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
+            </mat-form-field>
+            <input type="hidden" formControlName="id">
+        </form>
+    </div>
+    <div mat-dialog-actions>
+        <button mat-button (click)="onSave()">Guardar</button>
+        <button mat-button mat-dialog-close>Cancelar</button>
+    </div>
+</ng-template>

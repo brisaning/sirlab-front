@@ -1,0 +1,74 @@
+@import "src/app/utils/scss/_variables.scss";
+
+.title {
+    height: 67px;
+    background-color: $bg-Section-c1;
+    display: grid;
+    place-items: center;
+    margin-bottom: 2%;
+    font-family: 'LibreFranklin-Medium';
+    font-size: 18pt;
+}
+
+#textoWarning {
+    font-size: 14pt;
+    background: #f7eee0;
+}
+
+#iconWarning {
+    position: relative;
+    margin-right: 0.1%;
+    width: 65px;
+    height: 80px;
+    background: #ffcc80;
+}
+
+#iconInfo {
+    color: #fff;
+    /* centrar vertical y horizontalmente */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -15px 0 0 -15px;
+    /* aplicar a top y al margen izquierdo un valor negativo para completar el centrado del elemento hijo */
+}
+
+p {
+    margin-left: 2%;
+}
+
+h3 {
+    margin-left: 2%;
+    font-family: 'LibreFranklin-Medium';
+    font-size: 16pt;
+    line-height: 18px;
+}
+
+h4 {
+    margin-left: 2%;
+    font-family: 'Lato';
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 19.2px;
+}
+
+h5 {
+    margin-left: 2%;
+    font-family: 'Lato';
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 16.8px;
+}
+
+.btnCancel {
+    height: 42px;
+    font-family: 'Roboto';
+    font-weight: 500;
+    font-size: 14pt;
+}
+
+.btnSgt {
+    height: 42px;
+    font-family: 'LibreFranklin-Medium';
+    font-size: 14pt;
+}

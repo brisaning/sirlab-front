@@ -1,7 +1,7 @@
 @import "~@angular/material/prebuilt-themes/indigo-pink.css";
 @import "~bootstrap/dist/css/bootstrap.css";
 @import "bootstrap/scss/bootstrap";
-@import "../../../../app/utils/scss/variables";
+@import "src/app/utils/scss/_variables.scss";
 
 .div-title {
   height: 96px;
@@ -118,9 +118,27 @@
 
 #iconWarning {
   position: relative;
-  margin-right: 2%;
+  margin-right: 0.1%;
   width: 65px;
   height: 80px;
+  background: #ffcc80;
+}
+
+#iconWarningAut {
+  position: relative;
+  margin-right: 2%;
+  margin-left: -37%;
+  width: 65px;
+  height: 53px;
+  background: #ffcc80;
+}
+
+#iconWarningAut2 {
+  position: relative;
+  margin-right: 2%;
+  margin-left: -57%;
+  width: 65px;
+  height: 53px;
   background: #ffcc80;
 }
 
@@ -157,32 +175,6 @@ h2 {
   /* Elimina el margen predeterminado del título */
   padding-left: 40px;
   /* Agrega padding a la izquierda del título */
-}
-
-#btnSave {
-  font-family: "Roboto";
-  font-weight: 500;
-  font-size: 14pt;
-  background-color: $verde_sirlab !important;
-  color: #fff !important;
-  width: 280px;
-  height: 48px;
-  border: none;
-  /* Sin borde */
-  cursor: pointer;
-  margin-right: 5%;
-  /* Agrega margen a la derecha del botón */
-  display: flex;
-  /* Utiliza flexbox para centrar verticalmente */
-  align-items: center;
-  /* Centra verticalmente los elementos dentro del botón */
-}
-
-#btnSave mat-icon {
-  margin-left: 8px;
-  /* Espacio entre el icono y el borde izquierdo del botón (ajusta según tus necesidades) */
-  margin-right: 5px;
-  /* Espacio entre el icono y el texto (ajusta según tus necesidades) */
 }
 
 .container {

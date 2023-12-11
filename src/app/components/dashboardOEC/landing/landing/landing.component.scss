@@ -4,6 +4,10 @@
     text-align: center;
 }
 
+h3 {
+    font-weight: 500;
+}
+
 .menudashboardOec,
 .noticias {
     background-color: #fff;
@@ -23,16 +27,11 @@
 }
 
 .btnPanel {
-    height: 100px;
     text-align: initial;
     border-radius: 5px;
     padding: 10px 30px;
-    line-height: 0;
     vertical-align: middle;
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
-    p {
-        line-height: 0;
-    }
     h2 {
         line-height: 20px !important;
     }

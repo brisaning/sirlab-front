@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, catchError, map, of, throwError } from 'rxjs';
 import { permiResponse, responseHttp, responseRolesResult } from 'src/app/core/models/admin.model';
-import { environment } from 'src/app/environment/environment ';
+import { environment } from 'src/app/environment/environment';
 import { responseRegister } from 'src/app/core/models/auth.model';
 
 @Injectable({
@@ -190,6 +190,18 @@ export class RolesService {
           console.error('Error en la solicitud:', error);
           // Puedes manejar el error aquí si es necesario
           return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+        })
+      );
+    }
+
+    deleteRoles(idRol:number){
+      return this.http
+      .get<responseHttp>(
+        `${this.apiUrl}Rol/DeleteRolById/${idRol}/`
+      )
+      .pipe(
+        map((dataResult) => {
+            return dataResult;
         })
       );
     }

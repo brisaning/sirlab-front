@@ -10,19 +10,26 @@ import { MaterialModule } from 'src/app/material.module';
 import { ModulesComponent } from './modules/modules.component';
 import { RolesComponent } from './roles/roles.component';
 import { PermissionsComponent } from './permissions/permissions.component';
-import { ParametersComponent } from './parameters/parameters.component';
-import { ParametersArraysComponent } from './parameters-arrays/parameters-arrays.component';
-import { ParametersComponentsComponent } from '../admin/parameters-components/parameters-components.component';
-import { ParametersActivitiesComponent } from '../admin/parameters-activities/parameters-activities.component';
-import { ParametersGroupsComponent } from '../admin/parameters-groups/parameters-groups.component';
+import { ParametersComponent } from './parameters/acreditacion/parameters/parameters.component';
+import { ParametersArraysComponent } from './parameters/acreditacion/parameters-arrays/parameters-arrays.component';
+import { ParametersComponentsComponent } from './parameters/acreditacion/parameters-components/parameters-components.component';
+import { ParametersActivitiesComponent } from './parameters/acreditacion/parameters-activities/parameters-activities.component';
+import { ParametersGroupsComponent } from './parameters/acreditacion/parameters-groups/parameters-groups.component';
 import { UsersComponent } from './users/users.component';
 import { SharedModule } from '../../shared/shared.module';
 
 import { ReactiveFormsModule } from '@angular/forms';
-import { ParametersVariableComponent } from './parameters-variable/parameters-variable.component';
-import { ParametersMethodComponent } from './parameters-method/parameters-method.component';
-import { ParametersTechnicalComponent } from './parameters-technical/parameters-technical.component';
-import { ParametersAccreditationComponent } from './parameters-accreditation/parameters-accreditation.component';
+import { ParametersVariableComponent } from './parameters/acreditacion/parameters-variable/parameters-variable.component';
+import { ParametersMethodComponent } from './parameters/acreditacion/parameters-method/parameters-method.component';
+import { ParametersTechnicalComponent } from './parameters/acreditacion/parameters-technical/parameters-technical.component';
+import { ParametersAccreditationComponent } from './parameters/acreditacion/parameters-accreditation/parameters-accreditation.component';
+import { ParametersAllComponent } from './parameters/acreditacion/parameters-all/parameters-all.component';
+import { ParametersTipofuentemovilComponent } from './parameters/autorizacion/parameters-tipofuentemovil/parameters-tipofuentemovil.component';
+import { ParametersActividadesAutorizacionComponent } from './parameters/autorizacion/parameters-actividades-autorizacion/parameters-actividades-autorizacion.component';
+import { ParametersMetodosAutorizacionComponent } from './parameters/autorizacion/parameters-metodos-autorizacion/parameters-metodos-autorizacion.component';
+import { ParametersAllAutorizacionComponent } from './parameters/autorizacion/parameters-all-autorizacion/parameters-all-autorizacion.component';
+import { ParametersTarifasComponent } from './parameters/administracion/parameters-tarifas/parameters-tarifas.component';
+
 @NgModule({
   declarations: [
     AdminComponent,
@@ -39,6 +46,12 @@ import { ParametersAccreditationComponent } from './parameters-accreditation/par
     ParametersMethodComponent,
     ParametersTechnicalComponent,
     ParametersAccreditationComponent,
+    ParametersAllComponent,
+    ParametersTipofuentemovilComponent,
+    ParametersActividadesAutorizacionComponent,
+    ParametersMetodosAutorizacionComponent,
+    ParametersAllAutorizacionComponent,
+    ParametersTarifasComponent
   ],
   imports: [
     CommonModule,
