@@ -20,7 +20,10 @@
         <mat-form-field appearance="outline">
             <mat-label>Buscar</mat-label>
             <mat-icon matPrefix>search</mat-icon>
-            <input matInput type="text" placeholder="Buscar Rol" [(ngModel)]="searchTerm" (input)="onSearch()">
+            <input matInput type="text" placeholder="Buscar" [(ngModel)]="searchTerm" (input)="onSearch()" />
+            <button mat-button *ngIf="searchTerm" matSuffix (click)="clearSearch()">
+              <mat-icon>clear</mat-icon>
+            </button>
         </mat-form-field>
     </div>
 
@@ -38,6 +41,7 @@
                     <input matInput type="text" placeholder="name" formControlName="name">
                     <mat-error *ngIf="roleForm.get('name')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="roleForm.get('name')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                    <mat-error *ngIf="roleForm.get('name')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
                 </mat-form-field>
             </p>
 
@@ -47,6 +51,7 @@
                     <textarea matInput cdkTextareaAutosize matInput type="text" placeholder="name" formControlName="descripcion"></textarea>
                     <mat-error *ngIf="roleForm.get('descripcion')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="roleForm.get('descripcion')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                    <mat-error *ngIf="roleForm.get('descripcion')?.hasError('maxlength')">El campo debe tener máximo 250 caracteres</mat-error>
                 </mat-form-field>
 
                 <input type="hidden" formControlName="name">

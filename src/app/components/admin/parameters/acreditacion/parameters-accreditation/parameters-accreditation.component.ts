@@ -65,6 +65,8 @@ export class ParametersAccreditationComponent {
 
   onSearch() {}
 
+
+
   onSave() {
     console.log(this.formGroup.value);
     this.formGroup.reset();

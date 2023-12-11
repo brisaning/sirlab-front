@@ -65,14 +65,13 @@ export class ParametersComponentsComponent {
       if (idParametroMatriz) {
         this.idMatriz= idParametroMatriz;
       }
-      this.getAllActividad(idParametroMatriz);
     });
     this.getUserData();
   }
 
   noSpecialCharsValidator() {
     return (control: { value: string; }) => {
-      const regex = /^[a-zA-ZñÑáéíóúÁÉÍÓÚüÜ\s]+$/;;
+      const regex = /^[a-zA]+$/;
       const isValid = regex.test(control.value);
 
       return isValid ? null : { invalidChars: true };
@@ -87,6 +86,8 @@ export class ParametersComponentsComponent {
     } else if (this.idParametro == '2') {
       this.description = 'Autorización';
     }
+
+    this.getAllActividad(this.idMatriz);
   }
 
   getUserData(){
@@ -106,8 +107,9 @@ export class ParametersComponentsComponent {
   }
 
   getAllActividad(idMatriz: string | null) {
+    console.log(this.idParametro);
     this.parametersService
-      .getComponentesPorMatriz(idMatriz)
+      .getComponentesPorMatriz(parseInt(this.idParametro), idMatriz)
       .subscribe((data) => {
         if (data) {
           this.yourData = data;
@@ -127,6 +129,13 @@ export class ParametersComponentsComponent {
     );
     console.log(this.yourData);
     this.tableComp.cargeData();
+  }
+
+  clearSearch() {
+    this.searchTerm = '';
+    this.yourData = this.dataStatic.filter((item) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
   }
 
   createComponent() {

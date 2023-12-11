@@ -53,18 +53,18 @@ Menu Usuario
   <mat-icon>keyboard_arrow_down</mat-icon>
 </button>
 <mat-menu #userAccountMenu [overlapTrigger]="false" yPosition="below">
-    <button mat-menu-item routerLink="#">
+    <!-- <button mat-menu-item routerLink="#">
     <mat-icon>person</mat-icon><span>My Account</span>
 </button>
     <button mat-menu-item routerLink="#">
     <mat-icon>settings</mat-icon><span>Settings</span>
-</button>
+</button> -->
     <button mat-menu-item routerLink="/admin" *ngIf="isAdmin">
   <mat-icon>Administrar</mat-icon><span>Administrar</span>
 </button>
-    <button mat-menu-item routerLink="#">
+    <!--  <button mat-menu-item routerLink="#">
     <mat-icon>help</mat-icon><span>Help</span>
-</button>
+</button> -->
     <mat-divider></mat-divider>
     <button mat-menu-item (click)="logout()">
     <mat-icon>exit_to_app</mat-icon>Logout

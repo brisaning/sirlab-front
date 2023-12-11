@@ -1,3 +1,10 @@
+export interface ApiResponse{
+  isSuccess: boolean | null;
+  messages: string | null;
+  result: {
+  };
+}
+
 
 export interface evaluacionConformidadRequest {
   idSolicitud: number;

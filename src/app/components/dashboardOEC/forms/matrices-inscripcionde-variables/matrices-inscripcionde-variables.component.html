@@ -1,1 +1,36 @@
-<p>matrices-inscripcionde-variables works!</p>
+<div class="row">
+    <div class="col-12 headerForm">
+        <h1>Selección de Matrices e inscripción de variables</h1>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <h3>A continuación, encontrará una lista desplegable donde puede elegir la matriz en la que desea solicitar la acreditación. Puede agregar tantas matrices desee después de registrar la/s variable/s e información adicional</h3>
+    </div>
+</div>
+<div class="row">
+    <div class="col-2">
+
+    </div>
+    <div class="col-10">
+        <h5>Seleccione la matriz luego haga clic en el botón “Agregar” para cargar el listado de las variables a inscribir </h5>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col">
+        <app-tablet [data]="parameters" [headers]="headers" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>
+
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <app-tablet [data]="parametersAdd" [headers]="headers" [actions]="actionsAdd" (actionClicked)="handleAction($event)" *ngIf="showTableMatrizAdd"></app-tablet>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+    </div>
+</div>

@@ -34,16 +34,6 @@ export class AuthGuard {
         this.router.navigate(['/auth/login/']);
         return false;
       }
-    /* else {
-      if (!isAuthenticated?.result?.activo) {
-        return true;
-      }
-      if (isAuthenticated?.isSuccess && isAuthenticated?.result?.activo) {
-        this.router.navigate(['/dashboard/']);
-        return false;
-      } else {
-        return true;
-      }
-    } */
+
   };
 }

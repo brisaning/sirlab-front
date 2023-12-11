@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Cities, Item } from 'src/app/core/models/general.model';
@@ -12,6 +12,8 @@ import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.ser
 })
 export class RepresentanteLegalComponent implements OnInit {
 
+  @Input()
+  idSolicitud!: string;
 
   formRepresentanteLegal: FormGroup;
   typeDocumentList: Item[] = [];
@@ -45,8 +47,8 @@ export class RepresentanteLegalComponent implements OnInit {
   form_2 = false;
   contador = 0;
 
-  ngOnInit(): void {
-    throw new Error('Method not implemented.');
+  ngOnInit() {
+
   }
 
   onSubmit() {

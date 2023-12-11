@@ -108,6 +108,7 @@ export class ParametersTipofuentemovilComponent {
 
   getAllGrupo() {
     this.parametersService.getGrupoPorActividadMatrizComponente(
+      parseInt(this.idParametro),
       this.idParametroMatriz,this.idComponente,this.idActividad)
       .subscribe((data) => {
       if (data) {
@@ -127,6 +128,13 @@ export class ParametersTipofuentemovilComponent {
     );
     console.log(this.yourData);
     this.tableComp.cargeData();
+  }
+
+  clearSearch() {
+    this.searchTerm = '';
+    this.yourData = this.dataStatic.filter((item) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
   }
 
   onSave() {

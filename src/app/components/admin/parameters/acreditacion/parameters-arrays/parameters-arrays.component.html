@@ -6,7 +6,7 @@
         <div class="col">
             <button mat-button color="primary" class="btn-primary" (click)="createMatriz()">
             <mat-icon matPrefix>add</mat-icon>
-            <span>Nueva Matriz</span>
+            <span>Matriz</span>
           </button>
         </div>
     </div>
@@ -16,7 +16,10 @@
             <mat-label>Buscar</mat-label>
             <mat-icon matPrefix>search</mat-icon>
             <!-- Icono al inicio -->
-            <input matInput type="text" placeholder="Buscar Rol" [(ngModel)]="searchTerm" (input)="onSearch()" />
+            <input matInput type="text" placeholder="Buscar" [(ngModel)]="searchTerm" (input)="onSearch()" />
+            <button mat-button *ngIf="searchTerm" matSuffix (click)="clearSearch()">
+              <mat-icon>clear</mat-icon>
+            </button>
         </mat-form-field>
 
     </p>
@@ -34,13 +37,13 @@
 </div>
 
 <ng-template #template2>
-    <h1 mat-dialog-title>Nueva Matriz</h1>
+    <h1 mat-dialog-title> {{action}} Matriz</h1>
     <div mat-dialog-content>
         <form [formGroup]="parametersForm">
             <mat-form-field>
                 <input matInput placeholder="Nombre nueva matriz" formControlName="descripcion" />
                 <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('required')">Campo requerido</mat-error>
-                <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('minlength')">El campo debe tener al menos 4 caracteres</mat-error>
                 <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
             </mat-form-field>
             <input type="hidden" formControlName="id" />
