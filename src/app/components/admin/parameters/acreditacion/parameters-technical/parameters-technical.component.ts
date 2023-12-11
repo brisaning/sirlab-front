@@ -68,7 +68,7 @@ export class ParametersTechnicalComponent {
 
   noSpecialCharsValidator() {
     return (control: { value: string; }) => {
-      const regex = /^[a-z]+$/;;
+      const regex = /^[a-z]+$/;
       const isValid = regex.test(control.value);
 
       return isValid ? null : { invalidChars: true };

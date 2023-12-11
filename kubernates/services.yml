@@ -6,5 +6,5 @@ spec:
   selector:
     app: ideam-sirlab-front
   ports:
-  - port: 4100
+  - port: 80
   type: ClusterIP

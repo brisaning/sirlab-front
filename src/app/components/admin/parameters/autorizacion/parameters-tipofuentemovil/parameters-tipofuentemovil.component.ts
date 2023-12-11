@@ -71,7 +71,7 @@ export class ParametersTipofuentemovilComponent {
 
   noSpecialCharsValidator() {
     return (control: { value: string; }) => {
-      const regex = /^[a-zA-ZñÑáéíóúÁÉÍÓÚüÜ]+$/;;
+      const regex = /^[a-zA-ZñÑáéíóúÁÉÍÓÚüÜ\s]+$/;;
       const isValid = regex.test(control.value);
 
       return isValid ? null : { invalidChars: true };
