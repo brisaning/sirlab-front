@@ -17,4 +17,4 @@ spec:
         image: $(ACRContainerId)/front:$(Build.BuildId)
         imagePullPolicy: Always
         ports:
-          - containerPort: 4100
+          - containerPort: 80
