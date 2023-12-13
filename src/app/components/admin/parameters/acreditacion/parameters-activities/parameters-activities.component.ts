@@ -110,7 +110,7 @@ idComponente='';
   }
 
   getAllActividad(idMatriz:string|null, idComponente:string|null) {
-    this.parametersService.getActividadPorMatrizComponente(idMatriz, idComponente).subscribe((data) => {
+    this.parametersService.getActividadPorMatrizComponente(parseInt(this.idParametro), idMatriz, idComponente).subscribe((data) => {
       if (data) {
         this.yourData = data;
         this.dataStatic = data;
@@ -128,6 +128,13 @@ idComponente='';
     );
     console.log(this.yourData);
     this.tableComp.cargeData();
+  }
+
+  clearSearch() {
+    this.searchTerm = '';
+    this.yourData = this.dataStatic.filter((item) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
   }
 
   onSave() {

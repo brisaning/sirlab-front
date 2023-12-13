@@ -80,3 +80,9 @@ export interface cargeFile {
   camino: string;
   docBase64:string;
 }
+
+interface Contacto {
+  contacto: string;
+  nombres: string;
+  telefonos: string;
+}

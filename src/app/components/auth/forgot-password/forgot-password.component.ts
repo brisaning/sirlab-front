@@ -37,7 +37,16 @@ export class ForgotPasswordComponent implements OnInit {
 
   onSubmit() {
     if (this.loginForm.valid) {
-
+      this.authSvc.remenber(this.loginForm.value.email).subscribe(
+        (data: any)=>{
+          if (data['isSuccess']) {
+            alert(data.messages);
+            this.route.navigate(['/auth/login'])
+          } else  {
+            alert('Ha ocurrido un error, intente ás tarde');
+          }
+        }
+        )
     }
   }
 

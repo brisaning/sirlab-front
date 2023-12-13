@@ -60,7 +60,7 @@ export class ParametersVariableComponent {
     private store: Store
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(6), this.noSpecialCharsValidator()]],
+      descripcion: ['', [Validators.required, Validators.minLength(4), this.noSpecialCharsValidator()]],
       id: ['', [Validators.nullValidator]],
     });
     this.getUserData();
@@ -68,7 +68,7 @@ export class ParametersVariableComponent {
 
   noSpecialCharsValidator() {
     return (control: { value: string; }) => {
-      const regex = /^[a-zA-ZñÑáéíóúÁÉÍÓÚüÜ\s]+$/;;
+      const regex = /^[a-zA]+$/;
       const isValid = regex.test(control.value);
 
       return isValid ? null : { invalidChars: true };
@@ -118,6 +118,7 @@ export class ParametersVariableComponent {
   getAllVariable() {
     this.parametersService
       .getVariablePorGrupo(
+        parseInt(this.idParametro),
         this.idParametroMatriz,
         this.idComponente,
         this.idActividad,
@@ -151,6 +152,13 @@ export class ParametersVariableComponent {
     );
     console.log(this.yourData);
     this.tableComp.cargeData();
+  }
+
+  clearSearch() {
+    this.searchTerm = '';
+    this.yourData = this.dataStatic.filter((item) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
   }
 
   onSave() {

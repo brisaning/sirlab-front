@@ -1,4 +1,7 @@
-@import "src/app/utils/scss/_variables.scss";
+@import "../../../../utils/scss/variables"; //src\app\utils\scss\_variables.scss
+.mat-mdc-form-field {
+    width: 100% !important;
+}
 
 .title {
     height: 67px;
@@ -6,8 +9,6 @@
     display: grid;
     place-items: center;
     margin-bottom: 2%;
-    font-family: 'LibreFranklin-Medium';
-    font-size: 18pt;
 }
 
 #textoWarning {
@@ -33,42 +34,38 @@
     /* aplicar a top y al margen izquierdo un valor negativo para completar el centrado del elemento hijo */
 }
 
+#descripcionWarning {
+    background-color: $bg-rosaFondo;
+    padding-top: 20px;
+}
+
 p {
     margin-left: 2%;
 }
 
-h3 {
-    margin-left: 2%;
-    font-family: 'Lato';
-    font-size: 16pt;
-    font-weight: 700;
-    line-height: 19.2px;
-}
-
-h4 {
-    margin-left: 2%;
-    font-family: 'Lato';
-    font-weight: bold;
-    font-size: 14pt;
-}
-
-h5 {
-    margin-left: 2%;
-    font-family: 'LibreFranklin-Regular';
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 16.97px;
-}
-
 .btnCancel {
     height: 42px;
-    font-family: 'Roboto';
     font-weight: 500;
     font-size: 14pt;
 }
 
 .btnSgt {
     height: 42px;
-    font-family: 'LibreFranklin-Medium';
     font-size: 14pt;
+}
+
+.deleteIcon {
+    border: 1px solid #ccc;
+}
+
+.spanDeleteicon {
+    position: absolute;
+    margin-left: 20px;
+    margin-top: 15px;
+    border-radius: 50%;
+}
+
+.btnAgregar {
+    margin-left: 35px;
+    margin-top: 7px;
 }

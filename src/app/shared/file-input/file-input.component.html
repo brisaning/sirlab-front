@@ -1,0 +1,11 @@
+<div class="row">
+    <div class="col-6">
+        <span class="nameFile">{{ selectedFileName }}</span>
+    </div>
+    <div class="col-6">
+        <button class="custom-file-button" (click)="fileInput.click()">Seleccionar Archivo</button>
+    </div>
+</div>
+
+<!-- Input de tipo file oculto -->
+<input type="file" #fileInput [accept]="acceptedFileType" (change)="onFileChange($event)" style="display: none;" />

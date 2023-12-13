@@ -29,7 +29,7 @@ export class UpdatepasswordComponent {
 
   emailInit = '';
   idUser = 0;
-  coincidirPassword = false;
+  coincidirPassword = true;
 
   constructor(
     private authSvc: AuthService,
@@ -68,6 +68,14 @@ export class UpdatepasswordComponent {
     this.idUser = this.AuthUserState.result?.idUser;
     if (!this.idUser) {
       this.router.navigate(['/auth/login/']);
+    }
+  }
+
+  validatePassword(){
+    if (this.updatePasswordForm.value.NewPassword === this.updatePasswordForm.value.RepetNewPassword ) {
+      this.coincidirPassword = true;
+    } else {
+      this.coincidirPassword = false;
     }
   }
 

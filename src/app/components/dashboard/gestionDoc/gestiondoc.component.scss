@@ -44,7 +44,7 @@
   margin-right: 0.6%;
 }
 
-mat-form-field + mat-form-field {
+mat-form-field+mat-form-field {
   width: 240px;
 }
 
@@ -60,10 +60,44 @@ mat-form-field + mat-form-field {
 #btnVerSolicitud {
   font-family: "LibreFranklin-SemiBold";
   font-size: 12px;
-  width: 238px;
+  width: 240px;
   height: 44px;
   border-radius: 3%;
-  border: 1px solid blue;
+  border: 1px solid #0062A9;
+  color: #0062A9;
+}
+
+#btnAsigAuto {
+  font-family: "Roboto";
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  width: 400px;
+  height: 56px;
+  border-radius: 3%;
+  border: 1px solid #0062A9;
+  color: #0062A9;
+}
+
+#btnAsigManual {
+  font-family: "Roboto";
+  font-weight: 500;
+  font-size: 14px;
+  width: 245px;
+  height: 56px;
+  border-radius: 3%;
+  border: 1px solid #0062A9;
+  color: #0062A9;
+}
+
+#btnTime {
+  font-family: "LibreFranklin-SemiBold";
+  font-size: 12px;
+  width: 360px;
+  height: 44px;
+  border-radius: 3%;
+  border: 1px solid #0062A9;
+  color: #0062A9;
 }
 
 #divBtnEnviar {
@@ -78,4 +112,41 @@ mat-form-field + mat-form-field {
   border-radius: 3%;
   text-align: right;
   margin-right: 1%;
+}
+
+.table {
+  border: 1pt gray;
+  width: 335px;
+  height: 112px;
+}
+
+.thtable {
+  font-family: "LibreFranklin-Regular";
+  font-weight: 700;
+  font-size: 16pt;
+  line-height: 20px;
+  color: #ffff;
+  background-color: #5785a6;
+  height: 40px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.tdtitle {
+  font-family: "LibreFranklin-Regular";
+  font-weight: 700;
+  font-size: 16pt;
+  line-height: 19.39px;
+  height: 40px;
+  vertical-align: middle;
+  text-align: left;
+}
+
+.tdprice {
+  font-family: "LibreFranklin-Regular";
+  font-size: 16pt;
+  line-height: 19.39px;
+  height: 40px;
+  vertical-align: middle;
+  text-align: right;
 }

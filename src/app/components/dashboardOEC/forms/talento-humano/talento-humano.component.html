@@ -1,1 +1,19 @@
-<p>talento-humano works!</p>
+<div class="row">
+    <div class="col-12 headerForm">
+        <h1>Talento humano</h1>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <h5>
+            Talento humano (personal a evalular)
+        </h5>
+        <p>
+            Ingrese con detalle la información del personal que será evaluado. Asegúrese de proporcionar todos los datos requeridos de manera exhaustiva y precisa, con un registro mínimo de al menos una persona. Esto permitirá llevar a cabo un proceso eficaz.
+        </p>
+    </div>
+</div>
+
+<div class="row">
+    <app-tablet [data]="data" [headers]="header" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>
+</div>

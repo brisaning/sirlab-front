@@ -97,10 +97,11 @@ export class ParametersMetodosAutorizacionComponent {
 
   getAllMetodo() {
     this.parametersService.getMetodoPorTecnica(
+      parseInt(this.idParametro),
       this.idParametroMatriz ,
-this.idComponente,
-this.idActividad,
-this.idParametroGrupo,
+      this.idComponente,
+      this.idActividad,
+      this.idParametroGrupo,
 1,
 1
     ).subscribe((data) => {
@@ -137,6 +138,13 @@ this.idParametroGrupo,
     );
     console.log(this.yourData);
     this.tableComp.cargeData();
+  }
+
+  clearSearch() {
+    this.searchTerm = '';
+    this.yourData = this.dataStatic.filter((item) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
   }
 
   createMetodo(){

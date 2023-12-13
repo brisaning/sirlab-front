@@ -68,7 +68,7 @@ export class ParametersTechnicalComponent {
 
   noSpecialCharsValidator() {
     return (control: { value: string; }) => {
-      const regex = /^[a-zA-ZñÑáéíóúÁÉÍÓÚüÜ\s]+$/;;
+      const regex = /^[a-z]+$/;
       const isValid = regex.test(control.value);
 
       return isValid ? null : { invalidChars: true };
@@ -101,6 +101,7 @@ export class ParametersTechnicalComponent {
   getAllMatriz() {
     this.parametersService
       .getTecnicaPorVariable(
+        parseInt(this.idParametro),
         this.idParametroMatriz,
         this.idComponente,
         this.idActividad,
@@ -154,6 +155,13 @@ export class ParametersTechnicalComponent {
     );
     console.log(this.yourData);
     this.tableComp.cargeData();
+  }
+
+  clearSearch() {
+    this.searchTerm = '';
+    this.yourData = this.dataStatic.filter((item) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
   }
 
   onSave() {
