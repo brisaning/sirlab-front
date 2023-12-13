@@ -99,16 +99,16 @@ export class SolicitudesService {
     );
   }
 
-  getSolicitud() {
-    return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getSolicitud`).pipe(
+  getSolicitudById(id:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ExisteAcreditacion?IdSolicitudAcreditacion=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
       })
     );
   }
 
-  getSolicitudById(id:string = '0') {
-    return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getSolicitudById?id=${id}`).pipe(
+  getSolicitud(id:string = '0') {
+    return this.http.get<ApiResponse>(`${this.apiUrl}/SolicitudAcreditacion`).pipe(
       map((dataResult) => {
         return dataResult;
       })
@@ -161,8 +161,9 @@ export class SolicitudesService {
     );
   }
 
-  InsertIdentificacionOrganismoSolicitud(data:identificacionOrganismo){
-    return this.http.post<responseRegister>(`${this.apiUrl}Solicitud/InsertIdentificacionOrganismoSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
+  InsertIdentificacionOrganismoSolicitud(data:any){
+    //http://181.224.34.32:4002/solicitud/Api/
+    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/InsertSolicitudAutorizacionPaso1`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
