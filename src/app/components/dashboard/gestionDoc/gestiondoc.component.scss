@@ -121,9 +121,10 @@ mat-form-field+mat-form-field {
 }
 
 .thtable {
-  font-family: "Roboto";
-  font-weight: bold;
-  font-size: 20pt;
+  font-family: "LibreFranklin-Regular";
+  font-weight: 700;
+  font-size: 16pt;
+  line-height: 20px;
   color: #ffff;
   background-color: #5785a6;
   height: 40px;
@@ -132,17 +133,20 @@ mat-form-field+mat-form-field {
 }
 
 .tdtitle {
-  font-family: "Roboto";
-  font-weight: bold;
-  font-size: 20pt;
+  font-family: "LibreFranklin-Regular";
+  font-weight: 700;
+  font-size: 16pt;
+  line-height: 19.39px;
   height: 40px;
   vertical-align: middle;
+  text-align: left;
 }
 
 .tdprice {
-  font-family: "Roboto";
-  font-weight: 400;
-  font-size: 20pt;
+  font-family: "LibreFranklin-Regular";
+  font-size: 16pt;
+  line-height: 19.39px;
   height: 40px;
   vertical-align: middle;
+  text-align: right;
 }
