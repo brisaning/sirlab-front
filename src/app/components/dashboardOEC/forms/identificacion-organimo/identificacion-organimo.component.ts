@@ -3,7 +3,8 @@ import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.ser
 import { ActivatedRoute } from '@angular/router';
 import { DataService } from 'src/app/services/common/data.service';
 import { identificacionOrganismo } from 'src/app/core/models/solicitudes';
-
+import { ApiResponse } from 'src/app/core/models/solicitudes';
+import { responseRegister } from 'src/app/core/models/auth.model';
 import {
   FormGroup,
   FormBuilder,
@@ -30,12 +31,15 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
   formIdentificacionOrganismo1: FormGroup;
   formIdentificacionOrganismo2: FormGroup[] = [];
-  formIdentificacionOrganismo3: FormGroup;
   typeDocumentList: Item[] = [];
   cityList: Cities[] = [];
 
   contadorEMailForm1: number[] = [1];
   contadorTelefonoForm1: number[] = [1];
+
+  rutFile = '';
+  matriculaFile = '';
+  certificadoMatriculaFile = ''
 
   commonValidators = [
     Validators.required,
@@ -125,31 +129,6 @@ export class IdentificacionOrganimoComponent implements OnInit {
     });
 
     this.agregarNuevoFormulario2();
-
-    this.formIdentificacionOrganismo3 = this.fb.group({
-      nombre: ['', Validators.required],
-      archivo1: [null, [Validators.required, this.validateFileExtension('pdf')]],
-      archivo2: [null, [Validators.required, this.validateFileExtension('pdf')]],
-      archivo3: [null, [Validators.required, this.validateFileExtension('pdf')]]
-
-    });
-  }
-
-  private validateFileExtension(extension: string) {
-    return (control: { value: any; }) => {
-      const file = control.value;
-      if (file) {
-        const fileName = file.name.toLowerCase();
-        if (!fileName.endsWith(`.${extension}`)) {
-          return { invalidExtension: true };
-        }
-      }
-      return null;
-    };
-  }
-
-  onFileChange( controlName: string) {
-    console.log(controlName);
   }
 
   contador = 0;
@@ -238,28 +217,27 @@ export class IdentificacionOrganimoComponent implements OnInit {
       switch (this.contador) {
         case 0:
           console.log('1', this.formIdentificacionOrganismo1);
-          if (!this.formIdentificacionOrganismo1.valid) {
-            this.contador++;
+          if (this.formIdentificacionOrganismo1.valid) {
+            this.registerpaso1();
             break;
           }
           break;
 
         case 1:
           console.log(this.formIdentificacionOrganismo2);
-          this.armarDataForm2();
-          if (!this.formIdentificacionOrganismo2[1].valid) {
+         this.armarDataForm2();
+         /*  if (!this.formIdentificacionOrganismo2[1].valid) {
             this.contador++;
             break;
-          }
+          } */
           break;
 
         case 2:
           console.log(3, 'ultimo paso');
-          console.log(this.formIdentificacionOrganismo3);
-         /*  if (this.formIdentificacionOrganismo2[1].valid) {
-            this.registersolicitud();
+         if (this.formIdentificacionOrganismo2[0].valid) {
+            this.registerPaso3();
           }
- */
+
           break;
       }
     }
@@ -395,7 +373,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
       }
     );
-    console.log(this.sedesArr);
+    this.registerpaso2()
   }
 
   registersolicitud() {
@@ -491,7 +469,6 @@ console.log('dadadadatatata', data);
 
   registerpaso1 () {
     let data = {
-      paso: 1,
       paso1: {
         idSolicitud: 0,
         tipoSolicitud: 2,
@@ -522,11 +499,11 @@ console.log('dadadadatatata', data);
 
     this.solicitudesSrv
       .InsertIdentificacionOrganismoSolicitud(data)
-      .subscribe((data) => {
+      .subscribe((data: any) => {
         console.log(data);
-
-        this.solicitudesSrv.setbtnFInalPaso1(true);
-        this.solicitudesSrv.setFormValidity(true);
+        if (data.isSuccess) {
+          this.contador++;
+        }
       });
 
   }
@@ -549,14 +526,18 @@ console.log('dadadadatatata', data);
 
     this.solicitudesSrv
       .InsertIdentificacionOrganismoSolicitud(data)
-      .subscribe((data) => {
+      .subscribe((data: any) => {
         console.log(data);
+        if (data.isSuccess) {
+          this.solicitudesSrv.setbtnFInalPaso1(true);
+          this.solicitudesSrv.setFormValidity(true);
 
-        this.solicitudesSrv.setbtnFInalPaso1(true);
-        this.solicitudesSrv.setFormValidity(true);
+        } else {
+          alert(data.messages);
+        }
       });
-
   }
+
 
   registerPaso3(){
 
@@ -597,6 +578,26 @@ console.log('dadadadatatata', data);
         this.solicitudesSrv.setbtnFInalPaso1(true);
         this.solicitudesSrv.setFormValidity(true);
       });
+
+  }
+
+  handleFileChange(base64File: string, namefile = '') {
+    // Manejar el archivo en base64, por ejemplo, enviarlo al servidor
+    //console.log('Archivo en base64:', base64File);
+
+    if (namefile == 'rut') {
+      this.rutFile = base64File;
+    } else if (namefile == 'camara') {
+      this.matriculaFile = base64File;
+    } if (namefile == 'certificado') {
+      this.certificadoMatriculaFile = base64File;
+    }
+
+    if (this.rutFile != '' && this.matriculaFile != '' && this.certificadoMatriculaFile != '') {
+      this.solicitudesSrv.setFormValidity(true);
+      this.solicitudesSrv.setbtnFInalPaso1(true);
+    }
+
 
   }
 }

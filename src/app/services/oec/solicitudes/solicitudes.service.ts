@@ -163,7 +163,7 @@ export class SolicitudesService {
 
   InsertIdentificacionOrganismoSolicitud(data:any){
     //http://181.224.34.32:4002/solicitud/Api/
-    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/InsertSolicitudAutorizacionPaso1`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/InsertSolicitudAutorizacionPaso`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);

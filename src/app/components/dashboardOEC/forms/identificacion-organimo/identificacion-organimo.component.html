@@ -423,54 +423,42 @@
     <div class="row ">
         <div class="col">
             <div>
-                <form [formGroup]="formIdentificacionOrganismo3" (ngSubmit)="onSubmit()">
+                <form>
 
                     <h3>Adjuntar documentación</h3>
 
                     <h5>Por favor, considere que toda la documentación proporcionada debe presentarse en formato PDF, estar al día y actualizada.</h5>
-                    <p>
-                        <mat-grid-list cols="6" rowHeight="100px">
-                            <mat-grid-tile colspan="1" rowspan="1">
-                                <mat-icon style="color: blue;">insert_drive_file</mat-icon>
-                            </mat-grid-tile>
-                            <mat-grid-tile colspan="3" rowspan="1">
-                                <label>RUT</label><br><label>Nombre del documento guardado.pdf</label>
-                            </mat-grid-tile>
-                            <mat-grid-tile colspan="2" rowspan="1">
-                                <button mat-stroked-button color="primary">CARGAR DOCUMENTO</button>
-                            </mat-grid-tile>
-                        </mat-grid-list>
-                    </p>
 
-                    <p>
-                        <mat-grid-list cols="6" rowHeight="100px">
-                            <mat-grid-tile colspan="1" rowspan="1">
-                                <mat-icon style="color: blue;">insert_drive_file</mat-icon>
-                            </mat-grid-tile>
-                            <mat-grid-tile colspan="3" rowspan="1">
-                                <label>Cámara y comercio / certificado de representación legal</label><br><label>Nombre
-                                    del documento guardado.pdf</label>
-                            </mat-grid-tile>
-                            <mat-grid-tile colspan="2" rowspan="1">
-                                <button mat-stroked-button color="primary">CARGAR DOCUMENTO</button>
-                            </mat-grid-tile>
-                        </mat-grid-list>
-                    </p>
+                    <div class="row mt-3">
+                        <div class="col-6">
+                            <label>RUT</label><br>
+                        </div>
+                        <div class="col-6">
+                            <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'rut')"></app-file-input>
+                        </div>
+                    </div>
 
-                    <p>
-                        <mat-grid-list cols="6" rowHeight="100px">
-                            <mat-grid-tile colspan="1" rowspan="1">
-                                <mat-icon style="color: blue;">insert_drive_file</mat-icon>
-                            </mat-grid-tile>
-                            <mat-grid-tile colspan="3" rowspan="1">
-                                <label>Certificado de matricula mercantil de establecimiento de
-                                    comercio</label><br><label>Nombre del documento guardado.pdf</label>
-                            </mat-grid-tile>
-                            <mat-grid-tile colspan="2" rowspan="1">
-                                <button mat-stroked-button color="primary">CARGAR DOCUMENTO</button>
-                            </mat-grid-tile>
-                        </mat-grid-list>
-                    </p>
+                    <div class="row mt-3">
+                        <div class="col-6">
+                            <label>Cámara y comercio / certificado de representación legal</label><br>
+                        </div>
+                        <div class="col-6">
+                            <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'camara')"></app-file-input>
+                        </div>
+                    </div>
+
+                    <h3>Opcional</h3>
+
+                    <div class="row mt-3">
+                        <div class="col-6">
+                            <label>Certificado de matricula mercantil de establecimiento de comercio</label><br>
+                        </div>
+                        <div class="col-6">
+                            <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'certificado')"></app-file-input>
+                        </div>
+                    </div>
+
+
 
                 </form>
             </div>
