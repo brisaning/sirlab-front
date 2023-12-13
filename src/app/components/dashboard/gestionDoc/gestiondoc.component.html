@@ -32,6 +32,25 @@
       </mat-grid-list>
     </div>
     <hr color="gray" width="100%" size="2" align="left" />
+    <div class="form">
+      <mat-grid-list cols="6" rowHeight="83px">
+        <mat-grid-tile colspan="1" rowspan="1">
+          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="openModalObs()">
+            ASIGNACIÓN AUTOMÁTICA
+          </button>
+        </mat-grid-tile>
+        <mat-grid-tile colspan="1" rowspan="1">
+          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="openModalObs()">
+            VER SOLICITUD
+          </button>
+        </mat-grid-tile>
+        <mat-grid-tile colspan="1" rowspan="1">
+          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="openModalObs()">
+            VER DATOS OEC
+          </button>
+        </mat-grid-tile>
+      </mat-grid-list>
+    </div>
     <div class="padre">
       <div class="icon">
         <mat-icon style="color: blue">mail</mat-icon>
@@ -56,11 +75,6 @@
           </mat-form-field>
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1"> </mat-grid-tile>
-        <mat-grid-tile colspan="1" rowspan="1">
-          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="openModalObs()">
-            VER SOLICITUD
-          </button>
-        </mat-grid-tile>
       </mat-grid-list>
     </div>
     <app-tablet [data]="solicitud" [headers]="headers" [actions]="actions"
@@ -92,6 +106,149 @@
     </div>
     <app-tablet [data]="solicitud" [headers]="headers" [actions]="actions"
       (actionClicked)="handleAction($event)"></app-tablet>
+    <hr color="gray" width="100%" size="2" align="left" />
+    <div class="form2">
+      <mat-grid-list cols="3" rowHeight="83px">
+        <mat-grid-tile colspan="1" rowspan="1">
+          <button mat-raised-button color="basic" id="btnTime" (click)="openModalObs()">
+            Consideraciones para adicionar tiempo
+          </button>
+        </mat-grid-tile>
+        <mat-grid-tile colspan="1" rowspan="1">
+          <button mat-raised-button color="basic" id="btnTime" (click)="openModalObs()">
+            Consideraciones para retirar tiempo
+          </button>
+        </mat-grid-tile>
+      </mat-grid-list>
+    </div>
+    <div class="form2">
+      <mat-grid-list cols="6" rowHeight="83px">
+        <mat-grid-tile colspan="2" rowspan="1">
+          <button mat-raised-button color="basic" id="btnTime" (click)="openModalObs()">
+            Adición necesaria de: 10 Días
+          </button>
+        </mat-grid-tile>
+      </mat-grid-list>
+    </div>
+    <hr color="gray" width="100%" size="2" align="left" />
+    <br>
+    <div class="padre">
+      <div class="subtitle">PROGRAMAR AGENDAMIENTO</div>
+    </div>
+    <div class="form2">
+      <mat-grid-list cols="6" rowHeight="150px">
+        <mat-grid-tile colspan="2" rowspan="1">
+          <table class="table">
+            <th class="thtable" colspan="3">ORGANIZACIÓN</th>
+            <tbody>
+              <tr>
+                <td class="tdtitle">Item organización</td>
+              </tr>
+            </tbody>
+          </table>
+        </mat-grid-tile>
+        <mat-grid-tile colspan="2" rowspan="1">
+          <table class="table">
+            <th class="thtable" colspan="3">Número total
+              de parámetros a evaluar</th>
+            <tbody>
+              <tr>
+                <td class="tdtitle">Parámetros</td>
+                <td></td>
+                <td class="tdprice">25</td>
+              </tr>
+            </tbody>
+          </table>
+        </mat-grid-tile>
+        <mat-grid-tile colspan="2" rowspan="1">
+          <table class="table">
+            <th class="thtable" colspan="3">Número Total
+              de Días de Evaluación</th>
+            <tbody>
+              <tr>
+                <td class="tdtitle">Días</td>
+                <td></td>
+                <td class="tdprice">40</td>
+              </tr>
+            </tbody>
+          </table>
+        </mat-grid-tile>
+      </mat-grid-list>
+    </div>
+    <div class="form2">
+      <mat-grid-list cols="6" rowHeight="83px">
+        <mat-grid-tile colspan="2" rowspan="1">
+          <mat-form-field appearance="outline">
+            <mat-label>Tipo de visita</mat-label>
+            <mat-select>
+              <mat-option value="suboption3">Etapa 1 o Etapa 2</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </mat-grid-tile>
+        <mat-grid-tile colspan="2" rowspan="1">
+          <mat-form-field appearance="outline">
+            <mat-label>Fecha desde</mat-label>
+            <input matInput [matDatepicker]="picker">
+            <mat-hint>MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+        </mat-grid-tile>
+        <mat-grid-tile colspan="2" rowspan="1">
+          <mat-form-field appearance="outline">
+            <mat-label>Fecha hasta</mat-label>
+            <input matInput [matDatepicker]="picker">
+            <mat-hint>MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+        </mat-grid-tile>
+      </mat-grid-list>
+    </div>
+    <br>
+    <div class="padre">
+      <div class="subtitle">RESPONSABLES ASIGNADOS</div>
+    </div>
+    <div class="form2">
+      <mat-grid-list cols="6" rowHeight="83px">
+        <mat-grid-tile colspan="2" rowspan="1">
+          <button mat-raised-button color="basic" id="btnAsigAuto" (click)="openModalObs()">
+            ASIGNAR Responsables automaticamente +
+          </button>
+        </mat-grid-tile>
+        <mat-grid-tile colspan="3" rowspan="1">
+
+        </mat-grid-tile>
+        <mat-grid-tile colspan="1" rowspan="1">
+          <button mat-raised-button color="basic" id="btnAsigManual" (click)="openModalObs()">
+            Asignar manualmente +
+          </button>
+        </mat-grid-tile>
+      </mat-grid-list>
+    </div>
+    <app-tablet [data]="solicitud" [headers]="headersVars" [actions]="actions2"
+      (actionClicked)="handleAction($event)"></app-tablet><br />
+    <hr color="gray" width="100%" size="2" align="left" />
+    <div class="form2">
+      <mat-grid-list cols="6" rowHeight="83px">
+        <mat-grid-tile colspan="2" rowspan="1">
+          <mat-form-field appearance="outline">
+            <mat-label>Prorroga</mat-label>
+            <mat-select>
+              <mat-option value="suboption3">Aceptar / Rechazar</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </mat-grid-tile>
+        <mat-grid-tile colspan="1" rowspan="1">
+          <mat-form-field appearance="outline">
+            <mat-label>Días de aplazamiento</mat-label>
+            <mat-select>
+              <mat-option value="suboption3">15</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </mat-grid-tile>
+      </mat-grid-list>
+    </div>
     <hr color="gray" width="100%" size="2" align="left" />
     <div class="form2">
       <mat-grid-list cols="6" rowHeight="83px">
@@ -131,10 +288,23 @@
       <div class="icon">
         <mat-icon style="color: blue">insert_drive_file</mat-icon>
       </div>
-      <div class="subtitle">Radicación del oficio ORFEO</div>
+      <div class="subtitle">Radicado del oficio ORFEO</div>
     </div>
     <app-tablet [data]="solicitud" [headers]="headers" [actions]="actions"
-      (actionClicked)="handleAction($event)"></app-tablet><br />
+      (actionClicked)="handleAction($event)"></app-tablet>
+    <hr color="gray" width="100%" size="2" align="left" />
+    <div class="form2">
+      <mat-grid-list cols="6" rowHeight="83px">
+        <mat-grid-tile colspan="2" rowspan="1">
+          <mat-form-field appearance="outline">
+            <mat-label>Hay hallazgos?</mat-label>
+            <mat-select>
+              <mat-option value="suboption3">Si</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </mat-grid-tile>
+      </mat-grid-list>
+    </div>
     <div class="padre">
       <div class="icon">
         <mat-icon style="color: blue">folder_open</mat-icon>
