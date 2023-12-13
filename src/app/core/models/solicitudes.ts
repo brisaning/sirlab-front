@@ -1,10 +1,8 @@
-export interface ApiResponse{
+export interface ApiResponse {
   isSuccess: boolean | null;
   messages: string | null;
-  result: {
-  };
+  result: {};
 }
-
 
 export interface evaluacionConformidadRequest {
   idSolicitud: number;
@@ -14,20 +12,12 @@ export interface evaluacionConformidadRequest {
   direccion: string;
   departamento: number;
   ciudad: number;
-  telefono:telefono[];
+  telefono: numerotelefono[];
   email: email[];
   date: Date;
   paso: number; // 1, 2 o 3
   paasoDescripcion: string;
   updateDate: Date;
-}
-
-export interface email {
-  email: string
-}
-
-export interface telefono {
-  telefono: string
 }
 
 export interface dataSede {
@@ -40,31 +30,94 @@ export interface dataSedeItem {
   direccion: string;
   departamento: number;
   ciudad: number;
-  telefono: telefono[];
+  telefono: numerotelefono[];
   email: email[];
 }
 
 export interface file {
-  id:number
-  name:string;
+  id: number;
+  name: string;
   base64: string;
 }
 
-export interface identificacionOrganismo {
+export interface identificacionOrganismo1 {
   idSolicitud: number;
   rut?: file;
   camaradecmercio?: file;
   matriculaMercantil: file;
 }
 
-export interface representanteLegal {
-  idSolicitud:number;
-  docIdentificacionTitular: file;
-  identidadSuplenteApoderando: file;
-  DocCertificadoNombramiento: file
+export interface identificacionOrganismo {
+  paso1: identificacionOrganismoPaso1;
+  paso2: identificacionOrganismoPaso2;
+  paso3: identificacionOrganismoPaso3;
 }
 
-export interface conflictosInteres { //
+export interface identificacionOrganismoPaso1 {
+  idSolicitud: number;
+  tipoSolicitud: number;
+  razonsocial: string;
+  nit: number;
+  direccion: string;
+  departamento: number;
+  ciudad: number;
+  telefonos: numerotelefono[];
+  emails: email[];
+  date: string;
+  paso: number;
+  pasoDescipcion: number;
+  updateDate: string;
+  usuarioCreacion: string;
+}
+
+export interface identificacionOrganismoPaso2 {
+  idSolicitud: number;
+  tipoSolicitud: number;
+  sedes: sedes[];
+  date: string;
+  paso: number;
+  pasoDescipcion: string;
+}
+
+export interface identificacionOrganismoPaso3 {
+  idSolicitud: number;
+  rut: file;
+  camaraComercio: file;
+  matriculaMercantil: file;
+  date: string;
+  paso: number;
+  pasoDescipcion: string;
+  usuarioCreacion: string;
+}
+
+export interface sedes {
+  laboratorio: string;
+  direccion: string;
+  departamento: number;
+  ciudad: number;
+  telefonos: numerotelefono[];
+  emails: email[];
+  date: string;
+  usuarioCreacion: string;
+}
+
+export interface numerotelefono {
+  numeroTelefono: string;
+}
+
+export interface email {
+  descripcionEmail: string;
+}
+
+export interface representanteLegal {
+  idSolicitud: number;
+  docIdentificacionTitular: file;
+  identidadSuplenteApoderando: file;
+  DocCertificadoNombramiento: file;
+}
+
+export interface conflictosInteres {
+  //
   idSolicitud: number;
   hautilizadoservcioscnsultoria: boolean;
   harealizadoauditoriaexterna: boolean;
@@ -81,8 +134,8 @@ export interface dataAuditoriaConsultoria {
 }
 
 export interface ActiveMatrizllena {
-  idSolicitud:number;
-  matrices : MatrizllenaItem;
+  idSolicitud: number;
+  matrices: MatrizllenaItem;
 }
 
 export interface MatrizllenaItem {
@@ -97,7 +150,7 @@ export interface MatrizllenaItem {
 
 export interface talentoHumano {
   idSolicitud: number;
-  persons: person[]
+  persons: person[];
 }
 
 export interface person {
@@ -105,13 +158,12 @@ export interface person {
   nombre: string;
   idCargo: string;
   cargo: string;
-  fechaAUTORIZACIÓN: Date
+  fechaAUTORIZACIÓN: Date;
 }
 
 export interface firmaYenvio {
   idSolicitud: number;
-  responsable:string;
-  cargo: string
-  DocumentoSolicitud: file
+  responsable: string;
+  cargo: string;
+  DocumentoSolicitud: file;
 }
-

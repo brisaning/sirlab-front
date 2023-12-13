@@ -17,6 +17,8 @@ export class AcreditacionComponent {
   textoBtnAtras = 'ATRÁS';
   textBtnSiguiente = 'SIGUIENTE';
 
+  //pasos:  identificacionOrgnismo - representanteLegal -PrevencioConflicto - seleccionMatrice - alcance - TalentoHumano - firmayEnvio
+
   tabs: { id: number, label: string, disabled: boolean }[] = [
     { id: 1, label: 'Identificación organismo de evaluación de la conformidad', disabled: false },
     { id: 2, label: 'Represente legal/ suplente o apoderado', disabled: true },
@@ -50,8 +52,9 @@ export class AcreditacionComponent {
   }
 
   getSolicitudById(){
-   if (this.idSolicitud) {
-    this.solicitudesSrv.getSolicitudById(this.idSolicitud).subscribe(solicitud => {
+   if (this.idSolicitud && this.idSolicitud!== '0' ) {
+    let idSol = parseInt(this.idSolicitud);
+    this.solicitudesSrv.getSolicitudById(idSol).subscribe(solicitud => {
       if (solicitud.isSuccess){
 
       } else {

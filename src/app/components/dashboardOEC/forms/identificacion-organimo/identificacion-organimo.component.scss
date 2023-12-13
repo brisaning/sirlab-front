@@ -53,3 +53,19 @@ p {
     height: 42px;
     font-size: 14pt;
 }
+
+.deleteIcon {
+    border: 1px solid #ccc;
+}
+
+.spanDeleteicon {
+    position: absolute;
+    margin-left: 20px;
+    margin-top: 15px;
+    border-radius: 50%;
+}
+
+.btnAgregar {
+    margin-left: 35px;
+    margin-top: 7px;
+}
