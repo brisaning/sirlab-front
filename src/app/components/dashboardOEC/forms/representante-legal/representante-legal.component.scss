@@ -1,4 +1,7 @@
 @import "src/app/utils/scss/_variables.scss";
+.mat-mdc-form-field {
+    width: 100% !important;
+}
 
 .title {
     height: 67px;
@@ -6,7 +9,6 @@
     display: grid;
     place-items: center;
     margin-bottom: 2%;
-    font-family: 'LibreFranklin-Medium';
     font-size: 18pt;
 }
 
@@ -39,14 +41,12 @@ p {
 
 h3 {
     margin-left: 2%;
-    font-family: 'LibreFranklin-Medium';
     font-size: 16pt;
     line-height: 18px;
 }
 
 h4 {
     margin-left: 2%;
-    font-family: 'Lato';
     font-weight: bold;
     font-size: 16px;
     line-height: 19.2px;
@@ -54,7 +54,6 @@ h4 {
 
 h5 {
     margin-left: 2%;
-    font-family: 'Lato';
     font-weight: bold;
     font-size: 14px;
     line-height: 16.8px;
@@ -62,13 +61,11 @@ h5 {
 
 .btnCancel {
     height: 42px;
-    font-family: 'Roboto';
     font-weight: 500;
     font-size: 14pt;
 }
 
 .btnSgt {
     height: 42px;
-    font-family: 'LibreFranklin-Medium';
     font-size: 14pt;
 }

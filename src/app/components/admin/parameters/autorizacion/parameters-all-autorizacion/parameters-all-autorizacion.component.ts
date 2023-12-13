@@ -174,6 +174,13 @@ export class ParametersAllAutorizacionComponent {
 
   }
 
+  clearSearch() {
+    this.searchTerm = '';
+    this.parameters = this.dataStatic.filter((item) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+  }
+
 
 
   asginarparametro() {

@@ -1,1 +1,67 @@
-<p>firmay-envio works!</p>
+<div class="row">
+    <div class="col-12 headerForm">
+        <h1>Firma y envió de la solicitud</h1>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <h3>A continuación, encontrará una lista desplegable donde puede elegir la matriz en la que desea solicitar la acreditación. Puede agregar tantas matrices desee después de registrar la/s variable/s e información adicional</h3>
+    </div>
+</div>
+<div class="row">
+    <div class="col-2">
+
+    </div>
+    <div class="col-10">
+        <h5>Seleccione la matriz luego haga clic en el botón “Agregar” para cargar el listado de las variables a inscribir </h5>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <div>
+
+            <h5 class="title">Responsable del diligenciamiento de la solicitud</h5>
+            <div>
+
+                <form [formGroup]="responsableForm" (ngSubmit)="onSubmit()">
+                    <div class="row">
+                        <div class="col-6">
+                            <mat-form-field appearance="outline">
+                                <mat-label>Nombre del responsable</mat-label>
+                                <input matInput type="text" placeholder="Ex. Pizza" formControlName="email" placeholder="mail@ejemplo.com">
+                                <mat-error *ngIf="responsableForm.get('email')?.hasError('required')">Campo requerido</mat-error>
+                                <mat-error *ngIf="responsableForm.get('email')?.hasError('email')">Correo electrónico inválido</mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div class="col-6">
+                            <mat-form-field appearance="outline">
+                                <mat-label>Cargo</mat-label>
+                                <input matInput type="text" placeholder="Ex. Pizza" formControlName="cargo" placeholder="Contraseña">
+                                <mat-error *ngIf="responsableForm.get('cargo')?.hasError('required')">Campo requerido</mat-error>
+                                <mat-error *ngIf="responsableForm.get('cargo')?.hasError('minlength')">La contraseña debe tener al menos 6 caracteres</mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+
+
+                </form>
+
+                <h5 class="title">Generar PDF</h5>
+
+                <p>A continuación, le invitamos a descargar el documento a través de la siguiente opción:</p> <br>
+                <p>Haga clic en el botón <span class="title">"Generar PDF".</span> </p>
+
+                <div>
+                    <mat-label>Seleccionar archivos</mat-label>
+                    <div class="file-upload-button" (click)="fileInput.click()">
+                        <mat-icon>attach_file</mat-icon>
+                        <span>Adjuntar archivos</span>
+                        <input class="file-input" type="file" accept="application/pdf" (change)="onFileSelected()" #fileInput multiple>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

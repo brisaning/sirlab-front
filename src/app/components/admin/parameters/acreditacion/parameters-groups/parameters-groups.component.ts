@@ -71,7 +71,7 @@ export class ParametersGroupsComponent {
 
   noSpecialCharsValidator() {
     return (control: { value: string; }) => {
-      const regex = /^[a-zA-ZñÑáéíóúÁÉÍÓÚüÜ\s]+$/;;
+      const regex = /^[a-zA]+$/;
       const isValid = regex.test(control.value);
 
       return isValid ? null : { invalidChars: true };
@@ -108,7 +108,7 @@ export class ParametersGroupsComponent {
 
   getAllGrupo() {
     this.parametersService.getGrupoPorActividadMatrizComponente(
-      this.idParametroMatriz,this.idComponente,this.idActividad)
+      parseInt(this.idParametro), this.idParametroMatriz,this.idComponente,this.idActividad)
       .subscribe((data) => {
       if (data) {
         this.yourData = data;
@@ -127,6 +127,13 @@ export class ParametersGroupsComponent {
     );
     console.log(this.yourData);
     this.tableComp.cargeData();
+  }
+
+  clearSearch() {
+    this.searchTerm = '';
+    this.yourData = this.dataStatic.filter((item) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
   }
 
   onSave() {

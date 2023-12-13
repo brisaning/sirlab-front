@@ -51,7 +51,7 @@ export class ParametersArraysComponent implements OnInit {
     private store: Store
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(6), this.noSpecialCharsValidator()]],
+      descripcion: ['', [Validators.required, Validators.minLength(4), this.noSpecialCharsValidator()]],
       id: ['', [Validators.nullValidator]]
     });
     this.getUserData();
@@ -94,7 +94,7 @@ export class ParametersArraysComponent implements OnInit {
   }
 
   getAllMatriz() {
-    this.parametersService.getAllArrays().subscribe((data) => {
+    this.parametersService.getAllArrays(parseInt(this.idParametro)).subscribe((data: any[]) => {
       if (data) {
         this.yourData = data;
         this.dataStatic = data;
@@ -112,6 +112,13 @@ export class ParametersArraysComponent implements OnInit {
     );
     console.log(this.yourData);
     this.tableComp.cargeData();
+  }
+
+  clearSearch() {
+    this.searchTerm = '';
+    this.yourData = this.dataStatic.filter((item) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
   }
 
   onSave() {

@@ -18,6 +18,9 @@
             <mat-icon matPrefix>search</mat-icon>
             <!-- Icono al inicio -->
             <input matInput type="text" placeholder="Buscar Usuario" [(ngModel)]="searchTerm" (input)="onSearch()">
+            <button mat-button *ngIf="searchTerm" matSuffix (click)="clearSearch()">
+              <mat-icon>clear</mat-icon>
+            </button>
         </mat-form-field>
     </p>
 
@@ -38,7 +41,6 @@
     <ng-template #edit>
         <form [formGroup]="userForm" (ngSubmit)="editUserSubmit()">
             <h2> {{action}} usuario {{title}} </h2>
-            <p>A dialog is a type of modal window that appears in front of app content to provide critical information, or prompt for a decision to be made. </p>
             <br>
             <div class="row">
                 <div class="col-lg-6 col-md-6 col-sm-12">
@@ -158,7 +160,7 @@
             <h2>Cambiar contraseña</h2>
             <p>
                 <mat-form-field appearance="outline">
-                    <mat-label>Nueva contrasña</mat-label>
+                    <mat-label>Nueva contraseña</mat-label>
                     <input matInput type="password" placeholder="******" formControlName="NewPassword">
                     <mat-error *ngIf="updatePasswordForm.get('NewPassword')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="updatePasswordForm.get('NewPassword')?.hasError('pattern')">Debe contener números y signos especiales como: '%' , '-' , '.' , y "&#64;".</mat-error>
@@ -169,7 +171,7 @@
 
             <p>
                 <mat-form-field appearance="outline">
-                    <mat-label>Nueva contrasña</mat-label>
+                    <mat-label>Nueva contraseña</mat-label>
                     <input matInput type="password" placeholder="******" formControlName="RepetNewPassword">
                     <mat-error *ngIf="updatePasswordForm.get('RepetNewPassword')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="updatePasswordForm.get('RepetNewPassword')?.hasError('pattern')">Debe contener números y signos especiales como: '%' , '-' , '.' , y "&#64;".</mat-error>
@@ -198,10 +200,6 @@
 
 
         <h2>Asignar Rol {{userSelect.nombres}} {{userSelect.apellidos}} </h2>
-
-
-        <p>A dialog is a type of modal window that appears in front of app content to provide critical information, or prompt for a decision to be made. </p>
-
 
         <section class="setion-list">
             <div *ngFor="let permission of dataRoles">

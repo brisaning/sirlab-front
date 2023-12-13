@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, catchError, map, of, throwError } from 'rxjs';
+import { Observable, Subject, catchError, map, of, throwError } from 'rxjs';
 import { environment } from 'src/app/environment/environment';
 
-import { ApiResponse } from 'src/app/models/parameters';
 import { responseRegister } from 'src/app/core/models/auth.model';
 import {
+  ApiResponse,
   evaluacionConformidadRequest,
   dataSede,
   identificacionOrganismo,
@@ -29,9 +29,36 @@ export class SolicitudesService {
     }),
   };
 
+  private currentStep = 1;
+  private formValidSubject = new Subject<boolean>();
+  private btnFInalPaso1ValidSubject = new Subject<boolean>();
 
   constructor(private http: HttpClient) {
 
+  }
+
+  getCurrentStep() {
+    return this.currentStep;
+  }
+
+  setCurrentStep(step: number) {
+    this.currentStep = step;
+  }
+
+  setFormValidity(valid: boolean) {
+    this.formValidSubject.next(valid);
+  }
+
+  getFormValidity(): Observable<boolean> {
+    return this.formValidSubject.asObservable();
+  }
+
+  setbtnFInalPaso1(valid: boolean) {
+    this.btnFInalPaso1ValidSubject.next(valid);
+  }
+
+  getbtnFInalPaso1(): Observable<boolean> {
+    return this.btnFInalPaso1ValidSubject.asObservable();
   }
 
    InsertSolicitud(data:evaluacionConformidadRequest){
@@ -72,16 +99,16 @@ export class SolicitudesService {
     );
   }
 
-  getSolicitud() {
-    return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getSolicitud`).pipe(
+  getSolicitudById(id:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ExisteAcreditacion?IdSolicitudAcreditacion=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
       })
     );
   }
 
-  getSolicitudById(id:number) {
-    return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getSolicitudById?id=${id}`).pipe(
+  getSolicitud(id:string = '0') {
+    return this.http.get<ApiResponse>(`${this.apiUrl}/SolicitudAcreditacion`).pipe(
       map((dataResult) => {
         return dataResult;
       })
@@ -126,7 +153,7 @@ export class SolicitudesService {
     );
   }
 
-  getSedesSolicitud(id:number) {
+  getSedesSolicitud(id:string) {
     return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getSedesSolicitud?id=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
@@ -134,8 +161,9 @@ export class SolicitudesService {
     );
   }
 
-  InsertIdentificacionOrganismoSolicitud(data:identificacionOrganismo){
-    return this.http.post<responseRegister>(`${this.apiUrl}Solicitud/InsertIdentificacionOrganismoSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
+  InsertIdentificacionOrganismoSolicitud(data:any){
+    //http://181.224.34.32:4002/solicitud/Api/
+    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/InsertSolicitudAutorizacionPaso`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);

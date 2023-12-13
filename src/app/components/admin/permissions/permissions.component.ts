@@ -77,6 +77,13 @@ export class PermissionsComponent {
     this.tableComp.cargeData();
   }
 
+  clearSearch() {
+    this.searchTerm = '';
+    this.data = this.dataStatic.filter((item) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+  }
+
   handleAction(actionElement: any) {
 
     this.name = actionElement.element.descripcion;

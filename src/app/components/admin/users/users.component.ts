@@ -279,6 +279,13 @@ export class UsersComponent {
     this.tableComp.cargeData();
   }
 
+  clearSearch() {
+    this.searchTerm = '';
+    this.data = this.dataStatic.filter((item) =>
+      item.nombres.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+  }
+
   handleAction(actionElement: any) {
     //console.log(actionElement);
     this.userSelect = actionElement.element;

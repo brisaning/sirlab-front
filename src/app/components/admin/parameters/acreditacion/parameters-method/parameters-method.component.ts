@@ -56,7 +56,7 @@ export class ParametersMethodComponent {
     private store: Store
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(6), this.noSpecialCharsValidator()]],
+      descripcion: ['', [Validators.required, Validators.minLength(4)]],
       id: ['', [Validators.nullValidator]]
     });
   }
@@ -97,12 +97,13 @@ export class ParametersMethodComponent {
 
   getAllMetodo() {
     this.parametersService.getMetodoPorTecnica(
+      parseInt(this.idParametro),
       this.idParametroMatriz ,
-this.idComponente,
-this.idActividad,
-this.idParametroGrupo,
-this.idParametroVariable,
-this.idParametroTecnica
+      this.idComponente,
+      this.idActividad,
+      this.idParametroGrupo,
+      this.idParametroVariable,
+      this.idParametroTecnica
     ).subscribe((data) => {
       if (data) {
         this.yourData = data;
@@ -137,6 +138,13 @@ this.idParametroTecnica
     );
     console.log(this.yourData);
     this.tableComp.cargeData();
+  }
+
+  clearSearch() {
+    this.searchTerm = '';
+    this.yourData = this.dataStatic.filter((item) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
   }
 
   createMetodo(){

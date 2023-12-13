@@ -9,6 +9,7 @@ import { DataService } from 'src/app/services/common/data.service';
 })
 export class FiltersComponent {
 
+  seletedParametro : number = 1;
   selectedMatriz: string = '';
   selectedComponent: string = '';
   selectedActividad: string = '';
@@ -30,34 +31,34 @@ export class FiltersComponent {
     private dataService: DataService
   ) { }
 
-  onClickFilter(event: any) {
+  onClickFilter(event: any, acreditacionAutorizacion = 1) {
     if (event && this.showFilters == false) {
-      this.getAllMatriz();
+      this.getAllMatriz(acreditacionAutorizacion);
       this.showFilters = true;
     } else {
       this.showFilters = false;
     }
   }
 
-  getAllMatriz() {
-    this.parametersService.getAllMatriz().subscribe((response: any) => {
+  getAllMatriz(acreditacionAutorizacion = 1) {
+    this.parametersService.getAllMatriz(acreditacionAutorizacion).subscribe((response: any) => {
       if (response.result) {
         this.options_matriz = response.result;
       }
     });
   }
 
-  getComponentesPorMatriz(idMatriz: any) {
-    this.parametersService.getComponentesPorMatriz(idMatriz).subscribe((response: any) => {
+  getComponentesPorMatriz(acreditacionAutorizacion = 1, idMatriz: any) {
+    this.parametersService.getComponentesPorMatriz(acreditacionAutorizacion, idMatriz).subscribe((response: any) => {
       if (response) {
         this.options_componente = response;
       }
     });
   }
 
-  getActividadPorMatrizComponente(idMatriz: any, idComponente: any) {
+  getActividadPorMatrizComponente(acreditacionAutorizacion = 1, idMatriz: any, idComponente: any) {
     this.parametersService
-      .getActividadPorMatrizComponente(idMatriz, idComponente)
+      .getActividadPorMatrizComponente(acreditacionAutorizacion, idMatriz, idComponente)
       .subscribe((response: any) => {
         if (response) {
           this.options_actividad = response;
@@ -65,9 +66,9 @@ export class FiltersComponent {
       });
   }
 
-  getGrupoPorMatrizComponenteActividad(idMatriz: any, idComponente: any, idActividad: any) {
+  getGrupoPorMatrizComponenteActividad(acreditacionAutorizacion = 1, idMatriz: any, idComponente: any, idActividad: any) {
     this.parametersService
-      .getGrupoPorActividadMatrizComponente(idMatriz, idComponente, idActividad)
+      .getGrupoPorActividadMatrizComponente(acreditacionAutorizacion, idMatriz, idComponente, idActividad)
       .subscribe((response: any) => {
         if (response) {
           this.options_grupo = response;
@@ -75,8 +76,8 @@ export class FiltersComponent {
       });
   }
 
-  getVariablePorGrupo(idMatriz: any, idComponente: any, idActividad: any, idGrupo: any) {
-    this.parametersService.getVariablePorGrupo(idMatriz, idComponente, idActividad, idGrupo)
+  getVariablePorGrupo(acreditacionAutorizacion = 1, idMatriz: any, idComponente: any, idActividad: any, idGrupo: any) {
+    this.parametersService.getVariablePorGrupo(acreditacionAutorizacion, idMatriz, idComponente, idActividad, idGrupo)
       .subscribe((response: any) => {
         if (response) {
           this.options_variable = response;
@@ -84,8 +85,8 @@ export class FiltersComponent {
       });
   }
 
-  getTecnicaPorVariable(idMatriz: any, idComponente: any, idActividad: any, idGrupo: any, idVariable: any) {
-    this.parametersService.getTecnicaPorVariable(idMatriz, idComponente, idActividad, idGrupo, idVariable)
+  getTecnicaPorVariable(acreditacionAutorizacion = 1, idMatriz: any, idComponente: any, idActividad: any, idGrupo: any, idVariable: any) {
+    this.parametersService.getTecnicaPorVariable(acreditacionAutorizacion, idMatriz, idComponente, idActividad, idGrupo, idVariable)
       .subscribe((response: any) => {
         if (response) {
           this.options_tecnica = response;
@@ -93,8 +94,8 @@ export class FiltersComponent {
       });
   }
 
-  getMetodoPorTecnica(idMatriz: any, idComponente: any, idActividad: any, idGrupo: any, idVariable: any, idTecnica: any) {
-    this.parametersService.getMetodoPorTecnica(idMatriz, idComponente, idActividad, idGrupo, idVariable, idTecnica)
+  getMetodoPorTecnica(acreditacionAutorizacion = 1, idMatriz: any, idComponente: any, idActividad: any, idGrupo: any, idVariable: any, idTecnica: any) {
+    this.parametersService.getMetodoPorTecnica(acreditacionAutorizacion, idMatriz, idComponente, idActividad, idGrupo, idVariable, idTecnica)
       .subscribe((response: any) => {
         if (response) {
           this.options_metodo = response;
@@ -114,12 +115,13 @@ export class FiltersComponent {
 
   onOptionMatrizChange(event: any) {
     this.selectedMatriz = event;
-    this.getComponentesPorMatriz(this.selectedMatriz);
+    this.getComponentesPorMatriz(this.seletedParametro, this.selectedMatriz);
   }
 
   onOptionComponentChange(event: any) {
     this.selectedComponent = event;
     this.getActividadPorMatrizComponente(
+      this.seletedParametro,
       this.selectedMatriz,
       this.selectedComponent
     );
@@ -128,6 +130,7 @@ export class FiltersComponent {
   onOptionActividadChange(event: any) {
     this.selectedActividad = event;
     this.getGrupoPorMatrizComponenteActividad(
+      this.seletedParametro,
       this.selectedMatriz,
       this.selectedComponent,
       this.selectedActividad
@@ -137,6 +140,7 @@ export class FiltersComponent {
   onOptionGrupoChange(event: any) {
     this.selectedGrupo = event;
     this.getVariablePorGrupo(
+      this.seletedParametro,
       this.selectedMatriz,
       this.selectedComponent,
       this.selectedActividad,
@@ -147,6 +151,7 @@ export class FiltersComponent {
   onOptionVariableChange(event: any) {
     this.selectedVariable = event;
     this.getTecnicaPorVariable(
+      this.seletedParametro,
       this.selectedMatriz,
       this.selectedComponent,
       this.selectedActividad,
@@ -158,6 +163,7 @@ export class FiltersComponent {
   onOptionTecnicaChange(event: any) {
     this.selectedTecnica = event;
     this.getMetodoPorTecnica(
+      this.seletedParametro,
       this.selectedMatriz,
       this.selectedComponent,
       this.selectedActividad,

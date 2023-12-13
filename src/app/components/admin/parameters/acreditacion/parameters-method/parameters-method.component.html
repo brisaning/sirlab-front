@@ -17,6 +17,9 @@
             <mat-icon matPrefix>search</mat-icon>
             <!-- Icono al inicio -->
             <input matInput type="text" placeholder="Buscar" [(ngModel)]="searchTerm" (input)="onSearch()" />
+            <button mat-button *ngIf="searchTerm" matSuffix (click)="clearSearch()">
+              <mat-icon>clear</mat-icon>
+            </button>
         </mat-form-field>
 
     </p>
@@ -34,14 +37,13 @@
 </div>
 
 <ng-template #template2>
-    <h1 mat-dialog-title>Nuevo método</h1>
+    <h1 mat-dialog-title> {{action}} método</h1>
     <div mat-dialog-content>
         <form [formGroup]="parametersForm">
             <mat-form-field>
                 <input matInput placeholder="Nombre nuevo método" formControlName="descripcion" />
                 <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('required')">Campo requerido</mat-error>
-                <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
-                <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
+                <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('minlength')">El campo debe tener al menos 4 caracteres</mat-error>
             </mat-form-field>
             <input type="hidden" formControlName="id">
         </form>

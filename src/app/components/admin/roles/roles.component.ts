@@ -137,8 +137,8 @@ export class RolesComponent implements OnInit {
     private store: Store,
   ) {
     this.roleForm = this.fb.group({
-      name: ['', [Validators.required, Validators.minLength(3)]],
-      descripcion: ['', [Validators.required, Validators.minLength(6)]],
+      name: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
+      descripcion: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(250)]],
       id: ['', [Validators.required]],
     });
   }
@@ -188,6 +188,13 @@ export class RolesComponent implements OnInit {
     );
     this.cdr.detectChanges();
     this.tableComp.cargeData();
+  }
+
+  clearSearch() {
+    this.searchTerm = '';
+    this.data = this.dataStatic.filter((item) =>
+      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
   }
 
   handleAction(actionElement: any) {
@@ -322,26 +329,13 @@ export class RolesComponent implements OnInit {
       this.rolesSvc
         .registerRol(dataForm)
         .subscribe((data: responseRolesResult) => {
-          // console.log(data);
-          if (data) {
+          console.log(data);
+          if (data.isSuccess) {
             this.dataSelect.idRol = data.idRol;
-            alert('Registro insertado correctamente');
+            alert(data.messages);
           } else {
-            alert('ha ocurrido u error');
-            let ogj = {
-              idRol: 0,
-              id: 0,
-              descripcion: this.roleForm.value.name,
-              detalle: this.roleForm.value.descripcion,
-              fechaCreacion: new Date(),
-              fechaModificacion: new Date(),
-              usuariocreacion:  this.rolUser + '-' + this.nameUser,
-              messages: '',
-              isSuccess: true,
-            };
-            this.data.push(ogj);
-            this.cdr.detectChanges();
-            this.tableComp.cargeData();
+            alert(data.messages);
+            this.roleForm.reset();
           }
           this.closeDialog();
         });
@@ -368,13 +362,15 @@ export class RolesComponent implements OnInit {
           };
 
           this.rolesSvc.editRol(dataForm).subscribe((data: responseRoles) => {
-            if (data.result) {
-              alert('Registro insertado correctamente');
+
+            if (data.isSuccess) {
               this.dataRol();
-              //this.insertPermissions();
+              alert(data.messages);
             } else {
-              alert('ha ocurrido u error2');
+              alert(data.messages);
+
             }
+            this.roleForm.reset();
             this.dataRol();
             this.closeDialog();
           });
