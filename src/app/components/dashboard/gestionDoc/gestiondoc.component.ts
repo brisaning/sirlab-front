@@ -43,7 +43,14 @@ export class GestiondocComponent {
     { name: 'FECHA LIMITE', descripcion: 'limit' },
   ];
 
+  headersVars: headerTable[] = [
+    { name: 'VARIABLES', descripcion: 'solicitud' },
+    { name: 'TIPO DE RESPONSABLE', descripcion: 'envio' },
+    { name: 'RESPONSABLE', descripcion: 'entidad' }
+  ];
+
   actions: actionTable[] = [{ icon: 'check_circle', id: 1 }];
+  actions2: actionTable[] = [{ icon: 'edit', id: 2 }, { icon: 'delete', id: 3 }];
 
   solicitud = ELEMENT_DATA;
 
