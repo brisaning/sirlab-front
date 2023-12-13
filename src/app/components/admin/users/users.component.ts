@@ -37,6 +37,7 @@ import { SnackbarComponent } from 'src/app/shared/snackbar/snackbar.component';
 import { requestChangePassword } from 'src/app/core/models/auth.model';
 import { RolesService } from 'src/app/services/admin/roles/roles.service';
 import { MatCheckboxChange } from '@angular/material/checkbox';
+import { Observable, map } from 'rxjs';
 
 @Component({
   selector: 'app-users',
@@ -230,7 +231,7 @@ export class UsersComponent {
             activate: element.estado,
           };
         });
-       // console.log(this.data);
+        // console.log(this.data);
         this.dataStatic = this.data;
         this.cdr.detectChanges();
         this.tableComp.cargeData();
@@ -258,16 +259,22 @@ export class UsersComponent {
     });
   }
 
-  getRoles() {
-    this.rolesSvc.getRoles().subscribe((data: responseRoles) => {
-      if (data.result) {
-        this.dataRoles = data.result.map((element) => {
-          return {
-            descripcion: element.descripcion.trim(), id: element.idRol,  };
-        });
-      }
-    });
+  getRoles(): Observable<{ descripcion: string, id: number }[]> {
+    return this.rolesSvc.getRoles().pipe(
+      map((data: responseRoles) => {
+        if (data.result) {
+          return data.result.map((element) => ({
+            descripcion: element.descripcion.trim(),
+            id: element.idRol,
+          }));
+        } else {
+          // Puedes manejar el caso en que data.result no exista según tus necesidades.
+          return [];
+        }
+      })
+    );
   }
+
 
   onSearch() {
     this.data = this.dataStatic.filter(
@@ -318,18 +325,23 @@ export class UsersComponent {
         actionElement.element.nombres + ' ' + actionElement.element.apellidos;
       this.action = 'AddRol';
 
-    this.getRoles();
-      this.openDialogWithTemplate(this.asignarRolesTemplate, '500px', '600px');
+      this.getRoles().subscribe(data=>{
 
-      this.usrSvc
+        this.dataRoles = data
+
+        this.usrSvc
         .GetallUsuarioRoles(actionElement.element.idUsuario)
         .subscribe((data) => {
           if (data.isSuccess) {
             this.relacionarRolesUser(data.result);
+            this.openDialogWithTemplate(this.asignarRolesTemplate, '500px', '600px');
           } else {
             console.log(data);
           }
         });
+      });
+
+
     } else if (Action.lock === actionElement.action) {
       this.action = 'Activar';
       if (this.userSelect.activate) {
@@ -520,21 +532,19 @@ export class UsersComponent {
     const now = new Date();
     const formattedDate = now.toISOString();
 
-  //  console.log(this.dataRoles);
+    //  console.log(this.dataRoles);
     //this.dataRoles
     let roles: any[] = this.dataRoles
-    .filter((element) => element?.selected)
-    .map((element) => ({
-      idUsuarioRol: this.userSelect.idUsuario,
-      idRol: element.id,
-      idusuario: this.userSelect.idUsuario,
-      descRol: element.descripcion,
-      nombre: 'string',
-      messages: 'string',
-      isSuccess: true,
-    }));
-
-
+      .filter((element) => element?.selected)
+      .map((element) => ({
+        idUsuarioRol: this.userSelect.idUsuario,
+        idRol: element.id,
+        idusuario: this.userSelect.idUsuario,
+        descRol: element.descripcion,
+        nombre: 'string',
+        messages: 'string',
+        isSuccess: true,
+      }));
 
     this.usrSvc.AddRolUser(roles).subscribe((data: any) => {
       if (data) {
