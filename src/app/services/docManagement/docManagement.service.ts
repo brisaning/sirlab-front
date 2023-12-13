@@ -20,4 +20,24 @@ export class DocManagementService {
         })
       );
   }
+
+  getSolicitudbyGestion(IdFlujoTrabajo: any, IdSolicitud: any, IdConfiguracionFlujo: any) {
+    return this.http
+      .get<responseHttp>(`${this.apiUrl}FlujoTrabajo/GetSolicitudbyGestion/${IdFlujoTrabajo}/${IdSolicitud}/${IdConfiguracionFlujo}`)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
+
+  asignAllSolicitud(idUsuario: any) {
+    return this.http
+      .get<responseHttp>(`${this.apiUrl}FlujoTrabajo/AsignAllSolicitud/${idUsuario}`)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
 }
