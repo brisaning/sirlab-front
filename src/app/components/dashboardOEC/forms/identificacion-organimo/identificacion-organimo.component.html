@@ -37,15 +37,15 @@
 
         <div class="row">
             <h3>Ubicación</h3>
-            <!-- <div class="col-6">
+            <div class="col-6">
                 <mat-form-field appearance="outline">
                     <mat-label>Departamento</mat-label>
-                    <mat-select formControlName="typeDocument">
-                        <mat-option *ngFor="let TypeDoc of typeDocumentList" [value]="TypeDoc.id">{{TypeDoc.descripcion}}</mat-option>
+                    <mat-select formControlName="depto" (selectionChange)="getCities($event)">
+                        <mat-option *ngFor="let depto of deptoList" [value]="depto.idDepartamento">{{depto.nombre}}</mat-option>
                     </mat-select>
                 </mat-form-field>
-            </div> -->
-            <div class="col-12">
+            </div>
+            <div class="col-6">
                 <mat-form-field appearance="outline">
                     <mat-label>Ciudad / municipio</mat-label>
                     <mat-select formControlName="ciudad">
@@ -149,6 +149,9 @@
                             <mat-label>Número teléfonico {{ i }}</mat-label>
                             <input matInput type="text" placeholder="Tel" formControlName="telefono{{ i }}" />
                             <mat-error *ngIf="formIdentificacionOrganismo1.get('telefono' + i)?.hasError('required')">Campo requerido</mat-error>
+                            <mat-error *ngIf="formIdentificacionOrganismo1.get('telefono' + i)?.hasError('minlength')">El campo debe tener 7 caracteres</mat-error>
+                            <mat-error *ngIf="formIdentificacionOrganismo1.get('telefono' + i)?.hasError('maxlength')">El campo debe tener 12 caracteres</mat-error>
+                            <mat-error *ngIf="formIdentificacionOrganismo1.get('telefono' + i)?.hasError('pattern')">Debe contener solo números</mat-error>
                         </mat-form-field>
                     </div>
                     <div class="col-4">
@@ -156,6 +159,9 @@
                             <mat-label>Extensión</mat-label>
                             <input matInput type="text" placeholder="Ext" formControlName="ext{{ i }}" />
                             <mat-error *ngIf="formIdentificacionOrganismo1.get('ext' + i)?.hasError('required')">Campo requerido</mat-error>
+                            <mat-error *ngIf="formIdentificacionOrganismo1.get('ext' + i)?.hasError('minlength')">El campo debe tener 1 caracteres</mat-error>
+                            <mat-error *ngIf="formIdentificacionOrganismo1.get('ext' + i)?.hasError('maxlength')">El campo debe tener 5 caracteres</mat-error>
+                            <mat-error *ngIf="formIdentificacionOrganismo1.get('ext' + i)?.hasError('pattern')">Debe contener solo números</mat-error>
                         </mat-form-field>
                         <span class="spanDeleteicon" *ngIf="i>1">
                           <mat-icon class="deleteIcon" (click)="eliminarTelefono(i)">delete</mat-icon>
@@ -244,7 +250,15 @@
 
             <div class="row">
                 <h3>Ubicación</h3>
-                <div class="col-12">
+                <div class="col-6">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Departamento</mat-label>
+                        <mat-select formControlName="depto" (selectionChange)="getCities($event)">
+                            <mat-option *ngFor="let depto of deptoList" [value]="depto.idDepartamento">{{depto.nombre}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Ciudad / municipio</mat-label>
                         <mat-select formControlName="ciudad">
