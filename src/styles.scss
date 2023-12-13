@@ -132,6 +132,11 @@
         margin-right: 30px !important;
     }
     
+    .mat-mdc-paginator-page-size {
+        padding-right: 100px !important;
+        margin-right: -95px !important;
+    }
+    
     .mat-mdc-paginator-page-size-label {
         margin: 0 4px;
         min-width: 150px;
@@ -146,7 +151,8 @@
     }
     
     .mat-mdc-paginator-range-label {
-        margin: -16px !important
+        margin: -16px !important;
+        padding-right: 100px;
     }
     
     app-tablet {

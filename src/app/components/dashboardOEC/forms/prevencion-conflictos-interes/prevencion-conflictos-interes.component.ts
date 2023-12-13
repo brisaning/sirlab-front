@@ -79,6 +79,8 @@ export class PrevencionConflictosInteresComponent implements OnInit {
       this.solicitudesSrv.setFormValidity(isValid);
     });
     console.log(this.idSolicitud);
+    this.solicitudesSrv.setFormValidity(false);
+    this.solicitudesSrv.setbtnFInalPaso1(false);
   }
 
   onChangePregunta() {

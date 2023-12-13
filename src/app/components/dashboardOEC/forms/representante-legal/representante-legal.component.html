@@ -97,42 +97,34 @@
 
             <h5>Por favor, considere que toda la documentación proporcionada debe presentarse en formato PDF, y estar vigente.</h5>
             <br>
-            <p>
-                <mat-grid-list cols="6" rowHeight="60px">
-                    <mat-grid-tile colspan="3" rowspan="1">
-                        <h3>Documento de Identificación del Titular
-                        </h3>
-                    </mat-grid-tile>
-                    <mat-grid-tile colspan="3" rowspan="1">
-                        <button mat-stroked-button color="primary" style="margin-left: 30%;">CARGAR DOCUMENTO
-                                <mat-icon style="color: blue;">save</mat-icon></button>
-                    </mat-grid-tile>
-                </mat-grid-list>
-            </p>
-            <p>
-                <mat-grid-list cols="6" rowHeight="60px">
-                    <mat-grid-tile colspan="3" rowspan="1">
-                        <h3 style="margin-left: -2px !important;">Documento de Identidad suplente o apoderado
-                        </h3>
-                    </mat-grid-tile>
-                    <mat-grid-tile colspan="3" rowspan="1">
-                        <button mat-stroked-button color="primary" style="margin-left: 30%;">CARGAR DOCUMENTO
-                                <mat-icon style="color: blue;">save</mat-icon></button>
-                    </mat-grid-tile>
-                </mat-grid-list>
-            </p>
-            <p>
-                <mat-grid-list cols="6" rowHeight="60px">
-                    <mat-grid-tile colspan="3" rowspan="1">
-                        <h3 style="margin-left: -2px !important;">Documento que certifique su nombramiento a poder
-                        </h3>
-                    </mat-grid-tile>
-                    <mat-grid-tile colspan="3" rowspan="1">
-                        <button mat-stroked-button color="primary" style="margin-left: 30%;">CARGAR DOCUMENTO
-                                <mat-icon style="color: blue;">save</mat-icon></button>
-                    </mat-grid-tile>
-                </mat-grid-list>
-            </p>
+            <div class="row mt-3">
+                <div class="col-6">
+                    <label>Documento de Identificación del Titular</label><br>
+                </div>
+                <div class="col-6">
+                    <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'rut')"></app-file-input>
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-6">
+                    <label>Documento de Identidad suplente o apoderado</label><br>
+                </div>
+                <div class="col-6">
+                    <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'camara')"></app-file-input>
+                </div>
+            </div>
+
+            <h3>Opcional</h3>
+
+            <div class="row mt-3">
+                <div class="col-6">
+                    <label>Documento que certifique su nombramiento a poder</label><br>
+                </div>
+                <div class="col-6">
+                    <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'certificado')"></app-file-input>
+                </div>
+            </div>
         </form>
     </div>
 </div>
