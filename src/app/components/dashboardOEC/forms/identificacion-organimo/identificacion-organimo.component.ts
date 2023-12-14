@@ -33,17 +33,18 @@ export class IdentificacionOrganimoComponent implements OnInit {
   formIdentificacionOrganismo2: FormGroup[] = [];
   typeDocumentList: Item[] = [];
   cityList: Cities[] = [];
+  deptoList: Cities[] = [];
 
   contadorEMailForm1: number[] = [1];
   contadorTelefonoForm1: number[] = [1];
 
   rutFile = '';
   matriculaFile = '';
-  certificadoMatriculaFile = ''
+  certificadoMatriculaFile = '';
 
   commonValidators = [
     Validators.required,
-    Validators.minLength(3),
+    Validators.minLength(2),
     Validators.maxLength(20),
   ];
 
@@ -52,9 +53,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     Validators.pattern('^[0-9]*$'),
   ];
 
-
   emailValidators = [...this.commonValidators, Validators.email];
-
 
   phoneValidators = [
     ...this.commonValidators,
@@ -63,8 +62,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     Validators.pattern('^[0-9]*$'),
   ];
 
-
-   extValidators = [
+  extValidators = [
     Validators.minLength(1),
     Validators.maxLength(5),
     Validators.pattern('^[0-9]*$'),
@@ -78,8 +76,6 @@ export class IdentificacionOrganimoComponent implements OnInit {
     private ActiveRouter: ActivatedRoute,
     private dataService: DataService
   ) {
-
-
     this.formIdentificacionOrganismo1 = this.fb.group({
       razonSocial: [
         '',
@@ -89,8 +85,16 @@ export class IdentificacionOrganimoComponent implements OnInit {
           Validators.maxLength(50),
         ],
       ],
-      nit: ['', [...this.numericValidators]],
+      nit: [
+        '',
+        [
+          ...this.numericValidators,
+          Validators.minLength(9),
+          Validators.maxLength(9),
+        ],
+      ],
       ciudad: ['', [Validators.required]],
+      depto: ['', [Validators.required]],
       campo1: ['', this.commonValidators],
       campo2: ['', this.commonValidators],
       campo3: ['', this.commonValidators],
@@ -134,14 +138,27 @@ export class IdentificacionOrganimoComponent implements OnInit {
   contador = 0;
 
   ngOnInit(): void {
-    this.getCities();
+    this.getDepto();
   }
 
-  getCities() {
-    this.gnralSrv.getTypeCities().subscribe((data) => {
+  getCities(element: any) {
+    console.log(element);
+    this.gnralSrv.getCiudadByDeptoId(element.value).subscribe((data) => {
       if (data !== undefined) {
         //console.log(data);
         this.cityList = data;
+      } else {
+        // Manejar el caso de respuesta no exitosa aquí
+        //console.error('La solicitud no fue exitosa');
+      }
+    });
+  }
+
+  getDepto() {
+    this.gnralSrv.getAllDepartamento().subscribe((data) => {
+      if (data !== undefined) {
+        //console.log(data);
+        this.deptoList = data;
       } else {
         // Manejar el caso de respuesta no exitosa aquí
         //console.error('La solicitud no fue exitosa');
@@ -164,6 +181,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
           ],
         ],
         ciudad: ['', [Validators.required]],
+        depto: ['', [Validators.required]],
         campo1: ['', this.commonValidators],
         campo2: ['', this.commonValidators],
         campo3: ['', this.commonValidators],
@@ -225,8 +243,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
         case 1:
           console.log(this.formIdentificacionOrganismo2);
-         this.armarDataForm2();
-         /*  if (!this.formIdentificacionOrganismo2[1].valid) {
+          this.armarDataForm2();
+          /*  if (!this.formIdentificacionOrganismo2[1].valid) {
             this.contador++;
             break;
           } */
@@ -234,7 +252,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
         case 2:
           console.log(3, 'ultimo paso');
-         if (this.formIdentificacionOrganismo2[0].valid) {
+          if (this.formIdentificacionOrganismo2[0].valid) {
             this.registerPaso3();
           }
 
@@ -346,34 +364,38 @@ export class IdentificacionOrganimoComponent implements OnInit {
     }
   }
 
-  sedesArr:any = []
-  armarDataForm2(){
-    this.sedesArr = this.formIdentificacionOrganismo2.map(
-      element =>{
-
-        return {
+  sedesArr: any = [];
+  armarDataForm2() {
+    this.sedesArr = this.formIdentificacionOrganismo2.map((element) => {
+      return {
         laboratorio: element.value.lab,
         direccion: element.value.direGn,
         departamento: 1,
         ciudad: element.value.ciudad,
         telefonos: [
-          {numeroTelefono:element.value.telefono1},
-          {numeroTelefono:element.value.telefono2},
-          {numeroTelefono:element.value.telefono3},
+          { numeroTelefono: element.value.telefono1 },
+          { numeroTelefono: element.value.telefono2 },
+          { numeroTelefono: element.value.telefono3 },
         ],
         emails: [
-          {descripcionEmail:this.formIdentificacionOrganismo2[1].value.email1},
-          {descripcionEmail:this.formIdentificacionOrganismo2[1].value.email2},
-          {descripcionEmail:this.formIdentificacionOrganismo2[1].value.email3},
-          {descripcionEmail:this.formIdentificacionOrganismo2[1].value.email4},
+          {
+            descripcionEmail: this.formIdentificacionOrganismo2[1].value.email1,
+          },
+          {
+            descripcionEmail: this.formIdentificacionOrganismo2[1].value.email2,
+          },
+          {
+            descripcionEmail: this.formIdentificacionOrganismo2[1].value.email3,
+          },
+          {
+            descripcionEmail: this.formIdentificacionOrganismo2[1].value.email4,
+          },
         ],
         date: new Date().toDateString(),
         usuarioCreacion: 'OEC',
-        }
-
-      }
-    );
-    this.registerpaso2()
+      };
+    });
+    this.registerpaso2();
   }
 
   registersolicitud() {
@@ -455,7 +477,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         usuarioCreacion: 'OEC',
       },
     };
-console.log('dadadadatatata', data);
+    console.log('dadadadatatata', data);
 
     this.solicitudesSrv
       .InsertIdentificacionOrganismoSolicitud(data)
@@ -467,34 +489,37 @@ console.log('dadadadatatata', data);
       });
   }
 
-  registerpaso1 () {
+  registerpaso1() {
+    const fechaActual = new Date();
+    const fechaFormateada = fechaActual.toISOString();
     let data = {
       paso1: {
         idSolicitud: 0,
-        tipoSolicitud: 2,
+        tipoSolicitud: '2',
         razonsocial: this.formIdentificacionOrganismo1.value.razonSocial,
         nit: this.formIdentificacionOrganismo1.value.nit,
         direccion: this.formIdentificacionOrganismo1.value.direGn,
-        departamento: 1,
+        departamento: this.formIdentificacionOrganismo1.value.depto,
         ciudad: this.formIdentificacionOrganismo1.value.ciudad,
         telefonos: [
-          {
-            numeroTelefono: this.formIdentificacionOrganismo1.value.telefono1,
-          },
+          { numeroTelefono: this.formIdentificacionOrganismo1.value.telefono1 },
+          { numeroTelefono: this.formIdentificacionOrganismo1.value.telefono2 },
+          { numeroTelefono: this.formIdentificacionOrganismo1.value.telefono3 },
         ],
         emails: [
-          {
-            descripcionEmail: this.formIdentificacionOrganismo1.value.email1,
-          },
+          { descripcionEmail: this.formIdentificacionOrganismo1.value.email1 },
+          { descripcionEmail: this.formIdentificacionOrganismo1.value.email2 },
+          { descripcionEmail: this.formIdentificacionOrganismo1.value.email3 },
+          { descripcionEmail: this.formIdentificacionOrganismo1.value.email4 },
         ],
-        date: new Date().toDateString(),
-        paso: 0,
+        date: fechaFormateada,
+        paso: 1,
         pasoDescipcion: 'ificacionOrganismo',
-        updateDate: new Date().toDateString(),
+        updateDate: fechaFormateada,
         usuarioCreacion: 'OEC',
       },
-      paso2: {},
-      paso3: {},
+      paso2: null,
+      paso3: null,
     };
 
     this.solicitudesSrv
@@ -502,10 +527,13 @@ console.log('dadadadatatata', data);
       .subscribe((data: any) => {
         console.log(data);
         if (data.isSuccess) {
+          alert(data.messages);
           this.contador++;
+
+        } else {
+          alert(data.messages);
         }
       });
-
   }
 
   registerpaso2() {
@@ -520,9 +548,9 @@ console.log('dadadadatatata', data);
         paso: 0,
         pasoDescipcion: 'ificacionOrganismo',
       },
-      paso3:null,
+      paso3: null,
     };
-console.log('dadadadatatata', data);
+    console.log('dadadadatatata', data);
 
     this.solicitudesSrv
       .InsertIdentificacionOrganismoSolicitud(data)
@@ -531,16 +559,13 @@ console.log('dadadadatatata', data);
         if (data.isSuccess) {
           this.solicitudesSrv.setbtnFInalPaso1(true);
           this.solicitudesSrv.setFormValidity(true);
-
         } else {
           alert(data.messages);
         }
       });
   }
 
-
-  registerPaso3(){
-
+  registerPaso3() {
     let data = {
       paso: 1,
       paso1: {},
@@ -568,7 +593,7 @@ console.log('dadadadatatata', data);
         usuarioCreacion: 'OEC',
       },
     };
-console.log('dadadadatatata', data);
+    console.log('dadadadatatata', data);
 
     this.solicitudesSrv
       .InsertIdentificacionOrganismoSolicitud(data)
@@ -578,7 +603,6 @@ console.log('dadadadatatata', data);
         this.solicitudesSrv.setbtnFInalPaso1(true);
         this.solicitudesSrv.setFormValidity(true);
       });
-
   }
 
   handleFileChange(base64File: string, namefile = '') {
@@ -589,15 +613,18 @@ console.log('dadadadatatata', data);
       this.rutFile = base64File;
     } else if (namefile == 'camara') {
       this.matriculaFile = base64File;
-    } if (namefile == 'certificado') {
+    }
+    if (namefile == 'certificado') {
       this.certificadoMatriculaFile = base64File;
     }
 
-    if (this.rutFile != '' && this.matriculaFile != '' && this.certificadoMatriculaFile != '') {
+    if (
+      this.rutFile != '' &&
+      this.matriculaFile != '' &&
+      this.certificadoMatriculaFile != ''
+    ) {
       this.solicitudesSrv.setFormValidity(true);
       this.solicitudesSrv.setbtnFInalPaso1(true);
     }
-
-
   }
 }
