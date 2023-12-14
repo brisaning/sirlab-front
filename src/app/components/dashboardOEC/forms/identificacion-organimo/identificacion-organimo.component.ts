@@ -29,6 +29,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
   @Input()
   idSolicitud!: string;
 
+  contador = 1;
+
   formIdentificacionOrganismo1: FormGroup;
   formIdentificacionOrganismo2: FormGroup[] = [];
   typeDocumentList: Item[] = [];
@@ -39,13 +41,13 @@ export class IdentificacionOrganimoComponent implements OnInit {
   contadorTelefonoForm1: number[] = [1];
 
   rutFile = '';
-  matriculaFile = '';
+  camaraComercioFile = '';
   certificadoMatriculaFile = '';
 
   commonValidators = [
     Validators.required,
     Validators.minLength(2),
-    Validators.maxLength(20),
+    Validators.maxLength(50),
   ];
 
   numericValidators = [
@@ -134,8 +136,6 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
     this.agregarNuevoFormulario2();
   }
-
-  contador = 0;
 
   ngOnInit(): void {
     this.getDepto();
@@ -251,8 +251,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
           break;
 
         case 2:
-          console.log(3, 'ultimo paso');
-          if (this.formIdentificacionOrganismo2[0].valid) {
+          if (this.rutFile != '' && this.camaraComercioFile != '') {
             this.registerPaso3();
           }
 
@@ -335,7 +334,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     telefonosArray.removeAt(index);
   }
 
-  changeForm() {
+  changeForm(position = 0) {
     const campos = [
       'campo1',
       'campo2',
@@ -356,137 +355,38 @@ export class IdentificacionOrganimoComponent implements OnInit {
       this.formIdentificacionOrganismo1.patchValue({ direGn });
     } else if (this.contador == 1) {
       const direGn = campos
-        .map((campo) => this.formIdentificacionOrganismo2[1].value[campo])
+        .map(
+          (campo) => this.formIdentificacionOrganismo2[position].value[campo]
+        )
         .filter((valor) => !!valor) // Filtrar valores no nulos o indefinidos
         .join(' ');
 
-      this.formIdentificacionOrganismo2[1].patchValue({ direGn });
+      this.formIdentificacionOrganismo2[position].patchValue({ direGn });
     }
   }
 
   sedesArr: any = [];
   armarDataForm2() {
+    const fechaActual = new Date();
+      const fechaFormateada = fechaActual.toISOString();
     this.sedesArr = this.formIdentificacionOrganismo2.map((element) => {
       return {
+
         laboratorio: element.value.lab,
         direccion: element.value.direGn,
-        departamento: 1,
+        departamento: element.value.depto,
         ciudad: element.value.ciudad,
         telefonos: [
-          { numeroTelefono: element.value.telefono1 },
-          { numeroTelefono: element.value.telefono2 },
-          { numeroTelefono: element.value.telefono3 },
+          { numeroTelefono: element.value.telefono1}
         ],
         emails: [
-          {
-            descripcionEmail: this.formIdentificacionOrganismo2[1].value.email1,
-          },
-          {
-            descripcionEmail: this.formIdentificacionOrganismo2[1].value.email2,
-          },
-          {
-            descripcionEmail: this.formIdentificacionOrganismo2[1].value.email3,
-          },
-          {
-            descripcionEmail: this.formIdentificacionOrganismo2[1].value.email4,
-          },
+          { descripcionEmail: element.value.email1 },
         ],
-        date: new Date().toDateString(),
-        usuarioCreacion: 'OEC',
+        date: fechaFormateada,
+        usuarioCreacion: "OEC"
       };
     });
     this.registerpaso2();
-  }
-
-  registersolicitud() {
-    let data = {
-      paso: 1,
-      paso1: {
-        idSolicitud: 0,
-        tipoSolicitud: 2,
-        razonsocial: this.formIdentificacionOrganismo1.value.razonSocial,
-        nit: this.formIdentificacionOrganismo1.value.nit,
-        direccion: this.formIdentificacionOrganismo1.value.direGn,
-        departamento: 1,
-        ciudad: this.formIdentificacionOrganismo1.value.ciudad,
-        telefonos: [
-          {
-            numeroTelefono: this.formIdentificacionOrganismo1.value.telefono1,
-          },
-        ],
-        emails: [
-          {
-            descripcionEmail: this.formIdentificacionOrganismo1.value.email1,
-          },
-        ],
-        date: new Date().toDateString(),
-        paso: 0,
-        pasoDescipcion: 'ificacionOrganismo',
-        updateDate: new Date().toDateString(),
-        usuarioCreacion: 'OEC',
-      },
-      paso2: {
-        idSolicitud: 0,
-        tipoSolicitud: 2,
-        sedes: [
-          {
-            laboratorio: this.formIdentificacionOrganismo2[1].value.lab,
-            direccion: this.formIdentificacionOrganismo2[1].value.direGn,
-            departamento: 1,
-            ciudad: this.formIdentificacionOrganismo2[1].value.ciudad,
-            telefonos: [
-              {
-                numeroTelefono:
-                  this.formIdentificacionOrganismo2[1].value.telefono1,
-              },
-            ],
-            emails: [
-              {
-                descripcionEmail:
-                  this.formIdentificacionOrganismo2[1].value.email1,
-              },
-            ],
-            date: new Date().toDateString(),
-            usuarioCreacion: 'OEC',
-          },
-        ],
-        date: new Date().toDateString(),
-        paso: 0,
-        pasoDescipcion: 'ificacionOrganismo',
-      },
-      paso3: {
-        idSolicitud: 0,
-        rut: {
-          name: 'string',
-          base64: 'string',
-          tipoArchivo: 'string',
-        },
-        camaraComercio: {
-          name: 'string',
-          base64: 'string',
-          tipoArchivo: 'string',
-        },
-        matriculaMercantil: {
-          name: 'string',
-          base64: 'string',
-          tipoArchivo: 'string',
-        },
-        date: new Date().toString(),
-        paso: 0,
-        pasoDescipcion: 'string',
-        usuarioCreacion: 'OEC',
-      },
-    };
-    console.log('dadadadatatata', data);
-
-    this.solicitudesSrv
-      .InsertIdentificacionOrganismoSolicitud(data)
-      .subscribe((data) => {
-        console.log(data);
-
-        this.solicitudesSrv.setbtnFInalPaso1(true);
-        this.solicitudesSrv.setFormValidity(true);
-      });
   }
 
   registerpaso1() {
@@ -495,7 +395,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     let data = {
       paso1: {
         idSolicitud: 0,
-        tipoSolicitud: '2',
+        tipoSolicitud: '1',
         razonsocial: this.formIdentificacionOrganismo1.value.razonSocial,
         nit: this.formIdentificacionOrganismo1.value.nit,
         direccion: this.formIdentificacionOrganismo1.value.direGn,
@@ -527,9 +427,12 @@ export class IdentificacionOrganimoComponent implements OnInit {
       .subscribe((data: any) => {
         console.log(data);
         if (data.isSuccess) {
-          alert(data.messages);
+          alert(
+            'La solicitud ha sido creada exitosamente, puede continuar diligenciando el registro. '
+          );
+          this.idSolicitud = data.result.idSolicitudAutorizacion;
+          this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
           this.contador++;
-
         } else {
           alert(data.messages);
         }
@@ -537,14 +440,16 @@ export class IdentificacionOrganimoComponent implements OnInit {
   }
 
   registerpaso2() {
+
+    const fechaActual = new Date();
+    const fechaFormateada = fechaActual.toISOString();
     let data = {
-      paso: 1,
       paso1: null,
       paso2: {
-        idSolicitud: 0,
-        tipoSolicitud: 2,
+        idSolicitud: this.idSolicitud,
+        tipoSolicitud: "2",
         sedes: this.sedesArr,
-        date: new Date().toDateString(),
+        date: fechaFormateada,
         paso: 0,
         pasoDescipcion: 'ificacionOrganismo',
       },
@@ -557,8 +462,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
       .subscribe((data: any) => {
         console.log(data);
         if (data.isSuccess) {
-          this.solicitudesSrv.setbtnFInalPaso1(true);
-          this.solicitudesSrv.setFormValidity(true);
+          alert('Datos guardados exitosamente');
+          this.contador++;
         } else {
           alert(data.messages);
         }
@@ -566,65 +471,66 @@ export class IdentificacionOrganimoComponent implements OnInit {
   }
 
   registerPaso3() {
-    let data = {
-      paso: 1,
-      paso1: {},
-      paso2: {},
-      paso3: {
-        idSolicitud: 0,
-        rut: {
-          name: 'string',
-          base64: 'string',
-          tipoArchivo: 'string',
+    if (this.rutFile && this.camaraComercioFile) {
+      const fechaActual = new Date();
+      const fechaFormateada = fechaActual.toISOString();
+      let data = {
+        paso1: null,
+        paso2: null,
+        paso3: {
+          idSolicitud: this.idSolicitud,
+          rut: {
+            name: 'rut.pdf',
+            base64: this.rutFile,
+          },
+          CamaraComercio: {
+            name: 'CamaraComercio.pdf',
+            base64: this.camaraComercioFile,
+            tipoArchivo: 'pdf',
+          },
+          MatriculaMercantil: {
+            name: 'MatriculaMercantil.pdf',
+            base64: this.certificadoMatriculaFile,
+            tipoArchivo: 'pdf',
+          },
+          date: fechaFormateada,
+          paso: 3,
+          pasoDescipcion: 'identificacionOrganismo',
+          usuarioCreacion: 'OEC',
         },
-        camaraComercio: {
-          name: 'string',
-          base64: 'string',
-          tipoArchivo: 'string',
-        },
-        matriculaMercantil: {
-          name: 'string',
-          base64: 'string',
-          tipoArchivo: 'string',
-        },
-        date: new Date().toString(),
-        paso: 0,
-        pasoDescipcion: 'string',
-        usuarioCreacion: 'OEC',
-      },
-    };
-    console.log('dadadadatatata', data);
+      };
+      console.log('dadadadatatata', data);
 
-    this.solicitudesSrv
-      .InsertIdentificacionOrganismoSolicitud(data)
-      .subscribe((data) => {
-        console.log(data);
-
-        this.solicitudesSrv.setbtnFInalPaso1(true);
-        this.solicitudesSrv.setFormValidity(true);
-      });
+      this.solicitudesSrv
+        .InsertIdentificacionOrganismoSolicitud(data)
+        .subscribe((data: any) => {
+          console.log(data);
+          if (data.isSuccess) {
+            alert('Datos guardados exitosamente');
+            this.solicitudesSrv.setbtnFInalPaso1(true);
+            this.solicitudesSrv.setFormValidity(true);
+          } else {
+            alert('Ha ocurrido un error ' + data.messages);
+          }
+        });
+    } else {
+      alert ('Debes subir los archivos de RUT Y Cámara de comercio');
+    }
   }
 
   handleFileChange(base64File: string, namefile = '') {
-    // Manejar el archivo en base64, por ejemplo, enviarlo al servidor
-    //console.log('Archivo en base64:', base64File);
-
     if (namefile == 'rut') {
       this.rutFile = base64File;
     } else if (namefile == 'camara') {
-      this.matriculaFile = base64File;
+      this.camaraComercioFile = base64File;
     }
     if (namefile == 'certificado') {
       this.certificadoMatriculaFile = base64File;
     }
-
-    if (
-      this.rutFile != '' &&
-      this.matriculaFile != '' &&
-      this.certificadoMatriculaFile != ''
-    ) {
+/*
+    if (this.rutFile != '' && this.camaraComercioFile != '') {
       this.solicitudesSrv.setFormValidity(true);
       this.solicitudesSrv.setbtnFInalPaso1(true);
-    }
+    } */
   }
 }
