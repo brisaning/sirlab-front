@@ -1,6 +1,7 @@
 export const environment = {
-  production: true,
-  urlBase: 'http://181.224.34.32:4003/seguridad/Api/',
-  urlBaseAdmin: 'http://181.224.34.32:4001/administracion/Api/',
-  urlBaseSolicitud: 'http://181.224.34.32:4002/solicitud/Api/',
+  production: false,
+  urlBase: 'https://seguridad-api-sirlab-qa.apps.cldrh-infratec.ideam.gov.co/api/',
+  urlBaseAdmin: 'https://administracion-api-sirlab-qa.apps.cldrh-infratec.ideam.gov.co/api/',
+  urlBaseSolicitud: 'https://solicitud-api-sirlab-qa.apps.cldrh-infratec.ideam.gov.co/api/',
+  urlFlujoTrabajo: 'https://flujotrabajo-api-sirlab-qa.apps.cldrh-infratec.ideam.gov.co/api/'
 };
