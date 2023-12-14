@@ -46,7 +46,10 @@ export class FileInputComponent {
   private convertToBase64(file: File) {
     const reader = new FileReader();
     reader.onload = () => {
-      const base64String = reader.result as string;
+      let base64String = reader.result as string;
+
+      base64String = base64String.replace(/^data:[^;]+;base64,/, '');
+
       this.fileChanged.emit(base64String);
     };
     reader.readAsDataURL(file);

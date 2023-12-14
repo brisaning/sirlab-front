@@ -140,7 +140,6 @@
             </div>
         </div>
 
-
         <div class="row">
             <div class="col-8">
                 <div class="row" *ngFor="let i of contadorTelefonoForm1">
@@ -277,7 +276,7 @@
                 <div class="col-3">
                     <mat-form-field appearance="outline">
                         <mat-label>Campo 1</mat-label>
-                        <input matInput type="text" placeholder="Campo" formControlName="campo1" (blur)="changeForm()">
+                        <input matInput type="text" placeholder="Campo" formControlName="campo1" (blur)="changeForm(i)">
                         <mat-error *ngIf="formIdentificacionOrganismo2[i].get('campo1')?.hasError('required')">Campo requerido
                         </mat-error>
                     </mat-form-field>
@@ -285,7 +284,7 @@
                 <div class="col-3">
                     <mat-form-field appearance="outline">
                         <mat-label>Campo 2</mat-label>
-                        <input matInput type="text" placeholder="Campo" formControlName="campo2" (blur)="changeForm()">
+                        <input matInput type="text" placeholder="Campo" formControlName="campo2" (blur)="changeForm(i)">
                         <mat-error *ngIf="formIdentificacionOrganismo2[i].get('campo2')?.hasError('required')">Campo requerido
                         </mat-error>
                     </mat-form-field>
@@ -293,7 +292,7 @@
                 <div class="col-3">
                     <mat-form-field appearance="outline">
                         <mat-label>Campo 3</mat-label>
-                        <input matInput type="text" placeholder="Campo" formControlName="campo3" (blur)="changeForm()">
+                        <input matInput type="text" placeholder="Campo" formControlName="campo3" (blur)="changeForm(i)">
                         <mat-error *ngIf="formIdentificacionOrganismo2[i].get('campo3')?.hasError('required')">Campo requerido
                         </mat-error>
                     </mat-form-field>
@@ -301,7 +300,7 @@
                 <div class="col-3">
                     <mat-form-field appearance="outline">
                         <mat-label>Campo 4</mat-label>
-                        <input matInput type="text" placeholder="Campo" formControlName="campo4" (blur)="changeForm()">
+                        <input matInput type="text" placeholder="Campo" formControlName="campo4" (blur)="changeForm(i)">
                         <mat-error *ngIf="formIdentificacionOrganismo2[i].get('campo4')?.hasError('required')">Campo requerido
                         </mat-error>
                     </mat-form-field>
@@ -313,25 +312,25 @@
                 <div class="col-3">
                     <mat-form-field appearance="outline">
                         <mat-label>Campo 1</mat-label>
-                        <input matInput type="text" placeholder="Nombre" formControlName="campo5" (blur)="changeForm()">
+                        <input matInput type="text" placeholder="Nombre" formControlName="campo5" (blur)="changeForm(i)">
                     </mat-form-field>
                 </div>
                 <div class="col-3">
                     <mat-form-field appearance="outline">
                         <mat-label>Campo 2</mat-label>
-                        <input matInput type="text" placeholder="Apellidos" formControlName="campo6" (blur)="changeForm()">
+                        <input matInput type="text" placeholder="Apellidos" formControlName="campo6" (blur)="changeForm(i)">
                     </mat-form-field>
                 </div>
                 <div class="col-3">
                     <mat-form-field appearance="outline">
                         <mat-label>Campo 3</mat-label>
-                        <input matInput type="text" placeholder="Apellidos" formControlName="campo7" (blur)="changeForm()">
+                        <input matInput type="text" placeholder="Apellidos" formControlName="campo7" (blur)="changeForm(i)">
                     </mat-form-field>
                 </div>
                 <div class="col-3">
                     <mat-form-field appearance="outline">
                         <mat-label>Campo 4</mat-label>
-                        <input matInput type="text" placeholder="Apellidos" formControlName="campo8" (blur)="changeForm()">
+                        <input matInput type="text" placeholder="Apellidos" formControlName="campo8" (blur)="changeForm(i)">
                     </mat-form-field>
                 </div>
             </div>
@@ -371,8 +370,8 @@
                                 <mat-error *ngIf="formIdentificacionOrganismo2[i].get('ext' +j)?.hasError('required')">Campo requerido</mat-error>
                             </mat-form-field>
                             <span class="spanDeleteicon" *ngIf="j>1">
-                      <mat-icon class="deleteIcon" (click)="eliminarTelefono(j)">delete</mat-icon>
-                    </span>
+                    <mat-icon class="deleteIcon" (click)="eliminarTelefono(j)">delete</mat-icon>
+                  </span>
                         </div>
                     </div>
                 </div>
@@ -400,8 +399,8 @@
                         </div>
                         <div class="col-1" *ngIf="i > 0">
                             <span class="spanDeleteicon" *ngIf="j > 1">
-                    <mat-icon class="deleteIcon" (click)="eliminarEmail(j - 1)">delete</mat-icon>
-                  </span>
+                  <mat-icon class="deleteIcon" (click)="eliminarEmail(j - 1)">delete</mat-icon>
+                </span>
                         </div>
                     </div>
                 </div>
@@ -476,7 +475,12 @@
 
                 </form>
             </div>
-            <button (click)="registersolicitud()">Validar</button>
+        </div>
+    </div>
+    <div class="row mt-5">
+        <div class="col-12 buttonFullStyle">
+            <a mat-button (click)="registerPaso3()">Subir Archivos</a>
+            <span class="textoSecundario"></span>
         </div>
     </div>
 </div>

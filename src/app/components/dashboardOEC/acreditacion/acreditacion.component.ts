@@ -11,7 +11,7 @@ import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes
 export class AcreditacionComponent {
 
   idSolicitud:string = '';
-  currentStep= 1;
+  currentStep = 2;
   isFormValid = false;
   btnFInalPaso1Valid = false;
   textoBtnAtras = 'ATRÁS';
@@ -33,13 +33,21 @@ export class AcreditacionComponent {
     private solicitudesSrv: SolicitudesService,
     private dataService: DataService,
     private routeActive: ActivatedRoute,) {
-      this.routeActive.paramMap.subscribe((params) => {
-        const idsol= params.get('idSolicitud')
-        this.idSolicitud = idsol?idsol:'';
-        if (this.idSolicitud !== '0') {
-          this.getSolicitudById();
-        }
-      });
+
+      this.idSolicitud = this.solicitudesSrv.getIdSolicitud.toString();
+
+      if (this.idSolicitud == '') {
+         this.routeActive.paramMap.subscribe((params) => {
+            const idsol= params.get('idSolicitud')
+            this.idSolicitud = idsol?idsol:'';
+            if (this.idSolicitud !== '0') {
+              this.getSolicitudById();
+            }
+          });
+      }
+
+
+
   }
 
   ngOnInit() {
@@ -48,6 +56,9 @@ export class AcreditacionComponent {
     });
     this.solicitudesSrv.getbtnFInalPaso1().subscribe(validity => {
       this.btnFInalPaso1Valid = validity;
+    });
+    this.solicitudesSrv.getCurrentStep().subscribe(step => {
+      this.currentStep = step;
     });
   }
 

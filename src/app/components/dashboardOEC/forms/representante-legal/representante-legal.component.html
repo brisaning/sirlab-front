@@ -16,14 +16,16 @@
                     <mat-form-field appearance="outline">
                         <mat-label>Nombre completo</mat-label>
                         <input matInput type="text" placeholder="Nombre completo" formControlName="name">
+                        <mat-error *ngIf="formRepresentanteLegal.get('name')?.hasError('required')">Campo requerido</mat-error>
                     </mat-form-field>
                 </div>
                 <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Tipo de representante</mat-label>
-                        <mat-select formControlName="typeRep">
-                            <mat-option></mat-option>
+                        <mat-select formControlName="tipoRepresentante">
+                            <mat-option *ngFor="let TypeDoc of tipoRepresentante" [value]="TypeDoc.id">{{TypeDoc.name}}</mat-option>
                         </mat-select>
+                        <mat-error *ngIf="formRepresentanteLegal.get('tipoRepresentante')?.hasError('required')">Campo requerido</mat-error>
                     </mat-form-field>
                 </div>
 
@@ -34,14 +36,18 @@
                     <mat-form-field appearance="outline">
                         <mat-label>Número de identificación</mat-label>
                         <input matInput type="text" placeholder="Número de identificación" formControlName="identificationNumber">
+                        <mat-error *ngIf="formRepresentanteLegal.get('identificationNumber')?.hasError('minlength')">El campo debe tener 6 caracteres</mat-error>
+                        <mat-error *ngIf="formRepresentanteLegal.get('identificationNumber')?.hasError('maxlength')">El campo debe tener 12 caracteres</mat-error>
+                        <mat-error *ngIf="formRepresentanteLegal.get('identificationNumber')?.hasError('pattern')">Debe contener solo números</mat-error>
                     </mat-form-field>
                 </div>
                 <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Lugar de expedición</mat-label>
                         <mat-select formControlName="locateExpidition">
-                            <mat-option></mat-option>
+                            <mat-option *ngFor="let cities of locateexpiditionList" [value]="cities.idCiudad">{{cities.nombre}}</mat-option>
                         </mat-select>
+                        <mat-error *ngIf="formRepresentanteLegal.get('locateExpidition')?.hasError('required')">Campo requerido</mat-error>
                     </mat-form-field>
                 </div>
             </div>
@@ -49,10 +55,11 @@
             <div class="row">
                 <div class="col-12">
                     <mat-form-field appearance="outline">
-                        <mat-label>Ciudad / municipio</mat-label>
-                        <mat-select formControlName="typeDocument">
-                            <mat-option></mat-option>
+                        <mat-label>Lugar de expedición</mat-label>
+                        <mat-select formControlName="ciudad">
+                            <mat-option *ngFor="let cities of locateexpiditionList" [value]="cities.idCiudad">{{cities.nombre}}</mat-option>
                         </mat-select>
+                        <mat-error *ngIf="formRepresentanteLegal.get('ciudad')?.hasError('required')">Campo requerido</mat-error>
                     </mat-form-field>
                 </div>
             </div>
@@ -65,15 +72,24 @@
                     <mat-checkbox color='primary' checked="checked">Autorizo las comunicaciones restantes del proceso sean enviados al (los) siguiente(s) correo(s):</mat-checkbox>
                 </p>
                 <div class="col-8">
-                    <mat-form-field appearance="outline">
-                        <mat-label>Correo electrónico</mat-label>
-                        <input matInput type="email" placeholder="Correo electrónico" formControlName="email" required>
-                        <mat-error *ngIf="formRepresentanteLegal.get('email')?.hasError('email')">Campo requerido
-                        </mat-error>
-                    </mat-form-field>
+                    <div class="row" *ngFor="let i of contadorEMailForm1">
+                        <div class="col-11" *ngIf="formRepresentanteLegal.get('email' + i)">
+                            <mat-form-field appearance="outline">
+                                <mat-label>Correo electrónico {{ i }}</mat-label>
+                                <input matInput type="text" placeholder="Correo electrónico" formControlName="email{{ i }}" />
+                                <mat-error *ngIf="formRepresentanteLegal.get('email' + i)?.hasError('required')">Campo requerido</mat-error>
+                                <mat-error *ngIf="formRepresentanteLegal.get('email' + i)?.hasError('email')">Correo electrónico no válido</mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div class="col-1" *ngIf="i > 0">
+                            <span class="spanDeleteicon" *ngIf="i > 1">
+                        <mat-icon class="deleteIcon" (click)="eliminarEmail(i - 1)">delete</mat-icon>
+                      </span>
+                        </div>
+                    </div>
                 </div>
                 <div class="col-4">
-                    <button mat-stroked-button color="primary">AGREGAR OTRO CORREO ELECTRÓNICO +</button>
+                    <button mat-stroked-button color="primary" (click)="agregarEmail()">AGREGAR OTRO CORREO ELECTRÓNICO +</button>
                 </div>
             </div>
 
