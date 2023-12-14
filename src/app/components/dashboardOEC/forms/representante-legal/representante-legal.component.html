@@ -1,151 +1,130 @@
-<div class="row">
-    <div class="col">
-        <div>
-            <div class="title">
-                Representante legal/ suplente o apoderado
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pag
-                {{contador + 1}} de 2
-            </div>
-            <div>
-                <form [formGroup]="formRepresentanteLegal" (ngSubmit)="onSubmit()">
-                    <h4 *ngIf="form_1">Información general</h4>
-                    <p *ngIf="form_1">
-                        <mat-grid-list cols="6" rowHeight="100px">
-                            <mat-grid-tile colspan="3" rowspan="1">
-                                <mat-form-field appearance="outline">
-                                    <mat-label>Nombre completo</mat-label>
-                                    <input matInput type="text" placeholder="Nombre completo" formControlName="name">
-                                </mat-form-field>
-                            </mat-grid-tile>
-                            <mat-grid-tile colspan="3" rowspan="1">
-                                <mat-form-field appearance="outline">
-                                    <mat-label>Tipo de representante</mat-label>
-                                    <mat-select formControlName="typeRep">
-                                        <mat-option></mat-option>
-                                    </mat-select>
-                                </mat-form-field>
-                            </mat-grid-tile>
-                        </mat-grid-list>
-                    </p>
-                    <p *ngIf="form_1">
-                        <mat-grid-list cols="6" rowHeight="100px">
-                            <mat-grid-tile colspan="3" rowspan="1">
-                                <mat-form-field appearance="outline">
-                                    <mat-label>Número de identificación</mat-label>
-                                    <input matInput type="text" placeholder="Número de identificación"
-                                        formControlName="identificationNumber">
-                                </mat-form-field>
-                            </mat-grid-tile>
-                            <mat-grid-tile colspan="3" rowspan="1">
-                                <mat-form-field appearance="outline">
-                                    <mat-label>Lugar de expedición</mat-label>
-                                    <mat-select formControlName="locateExpidition">
-                                        <mat-option></mat-option>
-                                    </mat-select>
-                                </mat-form-field>
-                            </mat-grid-tile>
-                        </mat-grid-list>
-                    </p>
-                    <p *ngIf="form_1">
-                        <mat-grid-list cols="6" rowHeight="100px">
-                            <mat-grid-tile colspan="3" rowspan="1">
-                                <mat-form-field appearance="outline">
-                                    <mat-label>Ciudad / municipio</mat-label>
-                                    <mat-select formControlName="typeDocument">
-                                        <mat-option></mat-option>
-                                    </mat-select>
-                                </mat-form-field>
-                            </mat-grid-tile>
-                        </mat-grid-list>
-                    </p>
-                    <mat-divider *ngIf="form_1"></mat-divider>
-                    <br>
-                    <h5 *ngIf="form_1">Correo electrónico</h5>
-                    <p *ngIf="form_1">
-                        <mat-checkbox color='primary' checked="checked">Autorizo las comunicaciones
-                            restantes del proceso
-                            sean
-                            enviados al (los) siguiente(s) correo(s):</mat-checkbox>
-                    </p>
-                    <p *ngIf="form_1">
-                        <mat-grid-list cols="2" rowHeight="100px">
-                            <mat-grid-tile colspan="1" rowspan="1">
-                                <mat-form-field appearance="outline">
-                                    <mat-label>Correo electrónico</mat-label>
-                                    <input matInput type="email" placeholder="Correo electrónico"
-                                        formControlName="email" required>
-                                    <mat-error *ngIf="formRepresentanteLegal.get('email')?.hasError('email')">Campo
-                                        requerido</mat-error>
-                                </mat-form-field>
-                            </mat-grid-tile>
-                            <mat-grid-tile colspan="1" rowspan="1">
-                                <button mat-stroked-button color="primary">AGREGAR OTRO CORREO ELECTRÓNICO +</button>
-                            </mat-grid-tile>
-                        </mat-grid-list>
-                    </p>
-                    <!--Form_2-->
-                    <h3 *ngIf="form_2">Adjuntar documentación</h3>
+<div class="row headerForm">
+    <div class="col-10">
+        <h1> Representante legal/ suplente o apoderado</h1>
+    </div>
+    <div class="col-2">
+        <h3>{{contador + 1}} de 2</h3>
+    </div>
+</div>
 
-                    <h5 *ngIf="form_2">Por favor, considere que toda la documentación proporcionada debe presentarse en
-                        formato PDF, y estar vigente.</h5>
-                    <br>
-                    <p *ngIf="form_2">
-                        <mat-grid-list cols="6" rowHeight="60px">
-                            <mat-grid-tile colspan="3" rowspan="1">
-                                <h3>Documento de Identificación del Titular
-                                </h3>
-                            </mat-grid-tile>
-                            <mat-grid-tile colspan="3" rowspan="1">
-                                <button mat-stroked-button color="primary" style="margin-left: 30%;">CARGAR DOCUMENTO
-                                    <mat-icon style="color: blue;">save</mat-icon></button>
-                            </mat-grid-tile>
-                        </mat-grid-list>
-                    </p>
-                    <p *ngIf="form_2">
-                        <mat-grid-list cols="6" rowHeight="60px">
-                            <mat-grid-tile colspan="3" rowspan="1">
-                                <h3 style="margin-left: -2px !important;">Documento de Identidad suplente o
-                                    apoderado</h3>
-                            </mat-grid-tile>
-                            <mat-grid-tile colspan="3" rowspan="1">
-                                <button mat-stroked-button color="primary" style="margin-left: 30%;">CARGAR DOCUMENTO
-                                    <mat-icon style="color: blue;">save</mat-icon></button>
-                            </mat-grid-tile>
-                        </mat-grid-list>
-                    </p>
-                    <p *ngIf="form_2">
-                        <mat-grid-list cols="6" rowHeight="60px">
-                            <mat-grid-tile colspan="3" rowspan="1">
-                                <h3 style="margin-left: -2px !important;">Documento que certifique su nombramiento a
-                                    poder</h3>
-                            </mat-grid-tile>
-                            <mat-grid-tile colspan="3" rowspan="1">
-                                <button mat-stroked-button color="primary" style="margin-left: 30%;">CARGAR DOCUMENTO
-                                    <mat-icon style="color: blue;">save</mat-icon></button>
-                            </mat-grid-tile>
-                        </mat-grid-list>
-                    </p>
-                    <!--/Form_2-->
-                    <p>
-                        <mat-grid-list cols="6" rowHeight="100px">
-                            <mat-grid-tile colspan="1" rowspan="1">
-                                <button mat-stroked-button color="primary" class="btnCancel" *ngIf="form_1"
-                                    (click)="formChange('cancelar')">CANCELAR</button>
-                                <button mat-stroked-button color="primary" class="btnCancel" *ngIf="form_2"
-                                    (click)="formChange('atras')">ATRÁS</button>
-                            </mat-grid-tile>
-                            <mat-grid-tile colspan="4" rowspan="1">
-                            </mat-grid-tile>
-                            <mat-grid-tile colspan="1" rowspan="1">
-                                <button mat-raised-button color="primary" class="btnSgt"
-                                    (click)="formChange('siguiente')" *ngIf="form_1">SIGUIENTE ></button>
-                                <button mat-raised-button color="primary" class="btnSgt"
-                                    (click)="formChange('continuar')" *ngIf="form_2">CONTINUAR ></button>
-                            </mat-grid-tile>
-                        </mat-grid-list>
-                    </p>
-                </form>
+<div class="row" *ngIf="contador == 0">
+    <div class="col">
+        <form [formGroup]="formRepresentanteLegal" (ngSubmit)="onSubmit()">
+            <h4>Información general</h4>
+            <div class="row">
+                <div class="col-6">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Nombre completo</mat-label>
+                        <input matInput type="text" placeholder="Nombre completo" formControlName="name">
+                    </mat-form-field>
+                </div>
+                <div class="col-6">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Tipo de representante</mat-label>
+                        <mat-select formControlName="typeRep">
+                            <mat-option></mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+
             </div>
-        </div>
+
+            <div class="row">
+                <div class="col-6">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Número de identificación</mat-label>
+                        <input matInput type="text" placeholder="Número de identificación" formControlName="identificationNumber">
+                    </mat-form-field>
+                </div>
+                <div class="col-6">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Lugar de expedición</mat-label>
+                        <mat-select formControlName="locateExpidition">
+                            <mat-option></mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Ciudad / municipio</mat-label>
+                        <mat-select formControlName="typeDocument">
+                            <mat-option></mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <mat-divider></mat-divider>
+
+            <div class="row">
+                <h5>Correo electrónico</h5>
+                <p>
+                    <mat-checkbox color='primary' checked="checked">Autorizo las comunicaciones restantes del proceso sean enviados al (los) siguiente(s) correo(s):</mat-checkbox>
+                </p>
+                <div class="col-8">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Correo electrónico</mat-label>
+                        <input matInput type="email" placeholder="Correo electrónico" formControlName="email" required>
+                        <mat-error *ngIf="formRepresentanteLegal.get('email')?.hasError('email')">Campo requerido
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div class="col-4">
+                    <button mat-stroked-button color="primary">AGREGAR OTRO CORREO ELECTRÓNICO +</button>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-6">
+                    <button mat-stroked-button color="primary" class="btnCancel" (click)="formChange('atras')">ATRÁS</button>
+                </div>
+                <div class="col-6">
+                    <button mat-raised-button color="primary" class="btnSgt" (click)="formChange('siguiente')">SIGUIENTE ></button>
+                </div>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<div class="row" *ngIf="contador == 1">
+    <div class="col">
+        <form [formGroup]="formRepresentanteLegal" (ngSubmit)="onSubmit()">
+            <h3>Adjuntar documentación</h3>
+
+            <h5>Por favor, considere que toda la documentación proporcionada debe presentarse en formato PDF, y estar vigente.</h5>
+            <br>
+            <div class="row mt-3">
+                <div class="col-6">
+                    <label>Documento de Identificación del Titular</label><br>
+                </div>
+                <div class="col-6">
+                    <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'rut')"></app-file-input>
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-6">
+                    <label>Documento de Identidad suplente o apoderado</label><br>
+                </div>
+                <div class="col-6">
+                    <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'camara')"></app-file-input>
+                </div>
+            </div>
+
+            <h3>Opcional</h3>
+
+            <div class="row mt-3">
+                <div class="col-6">
+                    <label>Documento que certifique su nombramiento a poder</label><br>
+                </div>
+                <div class="col-6">
+                    <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'certificado')"></app-file-input>
+                </div>
+            </div>
+        </form>
     </div>
 </div>

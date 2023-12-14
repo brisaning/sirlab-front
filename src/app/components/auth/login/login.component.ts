@@ -62,11 +62,39 @@ export class LoginComponent implements AfterViewInit {
       this.authSvc
         .login(this.loginForm.value.email, this.loginForm.value.password)
         .subscribe({
-          next: (data) => {
+          next: (data:any) => {
             this.isLoading = false;
-            console.log(data);
-            if (data.messages=="Proceso realizado éxitosamente.") {
-              this.route.navigate(['/', 'dashboardOEC']);
+            if (data.messages=="Proceso realizado exitosamente.") {
+              //this.route.navigate(['/', 'dashboardOEC']);
+
+              let rols = data.result.rols;
+              const adminObjects = rols.filter(
+                (rol: { descripcion: string | string[] }) =>
+                  rol.descripcion.includes('Administrador')
+              );
+
+              const OECObjects = rols.filter(
+                (rol: { descripcion: string | string[] }) =>
+                  rol.descripcion.includes('OEC')
+              );
+
+              console.log('adminObjects', data.result.rols);
+              console.log('adminObjects', adminObjects);
+              console.log('OECObjects', OECObjects);
+
+              if (adminObjects.length > 0) {
+                this.route.navigate(['/', 'admin']);
+              }
+              if (OECObjects.length > 0) {
+                this.route.navigate(['/', 'dashboardOEC']);
+              }
+              if (adminObjects.length == 0 && OECObjects.length == 0) {
+                this.route.navigate(['/', 'dashboard']);
+              }
+
+
+
+
               this.showMsg('Bienvenido a SIRLAB has iniciado correctamente. ', 'success', 'success');
             }
             else if (data.messages == "El usuario no esta activo") {

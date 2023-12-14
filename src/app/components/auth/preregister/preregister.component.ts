@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../../services/auth/auth.service';
 import { FormGroup, FormBuilder, Validators, FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
-
+import { responseUserResult } from 'src/app/core/models/admin.model';
 @Component({
   selector: 'app-preregister',
   templateUrl: './preregister.component.html',
@@ -34,12 +34,13 @@ export class PreregisterComponent {
     if (this.preregisterForm.valid) {
       // Enviar los datos del formulario al servidor o realizar la autenticación aquí
       // console.log('Formulario válido:', this.preregisterForm.value);
-      this.authSvc.preregister(this.preregisterForm.value.email).subscribe((data) => {
-        if (!data) {
+      this.authSvc.preregister(this.preregisterForm.value.email).subscribe((data: any) => {
+        if (data.isSuccess) {
+          console.log(data);
           alert('Puede proceder a crear tu usuario');
-          this.route.navigate(['/auth/register'], { queryParams: { email: this.preregisterForm.value.email } });
+          this.route.navigate(['/auth/register'], { queryParams: { email: this.preregisterForm.value.email.toLowerCase() } });
         } else {
-          alert('El usuario ya se encuentra registrado');
+          alert(data.messages);
         }
       });
 

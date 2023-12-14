@@ -27,16 +27,16 @@ export class ParametersService {
       );
   }
 
-  getAllMatriz() {
-    return this.http.get<ApiResponseAcreditacion>(`${this.apiUrl}Matriz/GetAllMatriz`).pipe(
+  getAllMatriz(idParametro:number) {
+    return this.http.get<ApiResponseAcreditacion>(`${this.apiUrl}Matriz/GetAllMatriz?acreditacionAutorizacion=${idParametro}`).pipe(
       map((dataResult) => {
         return dataResult;
       })
     );
   }
 
-  getAllArrays() {
-    return this.http.get<any>(`${this.apiUrl}Matriz/GetAllMatriz`).pipe(
+  getAllArrays(idParametro:number) {
+    return this.http.get<any>(`${this.apiUrl}Matriz/GetAllMatriz?acreditacionAutorizacion=${idParametro}`).pipe(
       map((result) => {
         if (result.isSuccess) {
           return result.result;
@@ -52,10 +52,10 @@ export class ParametersService {
     );
   }
 
-  getComponentesPorMatriz(idMatriz: any) {
+  getComponentesPorMatriz(idParametro:number, idMatriz: any) {
     return this.http
       .get<any>(
-        `${this.apiUrl}MatrizComponente/GetComponentesPorMatriz?IdMatriz=${idMatriz}`
+        `${this.apiUrl}MatrizComponente/GetComponentesPorMatriz?acreditacionAutorizacion=${idParametro}&IdMatriz=${idMatriz}`
       )
       .pipe(
         map((result) => {
@@ -73,10 +73,10 @@ export class ParametersService {
       );
   }
 
-  getActividadPorMatrizComponente(idMatriz: any, idComponente: any) {
+  getActividadPorMatrizComponente(idParametro: number, idMatriz: any, idComponente: any) {
     return this.http
       .get<any>(
-        `${this.apiUrl}Actividad/GetActividadPorMatrizComponente?IdMatriz=${idMatriz}&IdComponente=${idComponente}`
+        `${this.apiUrl}Actividad/GetActividadPorMatrizComponente?acreditacionAutorizacion=${idParametro}&IdMatriz=${idMatriz}&IdComponente=${idComponente}`
       )
       .pipe(
         map((result) => {
@@ -117,10 +117,10 @@ export class ParametersService {
       );
   }
 
-  getGrupoPorActividadMatrizComponente(idMatriz: any, idComponente: any, idActividad: any) {
+  getGrupoPorActividadMatrizComponente(idParametro:number, idMatriz: any, idComponente: any, idActividad: any) {
     return this.http
       .get<any>(
-        `${this.apiUrl}Grupo/GetGrupoPorActividad?IdMatriz=${idMatriz}&IdComponente=${idComponente}&IdActividad=${idActividad}`
+        `${this.apiUrl}Grupo/GetGrupoPorActividad?acreditacionAutorizacion=${idParametro}&IdMatriz=${idMatriz}&IdComponente=${idComponente}&IdActividad=${idActividad}`
       )
       .pipe(
         map((result) => {
@@ -138,10 +138,10 @@ export class ParametersService {
       );
   }
 
-  getVariablePorGrupo(idMatriz: any, idComponente: any, idActividad: any, idGrupo: any) {
+  getVariablePorGrupo(idParametro:number, idMatriz: any, idComponente: any, idActividad: any, idGrupo: any) {
     return this.http
       .get<any>(
-        `${this.apiUrl}Variable/GetVariablePorGrupo?IdMatriz=${idMatriz}&IdComponente=${idComponente}&IdActividad=${idActividad}&IdGrupo=${idGrupo}`
+        `${this.apiUrl}Variable/GetVariablePorGrupo?acreditacionAutorizacion=${idParametro}&IdMatriz=${idMatriz}&IdComponente=${idComponente}&IdActividad=${idActividad}&IdGrupo=${idGrupo}`
       )
       .pipe(
         map((result) => {
@@ -159,10 +159,10 @@ export class ParametersService {
       );
   }
 
-  getTecnicaPorVariable(idMatriz: any, idComponente: any, idActividad: any, idGrupo: any, idVariable: any) {
+  getTecnicaPorVariable(idParametro:number, idMatriz: any, idComponente: any, idActividad: any, idGrupo: any, idVariable: any) {
     return this.http
       .get<any>(
-        `${this.apiUrl}Tecnica/GetTecnicaPorVariable?IdMatriz=${idMatriz}&IdComponente=${idComponente}&IdActividad=${idActividad}&IdGrupo=${idGrupo}&IdVariable=${idVariable}`
+        `${this.apiUrl}Tecnica/GetTecnicaPorVariable?acreditacionAutorizacion=${idParametro}&IdMatriz=${idMatriz}&IdComponente=${idComponente}&IdActividad=${idActividad}&IdGrupo=${idGrupo}&IdVariable=${idVariable}`
       )
       .pipe(
         map((result) => {
@@ -180,10 +180,10 @@ export class ParametersService {
       );
   }
 
-  getMetodoPorTecnica(idMatriz: any, idComponente: any, idActividad: any, idGrupo: any, idVariable: any, idTecnica: any) {
+  getMetodoPorTecnica(idParametro:number, idMatriz: any, idComponente: any, idActividad: any, idGrupo: any, idVariable: any, idTecnica: any) {
     return this.http
       .get<any>(
-        `${this.apiUrl}Metodo/GetMetodoPorTecnica?IdMatriz=${idMatriz}&IdComponente=${idComponente}&IdActividad=${idActividad}&IdGrupo=${idGrupo}&IdVariable=${idVariable}&IdTecnica=${idTecnica}`
+        `${this.apiUrl}Metodo/GetMetodoPorTecnica?acreditacionAutorizacion=${idParametro}&IdMatriz=${idMatriz}&IdComponente=${idComponente}&IdActividad=${idActividad}&IdGrupo=${idGrupo}&IdVariable=${idVariable}&IdTecnica=${idTecnica}`
       )
       .pipe(
         map((result) => {
@@ -601,3 +601,39 @@ export class ParametersService {
     );
   }
 }
+
+
+/*
+Estos son los métodos:
+Matriz =>GetAllMatriz {}
+Componente =>GetComponentesPorMatriz {}
+Actividad => GetActividadPorMatrizComponente {}
+Grupo => GetGrupoPorActividad {}
+Metodo => GetMetodoPorTecnica {}
+tecnica => GetTecnicaPorVariable {}
+variable => GetVariablePorGrupo {}
+
+
+
+Solo para AUtorizacion
+
+-Actividades tiene 2 tablas: revisar
+
+-parametros-tipofuentemovil {
+  acreditacionAutorizacion
+  idMatriz
+  idComponente
+  isActividad
+}
+
+-en metodos desde autorizacion solo tiene  {
+  acreditacionAutorizacion
+  idMatriz
+  idComponente
+  isActividad
+  idFuenteMovil
+}
+
+
+
+*/

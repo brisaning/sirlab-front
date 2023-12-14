@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Cities, Item } from 'src/app/core/models/general.model';
 import { DataService } from 'src/app/services/common/data.service';
 import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
+import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 
 @Component({
   selector: 'app-representante-legal',
@@ -12,6 +13,8 @@ import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.ser
 })
 export class RepresentanteLegalComponent implements OnInit {
 
+  @Input()
+  idSolicitud!: string;
 
   formRepresentanteLegal: FormGroup;
   typeDocumentList: Item[] = [];
@@ -19,7 +22,7 @@ export class RepresentanteLegalComponent implements OnInit {
 
 
   constructor(
-    private gnralSrv: GeneralhttpService,
+    private solicitudesSrv: SolicitudesService,
     private route: Router,
     private fb: FormBuilder,
     private ActiveRouter: ActivatedRoute,
@@ -45,8 +48,8 @@ export class RepresentanteLegalComponent implements OnInit {
   form_2 = false;
   contador = 0;
 
-  ngOnInit(): void {
-    throw new Error('Method not implemented.');
+  ngOnInit() {
+
   }
 
   onSubmit() {
@@ -81,6 +84,30 @@ export class RepresentanteLegalComponent implements OnInit {
       const data = 'step2_complete';
       this.dataService.setSharedData(data);
     }
+
+  }
+
+  rutFile = '';
+  matriculaFile = '';
+  certificadoMatriculaFile = ''
+
+  handleFileChange(base64File: string, namefile = '') {
+    // Manejar el archivo en base64, por ejemplo, enviarlo al servidor
+    //console.log('Archivo en base64:', base64File);
+
+    if (namefile == 'rut') {
+      this.rutFile = base64File;
+    } else if (namefile == 'camara') {
+      this.matriculaFile = base64File;
+    } if (namefile == 'certificado') {
+      this.certificadoMatriculaFile = base64File;
+    }
+
+    if (this.rutFile != '' && this.matriculaFile != '' && this.certificadoMatriculaFile != '') {
+      this.solicitudesSrv.setFormValidity(true);
+      this.solicitudesSrv.setbtnFInalPaso1(true);
+    }
+
 
   }
 

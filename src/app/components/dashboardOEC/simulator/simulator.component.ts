@@ -255,7 +255,7 @@ export class SimulatorComponent implements OnInit {
   }
 
   getPriceXdays(location: string) {
-    if (this.days.value! < '2') {
+    if (parseInt(this.days.value!) < 2) {
       this.msnErrorDays = '¡Debes digitar un valor númerico mayor a 1!';
       this.cost = 0;
     } else {

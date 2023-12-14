@@ -4,6 +4,7 @@ import { ForbiddenComponent } from './components/forbidden/forbidden.component';
 import { AuthGuardIsAdmin } from './utils/guard/guard.isadmin/admin.guard';
 import { AuthGuard } from './utils/guard/authGuard/auth.guard';
 import { OuthGuard } from './utils/guard/outhGuard/outh.guard';
+import { OecGuard } from './utils/guard/authGuard copy/oec.guard.spec';
 import { UpdatepasswordComponent } from './components/updatepassword/updatepassword.component';
 
 const routes: Routes = [
