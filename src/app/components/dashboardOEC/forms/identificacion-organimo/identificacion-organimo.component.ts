@@ -60,7 +60,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
   phoneValidators = [
     ...this.commonValidators,
     Validators.minLength(7),
-    Validators.maxLength(12),
+    Validators.maxLength(10),
     Validators.pattern('^[0-9]*$'),
   ];
 
@@ -111,7 +111,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         [
           Validators.required,
           Validators.minLength(7),
-          Validators.maxLength(12),
+          Validators.maxLength(10),
           Validators.pattern('^[0-9]*$'),
         ],
       ],
