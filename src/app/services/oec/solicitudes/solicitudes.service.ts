@@ -29,7 +29,8 @@ export class SolicitudesService {
     }),
   };
 
-  private currentStep = 1;
+  private idSolicitud = 0;
+  private currentStep = new Subject<number>();
   private formValidSubject = new Subject<boolean>();
   private btnFInalPaso1ValidSubject = new Subject<boolean>();
 
@@ -37,12 +38,20 @@ export class SolicitudesService {
 
   }
 
+  getIdSolicitud() {
+    return this.idSolicitud;
+  }
+
+  setIdSolicitud(id: number) {
+    this.idSolicitud = id;
+  }
+
   getCurrentStep() {
-    return this.currentStep;
+    return this.currentStep.asObservable();
   }
 
   setCurrentStep(step: number) {
-    this.currentStep = step;
+    this.currentStep.next(step);
   }
 
   setFormValidity(valid: boolean) {
@@ -165,9 +174,9 @@ export class SolicitudesService {
     //http://181.224.34.32:4002/solicitud/Api/
     return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/InsertSolicitudAutorizacionPaso`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
-        if (response.isSuccess) {
+        if (response) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+        return response; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
