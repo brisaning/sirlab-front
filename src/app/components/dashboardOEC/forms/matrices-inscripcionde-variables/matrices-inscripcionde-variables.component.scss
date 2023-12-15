@@ -1,3 +1,37 @@
 app-tablet {
     overflow: auto !important;
 }
+
+#tableadd {
+    width: 100%;
+}
+
+.table {
+    border: 1pt gray;
+    width: 600px;
+    height: 80px;
+}
+
+.div-avisoMatriz {
+    background-color: #d9d9d9;
+    height: 53px;
+    border-radius: 1%;
+    display: flex;
+    justify-content: left;
+    /* Alinea a la izquierda */
+    align-items: center;
+    /* Centra verticalmente */
+    margin-bottom: 1%;
+}
+
+#iconInfoMatriz {
+    margin-right: 1%;
+    margin-left: 1%;
+}
+
+.label-modal {
+    font-family: "Roboto";
+    font-weight: bold;
+    font-size: 16pt;
+    text-align: left;
+}

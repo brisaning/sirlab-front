@@ -1,6 +1,9 @@
 <div class="row">
-    <div class="col-12 headerForm">
+    <div class="col-9 headerForm">
         <h1>Información para prevenir posibles conflictos de interés</h1>
+    </div>
+    <div class="col-3 divBtnBorrador">
+        <button mat-button color="primary" class="btncolorGreenSirlab" (click)="enviarPeticion()"><mat-icon>save</mat-icon>GUARDAR BORRADOR</button>
     </div>
     <div class="col">
 
@@ -38,7 +41,7 @@
                                 <mat-form-field appearance="outline">
                                     <mat-label>Representante legal</mat-label>
                                     <input matInput type="text" placeholder="Nombre" formControlName="nombre">
-                                    <mat-error *ngIf="formulariosDinamicos[i].get('nombre')?.hasError('required')">Campo requerido</mat-error>
+                                    <mat-error *ngIf="formulariosDinamicos[i].get('nombre + i')?.hasError('required')">Campo requerido</mat-error>
                                 </mat-form-field>
                             </div>
                             <div class="col-6">
@@ -77,9 +80,6 @@
                 <span class="textoSecundario">máximo 4 veces</span>
             </div>
         </div>
-
-
-
 
         <div class="row">
             <div class="col-6">
@@ -160,8 +160,6 @@
 
             </div>
         </div>
-
-
 
     </div>
 </div>

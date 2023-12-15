@@ -165,6 +165,9 @@ export class SimulatorComponent implements OnInit {
               idMetodo: element.idMetodo,
               metodoDescripcion: element.metodoDescripcion,
               tipoLugar: this.selectedLocation,
+              idTipoSolicitud: element.idTecnica,
+              intervaloTrabajo: element.intervaloTrabajo,
+              versionMetodo: element.versionMetodo
             };
           });
           this.isLoading = true;
