@@ -140,6 +140,17 @@ export class RepresentanteLegalComponent implements OnInit {
       if (data !== undefined) {
         //console.log(data);
         this.cityList = data;
+      } else {
+        // Manejar el caso de respuesta no exitosa aquí
+        //console.error('La solicitud no fue exitosa');
+      }
+    });
+  }
+
+  getCities2(element: any) {
+    console.log(element);
+    this.gnralSrv.getCiudadByDeptoId(element.value).subscribe((data) => {
+      if (data !== undefined) {
         this.cityList2 = data;
       } else {
         // Manejar el caso de respuesta no exitosa aquí
