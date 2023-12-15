@@ -2,8 +2,8 @@
     <div class="row" style="background-color: #EEF8FF;">
         <div class="col title" style="display: table; height: 96px;">
             <h1>Solicitud de acreditación</h1>
-            <button mat-button color="primary" class="btncolorGreenSirlab"><mat-icon>save</mat-icon>GUARDAR
-                BORRADOR</button>
+            <!--   <button mat-button color="primary" class="btncolorGreenSirlab"><mat-icon>save</mat-icon>GUARDAR
+                BORRADOR</button> -->
         </div>
     </div>
     <div class="row">
@@ -51,10 +51,10 @@
                     <div class="col-4">
 
                     </div>
-                    <div class="col-4">
+                    <div class="col-4" *ngIf="currentStep !== 7 && btnFInalPaso1Valid">
                         <button mat-stroked-button color="primary" class="btnCancel" (click)="atras()"> {{textoBtnAtras}} </button>
                     </div>
-                    <div class="col-4">
+                    <div class="col-4" *ngIf="currentStep !== 7">
                         <button mat-stroked-button color="primary" class="btnSgt" (click)="siguiente()" [disabled]="currentStep === 8"> {{textBtnSiguiente}} </button>
                     </div>
                 </div>

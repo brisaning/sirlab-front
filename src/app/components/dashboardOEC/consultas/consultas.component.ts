@@ -15,6 +15,7 @@ import {
 import { headerTable, actionTable } from 'src/app/core/models/general.model';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
+import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 
 @Component({
   selector: 'app-consultas',
@@ -31,10 +32,10 @@ export class ConsultasComponent {
   @ViewChild('info', { static: true })
   infoTemplate!: TemplateRef<any>;
 
-  header: headerTable[] = [
-    { name: 'Feha envio', descripcion: 'descripcion' }/*,
-    { name: 'No. solicitud', descripcion: 'descripcion' } ,
-    { name: 'Nombre entidad', descripcion: 'descripcion' },
+  header: headerTable[] = [//  idOrganizacion
+    { name: 'Feha envio', descripcion: 'fechaCreacion' },
+    { name: 'Estado', descripcion: 'idEstadoSolicitud' } ,
+    { name: 'Organización', descripcion: 'idOrganizacion' }/*,
     { name: 'Tipo tramite', descripcion: 'descripcion' },
     { name: 'Tipo solicitud', descripcion: 'descripcion' },
     { name: 'Estado', descripcion: 'descripcion' },
@@ -49,16 +50,23 @@ export class ConsultasComponent {
   actions: actionTable[] = [{ icon: 'visibility', id: 3 }];
 
   constructor(
-    private modSvc: ModulesService,
+    private solicitudesSrv: SolicitudesService,
     private cdr: ChangeDetectorRef,
-    private dialogService: DialogService
+    private dialogService: DialogService,
+    private route: Router,
   ) {}
 
   ngOnInit() {
-    this.modSvc.GetAllModulos().subscribe((data: responseRoles) => {
+    this.solicitudesSrv.getAllSolicitudesAcreditacion().subscribe((data: any) => {
+      console.log(data);
       if (data.result) {
-        this.data = data.result.map((element) => {
-          return { descripcion: element.descripcion.trim(), id: element.idRol };
+        this.data = data.result.map((element:any) => {
+          return {
+            fechaCreacion: element.fechaCreacion,
+            idEstadoSolicitud: element.idEstadoSolicitud,
+            idOrganizacion: element.idOrganizacion,
+            idSolicitudAcreditacion: element.idSolicitudAcreditacion
+           };
         });
         console.log(this.data);
         this.dataStatic = this.data;
@@ -83,9 +91,8 @@ export class ConsultasComponent {
   }
 
   handleAction(actionElement: any) {
-    this.name = actionElement.element.descripcion;
-    this.descr = actionElement.element.descripcion;
-    this.openDialogCustom(this.name, this.descr);
+    let id = actionElement.element.idSolicitudAcreditacion;
+    this.route.navigate(['/dashboardOEC/acreditacion/'+id]);
   }
 
   openDialogCustom(name: string, descr: string) {

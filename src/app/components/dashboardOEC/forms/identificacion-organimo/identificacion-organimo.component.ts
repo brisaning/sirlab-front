@@ -29,7 +29,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
   @Input()
   idSolicitud!: string;
 
-  contador = 1;
+  contador = 0;
 
   formIdentificacionOrganismo1: FormGroup;
   formIdentificacionOrganismo2: FormGroup[] = [];
@@ -120,7 +120,6 @@ export class IdentificacionOrganimoComponent implements OnInit {
       ext1: [
         '',
         [
-          Validators.required,
           Validators.minLength(1),
           Validators.maxLength(5),
           Validators.pattern('^[0-9]*$'),
@@ -138,20 +137,73 @@ export class IdentificacionOrganimoComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
     this.getDepto();
+  }
+
+  idDepetoSelect = 0;
+  idCiudadSelect = 0;
+  getDataSolicitud() {
+    let isSol = parseInt(this.idSolicitud);
+    console.log(isSol);
+    this.solicitudesSrv
+      .getIdentificacionOrganismoSolicitud(isSol, 1)
+      .subscribe((data: any) => {
+        if (data !== undefined) {
+          if (data.isSuccess) {
+            console.log(data);
+            this.idDepetoSelect = data.result.departamento;
+            this.idCiudadSelect = data.result.ciudad;
+            this.getCities(data.result.departamento);
+            this.formIdentificacionOrganismo1.patchValue({
+              razonSocial: data.result.razonsocial,
+              nit: data.result.nit,
+              depto: data.result.departamento,
+              ciudad: data.result.ciudad,
+              direGn: data.result.direccion,
+              campo1: '      ',
+              campo2: '      ',
+              campo3: '      ',
+              campo4: '      ',
+              telefono1: data.result.telefonos[0].numeroTelefono,
+              telefono2: data.result.telefonos[1].numeroTelefono,
+              telefono3: data.result.telefonos[2].numeroTelefono,
+              email1: data.result.emails[0].descripcionEmail,
+              email2: data.result.emails[1].descripcionEmail,
+              email3: data.result.emails[2].descripcionEmail,
+              email4: data.result.emails[3].descripcionEmail,
+            });
+          }
+        } else {
+          // Manejar el caso de respuesta no exitosa aquí
+          //console.error('La solicitud no fue exitosa');
+        }
+      });
+  }
+
+  getcitySelect() {
+    console.log( this.cityList, this.idCiudadSelect);
+    this.formIdentificacionOrganismo1.patchValue({
+      ciudad: this.idCiudadSelect,
+    });
   }
 
   getCities(element: any) {
     console.log(element);
-    this.gnralSrv.getCiudadByDeptoId(element.value).subscribe((data) => {
+    let id = this.idDepetoSelect !== 0 ? element: element.value;
+    this.gnralSrv.getCiudadByDeptoId(id).subscribe((data) => {
       if (data !== undefined) {
         //console.log(data);
         this.cityList = data;
+        if (this.idDepetoSelect !== 0) {
+          this.getcitySelect();
+        }
       } else {
         // Manejar el caso de respuesta no exitosa aquí
         //console.error('La solicitud no fue exitosa');
       }
     });
+
   }
 
   getDepto() {
@@ -159,12 +211,17 @@ export class IdentificacionOrganimoComponent implements OnInit {
       if (data !== undefined) {
         //console.log(data);
         this.deptoList = data;
+        if (this.idSolicitud !== '') {
+          this.getDataSolicitud();
+        }
       } else {
         // Manejar el caso de respuesta no exitosa aquí
         //console.error('La solicitud no fue exitosa');
       }
     });
   }
+
+  selectDpto() {}
 
   onSubmit() {}
 
@@ -368,22 +425,17 @@ export class IdentificacionOrganimoComponent implements OnInit {
   sedesArr: any = [];
   armarDataForm2() {
     const fechaActual = new Date();
-      const fechaFormateada = fechaActual.toISOString();
+    const fechaFormateada = fechaActual.toISOString();
     this.sedesArr = this.formIdentificacionOrganismo2.map((element) => {
       return {
-
         laboratorio: element.value.lab,
         direccion: element.value.direGn,
         departamento: element.value.depto,
         ciudad: element.value.ciudad,
-        telefonos: [
-          { numeroTelefono: element.value.telefono1}
-        ],
-        emails: [
-          { descripcionEmail: element.value.email1 },
-        ],
+        telefono: element.value.telefono1,
+        email: element.value.email1,
         date: fechaFormateada,
-        usuarioCreacion: "OEC"
+        usuarioCreacion: 'OEC',
       };
     });
     this.registerpaso2();
@@ -440,14 +492,13 @@ export class IdentificacionOrganimoComponent implements OnInit {
   }
 
   registerpaso2() {
-
     const fechaActual = new Date();
     const fechaFormateada = fechaActual.toISOString();
     let data = {
       paso1: null,
       paso2: {
         idSolicitud: this.idSolicitud,
-        tipoSolicitud: "2",
+        tipoSolicitud: '1',
         sedes: this.sedesArr,
         date: fechaFormateada,
         paso: 0,
@@ -479,6 +530,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         paso2: null,
         paso3: {
           idSolicitud: this.idSolicitud,
+          TipoSolicitud: '1',
           rut: {
             name: 'rut.pdf',
             base64: this.rutFile,
@@ -514,7 +566,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
           }
         });
     } else {
-      alert ('Debes subir los archivos de RUT Y Cámara de comercio');
+      alert('Debes subir los archivos de RUT Y Cámara de comercio');
     }
   }
 
@@ -527,7 +579,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     if (namefile == 'certificado') {
       this.certificadoMatriculaFile = base64File;
     }
-/*
+    /*
     if (this.rutFile != '' && this.camaraComercioFile != '') {
       this.solicitudesSrv.setFormValidity(true);
       this.solicitudesSrv.setbtnFInalPaso1(true);

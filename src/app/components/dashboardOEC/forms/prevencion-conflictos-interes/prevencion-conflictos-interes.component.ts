@@ -6,7 +6,9 @@ import {
   FormControl,
 } from '@angular/forms';
 import { Router } from '@angular/router';
+import { Store } from '@ngxs/store';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
+import { authsState } from 'src/app/state/auth/auth.state';
 
 @Component({
   selector: 'app-prevencion-conflictos-interes',
@@ -14,7 +16,6 @@ import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes
   styleUrls: ['./prevencion-conflictos-interes.component.scss'],
 })
 export class PrevencionConflictosInteresComponent implements OnInit {
-
   @Input()
   idSolicitud!: string;
 
@@ -58,8 +59,12 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     },
   ];
 
+  isAuthenticated = this.store.selectSnapshot(authsState);
+  rolUser = '';
+  nameUser = '';
+
   constructor(
-    private route: Router,
+    private store: Store,
     private fb: FormBuilder,
     private solicitudesSrv: SolicitudesService
   ) {
@@ -83,19 +88,32 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     this.solicitudesSrv.setbtnFInalPaso1(false);
   }
 
+  getUserData() {
+    let rols = this.isAuthenticated.result?.rols;
+    if (rols) {
+      const adminObjects = rols.filter(
+        (rol: { descripcion: string | string[] }) =>
+          rol.descripcion.includes('Administrador')
+      );
+
+      if (adminObjects.length > 0) {
+        this.rolUser = 'Administrador';
+      }
+    }
+    this.nameUser =
+      this.isAuthenticated?.result?.nombres +
+      ' ' +
+      this.isAuthenticated?.result?.apellidos;
+  }
+
   onChangePregunta() {
     // Lógica para manejar el cambio de la opción seleccionada
     console.log('Opción seleccionada:', this.servcioConsultoriaSelect);
     // Puedes llamar a la función 'change(pregunta)' aquí si es necesario.
     // change(this.servcioConsultoriaSelect);
-    if (this.servcioConsultoriaSelect.name=='No' && this.auditoriaInternaSelect.name =='No') {
-      this.solicitudesSrv.setFormValidity(true);
-    } else {
-      this.solicitudesSrv.setFormValidity(false);
-    }
   }
 
-  changeForm(){
+  changeForm() {
     console.log(this.formulariosDinamicos);
   }
 
@@ -141,6 +159,81 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     if (this.formulariosDinamicos2.length > 1) {
       this.formulariosDinamicos2.splice(index, 1);
     }
+  }
+
+  sedesAsesoresGestion: any = [];
+  armarAsesoresGestion() {
+    const fechaActual = new Date();
+    const fechaFormateada = fechaActual.toISOString();
+    this.sedesAsesoresGestion = this.formulariosDinamicos.map(
+      (element: any) => {
+        return {
+          idTipoPersona: element.tipoRepresentante,
+          nombreRepresentante: element.nombre,
+          nombreAsesor: element.nombreAsesor,
+          fechaFinalInforme: element.fechaRadicado,
+          usuarioCreacion: this.rolUser + '-' + this.nameUser,
+        };
+      }
+    );
+  }
+
+  asesoresAuditoria: any = [];
+  armarAsesoresAuditoria() {
+    this.asesoresAuditoria = this.formulariosDinamicos2.map((element: any) => {
+      return {
+        idTipoPersona: element.tipoRepresentante2,
+        nombreRepresentante: element.nombre2,
+        nombreAsesor: element.nombreAsesor2,
+        fechaFinalInforme: element.fechaRadicado2,
+        usuarioCreacion: this.rolUser + '-' + this.nameUser,
+      };
+    });
+  }
+
+  enviarPeticion() {
+    if ( this.servcioConsultoriaSelect.name == 'No' && this.auditoriaInternaSelect.name == 'No') {
+      this.registerData();
+    } else if (
+      this.servcioConsultoriaSelect.name == 'No' &&  this.formulariosDinamicos2[0].valid &&  this.auditoriaInternaSelect.name == 'Si') {
+        this.registerData();
+    } else if (  this.servcioConsultoriaSelect.name == 'Si' && this.formulariosDinamicos[0].valid && this.auditoriaInternaSelect.name == 'No') {
+      this.registerData();
+    } else if (  this.servcioConsultoriaSelect.name == 'Si' && this.formulariosDinamicos[0].valid && this.auditoriaInternaSelect.name == 'Si' && this.formulariosDinamicos2[0].valid) {
+      this.registerData();
+    } else {
+      this.solicitudesSrv.setFormValidity(false);
+      alert('Por favor ingresa los datos del servcio de consultoria');
+    }
+
+    this.armarAsesoresGestion();
+    this.armarAsesoresAuditoria();
+
+
+  }
+
+  registerData(){
+    let data = {
+      idOrganizacion: 5,
+      isAsesoresGestion: this.servcioConsultoriaSelect.name,
+      isAsesoresAuditoria: this.auditoriaInternaSelect.name,
+      asesoresGestion: this.asesoresAuditoria,
+      asesoresAuditoria: this.asesoresAuditoria,
+    };
+
+    this.solicitudesSrv
+      .InsertconflictosInteresSolicitud(data)
+      .subscribe((data: any) => {
+        console.log(data);
+        if (data.isSuccess) {
+          alert(
+            'La solicitud ha sido creada exitosamente, puede continuar diligenciando el registro. '
+          );
+          this.solicitudesSrv.setFormValidity(true);
+        } else {
+          alert(data.messages);
+        }
+      });
   }
 
   onSubmit() {
