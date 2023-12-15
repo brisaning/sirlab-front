@@ -72,7 +72,7 @@
                 <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Departamento</mat-label>
-                        <mat-select formControlName="deptoResidencia" (selectionChange)="getCities($event)">
+                        <mat-select formControlName="deptoResidencia" (selectionChange)="getCities2($event)">
                             <mat-option *ngFor="let depto of deptoList2" [value]="depto.idDepartamento">{{depto.nombre}}</mat-option>
                         </mat-select>
                     </mat-form-field>

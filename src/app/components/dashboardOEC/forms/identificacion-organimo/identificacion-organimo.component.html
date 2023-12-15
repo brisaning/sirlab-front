@@ -152,7 +152,7 @@
                             <input matInput type="text" placeholder="Tel" formControlName="telefono{{ i }}" />
                             <mat-error *ngIf="formIdentificacionOrganismo1.get('telefono' + i)?.hasError('required')">Campo requerido</mat-error>
                             <mat-error *ngIf="formIdentificacionOrganismo1.get('telefono' + i)?.hasError('minlength')">El campo debe tener 7 caracteres</mat-error>
-                            <mat-error *ngIf="formIdentificacionOrganismo1.get('telefono' + i)?.hasError('maxlength')">El campo debe tener 12 caracteres</mat-error>
+                            <mat-error *ngIf="formIdentificacionOrganismo1.get('telefono' + i)?.hasError('maxlength')">El campo debe tener 10 caracteres</mat-error>
                             <mat-error *ngIf="formIdentificacionOrganismo1.get('telefono' + i)?.hasError('pattern')">Debe contener solo números</mat-error>
                         </mat-form-field>
                     </div>
@@ -364,6 +364,9 @@
                                 <mat-label>Número teléfonico {{ i }}</mat-label>
                                 <input matInput type="text" placeholder="Tel" formControlName="telefono{{ j }}" />
                                 <mat-error *ngIf="formIdentificacionOrganismo2[i].get('telefono' + j)?.hasError('required')">Campo requerido</mat-error>
+                                <mat-error *ngIf="formIdentificacionOrganismo2[i].get('telefono' + i)?.hasError('minlength')">El campo debe tener 7 caracteres</mat-error>
+                                <mat-error *ngIf="formIdentificacionOrganismo2[i].get('telefono' + i)?.hasError('maxlength')">El campo debe tener 10 caracteres</mat-error>
+                                <mat-error *ngIf="formIdentificacionOrganismo2[i].get('telefono' + i)?.hasError('pattern')">Debe contener solo números</mat-error>
                             </mat-form-field>
                         </div>
                         <div class="col-4">
