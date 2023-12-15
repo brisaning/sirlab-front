@@ -31,6 +31,7 @@ export class SolicitudesService {
   };
 
   private idSolicitud = 0;
+  private tipoSolicitud =1; // 1 acreditación 2 autorización
   private currentStep = new Subject<number>();
   private formValidSubject = new Subject<boolean>();
   private btnFInalPaso1ValidSubject = new Subject<boolean>();
@@ -45,6 +46,14 @@ export class SolicitudesService {
 
   setIdSolicitud(id: number) {
     this.idSolicitud = id;
+  }
+
+  getTipoSolicitud() {
+    return this.tipoSolicitud
+  }
+
+  setTipoSolicitud(tipo: number) {
+    this.tipoSolicitud = tipo;
   }
 
   getCurrentStep() {

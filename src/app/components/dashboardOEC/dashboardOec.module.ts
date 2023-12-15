@@ -22,6 +22,8 @@ import { MatricesInscripciondeVariablesComponent } from './forms/matrices-inscri
 import { IdentificacionOrganimoComponent } from './forms/identificacion-organimo/identificacion-organimo.component';
 import { FirmayEnvioComponent } from './forms/firmay-envio/firmay-envio.component';
 import { AlcanceComponent } from './forms/alcance/alcance.component';
+import { VariablesAsociadasComponent } from './forms/variables-asociadas/variables-asociadas.component';
+
 @NgModule({
   declarations: [
     dashboardOecComponent,
@@ -39,6 +41,7 @@ import { AlcanceComponent } from './forms/alcance/alcance.component';
     IdentificacionOrganimoComponent,
     FirmayEnvioComponent,
     AlcanceComponent,
+    VariablesAsociadasComponent
   ],
   imports: [
     CommonModule,

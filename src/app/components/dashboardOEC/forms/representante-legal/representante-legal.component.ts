@@ -55,6 +55,7 @@ export class RepresentanteLegalComponent implements OnInit {
   rolUser = '';
   nameUser = '';
   tipoRespresentanteSelect = 0;
+  tipoSolicitud!: number;
 
   constructor(
     private solicitudesSrv: SolicitudesService,
@@ -92,6 +93,7 @@ export class RepresentanteLegalComponent implements OnInit {
     this.solicitudesSrv.setFormValidity(false);
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
     this.getUserData();
+     this.tipoSolicitud = this.solicitudesSrv.getTipoSolicitud();
   }
 
   getUserData() {
@@ -222,7 +224,7 @@ export class RepresentanteLegalComponent implements OnInit {
         usuarioModificacion: this.rolUser + '-' + this.nameUser,
       },
       representanteDocumentacion: null,
-      IdTipoSolicitud: 1,
+      IdTipoSolicitud:  this.tipoSolicitud,
     };
     this.solicitudesSrv
       .InsertRepresentanteLegalSolicitud(data)
@@ -242,7 +244,7 @@ export class RepresentanteLegalComponent implements OnInit {
     const fechaFormateada = fechaActual.toISOString();
     let data = {
       idSolicitud: this.idSolicitud,
-      IdTipoSolicitud: 1,
+      IdTipoSolicitud:  this.tipoSolicitud,
       representante: null,
       representanteDocumentacion: {
         idRepresentante: 0,

@@ -28,6 +28,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
   }
   @Input()
   idSolicitud!: string;
+  tipoSolicitud!: number;
 
   contador = 0;
 
@@ -138,6 +139,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
   ngOnInit(): void {
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
+    this.tipoSolicitud = this.solicitudesSrv.getTipoSolicitud();
     this.getDepto();
   }
 
@@ -447,7 +449,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     let data = {
       paso1: {
         idSolicitud: 0,
-        tipoSolicitud: '1',
+        tipoSolicitud: this.tipoSolicitud,
         razonsocial: this.formIdentificacionOrganismo1.value.razonSocial,
         nit: this.formIdentificacionOrganismo1.value.nit,
         direccion: this.formIdentificacionOrganismo1.value.direGn,
@@ -498,7 +500,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       paso1: null,
       paso2: {
         idSolicitud: this.idSolicitud,
-        tipoSolicitud: '1',
+        tipoSolicitud: this.tipoSolicitud,
         sedes: this.sedesArr,
         date: fechaFormateada,
         paso: 0,
@@ -530,7 +532,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         paso2: null,
         paso3: {
           idSolicitud: this.idSolicitud,
-          TipoSolicitud: '1',
+          TipoSolicitud: this.tipoSolicitud,
           rut: {
             name: 'rut.pdf',
             base64: this.rutFile,

@@ -1,0 +1,110 @@
+<div class="row headerForm">
+    <div class="col-8">
+        <h1>Variables asociadas al alcance a incluir en la autorización</h1>
+    </div>
+    <div class="col-1">
+        <h3>{{contador + 1}} de 3</h3>
+    </div>
+    <div class="col-3 divBtnBorrador">
+        <button mat-button color="primary" class="btncolorGreenSirlab" (click)="GuardarPaso()"><mat-icon>save</mat-icon>GUARDAR BORRADOR</button>
+    </div>
+</div>
+
+<div class="row" *ngIf="contador==0">
+    <div class="col 12">
+        <div class="row">
+            <div class="col-12 m-3">
+                <p>A continuación, registre la actividad e incluya los equipos correspondientes con su información y documentación correspondiente, en relación con una de las siguientes evaluaciones:</p>
+            </div>
+            <div class="col-12 m-3">
+                <ul>
+                    <li>Gases de escape de vehículos ciclo Otto.</li>
+                    <li>Emisiones de humo generadas por fuentes móviles ciclo Diesel</li>
+                    <li>Gases de escape de motocicletas 4 tiempos / 2 tiempos</li>
+                </ul>
+            </div>
+
+            <hr>
+
+            <p>Debe especificar qué tipo de fuente móvil que se analiza con el equipo enunciado así: </p>
+
+            <p>
+                <span class="font-weight-bold">DIESEL</span> (equipos para medición vehículos ciclo diesel - NTC 4231), <br>
+                <span class="font-weight-bold">OTTO</span> (equipos para medición vehículos ciclo otto: gasolina, Gas Natural, Mezclas combustibles, etc. NTC 4983) <br>
+                <span class="font-weight-bold">MOTOS 4T</span> (Equipos dedicados para medición de motocicletas, motociclos, etc. a gasolina NTC 5365)<br>
+                <span class="font-weight-bold">MOTOS 2T</span> (Equipos dedicados para medición de motocicletas, motociclos, etc., con mezcla gasolina - aceite NTC 5365). <br>
+            </p>
+
+            <p>
+                Debe diligenciar la marca original del equipo , número de serie, la marca del banco, el número de serie del banco, el nombre del software de aplicación y la firma o persona que provee el software con su soporte documental y la ubicación en la cual se
+                planea presentar el equipo de medición para evaluación del IDEAM.
+            </p>
+
+        </div>
+
+        <div class="row">
+            <div class="col-3 m-3">
+                <button mat-button color="primary" class="btn-primary" (click)="showFormTalentoHumano()">
+        <mat-icon matPrefix>add</mat-icon>
+        <span>Registrar actividad y equipos</span>
+      </button>
+            </div>
+        </div>
+
+        <div class="row">
+            <app-tablet [data]="data" [headers]="header" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>
+        </div>
+
+        <ng-template #createTalentoH>
+            <form [formGroup]="formTalentoHumano">
+                <h2>Personal a evaluar </h2>
+                <p>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Nombres</mat-label>
+                        <input matInput type="text" placeholder="Nombres" formControlName="nombre">
+                        <mat-error *ngIf="formTalentoHumano.get('nombre')?.hasError('required')">Campo requerido</mat-error>
+                        <mat-error *ngIf="formTalentoHumano.get('nombre')?.hasError('minlength')">El campo debe tener mínimo 6 caracteres</mat-error>
+                        <mat-error *ngIf="formTalentoHumano.get('nombre')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+                    </mat-form-field>
+                </p>
+
+                <p>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Cargo</mat-label>
+                        <input matInput type="text" placeholder="Cargo" formControlName="cargo">
+                        <mat-error *ngIf="formTalentoHumano.get('cargo')?.hasError('required')">Campo requerido</mat-error>
+                        <mat-error *ngIf="formTalentoHumano.get('cargo')?.hasError('minlength')">El campo debe tener mínimo 6 caracteres</mat-error>
+                        <mat-error *ngIf="formTalentoHumano.get('cargo')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+                    </mat-form-field>
+                </p>
+
+                <p>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Fecha Autorizacion</mat-label>
+                        <input matInput [matDatepicker]="picker" formControlName="fechaAutorizacion">
+                        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                        <mat-datepicker #picker></mat-datepicker>
+                        <mat-error *ngIf="formTalentoHumano.get('fechaAutorizacion')?.hasError('required')">Campo requerido</mat-error>
+                    </mat-form-field>
+                </p>
+
+                <button mat-stroked-button (click)="closeDialog()" class="ml-3">Cancelar</button>
+                <button mat-stroked-button (click)="addTalentoHumano()">Agregar</button>
+            </form>
+        </ng-template>
+
+        <ng-template #deleteTalentoH>
+
+            <h1>
+                ¿Está seguro que desea eliminar este talento humano?
+            </h1>
+
+            <button mat-stroked-button (click)="closeDialog()" class="ml-3">Cancelar</button>
+            <button mat-stroked-button (click)="eliminarTalentoHumano()">Eliminar</button>
+        </ng-template>
+    </div>
+</div>
+
+
+<div class="row" *ngIf="contador==1">
+</div>

@@ -33,8 +33,6 @@ export class AcreditacionComponent {
     private solicitudesSrv: SolicitudesService,
     private dataService: DataService,
     private routeActive: ActivatedRoute,) {
-
-
          this.routeActive.paramMap.subscribe((params) => {
             const idsol= params.get('idSolicitud')
             this.idSolicitud = idsol?idsol:'';
@@ -44,7 +42,7 @@ export class AcreditacionComponent {
             }
           });
 
-
+          this.solicitudesSrv.setTipoSolicitud(1);
   }
 
   ngOnInit() {
