@@ -116,6 +116,7 @@ export class FirmayEnvioComponent implements OnInit{
         this.textoBtnRetroceder = 'Volver a principal';
         this.solicitudesSrv.setbtnFInalPaso1(true);
         this.solicitudesSrv.setFormValidity(true);
+        this.solicitudesSrv.setCurrentStep(8);
       } else {
         alert('Ha ocurrido un error ' + data.messages);
       }

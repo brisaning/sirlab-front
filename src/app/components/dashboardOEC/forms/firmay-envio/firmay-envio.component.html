@@ -32,7 +32,7 @@
                             <div class="col-6">
                                 <mat-form-field appearance="outline">
                                     <mat-label>Nombre del responsable</mat-label>
-                                    <input matInput type="text" placeholder="Ex. Pizza" formControlName="responsable" placeholder="mail@ejemplo.com">
+                                    <input matInput type="text" formControlName="responsable" placeholder="Nombre Apellido">
                                     <mat-error *ngIf="responsableForm.get('responsable')?.hasError('required')">Campo requerido</mat-error>
 
                                 </mat-form-field>
@@ -40,7 +40,7 @@
                             <div class="col-6">
                                 <mat-form-field appearance="outline">
                                     <mat-label>Cargo</mat-label>
-                                    <input matInput type="text" placeholder="Ex. Pizza" formControlName="cargo" placeholder="Contraseña">
+                                    <input matInput type="text" formControlName="cargo" placeholder="Cargo 1">
                                     <mat-error *ngIf="responsableForm.get('cargo')?.hasError('required')">Campo requerido</mat-error>
                                     <mat-error *ngIf="responsableForm.get('cargo')?.hasError('minlength')">La contraseña debe tener al menos 6 caracteres</mat-error>
                                 </mat-form-field>
@@ -97,13 +97,13 @@
         <h1>
             Ha enviado su solicitud de acreditación con éxito.
         </h1>
-        <h3>
+        <h3 class="m-5">
             Cualquier actualización en el estado de su solicitud o respuesta será comunicada a través de correo electrónico. También puede verificar el estado de su solicitud mediante la opción "Consultar Solicitud". ¡Gracias!
         </h3>
 
 
     </div>
-    <div class="row">
+    <div class="row m5">
         <div class="col-12 buttonFullStyle">
             <a mat-button routerLink="/dashboardOEC">Volver a principal</a>
         </div>
