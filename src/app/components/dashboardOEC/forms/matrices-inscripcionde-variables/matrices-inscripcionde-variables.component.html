@@ -1,32 +1,66 @@
-<div class="row">
-    <div class="col-12 headerForm">
+<div class="row headerForm">
+    <div class="col-9">
         <h1>Selección de Matrices e inscripción de variables</h1>
     </div>
-</div>
-<div class="row">
-    <div class="col-12">
-        <h3>A continuación, encontrará una lista desplegable donde puede elegir la matriz en la que desea solicitar la acreditación. Puede agregar tantas matrices desee después de registrar la/s variable/s e información adicional</h3>
+    <div class="col-3 divBtnBorrador">
+        <button mat-button color="primary" class="btncolorGreenSirlab" (click)="guardar()"><mat-icon>save</mat-icon>GUARDAR BORRADOR</button>
     </div>
 </div>
 <div class="row">
-    <div class="col-2">
-
-    </div>
-    <div class="col-10">
-        <h5>Seleccione la matriz luego haga clic en el botón “Agregar” para cargar el listado de las variables a inscribir </h5>
-    </div>
+    <app-filters></app-filters>
 </div>
 
 <div class="row mb-5">
     <div class="col">
-        <app-tablet [data]="parameters" [headers]="headers" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>
+        <div class="div-avisoMatriz">
+            <mat-icon id="iconInfoMatriz">info</mat-icon>
+            Para registrar una nueva variable, simplemente haga clic en el botón con el símbolo "+" y completa la información requerida. Si esta es su primera vez realizando la solicitud, el sistema tomará automáticamente el tipo de solicitud como "Inicial".
+        </div>
+        <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
+        <app-tablet [data]="parameters" [headers]="headers" [actions]="actions" (actionClicked)="showModal($event)"></app-tablet>
 
     </div>
 </div>
 
 <div class="row">
     <div class="col">
-        <app-tablet [data]="parametersAdd" [headers]="headers" [actions]="actionsAdd" (actionClicked)="handleAction($event)" *ngIf="showTableMatrizAdd"></app-tablet>
+        <!--<app-tablet [data]="parametersAdd" [headers]="headers" [actions]="actionsAdd" (actionClicked)="handleAction($event)" *ngIf="showTableMatrizAdd"></app-tablet>-->
+        <table class="table" id="tableadd">
+            <thead>
+                <tr>
+                    <th style="
+                    background-color: #5785a6;
+                    font-weight: bold;
+                    color: #fff;
+                  "></th>
+                    <th *ngFor="let title of headersAdd" scope="col" style="
+                    background-color: #5785a6;
+                    font-weight: bold;
+                    color: #fff;
+                  ">
+                        {{ title.name }}
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let parameter of elementsSolicitud; index as i">
+                    <td>
+                        <mat-icon style="color: red; cursor: pointer" (click)="deleteItem(parameter)">delete</mat-icon>
+                    </td>
+                    <td>
+                        {{ parameter.matrizDescripcion }}
+                    </td>
+                    <td>{{ parameter.componenteDescripcion }}</td>
+                    <td>{{ parameter.actividadDescripcion }}</td>
+                    <td>{{ parameter.grupoDescripcion }}</td>
+                    <td>{{ parameter.variableDescripcion }}</td>
+                    <td>{{ parameter.tecnicaDescripcion }}</td>
+                    <td>{{ parameter.metodoDescripcion }}</td>
+                    <td>{{ parameter.verMetodo }}</td>
+                    <td>{{ parameter.interTrabajo }}</td>
+                </tr>
+            </tbody>
+        </table>
     </div>
 </div>
 
@@ -34,3 +68,33 @@
     <div class="col-12">
     </div>
 </div>
+<ng-template #modalCantidad>
+    <p mat-dialog-title class="label-modal">
+        <mat-icon style="color: #0062A9">
+            post_add</mat-icon>&nbsp; Agregar Variable</p>
+    <div mat-dialog-content>
+        <mat-form-field appearance="outline">
+            <mat-label>Tipo de solicitud</mat-label>
+            <mat-select placeholder="Tipo de solicitud" [(ngModel)]="selectedOptionTipoSolicitud">
+                <mat-option *ngFor="let option of options_tipo_solicitud" [value]="option.value">{{ option.label }}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label>Versión del método</mat-label>
+            <input matInput [(ngModel)]="verMetodo" placeholder="Versión del método">
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label>Intervalo de trabajo</mat-label>
+            <input matInput [(ngModel)]="interTrabajo" placeholder="Intervalo de trabajo">
+        </mat-form-field>
+    </div>
+    <div mat-dialog-actions>
+        <button mat-stroked-button color="primary" mat-dialog-close>
+            CANCELAR
+        </button>
+        <button mat-raised-button color="primary" mat-dialog-close (click)="addElements()">
+            AGREGAR
+        </button>
+    </div>
+</ng-template>

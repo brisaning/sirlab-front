@@ -17,6 +17,16 @@ export interface ApiResponseAutorizacion {
   };
 }
 
+export interface ApiResponseSolicitudAcreditacion {
+  isSuccess: boolean;
+  messages: string;
+  result: {
+    isSuccess: boolean;
+    message: string;
+    cantidadRegistrada: number
+  };
+}
+
 export interface ParametroAcreditacion {
   idParametrosAcreditacion: number;
   idMatriz: number;
@@ -33,6 +43,10 @@ export interface ParametroAcreditacion {
   tecnicaDescripcion: string;
   idMetodo: number;
   metodoDescripcion: string;
+  idTipoSolicitud: number;
+  intervaloTrabajo: string;
+  versionMetodo: string;
+
 }
 
 export interface Equipos {
@@ -59,4 +73,26 @@ export interface Actividades {
   idActividad: number;
   actividad: string;
   idTipoOrganización: null
+}
+
+export interface SolicitudAcreditacion {
+  idSolicitud: number;
+  idOrganizacion: number;
+  IdTipoSolicitud: number;
+  detalle: Detalle[]
+}
+
+export interface Detalle {
+  idMatrizLaboratorio: number;
+  matriz: number;
+  componente: number;
+  grupo: number;
+  actividad: number;
+  variable: number;
+  tecnica: number;
+  metodo: number;
+  versionMetodo: string;
+  intervaloTrabajo: string;
+  usuarioCreacion: string;
+  usuarioModificacion: string
 }

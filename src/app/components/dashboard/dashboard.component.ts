@@ -38,7 +38,7 @@ export class DashboardComponent {
       },
     ],
     dashboard: [
-      {
+      /* {
         title: 'Autorización',
         path: '/auth',
         icon: 'home',
@@ -47,12 +47,12 @@ export class DashboardComponent {
         title: 'Acreditación',
         path: '/roles',
         icon: 'contact_mail',
-      },
-      {
+      },*/
+      /*{
         title: 'Parámetros',
         path: '/dashboard/parametros',
         icon: 'settings',
-      },
+      }, */
       {
         title: 'Gestión Documental',
         path: '/dashboard/gestion-documental',
