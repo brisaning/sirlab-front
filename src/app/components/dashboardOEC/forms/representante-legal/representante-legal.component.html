@@ -1,9 +1,12 @@
 <div class="row headerForm">
-    <div class="col-10">
+    <div class="col-8">
         <h1> Representante legal/ suplente o apoderado</h1>
     </div>
-    <div class="col-2">
+    <div class="col-1">
         <h3>{{contador + 1}} de 2</h3>
+    </div>
+    <div class="col-3 divBtnBorrador">
+        <button mat-button color="primary" class="btncolorGreenSirlab" (click)="formChange('siguiente')"><mat-icon>save</mat-icon>GUARDAR BORRADOR</button>
     </div>
 </div>
 
@@ -12,13 +15,18 @@
         <form [formGroup]="formRepresentanteLegal" (ngSubmit)="onSubmit()">
             <h4>Información general</h4>
             <div class="row">
-                <div class="col-6">
+                <div class="col-12">
                     <mat-form-field appearance="outline">
                         <mat-label>Nombre completo</mat-label>
                         <input matInput type="text" placeholder="Nombre completo" formControlName="name">
                         <mat-error *ngIf="formRepresentanteLegal.get('name')?.hasError('required')">Campo requerido</mat-error>
                     </mat-form-field>
                 </div>
+
+            </div>
+
+            <div class="row">
+
                 <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Tipo de representante</mat-label>
@@ -28,10 +36,6 @@
                         <mat-error *ngIf="formRepresentanteLegal.get('tipoRepresentante')?.hasError('required')">Campo requerido</mat-error>
                     </mat-form-field>
                 </div>
-
-            </div>
-
-            <div class="row">
                 <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Número de identificación</mat-label>
@@ -41,28 +45,49 @@
                         <mat-error *ngIf="formRepresentanteLegal.get('identificationNumber')?.hasError('pattern')">Debe contener solo números</mat-error>
                     </mat-form-field>
                 </div>
+            </div>
+
+            <div class="row">
+                <h3>Lugar de expedición</h3>
                 <div class="col-6">
                     <mat-form-field appearance="outline">
-                        <mat-label>Lugar de expedición</mat-label>
-                        <mat-select formControlName="locateExpidition">
-                            <mat-option *ngFor="let cities of locateexpiditionList" [value]="cities.idCiudad">{{cities.nombre}}</mat-option>
+                        <mat-label>Departamento</mat-label>
+                        <mat-select formControlName="deptoExpidition" (selectionChange)="getCities($event)">
+                            <mat-option *ngFor="let depto of deptoList" [value]="depto.idDepartamento">{{depto.nombre}}</mat-option>
                         </mat-select>
-                        <mat-error *ngIf="formRepresentanteLegal.get('locateExpidition')?.hasError('required')">Campo requerido</mat-error>
+                    </mat-form-field>
+                </div>
+                <div class="col-6">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Ciudad / municipio</mat-label>
+                        <mat-select formControlName="cidadExpidition">
+                            <mat-option *ngFor="let cities of cityList" [value]="cities.idCiudad">{{cities.nombre}}</mat-option>
+                        </mat-select>
                     </mat-form-field>
                 </div>
             </div>
 
             <div class="row">
-                <div class="col-12">
+                <h3>Lugar de residencia</h3>
+                <div class="col-6">
                     <mat-form-field appearance="outline">
-                        <mat-label>Lugar de expedición</mat-label>
-                        <mat-select formControlName="ciudad">
-                            <mat-option *ngFor="let cities of locateexpiditionList" [value]="cities.idCiudad">{{cities.nombre}}</mat-option>
+                        <mat-label>Departamento</mat-label>
+                        <mat-select formControlName="deptoResidencia" (selectionChange)="getCities($event)">
+                            <mat-option *ngFor="let depto of deptoList" [value]="depto.idDepartamento">{{depto.nombre}}</mat-option>
                         </mat-select>
-                        <mat-error *ngIf="formRepresentanteLegal.get('ciudad')?.hasError('required')">Campo requerido</mat-error>
+                    </mat-form-field>
+                </div>
+                <div class="col-6">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Ciudad / municipio</mat-label>
+                        <mat-select formControlName="cidadResidencia">
+                            <mat-option *ngFor="let cities of cityList" [value]="cities.idCiudad">{{cities.nombre}}</mat-option>
+                        </mat-select>
                     </mat-form-field>
                 </div>
             </div>
+
+
 
             <mat-divider></mat-divider>
 
@@ -107,40 +132,50 @@
 </div>
 
 <div class="row" *ngIf="contador == 1">
-    <div class="col">
-        <form [formGroup]="formRepresentanteLegal" (ngSubmit)="onSubmit()">
-            <h3>Adjuntar documentación</h3>
+    <div class="row">
+        <div class="col">
+            <form [formGroup]="formRepresentanteLegal" (ngSubmit)="onSubmit()">
+                <h3>Adjuntar documentación</h3>
 
-            <h5>Por favor, considere que toda la documentación proporcionada debe presentarse en formato PDF, y estar vigente.</h5>
-            <br>
-            <div class="row mt-3">
-                <div class="col-6">
-                    <label>Documento de Identificación del Titular</label><br>
+                <h5>Por favor, considere que toda la documentación proporcionada debe presentarse en formato PDF, y estar vigente.</h5>
+                <p>Si está actuando en calidad de titular por favor cargar el "Documento de Identificación del Titular" de lo contrario cargar el "Documento de Identidad suplente o apoderado" y el "Documento que certifique su nombramiento a poder".</p>
+                <br>
+                <div class="row mt-3">
+                    <div class="col-6">
+                        <label>Documento de Identificación del Titular</label><br>
+                    </div>
+                    <div class="col-6">
+                        <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'docTitular')"></app-file-input>
+                    </div>
                 </div>
-                <div class="col-6">
-                    <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'rut')"></app-file-input>
-                </div>
-            </div>
 
-            <div class="row mt-3">
-                <div class="col-6">
-                    <label>Documento de Identidad suplente o apoderado</label><br>
+                <div class="row mt-3">
+                    <div class="col-6">
+                        <label>Documento de Identidad suplente o apoderado</label><br>
+                    </div>
+                    <div class="col-6">
+                        <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'docSuplente')"></app-file-input>
+                    </div>
                 </div>
-                <div class="col-6">
-                    <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'camara')"></app-file-input>
-                </div>
-            </div>
 
-            <h3>Opcional</h3>
+                <h3>Opcional</h3>
 
-            <div class="row mt-3">
-                <div class="col-6">
-                    <label>Documento que certifique su nombramiento a poder</label><br>
+                <div class="row mt-3">
+                    <div class="col-6">
+                        <label>Documento que certifique su nombramiento a poder</label><br>
+                    </div>
+                    <div class="col-6">
+                        <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'certificadoNombramiento')"></app-file-input>
+                    </div>
                 </div>
-                <div class="col-6">
-                    <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'certificado')"></app-file-input>
-                </div>
-            </div>
-        </form>
+            </form>
+        </div>
     </div>
+    <div class="row mt-5">
+        <div class="col-12 buttonFullStyle">
+            <a mat-button (click)="registerPaso2()">GUARDAR</a>
+            <span class="textoSecundario"></span>
+        </div>
+    </div>
+
 </div>

@@ -1,6 +1,10 @@
 import { Component, Input } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { Store } from '@ngxs/store';
+import { environment } from 'src/app/environment/environment';
+import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
+import { authsState } from 'src/app/state/auth/auth.state';
 
 @Component({
   selector: 'app-firmay-envio',
@@ -13,22 +17,108 @@ export class FirmayEnvioComponent {
   idSolicitud!: string;
 
   responsableForm: FormGroup;
+  isAuthenticated = this.store.selectSnapshot(authsState);
+  rolUser= '';
+  nameUser = '';
+  documentoSolicituAcreditacion = '';
+  private apiUrl = environment.urlBaseSolicitud;
+
+  generoPdf = false;
 
   constructor(
     private route: Router,
+    private solicitudesSrv: SolicitudesService,
+    private store: Store,
     private fb: FormBuilder,
   ) {
     this.responsableForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
+      responsable: ['', [Validators.required]],
       cargo: ['', [Validators.required, Validators.minLength(6)]],
     });
+    this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
+    this.getUserData();
   }
 
-  onFileSelected() {
+  getUserData() {
+    let rols = this.isAuthenticated.result?.rols;
+    if (rols) {
+      const adminObjects = rols.filter(
+        (rol: { descripcion: string | string[] }) =>
+          rol.descripcion.includes('Administrador')
+      );
+
+      if (adminObjects.length > 0) {
+        this.rolUser = 'Administrador';
+      }
+    }
+    this.nameUser =
+      this.isAuthenticated?.result?.nombres +
+      ' ' +
+      this.isAuthenticated?.result?.apellidos;
+  }
+
+  descargarPDF(){
+      let id = parseInt(this.idSolicitud);
+      this.solicitudesSrv.getDescargaArchivo(15).subscribe((data: any) => {
+        console.log(this.apiUrl, data);
+        let   base64String = data.result.base64;
+        const byteCharacters = atob(base64String);
+        const byteNumbers = new Array(byteCharacters.length);
+        for (let i = 0; i < byteCharacters.length; i++) {
+          byteNumbers[i] = byteCharacters.charCodeAt(i);
+        }
+        const byteArray = new Uint8Array(byteNumbers);
+
+
+        const blob = new Blob([byteArray], { type: 'application/pdf' });
+
+
+        const blobUrl = URL.createObjectURL(blob);
+
+        window.open(blobUrl, '_blank');
+
+        this.generoPdf = true;
+      });
 
   }
 
-  onSubmit(){
+  handleFileChange(base64File: string, namefile = '') {
+    if (namefile == 'documentoSolicituAcreditacion') {
+      this.documentoSolicituAcreditacion = base64File;
+    }
+
+  }
+
+  enviar(){
+
+    console.log( this.generoPdf);
+
+    if (this.responsableForm.valid  && this.generoPdf== true ) {
+       let data = {
+      IdSolicitud:this.idSolicitud,
+      responsable: this.responsableForm.value.responsable,
+      cargo: this.responsableForm.value.cargo,
+      base64:  this.documentoSolicituAcreditacion,
+    }
+
+    this.solicitudesSrv
+    .InsertFirmaYenvioSolicitud(data)
+    .subscribe((data: any) => {
+      console.log(data);
+      if (data.isSuccess) {
+        alert('Datos guardados exitosamente');
+        this.solicitudesSrv.setbtnFInalPaso1(true);
+        this.solicitudesSrv.setFormValidity(true);
+      } else {
+        alert('Ha ocurrido un error ' + data.messages);
+      }
+    });
+
+
+    } else {
+      alert('Por favor llena los campos del formulario y descarga el formato con su firma correspondiente');
+    }
+
 
   }
 }

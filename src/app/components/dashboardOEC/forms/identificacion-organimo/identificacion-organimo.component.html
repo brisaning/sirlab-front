@@ -1,9 +1,12 @@
 <div class="row headerForm">
-    <div class="col-10">
+    <div class="col-8">
         <h1>Identificación organismo de evaluación de la conformidad</h1>
     </div>
-    <div class="col-2">
+    <div class="col-1">
         <h3>{{contador + 1}} de 3</h3>
+    </div>
+    <div class="col-3 divBtnBorrador">
+        <button mat-button color="primary" class="btncolorGreenSirlab" (click)="clickSiguienteAtras('siguiente')"><mat-icon>save</mat-icon>GUARDAR BORRADOR</button>
     </div>
 </div>
 
@@ -479,7 +482,7 @@
     </div>
     <div class="row mt-5">
         <div class="col-12 buttonFullStyle">
-            <a mat-button (click)="registerPaso3()">Subir Archivos</a>
+            <a mat-button (click)="registerPaso3()">GUARDAR</a>
             <span class="textoSecundario"></span>
         </div>
     </div>

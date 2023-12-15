@@ -11,7 +11,7 @@ import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes
 export class AcreditacionComponent {
 
   idSolicitud:string = '';
-  currentStep = 2;
+  currentStep = 1;
   isFormValid = false;
   btnFInalPaso1Valid = false;
   textoBtnAtras = 'ATRÁS';
@@ -100,7 +100,7 @@ export class AcreditacionComponent {
       this.currentStep++;
       this.solicitudesSrv.setCurrentStep(this.currentStep);
     } else {
-      alert('eror');
+      alert('eror, por favor diligencia el formulario para continuar. ');
     }
     console.log(this.currentStep);
     this.textoBtnAtras =  this.currentStep==1? 'CANCELAR' : 'ATRÁS';

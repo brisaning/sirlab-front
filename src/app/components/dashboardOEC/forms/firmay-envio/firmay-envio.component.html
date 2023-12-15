@@ -24,14 +24,14 @@
             <h5 class="title">Responsable del diligenciamiento de la solicitud</h5>
             <div>
 
-                <form [formGroup]="responsableForm" (ngSubmit)="onSubmit()">
+                <form [formGroup]="responsableForm">
                     <div class="row">
                         <div class="col-6">
                             <mat-form-field appearance="outline">
                                 <mat-label>Nombre del responsable</mat-label>
-                                <input matInput type="text" placeholder="Ex. Pizza" formControlName="email" placeholder="mail@ejemplo.com">
-                                <mat-error *ngIf="responsableForm.get('email')?.hasError('required')">Campo requerido</mat-error>
-                                <mat-error *ngIf="responsableForm.get('email')?.hasError('email')">Correo electrónico inválido</mat-error>
+                                <input matInput type="text" placeholder="Ex. Pizza" formControlName="responsable" placeholder="mail@ejemplo.com">
+                                <mat-error *ngIf="responsableForm.get('responsable')?.hasError('required')">Campo requerido</mat-error>
+
                             </mat-form-field>
                         </div>
                         <div class="col-6">
@@ -48,19 +48,38 @@
 
                 </form>
 
-                <h5 class="title">Generar PDF</h5>
-
                 <p>A continuación, le invitamos a descargar el documento a través de la siguiente opción:</p> <br>
-                <p>Haga clic en el botón <span class="title">"Generar PDF".</span> </p>
+                <p>Haga clic en el botón <span class="title">"Generar PDF".</span> </p> <br>
+                <p>Una vez descargado, le pedimos que complete el formato con su firma correspondiente y, para finalizar el proceso, le solicitamos que cargue el documento diligenciado utilizando la opción del botón "Cargar Documento".</p>
 
-                <div>
-                    <mat-label>Seleccionar archivos</mat-label>
-                    <div class="file-upload-button" (click)="fileInput.click()">
-                        <mat-icon>attach_file</mat-icon>
-                        <span>Adjuntar archivos</span>
-                        <input class="file-input" type="file" accept="application/pdf" (change)="onFileSelected()" #fileInput multiple>
+
+                <div class="col-12 buttonFullStyle">
+                    <a mat-button (click)="descargarPDF()">Generar PDF</a>
+                    <span class="textoSecundario"></span>
+                </div>
+
+                <hr>
+
+                <div class="row mt-3">
+                    <div class="col-2">
+                        <mat-icon>picture_as_pdf</mat-icon>
+                    </div>
+                    <div class="col-4">
+                        <label>Documento Solicitud de acreditación</label><br>
+                    </div>
+                    <div class="col-6">
+                        <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'documentoSolicituAcreditacion')"></app-file-input>
                     </div>
                 </div>
+
+                <div class="row">
+                    <div class="col-8"></div>
+                    <div class="col-4">
+                        <button mat-stroked-button color="primary" class="btnSgt" (click)="enviar()"> Finalizar </button>
+                    </div>
+
+                </div>
+
             </div>
         </div>
     </div>
