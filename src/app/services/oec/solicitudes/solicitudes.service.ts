@@ -15,6 +15,7 @@ import {
   firmaYenvio,
   conflictosInteres
 } from 'src/app/core/models/solicitudes';
+import { responseHttp } from 'src/app/core/models/admin.model';
 
 @Injectable({
   providedIn: 'root'
@@ -70,12 +71,12 @@ export class SolicitudesService {
     return this.btnFInalPaso1ValidSubject.asObservable();
   }
 
-   InsertSolicitud(data:evaluacionConformidadRequest){
+  InsertSolicitud(data: evaluacionConformidadRequest) {
     return this.http.post<responseRegister>(`${this.apiUrl}Solicitud/InsertSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+          return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -89,12 +90,12 @@ export class SolicitudesService {
     );
   }
 
-  editSolicitud(data:evaluacionConformidadRequest){
+  editSolicitud(data: evaluacionConformidadRequest) {
     return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/editSolicitud/`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+          return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -108,7 +109,7 @@ export class SolicitudesService {
     );
   }
 
-  getSolicitudById(id:number) {
+  getSolicitudById(id: number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ExisteAcreditacion?IdSolicitudAcreditacion=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
@@ -133,12 +134,12 @@ export class SolicitudesService {
     );
   }
 
-  InsertSedesSolicitud(data:dataSede){
+  InsertSedesSolicitud(data: dataSede) {
     return this.http.post<responseRegister>(`${this.apiUrl}Solicitud/InsertSedesSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+          return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -152,12 +153,12 @@ export class SolicitudesService {
     );
   }
 
-  EditSedesSolicitud(data:dataSede){
+  EditSedesSolicitud(data: dataSede) {
     return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/EditSedesSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+          return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -171,7 +172,7 @@ export class SolicitudesService {
     );
   }
 
-  getSedesSolicitud(id:string) {
+  getSedesSolicitud(id: string) {
     return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getSedesSolicitud?id=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
@@ -179,13 +180,13 @@ export class SolicitudesService {
     );
   }
 
-  InsertIdentificacionOrganismoSolicitud(data:any){
+  InsertIdentificacionOrganismoSolicitud(data: any) {
     //http://181.224.34.32:4002/solicitud/Api/
     return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/InsertSolicitudAutorizacionPaso`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response) {
           console.log('Respuesta de la API:', response);
-        return response; // Devuelve la respuesta exitosa
+          return response; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -199,12 +200,12 @@ export class SolicitudesService {
     );
   }
 
-  EditIdentificacionOrganismoSolicitud(data:identificacionOrganismo){
+  EditIdentificacionOrganismoSolicitud(data: identificacionOrganismo) {
     return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/EditIdentificacionOrganismoSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+          return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -218,7 +219,7 @@ export class SolicitudesService {
     );
   }
 
-  getIdentificacionOrganismoSolicitud(id:number) {
+  getIdentificacionOrganismoSolicitud(id: number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getIdentificacionOrganismoSolicitud?id=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
@@ -231,7 +232,7 @@ export class SolicitudesService {
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+          return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -245,12 +246,12 @@ export class SolicitudesService {
     );
   }
 
-  EditRepresentanteLegalSolicitud(data:representanteLegal){
+  EditRepresentanteLegalSolicitud(data: representanteLegal) {
     return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/EditSedesSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+          return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -264,7 +265,7 @@ export class SolicitudesService {
     );
   }
 
-  getRepresentanteLegalSolicitud(id:number) {
+  getRepresentanteLegalSolicitud(id: number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getRepresentanteLegalSolicitud?id=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
@@ -291,12 +292,12 @@ export class SolicitudesService {
     );
   }
 
-  EditconflictosInteresSolicitud(data:conflictosInteres){
+  EditconflictosInteresSolicitud(data: conflictosInteres) {
     return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/EditSedesSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+          return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -310,7 +311,7 @@ export class SolicitudesService {
     );
   }
 
-  getconflictosInteresSolicitud(id:number) {
+  getconflictosInteresSolicitud(id: number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getconflictosInteresSolicitud?id=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
@@ -318,12 +319,12 @@ export class SolicitudesService {
     );
   }
 
-  InsertconMatrizSolicitud(data:ActiveMatrizllena){
+  InsertconMatrizSolicitud(data: ActiveMatrizllena) {
     return this.http.post<responseRegister>(`${this.apiUrl}Solicitud/InsertconMatrizSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+          return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -337,12 +338,12 @@ export class SolicitudesService {
     );
   }
 
-  EditMatrizSolicitud(data:ActiveMatrizllena){
+  EditMatrizSolicitud(data: ActiveMatrizllena) {
     return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/EditMatrizSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+          return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -361,7 +362,7 @@ export class SolicitudesService {
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+          return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -375,7 +376,7 @@ export class SolicitudesService {
     );
   }
 
-  getTalentoHumanoSolicitud(id:number) {
+  getTalentoHumanoSolicitud(id: number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getTalentoHumanoSolicitud?id=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
@@ -383,12 +384,12 @@ export class SolicitudesService {
     );
   }
 
-  EditTalentoHumanoSolicitud(data:talentoHumano){
+  EditTalentoHumanoSolicitud(data: talentoHumano) {
     return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/InsertTalentoHumanoSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+          return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -426,7 +427,7 @@ export class SolicitudesService {
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+          return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -440,11 +441,21 @@ export class SolicitudesService {
     );
   }
 
-  getFirmaYenvioSolicitud(id:number) {
+  getFirmaYenvioSolicitud(id: number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getFirmaYenvioSolicitud?id=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
       })
     );
+  }
+
+  InsertMatriz(data: any) {
+    return this.http
+      .post<responseHttp>(`${this.apiUrl}SolicitudAcreditacion/InsertMatriz`, data)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
   }
 }

@@ -106,7 +106,7 @@
     </div>
     <app-tablet *ngIf="documentosdeOEC == 1" [data]="solicitudTable" [headers]="headers" [actions]="actions"
       (actionClicked)="handleAction($event)"></app-tablet>
-    <hr color="gray" width="100%" size="2" align="left" />
+    <hr *ngIf="documentosdeOEC == 1" color="gray" width="100%" size="2" align="left" />
     <div class="form2" *ngIf="diasAdic == 1">
       <mat-grid-list cols="3" rowHeight="83px">
         <mat-grid-tile colspan="1" rowspan="1">
@@ -317,7 +317,7 @@
     <br>
     <app-tablet *ngIf="documentos == 1" [data]="solicitudTable" [headers]="headers" [actions]="actions"
       (actionClicked)="handleAction($event)"></app-tablet>
-    <hr color="gray" width="100%" size="2" align="left" />
+    <hr *ngIf="documentos == 1" color="gray" width="100%" size="2" align="left" />
     <div id="divBtnEnviar">
       <button mat-raised-button color="primary" id="btnEnviar">ENVIAR</button>
     </div>
