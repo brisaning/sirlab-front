@@ -1,4 +1,6 @@
 import { Component, Input, ViewChild } from '@angular/core';
+import { headerTable } from 'src/app/core/models/general.model';
+import { ApiResponseAcreditacion } from 'src/app/models/parameters';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { ParametersService } from 'src/app/services/parameters/parameters.service';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
@@ -17,7 +19,17 @@ export class AlcanceComponent {
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
 
-  yourHeaders: any[] = [{ name: 'MATRIZ', descripcion: 'descripcion' }];
+  yourHeaders:headerTable[] = [
+    { name: 'MATRIZ', descripcion: 'matrizDescripcion' },
+    { name: 'COMPONENTE', descripcion: 'componenteDescripcion' },
+    { name: 'ACTIVIDAD', descripcion: 'actividadDescripcion' },
+    { name: 'GRUPO', descripcion: 'grupoDescripcion' },
+    { name: 'VARIABLE', descripcion: 'variableDescripcion' },
+    { name: 'TÉCNICA', descripcion: 'tecnicaDescripcion' },
+    { name: 'MÉTODO', descripcion: 'metodoDescripcion' },
+    { name: 'VERSIÓN MÉTODO', descripcion: 'versionMetodo' },
+    { name: 'INTERVALO DE TRABAJO', descripcion: 'intervaloTrabajo' },
+  ];
   yourData: any[] = [];
 
   dataStatic: any[] = [];
@@ -37,14 +49,36 @@ export class AlcanceComponent {
   getAllMatriz() {
     let idSol = parseInt(this.idSolicitud );
     idSol = 1;
-    this.parametersService.getAllArrays(idSol).subscribe((data: any[]) => {
-      if (data) {
-        this.yourData = data;
-        this.dataStatic = data;
-      } else {
-        alert('Error al realizar la consulta');
-      }
-    });
+    this.parametersService
+      .getAllParametros()
+      .subscribe((response: ApiResponseAcreditacion) => {
+        console.log(response.result.items[0]);
+        if (response.result.items) {
+          this.yourData = response.result.items.map((element) => {
+            return {
+              idParametrosAcreditacion: element.idParametrosAcreditacion,
+              idMatriz: element.idMatriz,
+              matrizDescripcion: element.matrizDescripcion,
+              idComponente: element.idComponente,
+              componenteDescripcion: element.componenteDescripcion,
+              idActividad: element.idActividad,
+              actividadDescripcion: element.actividadDescripcion,
+              idGrupo: element.idGrupo,
+              grupoDescripcion: element.grupoDescripcion,
+              idVariable: element.idVariable,
+              variableDescripcion: element.variableDescripcion,
+              idTecnica: element.idTecnica,
+              tecnicaDescripcion: element.tecnicaDescripcion,
+              idMetodo: element.idMetodo,
+              metodoDescripcion: element.metodoDescripcion,
+              idTipoSolicitud: element.idTecnica,
+              intervaloTrabajo: element.intervaloTrabajo,
+              versionMetodo: element.versionMetodo
+            };
+          });
+          this.dataStatic = this.yourData;
+        }
+      });
   }
 
   handleAction(actionElement: any) {

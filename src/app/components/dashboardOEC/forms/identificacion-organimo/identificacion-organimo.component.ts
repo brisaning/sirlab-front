@@ -498,7 +498,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       paso1: null,
       paso2: {
         idSolicitud: this.idSolicitud,
-        tipoSolicitud: '2',
+        tipoSolicitud: '1',
         sedes: this.sedesArr,
         date: fechaFormateada,
         paso: 0,
@@ -530,6 +530,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         paso2: null,
         paso3: {
           idSolicitud: this.idSolicitud,
+          TipoSolicitud: '1',
           rut: {
             name: 'rut.pdf',
             base64: this.rutFile,

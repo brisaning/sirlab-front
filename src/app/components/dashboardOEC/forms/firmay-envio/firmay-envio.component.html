@@ -1,86 +1,111 @@
-<div class="row">
-    <div class="col-12 headerForm">
-        <h1>Firma y envió de la solicitud</h1>
-    </div>
-</div>
-<div class="row">
-    <div class="col-12">
-        <h3>A continuación, encontrará una lista desplegable donde puede elegir la matriz en la que desea solicitar la acreditación. Puede agregar tantas matrices desee después de registrar la/s variable/s e información adicional</h3>
-    </div>
-</div>
-<div class="row">
-    <div class="col-2">
+<div *ngIf="contador==0">
 
-    </div>
-    <div class="col-10">
-        <h5>Seleccione la matriz luego haga clic en el botón “Agregar” para cargar el listado de las variables a inscribir </h5>
-    </div>
-</div>
 
-<div class="row">
-    <div class="col">
-        <div>
+    <div class="row">
+        <div class="col-12 headerForm">
+            <h1>Firma y envió de la solicitud</h1>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <h3>A continuación, encontrará una lista desplegable donde puede elegir la matriz en la que desea solicitar la acreditación. Puede agregar tantas matrices desee después de registrar la/s variable/s e información adicional</h3>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-2">
 
-            <h5 class="title">Responsable del diligenciamiento de la solicitud</h5>
+        </div>
+        <div class="col-10">
+            <h5>Seleccione la matriz luego haga clic en el botón “Agregar” para cargar el listado de las variables a inscribir </h5>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col">
             <div>
 
-                <form [formGroup]="responsableForm">
+                <h5 class="title">Responsable del diligenciamiento de la solicitud</h5>
+                <div>
+
+                    <form [formGroup]="responsableForm">
+                        <div class="row">
+                            <div class="col-6">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Nombre del responsable</mat-label>
+                                    <input matInput type="text" placeholder="Ex. Pizza" formControlName="responsable" placeholder="mail@ejemplo.com">
+                                    <mat-error *ngIf="responsableForm.get('responsable')?.hasError('required')">Campo requerido</mat-error>
+
+                                </mat-form-field>
+                            </div>
+                            <div class="col-6">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Cargo</mat-label>
+                                    <input matInput type="text" placeholder="Ex. Pizza" formControlName="cargo" placeholder="Contraseña">
+                                    <mat-error *ngIf="responsableForm.get('cargo')?.hasError('required')">Campo requerido</mat-error>
+                                    <mat-error *ngIf="responsableForm.get('cargo')?.hasError('minlength')">La contraseña debe tener al menos 6 caracteres</mat-error>
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+
+
+                    </form>
+
+                    <p>A continuación, le invitamos a descargar el documento a través de la siguiente opción:</p> <br>
+                    <p>Haga clic en el botón <span class="title">"Generar PDF".</span> </p> <br>
+                    <p>Una vez descargado, le pedimos que complete el formato con su firma correspondiente y, para finalizar el proceso, le solicitamos que cargue el documento diligenciado utilizando la opción del botón "Cargar Documento".</p>
+
+
+                    <div class="col-12 buttonFullStyle">
+                        <a mat-button (click)="descargarPDF()">Generar PDF</a>
+                        <span class="textoSecundario"></span>
+                    </div>
+
+                    <hr>
+
+                    <div class="row mt-3">
+                        <div class="col-2">
+                            <mat-icon>picture_as_pdf</mat-icon>
+                        </div>
+                        <div class="col-4">
+                            <label>Documento Solicitud de acreditación</label><br>
+                        </div>
+                        <div class="col-6">
+                            <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'documentoSolicituAcreditacion')"></app-file-input>
+                        </div>
+                    </div>
+
                     <div class="row">
-                        <div class="col-6">
-                            <mat-form-field appearance="outline">
-                                <mat-label>Nombre del responsable</mat-label>
-                                <input matInput type="text" placeholder="Ex. Pizza" formControlName="responsable" placeholder="mail@ejemplo.com">
-                                <mat-error *ngIf="responsableForm.get('responsable')?.hasError('required')">Campo requerido</mat-error>
-
-                            </mat-form-field>
+                        <div class="col-8"></div>
+                        <div class="col-4">
+                            <button mat-stroked-button color="primary" class="btnSgt" (click)="enviar()"> Finalizar </button>
                         </div>
-                        <div class="col-6">
-                            <mat-form-field appearance="outline">
-                                <mat-label>Cargo</mat-label>
-                                <input matInput type="text" placeholder="Ex. Pizza" formControlName="cargo" placeholder="Contraseña">
-                                <mat-error *ngIf="responsableForm.get('cargo')?.hasError('required')">Campo requerido</mat-error>
-                                <mat-error *ngIf="responsableForm.get('cargo')?.hasError('minlength')">La contraseña debe tener al menos 6 caracteres</mat-error>
-                            </mat-form-field>
-                        </div>
-                    </div>
 
-
-
-                </form>
-
-                <p>A continuación, le invitamos a descargar el documento a través de la siguiente opción:</p> <br>
-                <p>Haga clic en el botón <span class="title">"Generar PDF".</span> </p> <br>
-                <p>Una vez descargado, le pedimos que complete el formato con su firma correspondiente y, para finalizar el proceso, le solicitamos que cargue el documento diligenciado utilizando la opción del botón "Cargar Documento".</p>
-
-
-                <div class="col-12 buttonFullStyle">
-                    <a mat-button (click)="descargarPDF()">Generar PDF</a>
-                    <span class="textoSecundario"></span>
-                </div>
-
-                <hr>
-
-                <div class="row mt-3">
-                    <div class="col-2">
-                        <mat-icon>picture_as_pdf</mat-icon>
-                    </div>
-                    <div class="col-4">
-                        <label>Documento Solicitud de acreditación</label><br>
-                    </div>
-                    <div class="col-6">
-                        <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'documentoSolicituAcreditacion')"></app-file-input>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-8"></div>
-                    <div class="col-4">
-                        <button mat-stroked-button color="primary" class="btnSgt" (click)="enviar()"> Finalizar </button>
                     </div>
 
                 </div>
-
             </div>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="contador != 0">
+    <div class="row" style="text-align: center;">
+        <p>
+            <mat-icon>picture_as_pdf</mat-icon>
+        </p>
+        <h1>
+            Ha enviado su solicitud de acreditación con éxito.
+        </h1>
+        <h3>
+            Cualquier actualización en el estado de su solicitud o respuesta será comunicada a través de correo electrónico. También puede verificar el estado de su solicitud mediante la opción "Consultar Solicitud". ¡Gracias!
+        </h3>
+
+
+    </div>
+    <div class="row">
+        <div class="col-12 buttonFullStyle">
+            <a mat-button routerLink="/dashboardOEC">Volver a principal</a>
         </div>
     </div>
 </div>

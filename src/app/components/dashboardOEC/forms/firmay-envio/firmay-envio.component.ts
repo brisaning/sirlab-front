@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Store } from '@ngxs/store';
@@ -11,7 +11,7 @@ import { authsState } from 'src/app/state/auth/auth.state';
   templateUrl: './firmay-envio.component.html',
   styleUrls: ['./firmay-envio.component.scss']
 })
-export class FirmayEnvioComponent {
+export class FirmayEnvioComponent implements OnInit{
 
   @Input()
   idSolicitud!: string;
@@ -22,8 +22,9 @@ export class FirmayEnvioComponent {
   nameUser = '';
   documentoSolicituAcreditacion = '';
   private apiUrl = environment.urlBaseSolicitud;
-
+  contador = 0;
   generoPdf = false;
+  textoBtnRetroceder = 'ATRÁS';
 
   constructor(
     private route: Router,
@@ -35,8 +36,12 @@ export class FirmayEnvioComponent {
       responsable: ['', [Validators.required]],
       cargo: ['', [Validators.required, Validators.minLength(6)]],
     });
-    this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
     this.getUserData();
+  }
+
+  ngOnInit(): void {
+
+    this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
   }
 
   getUserData() {
@@ -107,6 +112,8 @@ export class FirmayEnvioComponent {
       console.log(data);
       if (data.isSuccess) {
         alert('Datos guardados exitosamente');
+        this.contador++;
+        this.textoBtnRetroceder = 'Volver a principal';
         this.solicitudesSrv.setbtnFInalPaso1(true);
         this.solicitudesSrv.setFormValidity(true);
       } else {

@@ -51,7 +51,7 @@
                     <div class="col-4">
 
                     </div>
-                    <div class="col-4">
+                    <div class="col-4" *ngIf="currentStep !== 7 && btnFInalPaso1Valid">
                         <button mat-stroked-button color="primary" class="btnCancel" (click)="atras()"> {{textoBtnAtras}} </button>
                     </div>
                     <div class="col-4" *ngIf="currentStep !== 7">

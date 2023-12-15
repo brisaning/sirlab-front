@@ -11,7 +11,7 @@ import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes
 export class AcreditacionComponent {
 
   idSolicitud:string = '';
-  currentStep =1;
+  currentStep =7;
   isFormValid = false;
   btnFInalPaso1Valid = false;
   textoBtnAtras = 'ATRÁS';

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, TemplateRef, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { authsState } from 'src/app/state/auth/auth.state';
@@ -15,7 +15,7 @@ import { Store } from '@ngxs/store';
   templateUrl: './talento-humano.component.html',
   styleUrls: ['./talento-humano.component.scss']
 })
-export class TalentoHumanoComponent {
+export class TalentoHumanoComponent implements OnInit {
 
   @Input()
   idSolicitud!: string;
@@ -66,6 +66,10 @@ export class TalentoHumanoComponent {
       fechaAutorizacion : ['', [  Validators.required, ]]
     });
     this.getUserData();
+  }
+
+  ngOnInit(): void {
+
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
   }
 
@@ -212,7 +216,12 @@ export class TalentoHumanoComponent {
         idPersonal: 0,
         idSolicitud:  this.idSolicitud,
         cargoAutorizado: element.cargo,
-        fechaAutorizacion: element.fechaConFormato
+        fechaAutorizacion: element.fechaConFormato,
+        nombre: element.nombre,
+        usuarioCreacion: this.rolUser + '-' + this.nameUser,
+        usuarioModificacion:this.rolUser + '-' + this.nameUser,
+        isSuccess: true,
+        message: "string"
       };
     });
   }

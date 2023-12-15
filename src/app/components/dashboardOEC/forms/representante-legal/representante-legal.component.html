@@ -73,7 +73,7 @@
                     <mat-form-field appearance="outline">
                         <mat-label>Departamento</mat-label>
                         <mat-select formControlName="deptoResidencia" (selectionChange)="getCities($event)">
-                            <mat-option *ngFor="let depto of deptoList" [value]="depto.idDepartamento">{{depto.nombre}}</mat-option>
+                            <mat-option *ngFor="let depto of deptoList2" [value]="depto.idDepartamento">{{depto.nombre}}</mat-option>
                         </mat-select>
                     </mat-form-field>
                 </div>
@@ -81,7 +81,7 @@
                     <mat-form-field appearance="outline">
                         <mat-label>Ciudad / municipio</mat-label>
                         <mat-select formControlName="cidadResidencia">
-                            <mat-option *ngFor="let cities of cityList" [value]="cities.idCiudad">{{cities.nombre}}</mat-option>
+                            <mat-option *ngFor="let cities of cityList2" [value]="cities.idCiudad">{{cities.nombre}}</mat-option>
                         </mat-select>
                     </mat-form-field>
                 </div>
