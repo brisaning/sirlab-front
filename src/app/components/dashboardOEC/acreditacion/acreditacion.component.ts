@@ -11,7 +11,7 @@ import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes
 export class AcreditacionComponent {
 
   idSolicitud:string = '';
-  currentStep = 1;
+  currentStep =1;
   isFormValid = false;
   btnFInalPaso1Valid = false;
   textoBtnAtras = 'ATRÁS';
@@ -34,18 +34,15 @@ export class AcreditacionComponent {
     private dataService: DataService,
     private routeActive: ActivatedRoute,) {
 
-      this.idSolicitud = this.solicitudesSrv.getIdSolicitud.toString();
 
-      if (this.idSolicitud == '') {
          this.routeActive.paramMap.subscribe((params) => {
             const idsol= params.get('idSolicitud')
             this.idSolicitud = idsol?idsol:'';
             if (this.idSolicitud !== '0') {
+              this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
               this.getSolicitudById();
             }
           });
-      }
-
 
 
   }
@@ -65,11 +62,14 @@ export class AcreditacionComponent {
   getSolicitudById(){
    if (this.idSolicitud && this.idSolicitud!== '0' ) {
     let idSol = parseInt(this.idSolicitud);
-    this.solicitudesSrv.getSolicitudById(idSol).subscribe(solicitud => {
-      if (solicitud.isSuccess){
-
+    this.solicitudesSrv.getSolicitudById(idSol).subscribe((solicitud : any)=> {
+      console.log('entro', solicitud);
+      if (solicitud.result.existe){
+        this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
+        this.currentStep = solicitud.result.paso;
+        this.solicitudesSrv.setCurrentStep(this.currentStep);
       } else {
-        alert(solicitud.messages);
+        alert('La solicitud no existe');
       }
     });
    }

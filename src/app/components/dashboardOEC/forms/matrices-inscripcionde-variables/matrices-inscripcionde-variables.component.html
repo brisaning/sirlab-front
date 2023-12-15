@@ -1,6 +1,9 @@
-<div class="row">
-    <div class="col-12 headerForm">
+<div class="row headerForm">
+    <div class="col-9">
         <h1>Selección de Matrices e inscripción de variables</h1>
+    </div>
+    <div class="col-3 divBtnBorrador">
+        <button mat-button color="primary" class="btncolorGreenSirlab" (click)="guardar()"><mat-icon>save</mat-icon>GUARDAR BORRADOR</button>
     </div>
 </div>
 <div class="row">
@@ -11,13 +14,10 @@
     <div class="col">
         <div class="div-avisoMatriz">
             <mat-icon id="iconInfoMatriz">info</mat-icon>
-            Para registrar una nueva variable, simplemente haga clic en el botón con el símbolo "+" y completa la
-            información requerida. Si esta es su primera vez realizando la solicitud, el sistema tomará automáticamente
-            el tipo de solicitud como "Inicial".
+            Para registrar una nueva variable, simplemente haga clic en el botón con el símbolo "+" y completa la información requerida. Si esta es su primera vez realizando la solicitud, el sistema tomará automáticamente el tipo de solicitud como "Inicial".
         </div>
         <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
-        <app-tablet [data]="parameters" [headers]="headers" [actions]="actions"
-            (actionClicked)="showModal($event)"></app-tablet>
+        <app-tablet [data]="parameters" [headers]="headers" [actions]="actions" (actionClicked)="showModal($event)"></app-tablet>
 
     </div>
 </div>
@@ -43,21 +43,21 @@
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let parameter of elementSolicitud; index as i">
+                <tr *ngFor="let parameter of elementsSolicitud; index as i">
                     <td>
                         <mat-icon style="color: red; cursor: pointer" (click)="deleteItem(parameter)">delete</mat-icon>
                     </td>
                     <td>
-                        {{ parameter.matriz }}
+                        {{ parameter.matrizDescripcion }}
                     </td>
-                    <td>{{ parameter.componente }}</td>
-                    <td>{{ parameter.actividad }}</td>
-                    <td>{{ parameter.grupo }}</td>
-                    <td>{{ parameter.variable }}</td>
-                    <td>{{ parameter.tecnica }}</td>
-                    <td>{{ parameter.metodo }}</td>
-                    <td>{{ parameter.versionMetodo }}</td>
-                    <td>{{ parameter.intervaloTrabajo }}</td>
+                    <td>{{ parameter.componenteDescripcion }}</td>
+                    <td>{{ parameter.actividadDescripcion }}</td>
+                    <td>{{ parameter.grupoDescripcion }}</td>
+                    <td>{{ parameter.variableDescripcion }}</td>
+                    <td>{{ parameter.tecnicaDescripcion }}</td>
+                    <td>{{ parameter.metodoDescripcion }}</td>
+                    <td>{{ parameter.verMetodo }}</td>
+                    <td>{{ parameter.interTrabajo }}</td>
                 </tr>
             </tbody>
         </table>
@@ -69,14 +69,15 @@
     </div>
 </div>
 <ng-template #modalCantidad>
-    <p mat-dialog-title class="label-modal"><mat-icon style="color: #0062A9">
+    <p mat-dialog-title class="label-modal">
+        <mat-icon style="color: #0062A9">
             post_add</mat-icon>&nbsp; Agregar Variable</p>
     <div mat-dialog-content>
         <mat-form-field appearance="outline">
             <mat-label>Tipo de solicitud</mat-label>
             <mat-select placeholder="Tipo de solicitud" [(ngModel)]="selectedOptionTipoSolicitud">
-                <mat-option *ngFor="let option of options_tipo_solicitud" [value]="option.value">{{ option.label
-                    }}</mat-option>
+                <mat-option *ngFor="let option of options_tipo_solicitud" [value]="option.value">{{ option.label }}
+                </mat-option>
             </mat-select>
         </mat-form-field>
         <mat-form-field appearance="outline">

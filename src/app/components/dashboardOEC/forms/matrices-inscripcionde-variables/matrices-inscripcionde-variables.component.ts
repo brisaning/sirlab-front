@@ -58,7 +58,7 @@ export class MatricesInscripciondeVariablesComponent {
 
   parameters = ELEMENT_DATA;
   parametersAdd = ELEMENT_DATA;
-  elementsSolicitud = ELEMENT_DATA_SOLICITUD;
+  elementsSolicitud: any = [];
   elementSolicitud!: any;
   selectedLocation = '';
   actions: actionTable[] = [{ icon: 'add_circle', id: 1 }];
@@ -76,7 +76,9 @@ export class MatricesInscripciondeVariablesComponent {
     private dialogService: DialogService,
     private dataService: DataService,
     private solicitudesService: SolicitudesService
-  ) { }
+  ) {
+    this.idSolicitud = this.solicitudesService.getIdSolicitud().toString();
+  }
 
   ngOnInit() {
     this.getParameters();
@@ -86,7 +88,7 @@ export class MatricesInscripciondeVariablesComponent {
     this.parametersService
       .getAllParametros()
       .subscribe((response: ApiResponseAcreditacion) => {
-        console.log(response.result.items);
+        console.log(response.result.items[0]);
         if (response.result.items) {
           this.parameters = response.result.items.map((element) => {
             return {
@@ -125,8 +127,8 @@ export class MatricesInscripciondeVariablesComponent {
   selectedOptionTipoCotizacion: string = '';
 
   options_tipo_solicitud: any[] = [
-    { value: 'option1', label: 'Acreditación' },
-    { value: 'option2', label: 'Autorización' },
+    { value: '1', label: 'Acreditación' },
+    { value: '2', label: 'Autorización' },
   ];
 
   onOptionTipoCotizacionChange() {
@@ -172,15 +174,22 @@ export class MatricesInscripciondeVariablesComponent {
   }
 
   addElements() {
+    console.log( this.elementSolicitud);
+    console.log( this.verMetodo);
     this.elementSolicitud.verMetodo = this.verMetodo;
     this.elementSolicitud.interTrabajo = this.interTrabajo;
+    this.elementSolicitud.idTipoSolicitud = this.selectedOptionTipoSolicitud;
+    this.elementSolicitud.index = this.elementsSolicitud.length +1;
     this.elementsSolicitud.push(this.elementSolicitud);
+    console.log(this.elementsSolicitud);
     this.showTableMatrizAdd = true;
     this.elementSolicitud = null;
   }
 
   deleteItem(item: any) {
-    this.parametersAdd = this.parametersAdd.filter(e => e != item);
+    console.log(item);
+    let index =  item.index - 1;
+    this.elementsSolicitud.splice(index, 1);
   }
 
   openDialogWithTemplate(
@@ -202,19 +211,27 @@ export class MatricesInscripciondeVariablesComponent {
   // Método para insertar matriz
   InsertMatriz() {
     const datos = {
-      idSolicitud: 1,
-      idOrganizacion: 5,
-      IdTipoSolicitud: 1,
+      idSolicitud: 6,
+      usuarioCreacion: "string",
       detalle: this.elementsSolicitud,
     }
-    this.solicitudesService.InsertMatriz(datos).subscribe(
-      (respuesta: any) => {
-        console.log('Solicitud POST exitosa', respuesta);
-      },
-      (error) => {
-        console.error('Error en la solicitud POST', error);
+
+    this.solicitudesService
+    .InsertMatriz(datos)
+    .subscribe((data: any) => {
+      console.log(data);
+      if (data.isSuccess) {
+        alert('Datos guardados exitosamente');
+       // this.solicitudesSrv.setbtnFInalPaso1(true);
+       // this.solicitudesSrv.setFormValidity(true);
+      } else {
+        alert('Ha ocurrido un error ' + data.messages);
       }
-    );
+    });
+  }
+
+  guardar(){
+    this.InsertMatriz();
   }
 
 }

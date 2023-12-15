@@ -219,8 +219,8 @@ export class SolicitudesService {
     );
   }
 
-  getIdentificacionOrganismoSolicitud(id: number) {
-    return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getIdentificacionOrganismoSolicitud?id=${id}`).pipe(
+  getIdentificacionOrganismoSolicitud(id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAutorizacion/ObtenerSolicitudPaso1?IdSolicitud=${id}&IdtipoSolicitud=${tipo}`).pipe(
       map((dataResult) => {
         return dataResult;
       })
@@ -449,13 +449,23 @@ export class SolicitudesService {
     );
   }
 
-  InsertMatriz(data: any) {
-    return this.http
-      .post<responseHttp>(`${this.apiUrl}SolicitudAcreditacion/InsertMatriz`, data)
-      .pipe(
-        map((dataResult) => {
-          return dataResult;
-        })
-      );
+
+  InsertMatriz(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAcreditacion/InsertMatriz`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
   }
 }

@@ -190,13 +190,13 @@ export class RepresentanteLegalComponent implements OnInit {
         idMunicipioExpedicion: this.formRepresentanteLegal.value.cidadExpidition,
         idDepartamentoRecidencia: this.formRepresentanteLegal.value.deptoExpidition,
         idMunicipioRecidencia: this.formRepresentanteLegal.value.cidadExpidition,
-        idOrganizacion: 0,
         fechaCreacion: fechaFormateada,
         usuarioCreacion: this.rolUser + '-' + this.nameUser,
         fechaModificacion: fechaFormateada,
         usuarioModificacion: this.rolUser + '-' + this.nameUser,
       },
-      representanteDocumentacion: "OEC",
+      representanteDocumentacion: null,
+      IdTipoSolicitud: 1
     };
     this.solicitudesSrv
         .InsertRepresentanteLegalSolicitud(data)

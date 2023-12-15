@@ -11,6 +11,7 @@ import { AuthService } from 'src/app/services/auth/auth.service';
 })
 export class MenuUserComponent {
   isAdmin: boolean = false;
+  isDasboard: boolean =  false;
   shouldStopPropagation = true;
   nombre: string
 
@@ -26,8 +27,18 @@ export class MenuUserComponent {
         rol.descripcion.includes('Administrador')
     );
 
+    const OECObjects = rols.filter(
+      (rol: { descripcion: string | string[] }) =>
+        rol.descripcion.includes('OEC')
+    );
+
+
     if (adminObjects.length > 0) {
       this.isAdmin = true;
+    }
+
+    if (adminObjects.length == 0 && OECObjects.length == 0) {
+      this.isDasboard = true;
     }
 
     this.nombre = isAuthenticated?.result?.nombres.toString() + ' ' + isAuthenticated?.result?.apellidos.toString();
