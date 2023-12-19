@@ -16,6 +16,7 @@ export class AcreditacionComponent {
   btnFInalPaso1Valid = false;
   textoBtnAtras = 'ATRÁS';
   textBtnSiguiente = 'SIGUIENTE';
+  tipoSolicitud = 1;
 
   //pasos:  identificacionOrgnismo - representanteLegal -PrevencioConflicto - seleccionMatrice - alcance - TalentoHumano - firmayEnvio
 

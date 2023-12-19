@@ -19,6 +19,9 @@ export class PrevencionConflictosInteresComponent implements OnInit {
   @Input()
   idSolicitud!: string;
 
+  @Input()
+  tipoSolicitud!: number;
+
   conflictosForm: FormGroup;
   formulariosDinamicos: FormGroup[] = [];
   formulariosDinamicos2: FormGroup[] = [];
@@ -47,21 +50,18 @@ export class PrevencionConflictosInteresComponent implements OnInit {
   tipoRepresentante = [
     {
       id: 1,
-      name: 'Principal Titular',
+      name: 'Natural',
     },
     {
       id: 2,
-      name: 'Suplente',
-    },
-    {
-      id: 3,
-      name: 'Apoderado',
-    },
+      name: 'Jurídica',
+    }
   ];
 
   isAuthenticated = this.store.selectSnapshot(authsState);
   rolUser = '';
   nameUser = '';
+  idOrganizacion= 0;
 
   constructor(
     private store: Store,
@@ -83,12 +83,15 @@ export class PrevencionConflictosInteresComponent implements OnInit {
       const isValid = this.conflictosForm.valid;
       this.solicitudesSrv.setFormValidity(isValid);
     });
-    console.log(this.idSolicitud);
     this.solicitudesSrv.setFormValidity(false);
     this.solicitudesSrv.setbtnFInalPaso1(false);
+    this.getUserData();
+
+    this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
   }
 
   getUserData() {
+    this.idOrganizacion = this.isAuthenticated.result?.oec?.idOrganizacion
     let rols = this.isAuthenticated.result?.rols;
     if (rols) {
       const adminObjects = rols.filter(
@@ -161,35 +164,6 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     }
   }
 
-  sedesAsesoresGestion: any = [];
-  armarAsesoresGestion() {
-    const fechaActual = new Date();
-    const fechaFormateada = fechaActual.toISOString();
-    this.sedesAsesoresGestion = this.formulariosDinamicos.map(
-      (element: any) => {
-        return {
-          idTipoPersona: element.tipoRepresentante,
-          nombreRepresentante: element.nombre,
-          nombreAsesor: element.nombreAsesor,
-          fechaFinalInforme: element.fechaRadicado,
-          usuarioCreacion: this.rolUser + '-' + this.nameUser,
-        };
-      }
-    );
-  }
-
-  asesoresAuditoria: any = [];
-  armarAsesoresAuditoria() {
-    this.asesoresAuditoria = this.formulariosDinamicos2.map((element: any) => {
-      return {
-        idTipoPersona: element.tipoRepresentante2,
-        nombreRepresentante: element.nombre2,
-        nombreAsesor: element.nombreAsesor2,
-        fechaFinalInforme: element.fechaRadicado2,
-        usuarioCreacion: this.rolUser + '-' + this.nameUser,
-      };
-    });
-  }
 
   enviarPeticion() {
     if ( this.servcioConsultoriaSelect.name == 'No' && this.auditoriaInternaSelect.name == 'No') {
@@ -206,34 +180,82 @@ export class PrevencionConflictosInteresComponent implements OnInit {
       alert('Por favor ingresa los datos del servcio correspondiente.');
     }
 
-    this.armarAsesoresGestion();
-    this.armarAsesoresAuditoria();
-
-
   }
 
-  registerData(){
-    let data = {
-      idOrganizacion: 0,
-      isAsesoresGestion: this.servcioConsultoriaSelect.name,
-      isAsesoresAuditoria: this.auditoriaInternaSelect.name,
-      asesoresGestion: this.asesoresAuditoria,
-      asesoresAuditoria: this.asesoresAuditoria,
-    };
 
-    this.solicitudesSrv
-      .InsertconflictosInteresSolicitud(data)
-      .subscribe((data: any) => {
-        console.log(data);
-        if (data.isSuccess) {
-          alert(
-            'La solicitud ha sido creada exitosamente, puede continuar diligenciando el registro. '
-          );
-          this.solicitudesSrv.setFormValidity(true);
+  registerData(){
+
+    let dataServcioConsultoriaSelect: any = [];
+    let valid = false;
+
+    if (this.servcioConsultoriaSelect.name == 'No' && this.auditoriaInternaSelect.name == 'No') {
+      valid = true;
+    }
+
+    if (this.servcioConsultoriaSelect.name == 'Si') {
+      dataServcioConsultoriaSelect =  this.formulariosDinamicos.map((element) =>{
+        if (element.valid) {
+          valid =  true;
+          return {
+            idTipoPersona: element.value.tipoRepresentante,
+            nombreRepresentante: element.value.nombre,
+            nombreAsesor: element.value.nombreAsesor,
+            fechaFinalInforme: element.value.fechaRadicado,
+            usuarioCreacion: this.rolUser + '-' + this.nameUser,
+          }
         } else {
-          alert('Ha ocurrido un error' + data.messages);
+          valid =  false;
+          alert ('Por favor válida que los formularios agregados sean correctamente diligenciados o procede a eliminarlo.');
+          return false;
         }
-      });
+      })
+    }
+
+    let dataAuditoriaInternaSelect: any = [];
+
+    if (this.auditoriaInternaSelect.name == 'Si') {
+      dataAuditoriaInternaSelect =  this.formulariosDinamicos2.map((element) =>{
+        if (element.valid) {
+          valid =  true;
+          return {
+            idTipoPersona: element.value.tipoRepresentante2,
+            nombreRepresentante: element.value.nombre2,
+            nombreAsesor: element.value.nombreAsesor2,
+            fechaFinalInforme: element.value.fechaRadicado2,
+            usuarioCreacion: this.rolUser + '-' + this.nameUser,
+          }
+        } else {
+          valid =  false;
+          alert ('Por favor válida que los formularios agregados sean correctamente diligenciados o procede a eliminarlo.');
+          return false;
+        }
+      })
+    }
+
+    if (valid) {
+      let data = {
+        idSolicitud: this.idSolicitud,
+        asesoresGestion: dataServcioConsultoriaSelect,
+        asesoresAuditoria: dataAuditoriaInternaSelect,
+      };
+
+      this.solicitudesSrv
+        .InsertconflictosInteresSolicitud(data)
+        .subscribe((data: any) => {
+          console.log(data);
+          if (data.isSuccess) {
+            alert(
+              data.messages
+            );
+            this.solicitudesSrv.setFormValidity(true);
+            this.solicitudesSrv.setbtnFInalPaso1(true);
+          } else {
+            alert('Ha ocurrido un error' + data.messages);
+          }
+        });
+    }
+
+
   }
 
   onSubmit() {

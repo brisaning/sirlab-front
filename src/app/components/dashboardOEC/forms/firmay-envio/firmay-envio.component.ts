@@ -26,6 +26,9 @@ export class FirmayEnvioComponent implements OnInit{
   generoPdf = false;
   textoBtnRetroceder = 'ATRÁS';
 
+  @Input()
+  tipoSolicitud!: number;
+
   constructor(
     private route: Router,
     private solicitudesSrv: SolicitudesService,
@@ -40,7 +43,8 @@ export class FirmayEnvioComponent implements OnInit{
   }
 
   ngOnInit(): void {
-
+    this.solicitudesSrv.setbtnFInalPaso1(false);
+    this.solicitudesSrv.setFormValidity(false);
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
   }
 

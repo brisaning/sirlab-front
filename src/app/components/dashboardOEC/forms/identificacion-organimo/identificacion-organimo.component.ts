@@ -30,7 +30,6 @@ export class IdentificacionOrganimoComponent implements OnInit {
   }
   @Input()
   idSolicitud!: string;
-  tipoSolicitud!: number;
 
   contador = 0;
 
@@ -76,6 +75,9 @@ export class IdentificacionOrganimoComponent implements OnInit {
     Validators.maxLength(5),
     Validators.pattern('^[0-9]*$'),
   ];
+
+  @Input()
+  tipoSolicitud!: number;
 
   constructor(
     private solicitudesSrv: SolicitudesService,
