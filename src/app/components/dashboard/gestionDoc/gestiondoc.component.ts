@@ -295,6 +295,7 @@ export class GestiondocComponent {
         console.error('Error en la solicitud POST', error);
       }
     );
+    this.getAllWorkFlowbyUser(this.idUser);
   }
 
   openModalCalendar() {
