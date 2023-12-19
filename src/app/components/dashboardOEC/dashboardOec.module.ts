@@ -23,6 +23,7 @@ import { IdentificacionOrganimoComponent } from './forms/identificacion-organimo
 import { FirmayEnvioComponent } from './forms/firmay-envio/firmay-envio.component';
 import { AlcanceComponent } from './forms/alcance/alcance.component';
 import { VariablesAsociadasComponent } from './forms/variables-asociadas/variables-asociadas.component';
+import { InformacionActividadesComponent } from './forms/informacion-actividades/informacion-actividades.component';
 
 @NgModule({
   declarations: [
@@ -41,7 +42,8 @@ import { VariablesAsociadasComponent } from './forms/variables-asociadas/variabl
     IdentificacionOrganimoComponent,
     FirmayEnvioComponent,
     AlcanceComponent,
-    VariablesAsociadasComponent
+    VariablesAsociadasComponent,
+    InformacionActividadesComponent
   ],
   imports: [
     CommonModule,

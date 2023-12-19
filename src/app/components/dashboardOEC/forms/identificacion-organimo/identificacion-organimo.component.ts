@@ -15,6 +15,8 @@ import {
 import { Router } from '@angular/router';
 import { Item, Cities } from 'src/app/core/models/general.model';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
+import { authsState } from 'src/app/state/auth/auth.state';
+import { Store } from '@ngxs/store';
 
 @Component({
   selector: 'app-identificacion-organimo',
@@ -45,6 +47,10 @@ export class IdentificacionOrganimoComponent implements OnInit {
   camaraComercioFile = '';
   certificadoMatriculaFile = '';
 
+  isAuthenticated = this.store.selectSnapshot(authsState);
+  rolUser = '';
+  nameUser = '';
+
   commonValidators = [
     Validators.required,
     Validators.minLength(2),
@@ -74,7 +80,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
   constructor(
     private solicitudesSrv: SolicitudesService,
     private gnralSrv: GeneralhttpService,
-    private route: Router,
+    private store: Store,
     private fb: FormBuilder,
     private ActiveRouter: ActivatedRoute,
     private dataService: DataService
@@ -141,6 +147,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
     this.tipoSolicitud = this.solicitudesSrv.getTipoSolicitud();
     this.getDepto();
+    this.getUserData();
   }
 
   idDepetoSelect = 0;
@@ -223,7 +230,23 @@ export class IdentificacionOrganimoComponent implements OnInit {
     });
   }
 
-  selectDpto() {}
+  getUserData() {
+    let rols = this.isAuthenticated.result?.rols;
+    if (rols) {
+      const adminObjects = rols.filter(
+        (rol: { descripcion: string | string[] }) =>
+          rol.descripcion.includes('Administrador')
+      );
+
+      if (adminObjects.length > 0) {
+        this.rolUser = 'Administrador';
+      }
+    }
+    this.nameUser =
+      this.isAuthenticated?.result?.nombres +
+      ' ' +
+      this.isAuthenticated?.result?.apellidos;
+  }
 
   onSubmit() {}
 
@@ -437,7 +460,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         telefono: element.value.telefono1,
         email: element.value.email1,
         date: fechaFormateada,
-        usuarioCreacion: 'OEC',
+        usuarioCreacion: this.rolUser + '-' + this.nameUser,
       };
     });
     this.registerpaso2();
@@ -449,7 +472,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     let data = {
       paso1: {
         idSolicitud: 0,
-        tipoSolicitud: this.tipoSolicitud,
+        tipoSolicitud: this.tipoSolicitud.toString(),
         razonsocial: this.formIdentificacionOrganismo1.value.razonSocial,
         nit: this.formIdentificacionOrganismo1.value.nit,
         direccion: this.formIdentificacionOrganismo1.value.direGn,
@@ -470,7 +493,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         paso: 1,
         pasoDescipcion: 'ificacionOrganismo',
         updateDate: fechaFormateada,
-        usuarioCreacion: 'OEC',
+        usuarioCreacion:  this.rolUser + '-' + this.nameUser,
       },
       paso2: null,
       paso3: null,
@@ -500,7 +523,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       paso1: null,
       paso2: {
         idSolicitud: this.idSolicitud,
-        tipoSolicitud: this.tipoSolicitud,
+        tipoSolicitud: this.tipoSolicitud.toString(),
         sedes: this.sedesArr,
         date: fechaFormateada,
         paso: 0,
@@ -532,7 +555,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         paso2: null,
         paso3: {
           idSolicitud: this.idSolicitud,
-          TipoSolicitud: this.tipoSolicitud,
+          TipoSolicitud: this.tipoSolicitud.toString(),
           rut: {
             name: 'rut.pdf',
             base64: this.rutFile,
@@ -550,7 +573,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
           date: fechaFormateada,
           paso: 3,
           pasoDescipcion: 'identificacionOrganismo',
-          usuarioCreacion: 'OEC',
+          usuarioCreacion:  this.rolUser + '-' + this.nameUser,
         },
       };
       console.log('dadadadatatata', data);
