@@ -155,7 +155,7 @@ export class GestiondocComponent {
 
   getAllWorkFlowbyUser(idUser: any) {
     this.docManagementService
-      .getAllWorkFlowbyUser(32)
+      .getAllWorkFlowbyUser(idUser)
       .subscribe((response: any) => {
         if (response.result) {
           this.solicitudTable = response.result;
