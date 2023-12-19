@@ -53,6 +53,9 @@ export class TalentoHumanoComponent implements OnInit {
   formTalentoHumano: FormGroup;
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
+  @Input()
+  tipoSolicitud!: number;
+
   constructor(
     private fb: FormBuilder,
     private cdr: ChangeDetectorRef,

@@ -33,6 +33,7 @@ export class MatricesInscripciondeVariablesComponent {
 
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
+  disable=2;
 
   headers: headerTable[] = [
     { name: 'MATRIZ', descripcion: 'matrizDescripcion' },
@@ -69,6 +70,8 @@ export class MatricesInscripciondeVariablesComponent {
   interTrabajo: string = '';
   isLoading: boolean = false;
 
+  @Input()
+  tipoSolicitud!: number;
 
   constructor(
     private parametersService: ParametersService,
@@ -77,11 +80,13 @@ export class MatricesInscripciondeVariablesComponent {
     private dataService: DataService,
     private solicitudesService: SolicitudesService
   ) {
-    this.idSolicitud = this.solicitudesService.getIdSolicitud().toString();
   }
 
   ngOnInit() {
+    this.solicitudesService.setFormValidity(false);
     this.getParameters();
+
+    this.idSolicitud = this.solicitudesService.getIdSolicitud().toString();
   }
 
   getParameters() {
@@ -108,7 +113,7 @@ export class MatricesInscripciondeVariablesComponent {
               idMetodo: element.idMetodo,
               metodoDescripcion: element.metodoDescripcion,
               tipoLugar: this.selectedLocation,
-              idTipoSolicitud: element.idTecnica,
+              idTipoSolicitud: this.tipoSolicitud,
               intervaloTrabajo: element.intervaloTrabajo,
               versionMetodo: element.versionMetodo
             };
@@ -178,7 +183,7 @@ export class MatricesInscripciondeVariablesComponent {
     console.log( this.verMetodo);
     this.elementSolicitud.verMetodo = this.verMetodo;
     this.elementSolicitud.interTrabajo = this.interTrabajo;
-    this.elementSolicitud.idTipoSolicitud = this.selectedOptionTipoSolicitud;
+    this.elementSolicitud.idTipoSolicitud = this.tipoSolicitud;
     this.elementSolicitud.index = this.elementsSolicitud.length +1;
     this.elementsSolicitud.push(this.elementSolicitud);
     console.log(this.elementsSolicitud);
@@ -211,7 +216,8 @@ export class MatricesInscripciondeVariablesComponent {
   // Método para insertar matriz
   InsertMatriz() {
     const datos = {
-      idSolicitud: 6,
+      idSolicitud: this.idSolicitud,
+      IdTipoSolicitud: this.tipoSolicitud,
       usuarioCreacion: "string",
       detalle: this.elementsSolicitud,
     }
@@ -224,6 +230,8 @@ export class MatricesInscripciondeVariablesComponent {
         alert('Datos guardados exitosamente');
        // this.solicitudesSrv.setbtnFInalPaso1(true);
        // this.solicitudesSrv.setFormValidity(true);
+
+    this.solicitudesService.setFormValidity(true);
       } else {
         alert('Ha ocurrido un error ' + data.messages);
       }

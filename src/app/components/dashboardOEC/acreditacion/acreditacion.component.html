@@ -7,7 +7,7 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-3">
+        <div class="col-2">
             <!-- <span class="ico" *ngIf="currentStep==1">1</span><span class="ico" *ngIf="currentStep==1" style="background-color: green !important;">✔</span>     -->
             <ul class="list-group">
                 <li *ngFor="let tab of tabs" [class.list-group-item]="true" [class.active]="tab.id === currentStep" [class.disabled]="tab.disabled">
@@ -18,36 +18,33 @@
             </ul>
 
         </div>
-        <div class="col">
+        <div class="col-10">
             <div class="main">
 
                 <div class="row">
                     <ng-container *ngIf="currentStep === 1">
-                        <app-identificacion-organimo [idSolicitud]="idSolicitud"></app-identificacion-organimo>
+                        <app-identificacion-organimo [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-identificacion-organimo>
                     </ng-container>
                     <ng-container *ngIf="currentStep === 2">
-                        <app-representante-legal [idSolicitud]="idSolicitud"></app-representante-legal>
+                        <app-representante-legal [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-representante-legal>
                     </ng-container>
                     <ng-container *ngIf="currentStep === 3">
-                        <app-prevencion-conflictos-interes [idSolicitud]="idSolicitud"></app-prevencion-conflictos-interes>
+                        <app-prevencion-conflictos-interes [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-prevencion-conflictos-interes>
                     </ng-container>
                     <ng-container *ngIf="currentStep === 4">
-                        <app-matrices-inscripcionde-variables [idSolicitud]="idSolicitud"></app-matrices-inscripcionde-variables>
+                        <app-matrices-inscripcionde-variables [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-matrices-inscripcionde-variables>
                     </ng-container>
                     <ng-container *ngIf="currentStep === 5">
-                        <app-alcance [idSolicitud]="idSolicitud"></app-alcance>
+                        <app-alcance [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-alcance>
                     </ng-container>
                     <ng-container *ngIf="currentStep === 6">
-                        <app-talento-humano [idSolicitud]="idSolicitud"></app-talento-humano>
+                        <app-talento-humano [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-talento-humano>
                     </ng-container>
                     <ng-container *ngIf="currentStep === 7 ||currentStep === 8 ">
-                        <app-firmay-envio [idSolicitud]="idSolicitud"></app-firmay-envio>
+                        <app-firmay-envio [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-firmay-envio>
                     </ng-container>
                 </div>
-                <div class="row" *ngIf="
-                  (currentStep === 1 && btnFInalPaso1Valid) ||
-                  (currentStep === 2 && btnFInalPaso1Valid) ||
-                  (currentStep > 2)">
+                <div class="row m-3" *ngIf="btnFInalPaso1Valid">
                     <div class="col-4">
 
                     </div>

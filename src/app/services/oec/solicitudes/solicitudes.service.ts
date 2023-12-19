@@ -31,6 +31,7 @@ export class SolicitudesService {
   };
 
   private idSolicitud = 0;
+  private tipoSolicitud =1; // 1 acreditación 2 autorización
   private currentStep = new Subject<number>();
   private formValidSubject = new Subject<boolean>();
   private btnFInalPaso1ValidSubject = new Subject<boolean>();
@@ -45,6 +46,14 @@ export class SolicitudesService {
 
   setIdSolicitud(id: number) {
     this.idSolicitud = id;
+  }
+
+  getTipoSolicitud() {
+    return this.tipoSolicitud
+  }
+
+  setTipoSolicitud(tipo: number) {
+    this.tipoSolicitud = tipo;
   }
 
   getCurrentStep() {
@@ -174,6 +183,14 @@ export class SolicitudesService {
 
   getSedesSolicitud(id: string) {
     return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getSedesSolicitud?id=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  getAllTipoSolicitudes() {
+    return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/GetAllTipoSolicitudes`).pipe(
       map((dataResult) => {
         return dataResult;
       })
@@ -367,6 +384,25 @@ export class SolicitudesService {
   }
 
   InsertTalentoHumanoSolicitud(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAcreditacion/InsertPersonal`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+          return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  InsertActividadPersonalSolicitud(data:any){
     return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAcreditacion/InsertPersonal`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
