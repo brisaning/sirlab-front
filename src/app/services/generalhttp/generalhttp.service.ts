@@ -3,6 +3,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, catchError, map, of } from 'rxjs';
 import { environment } from 'src/app/environment/environment';
 import { ReposeAllCities, ResponseTypeQuejas } from 'src/app/core/models/general.model';
+import { responseHttp } from 'src/app/core/models/admin.model';
 
 @Injectable({
   providedIn: 'root'
@@ -120,6 +121,23 @@ export class GeneralhttpService {
         console.error('Error en la solicitud:', error);
         // Puedes manejar el error aquí si es necesario
         return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  getAllTipoSolicitudes(){
+    return this.http.get<responseHttp>(`${this.apiSolicitudes}TipoSolicitud/GetAllTipoSolicitudes/`).pipe(
+      map(result => {
+        if (result.isSuccess) {
+          return result.result;
+        } else {
+          console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+          return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+        }
+      }),
+      catchError(error => {
+        console.error(error); // Manejo de errores en la solicitud HTTP
+        return of(undefined); // Otra forma de devolver undefined en caso de error
       })
     );
   }

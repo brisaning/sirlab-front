@@ -51,6 +51,7 @@ mat-form-field+mat-form-field {
 #btnObservaciones {
   font-family: "Roboto";
   font-weight: 500;
+  line-height: 20px;
   font-size: 14px;
   width: 237px;
   height: 44px;
@@ -149,4 +150,9 @@ mat-form-field+mat-form-field {
   height: 40px;
   vertical-align: middle;
   text-align: right;
+}
+
+.table-container {
+  padding: 2px;
+  margin-bottom: 20px;
 }
