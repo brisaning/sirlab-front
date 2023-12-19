@@ -54,5 +54,8 @@ import { VariablesAsociadasComponent } from './forms/variables-asociadas/variabl
     ReactiveFormsModule,
     SharedModule,
   ],
+  exports: [
+    SimulatorComponent
+  ]
 })
 export class dashboardOecModule {}

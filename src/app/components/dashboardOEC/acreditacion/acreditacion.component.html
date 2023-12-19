@@ -44,10 +44,7 @@
                         <app-firmay-envio [idSolicitud]="idSolicitud"></app-firmay-envio>
                     </ng-container>
                 </div>
-                <div class="row" *ngIf="
-                  (currentStep === 1 && btnFInalPaso1Valid) ||
-                  (currentStep === 2 && btnFInalPaso1Valid) ||
-                  (currentStep > 2)">
+                <div class="row m-3" *ngIf="btnFInalPaso1Valid">
                     <div class="col-4">
 
                     </div>

@@ -2,13 +2,14 @@ import { ChangeDetectorRef, Component, Input, OnInit, TemplateRef, ViewChild } f
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { authsState } from 'src/app/state/auth/auth.state';
-import { actionTable, headerTable } from 'src/app/core/models/general.model';
+import { Cities, Item, actionTable, headerTable } from 'src/app/core/models/general.model';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { Action } from '../../../../core/const/action';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { Store } from '@ngxs/store';
+import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
 
 @Component({
   selector: 'app-variables-asociadas',
@@ -22,22 +23,45 @@ export class VariablesAsociadasComponent {
 
   contador = 0;
 
-  @ViewChild('createTalentoH', { static: true })
-  createTalentoHumanoTemplate!: TemplateRef<any>;
+  @ViewChild('createActividadPersonal', { static: true })
+  createActividadPersonalTemplate!: TemplateRef<any>;
 
-  @ViewChild('deleteTalentoH', { static: true })
+  @ViewChild('deleteActividadPersonal', { static: true })
   deleteHumanoTemplate!: TemplateRef<any>;
+
+  @ViewChild('createActividadPersonal1', { static: true })
+  createActividadPersonalTemplate1!: TemplateRef<any>;
+
+  @ViewChild('deleteActividadPersonal1', { static: true })
+  deleteHumanoTemplate1!: TemplateRef<any>;
 
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
 
   header: headerTable[] = [
-    { name: 'Nombres', descripcion: 'nombre' },
-    { name: 'Cargo autorizado', descripcion: 'cargo' },
-    { name: 'Fecha autorización', descripcion: 'fecha' }
+    { name: 'actividad', descripcion: 'actividad' },
+    { name: 'equipo', descripcion: 'equipo' },
+    { name: 'Marca Equipo', descripcion: 'marcaEquipo' },
+    { name: 'No. Serie', descripcion: 'noSerie' },
+    { name: 'MarcaBanco', descripcion: 'marcaBanco' },
+    { name: 'No. Serie Banco', descripcion: 'noSerieBanco' },
+    { name: 'Software Aplicacion', descripcion: 'softwareAplicacion' }
   ];
 
+  header2: headerTable[] = [
+    { name: 'Nombres', descripcion: 'nombre' },
+    { name: 'Identificación', descripcion: 'identificacion' },
+    { name: 'Cargo autorizado', descripcion: 'cargo' },
+    { name: 'Formación académica', descripcion: 'formacionAcademica' },
+    { name: 'Experiencia', descripcion: 'experiencia' },
+  ];
+
+  metodo = 'El método se mostrara después de seleccionar el tipo de actividad a autorizar';
+
+  idDepetoSelect = 0;
+  idCiudadSelect = 0;
   data: any[] = [];
+  dataPersonal: any[] = [];
 
   actions: actionTable[] =
   [
@@ -45,6 +69,14 @@ export class VariablesAsociadasComponent {
     { icon: 'edit', id: 2 },
     { icon: 'delete', id: 3 },
   ];
+
+  actions2: actionTable[] =
+  [
+    { icon: 'visibility', id: 4 },
+    { icon: 'edit', id: 2 },
+    { icon: 'delete', id: 3 },
+  ];
+
   name: string = '';
   descr: string = '';
   isAuthenticated = this.store.selectSnapshot(authsState);
@@ -52,8 +84,63 @@ export class VariablesAsociadasComponent {
   nameUser = '';
   actividad = '';
   elementSelect:any = {};
-  formTalentoHumano: FormGroup;
+  formActividadPersonal: FormGroup;
+  formActividadPersonal1: FormGroup;
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
+
+  cityList: Cities[] = [];
+  deptoList: Cities[] = [];
+
+  typeEquipo: Item[] = [
+    {
+      id: 1,
+      descripcion: 'Equipo 1',
+    },
+    {
+      id: 2,
+      descripcion: 'Equipo 2',
+    },
+    {
+      id: 3,
+      descripcion: 'Equipo 3',
+    },
+  ];
+
+  typeActividad: Item[] = [
+    {
+      id: 1,
+      descripcion: 'Actividad 1',
+    },
+    {
+      id: 2,
+      descripcion: 'Actividad 2',
+    },
+    {
+      id: 3,
+      descripcion: 'Actividad 3',
+    },
+  ];
+
+  formacionAcademica: Item[] = [
+    {
+      id: 1,
+      descripcion: 'Técnico',
+    },
+    {
+      id: 2,
+      descripcion: 'Tecnológo',
+    },
+    {
+      id: 3,
+      descripcion: 'Profesional',
+    },
+  ];
+
+  Ficha_tecnica = '';
+  Carta_Proveedor_Software = '';
+  soporte_acdemico = '';
+  soporte_experiencia = '';
+  soporte_curso = '';
 
   constructor(
     private fb: FormBuilder,
@@ -61,18 +148,98 @@ export class VariablesAsociadasComponent {
     private dialogService: DialogService,
     private store: Store,
     private solicitudesSrv: SolicitudesService,
+    private gnralSrv: GeneralhttpService,
   ) {
-    this.formTalentoHumano = this.fb.group({
-      nombre: ['', [  Validators.required,  Validators.minLength(6), Validators.maxLength(50) ]],
-      cargo:  ['', [  Validators.required,  Validators.minLength(6), Validators.maxLength(50)]],
-      fechaAutorizacion : ['', [  Validators.required, ]]
+    this.formActividadPersonal = this.fb.group({
+      actividad: ['', [Validators.required]],
+      equipo: ['', [Validators.required]],
+      marcaEquipo: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
+      noSerie: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
+      marcaBanco:  ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50)]],
+      noSerieBanco: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
+      softwareAplicacion:  ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50)]],
+      proveedorSoftware:  ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50)]],
+      sede : ['', [  Validators.required, ]],
+      dpeto: ['', [Validators.required]],
+      ciudad : ['', [  Validators.required, ]],
+      direccion:  ['', [  Validators.required,  Validators.minLength(10), Validators.maxLength(50)]],
+      ficha_tecnica: ['', [Validators.required]],
+      carta_proveedor: ['', [Validators.required]],
     });
+
+    this.formActividadPersonal1 = this.fb.group({
+      nombres: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
+      numeroIdentificacion: ['', [Validators.required, Validators.minLength(7), Validators.maxLength(10), Validators.pattern('^[0-9]*$'),]],
+      marcaEquipo: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
+      cargo: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
+      experiencia:  ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50)]],
+      formacionAcademica: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
+      cursoRelacionado:  ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50)]],
+      soporte_acdemico: ['', [Validators.required]],
+      soporte_experiencia: ['', [Validators.required]],
+      soporte_curso: ['', [Validators.required]],
+    });
+
     this.getUserData();
   }
 
   ngOnInit(): void {
-
+    this.getDepto();
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
+  }
+
+  getCities(element: any) {
+    console.log(element);
+    let id = this.idDepetoSelect !== 0 ? element: element.value;
+    this.gnralSrv.getCiudadByDeptoId(id).subscribe((data) => {
+      if (data !== undefined) {
+        //console.log(data);
+        this.cityList = data;
+        if (this.idDepetoSelect !== 0) {
+          this.getcitySelect();
+        }
+      } else {
+        // Manejar el caso de respuesta no exitosa aquí
+        //console.error('La solicitud no fue exitosa');
+      }
+    });
+
+  }
+
+  getDepto() {
+    this.gnralSrv.getAllDepartamento().subscribe((data) => {
+      if (data !== undefined) {
+        //console.log(data);
+        this.deptoList = data;
+        if (this.idSolicitud !== '') {
+          this.getDataSolicitud();
+        }
+      } else {
+        // Manejar el caso de respuesta no exitosa aquí
+        //console.error('La solicitud no fue exitosa');
+      }
+    });
+  }
+
+  getcitySelect() {
+    console.log( this.cityList, this.idCiudadSelect);
+    this.formActividadPersonal.patchValue({
+      ciudad: this.idCiudadSelect,
+    });
+  }
+
+  getDataSolicitud() {
+    let isSol = parseInt(this.idSolicitud);
+    console.log(isSol);
+    this.solicitudesSrv
+      .getIdentificacionOrganismoSolicitud(isSol, 1)
+      .subscribe((data: any) => {
+        if (data !== undefined) {
+
+        } else {
+
+        }
+      });
   }
 
   handleAction(actionElement: any) {
@@ -85,20 +252,23 @@ export class VariablesAsociadasComponent {
       this.actividad=='ver';
     }  else if (Action.update === actionElement.action) {
       const fechaSeleccionada = new Date(actionElement.element.fechaConFormato);
-      this.formTalentoHumano.patchValue({
+      this.formActividadPersonal.patchValue({
         nombre: actionElement.element.nombre,
         cargo: actionElement.element.nombre,
         fechaAutorizacion: fechaSeleccionada
       });
       this.actividad='editar';
-    this.openDialogWithTemplate(this.createTalentoHumanoTemplate, '500px', '600px');
+    this.openDialogWithTemplate(this.createActividadPersonalTemplate, '500px', '600px');
 
     }  else if (Action.delete === actionElement.action) {
       this.actividad='eliminar';
         this.openDialogWithTemplate(this.deleteHumanoTemplate, '300px', '600px');
     }
 
+  }
 
+  handleAction2(actionElement: any) {
+    console.log(actionElement.element);
   }
 
   openDialogCustom(name: string, descr: string) {
@@ -113,10 +283,16 @@ export class VariablesAsociadasComponent {
       });
   }
 
-  showFormTalentoHumano(){
-    this.formTalentoHumano.reset();
+  showFormActividadPersonal(){
+    this.formActividadPersonal.reset();
     this.actividad='crear';
-    this.openDialogWithTemplate(this.createTalentoHumanoTemplate, '500px', '600px');
+    this.openDialogWithTemplate(this.createActividadPersonalTemplate, '800px', '80%');
+  }
+
+  showFormActividadPersonal2(){
+    this.formActividadPersonal.reset();
+    this.actividad='crear';
+    this.openDialogWithTemplate(this.createActividadPersonalTemplate1, '600px', '80%');
   }
 
   openDialogWithTemplate(
@@ -136,9 +312,9 @@ export class VariablesAsociadasComponent {
   }
 
 
-  addTalentoHumano(){
+  addActividadPersonal(){
 
-    if (this.formTalentoHumano.valid) {
+    if (this.formActividadPersonal.valid) {
       const fechaFormateada = this.formatFecha();
       const showFechaAux = fechaFormateada.split('T');
       const showFecha = showFechaAux[0];
@@ -146,12 +322,13 @@ export class VariablesAsociadasComponent {
     const index = this.data.length + 1;
 
       const info = {
-        nombre: this.formTalentoHumano.value.nombre,
-        cargo: this.formTalentoHumano.value.cargo,
-        fecha: showFecha,
-        fechaConFormato : fechaFormateada,
-        fechaSinformato: this.formTalentoHumano.value.fechaAutorizacion,
-        index: index
+        actividad: this.formActividadPersonal.value.actividad,
+        equipo: this.formActividadPersonal.value.equipo,
+        marcaEquipo: this.formActividadPersonal.value.marcaEquipo,
+        noSerie : this.formActividadPersonal.value.noSerie,
+        marcaBanco: this.formActividadPersonal.value.marcaBanco,
+        noSerieBanco: this.formActividadPersonal.value.noSerieBanco,
+        softwareAplicacion: this.formActividadPersonal.value.softwareAplicacion,
       }
 
       console.log(this.actividad, info);
@@ -172,7 +349,7 @@ export class VariablesAsociadasComponent {
 
 
   formatFecha(){
-    const fechaSeleccionada = this.formTalentoHumano.value.fechaAutorizacion;
+    const fechaSeleccionada = this.formActividadPersonal.value.fechaAutorizacion;
     const fechaObjeto = new Date(fechaSeleccionada);
     const year = fechaObjeto.getFullYear();
     const month = fechaObjeto.getMonth() + 1;
@@ -185,7 +362,7 @@ export class VariablesAsociadasComponent {
 
   }
 
-  eliminarTalentoHumano() {
+  eliminarActividadPersonal() {
     let index =  this.elementSelect.index - 1;
     this.data.splice(index, 1);
     this.cdr.detectChanges();
@@ -239,7 +416,7 @@ export class VariablesAsociadasComponent {
         "usuarioModificacion":  this.rolUser + '-' + this.nameUser
       }
       this.solicitudesSrv
-        .InsertTalentoHumanoSolicitud(data)
+        .InsertActividadPersonalSolicitud(data)
         .subscribe((data: any) => {
           console.log(data);
           if (data.isSuccess) {
@@ -256,9 +433,35 @@ export class VariablesAsociadasComponent {
 
   }
 
-
   closeDialog() {
     this.dialogService.closeDialog(this.matDialogRef);
   }
+
+  handleFileChange(base64File: string, namefile = '') {
+    if (namefile == 'Ficha_tecnica') {
+      this.Ficha_tecnica = base64File;
+      this.formActividadPersonal.patchValue({
+        ficha_tecnica: base64File
+      });
+    } else if (namefile == 'Carta_Proveedor_Software') {
+      this.Carta_Proveedor_Software = base64File;
+      this.formActividadPersonal.patchValue({
+        carta_proveedor: base64File
+      });
+    } else if (namefile == "soporte_acdemico") {
+      this.formActividadPersonal1.patchValue({
+        soporte_acdemico: base64File
+      });
+    } else if (namefile == "soporte_experiencia") {
+      this.formActividadPersonal1.patchValue({
+        soporte_experiencia: base64File
+      });
+    } else if (namefile == "soporte_curso") {
+      this.formActividadPersonal1.patchValue({
+        soporte_curso: base64File
+      });
+    }
+  }
+
 
 }

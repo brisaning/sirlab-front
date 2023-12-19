@@ -81,6 +81,7 @@ export class MatricesInscripciondeVariablesComponent {
   }
 
   ngOnInit() {
+    this.solicitudesService.setFormValidity(false);
     this.getParameters();
   }
 
@@ -224,6 +225,8 @@ export class MatricesInscripciondeVariablesComponent {
         alert('Datos guardados exitosamente');
        // this.solicitudesSrv.setbtnFInalPaso1(true);
        // this.solicitudesSrv.setFormValidity(true);
+
+    this.solicitudesService.setFormValidity(true);
       } else {
         alert('Ha ocurrido un error ' + data.messages);
       }

@@ -91,7 +91,6 @@ export class FirmayEnvioComponent implements OnInit{
     if (namefile == 'documentoSolicituAcreditacion') {
       this.documentoSolicituAcreditacion = base64File;
     }
-
   }
 
   enviar(){

@@ -203,7 +203,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
       this.registerData();
     } else {
       this.solicitudesSrv.setFormValidity(false);
-      alert('Por favor ingresa los datos del servcio de consultoria');
+      alert('Por favor ingresa los datos del servcio correspondiente.');
     }
 
     this.armarAsesoresGestion();
@@ -214,7 +214,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
 
   registerData(){
     let data = {
-      idOrganizacion: 5,
+      idOrganizacion: 0,
       isAsesoresGestion: this.servcioConsultoriaSelect.name,
       isAsesoresAuditoria: this.auditoriaInternaSelect.name,
       asesoresGestion: this.asesoresAuditoria,
@@ -231,7 +231,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
           );
           this.solicitudesSrv.setFormValidity(true);
         } else {
-          alert(data.messages);
+          alert('Ha ocurrido un error' + data.messages);
         }
       });
   }

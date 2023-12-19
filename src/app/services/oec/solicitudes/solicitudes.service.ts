@@ -189,6 +189,14 @@ export class SolicitudesService {
     );
   }
 
+  getAllTipoSolicitudes() {
+    return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/GetAllTipoSolicitudes`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
   InsertIdentificacionOrganismoSolicitud(data: any) {
     //http://181.224.34.32:4002/solicitud/Api/
     return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/InsertSolicitudAutorizacionPaso`, JSON.stringify(data), this.httpOptions).pipe(
@@ -376,6 +384,25 @@ export class SolicitudesService {
   }
 
   InsertTalentoHumanoSolicitud(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAcreditacion/InsertPersonal`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+          return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  InsertActividadPersonalSolicitud(data:any){
     return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAcreditacion/InsertPersonal`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
