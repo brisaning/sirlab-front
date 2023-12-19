@@ -280,7 +280,7 @@
     </p>
     <mat-form-field class="example-full-width">
       <textarea matInput placeholder="Observaciones del JR  sobre la solicitud etc.."
-        [value]="observacionesGenerales"></textarea>
+        [(ngModel)]="observacionesGenerales"></textarea>
     </mat-form-field>
     <div class="padre" *ngIf="orfeo == 1">
       <div class="icon">

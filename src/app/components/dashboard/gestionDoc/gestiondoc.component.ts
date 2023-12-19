@@ -184,7 +184,6 @@ export class GestiondocComponent {
           this.fechaEnvio = response.result.fechaEnvio;
           this.nombreOrganizacion = response.result.nombreOrganizacion;
           this.idEstado = response.result.idestado;
-          this.idestadoNuevo = response.result.idestadoNuevo;
           this.estadoSolicitud = response.result.estadoSolicitud;
           this.usuario = response.result.usuario;
           this.fechaLimite = response.result.fechaLimite;
