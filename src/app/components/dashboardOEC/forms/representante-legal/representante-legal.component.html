@@ -41,7 +41,7 @@
                         <mat-label>Número de identificación</mat-label>
                         <input matInput type="text" placeholder="Número de identificación" formControlName="identificationNumber">
                         <mat-error *ngIf="formRepresentanteLegal.get('identificationNumber')?.hasError('minlength')">El campo debe tener 6 caracteres</mat-error>
-                        <mat-error *ngIf="formRepresentanteLegal.get('identificationNumber')?.hasError('maxlength')">El campo debe tener 12 caracteres</mat-error>
+                        <mat-error *ngIf="formRepresentanteLegal.get('identificationNumber')?.hasError('maxlength')">El campo debe tener 10 caracteres</mat-error>
                         <mat-error *ngIf="formRepresentanteLegal.get('identificationNumber')?.hasError('pattern')">Debe contener solo números</mat-error>
                     </mat-form-field>
                 </div>

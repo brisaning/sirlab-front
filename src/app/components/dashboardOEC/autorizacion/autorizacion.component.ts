@@ -10,22 +10,24 @@ import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes
   styleUrls: ['./autorizacion.component.scss']
 })
 export class AutorizacionComponent {
+
   idSolicitud:string = '';
-  currentStep =3;
+  currentStep =1;
   isFormValid = false;
   btnFInalPaso1Valid = false;
   textoBtnAtras = 'ATRÁS';
   textBtnSiguiente = 'SIGUIENTE';
+  tipoSolicitud = 2;
 
   //pasos:  identificacionOrgnismo - representanteLegal -PrevencioConflicto - seleccionMatrice - alcance - TalentoHumano - firmayEnvio
 
   tabs: { id: number, label: string, disabled: boolean }[] = [
-    { id: 1, label: 'Identificación organismo de evaluación de la conformidad', disabled: false },
+    { id: 1, label: 'Identificación organización solicitante de autorización', disabled: false },
     { id: 2, label: 'Represente legal/ suplente o apoderado', disabled: true },
     { id: 3, label: 'Variables asociadas al alcance en la autorización', disabled: true },
     { id: 4, label: 'Información general de actividades a autorizar', disabled: true },
     { id: 5, label: 'Alcance', disabled: true },
-    { id: 7, label: 'Firma y envio de la solicitud', disabled: true }
+    { id: 6, label: 'Firma y envio de la solicitud', disabled: true }
   ];
 
   constructor(
@@ -41,7 +43,7 @@ export class AutorizacionComponent {
             }
           });
 
-          this.solicitudesSrv.setTipoSolicitud(2);
+          this.solicitudesSrv.setTipoSolicitud(this.tipoSolicitud);
   }
 
   ngOnInit() {

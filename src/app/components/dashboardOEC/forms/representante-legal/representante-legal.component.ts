@@ -73,7 +73,7 @@ export class RepresentanteLegalComponent implements OnInit {
         [
           Validators.required,
           Validators.minLength(6),
-          Validators.maxLength(12),
+          Validators.maxLength(10),
           Validators.pattern('^[0-9]*$'),
         ],
       ],
