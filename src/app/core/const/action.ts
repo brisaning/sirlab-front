@@ -9,5 +9,6 @@ export enum Action {
   noCheck = 8,
   check = 9,
   see = 10,
-  download = 11
+  download = 11,
+  upload = 12
 }
