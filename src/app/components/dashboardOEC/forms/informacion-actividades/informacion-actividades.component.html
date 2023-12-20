@@ -30,3 +30,64 @@
         </li>
     </ul>
 </div>
+
+<div class="row">
+    <div class="col-3 m-3">
+        <button mat-button color="primary" class="btn-primary" (click)="showFormTalentoHumano()">
+      <mat-icon matPrefix>add</mat-icon>
+      <span>AGREGAR PERSONAL</span>
+    </button>
+    </div>
+</div>
+
+<div class="row">
+    <app-tablet [data]="data" [headers]="header" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>
+</div>
+
+<ng-template #createTalentoH>
+    <form [formGroup]="formTalentoHumano">
+        <h2>Personal a evaluar </h2>
+        <p>
+            <mat-form-field appearance="outline">
+                <mat-label>Nombres</mat-label>
+                <input matInput type="text" placeholder="Nombres" formControlName="nombre">
+                <mat-error *ngIf="formTalentoHumano.get('nombre')?.hasError('required')">Campo requerido</mat-error>
+                <mat-error *ngIf="formTalentoHumano.get('nombre')?.hasError('minlength')">El campo debe tener mínimo 6 caracteres</mat-error>
+                <mat-error *ngIf="formTalentoHumano.get('nombre')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+            </mat-form-field>
+        </p>
+
+        <p>
+            <mat-form-field appearance="outline">
+                <mat-label>Cargo</mat-label>
+                <input matInput type="text" placeholder="Cargo" formControlName="cargo">
+                <mat-error *ngIf="formTalentoHumano.get('cargo')?.hasError('required')">Campo requerido</mat-error>
+                <mat-error *ngIf="formTalentoHumano.get('cargo')?.hasError('minlength')">El campo debe tener mínimo 6 caracteres</mat-error>
+                <mat-error *ngIf="formTalentoHumano.get('cargo')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+            </mat-form-field>
+        </p>
+
+        <p>
+            <mat-form-field appearance="outline">
+                <mat-label>Fecha Autorizacion</mat-label>
+                <input matInput [matDatepicker]="picker" formControlName="fechaAutorizacion">
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+                <mat-error *ngIf="formTalentoHumano.get('fechaAutorizacion')?.hasError('required')">Campo requerido</mat-error>
+            </mat-form-field>
+        </p>
+
+        <button mat-stroked-button (click)="closeDialog()" class="ml-3">Cancelar</button>
+        <button mat-stroked-button (click)="addTalentoHumano()">Agregar</button>
+    </form>
+</ng-template>
+
+<ng-template #deleteTalentoH>
+
+    <h1>
+        ¿Está seguro que desea eliminar este talento humano?
+    </h1>
+
+    <button mat-stroked-button (click)="closeDialog()" class="ml-3">Cancelar</button>
+    <button mat-stroked-button (click)="eliminarTalentoHumano()">Eliminar</button>
+</ng-template>

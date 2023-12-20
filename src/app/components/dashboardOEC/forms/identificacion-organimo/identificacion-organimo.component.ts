@@ -17,6 +17,7 @@ import { Item, Cities } from 'src/app/core/models/general.model';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { authsState } from 'src/app/state/auth/auth.state';
 import { Store } from '@ngxs/store';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 @Component({
   selector: 'app-identificacion-organimo',
@@ -105,7 +106,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     private gnralSrv: GeneralhttpService,
     private store: Store,
     private fb: FormBuilder,
-    private ActiveRouter: ActivatedRoute,
+    private snackbarService: SnackbarService,
     private dataService: DataService
   ) {
     this.formIdentificacionOrganismo1 = this.fb.group({
@@ -310,7 +311,6 @@ export class IdentificacionOrganimoComponent implements OnInit {
         ext1: [
           '',
           [
-            Validators.required,
             Validators.minLength(1),
             Validators.maxLength(5),
             Validators.pattern('^[0-9]*$'),

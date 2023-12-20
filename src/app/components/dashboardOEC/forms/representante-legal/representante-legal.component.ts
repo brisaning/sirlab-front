@@ -12,6 +12,7 @@ import { Cities, Item } from 'src/app/core/models/general.model';
 import { DataService } from 'src/app/services/common/data.service';
 import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 import { authsState } from 'src/app/state/auth/auth.state';
 
 @Component({
@@ -63,7 +64,8 @@ export class RepresentanteLegalComponent implements OnInit {
     private gnralSrv: GeneralhttpService,
     private fb: FormBuilder,
     private store: Store,
-    private dataService: DataService
+    private dataService: DataService,
+    private snackbarService: SnackbarService,
   ) {
     this.formRepresentanteLegal = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(6)]],
@@ -92,7 +94,7 @@ export class RepresentanteLegalComponent implements OnInit {
     this.getDepto();
     this.solicitudesSrv.setbtnFInalPaso1(false);
     this.solicitudesSrv.setFormValidity(false);
-    this.idSolicitud = '6';//this.solicitudesSrv.getIdSolicitud().toString();
+    this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
     this.getUserData();
   }
 

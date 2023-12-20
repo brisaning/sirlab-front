@@ -11,6 +11,7 @@ import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { Action } from 'src/app/core/const/action';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 const ELEMENT_DATA: ParametroAcreditacion[] = [];
 const ELEMENT_DATA_SOLICITUD: Detalle[] = [];
@@ -75,7 +76,7 @@ export class MatricesInscripciondeVariablesComponent {
 
   constructor(
     private parametersService: ParametersService,
-    private simulatorService: SimulatorService,
+    private snackbarService: SnackbarService,
     private dialogService: DialogService,
     private dataService: DataService,
     private solicitudesService: SolicitudesService

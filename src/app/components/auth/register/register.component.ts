@@ -12,6 +12,7 @@ import {
 import { Router } from '@angular/router';
 import { Item, Cities } from 'src/app/core/models/general.model';
 import { responseRegister } from 'src/app/core/models/auth.model';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 @Component({
   selector: 'app-register',
@@ -33,7 +34,8 @@ export class RegisterComponent {
     private gnralSrv: GeneralhttpService,
     private route: Router,
     private fb: FormBuilder,
-    private ActiveRouter: ActivatedRoute
+    private ActiveRouter: ActivatedRoute,
+    private snackbarService: SnackbarService,
   ) {
     this.registerForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(6)]],

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DataService } from 'src/app/services/common/data.service';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 
 @Component({
@@ -15,7 +16,7 @@ export class AutorizacionComponent {
   currentStep =1;
   isFormValid = false;
   btnFInalPaso1Valid = false;
-  textoBtnAtras = 'ATRÁS';
+  textoBtnAtras = 'Cancelar';
   textBtnSiguiente = 'SIGUIENTE';
   tipoSolicitud = 2;
 
@@ -32,7 +33,7 @@ export class AutorizacionComponent {
 
   constructor(
     private solicitudesSrv: SolicitudesService,
-    private dataService: DataService,
+    private snackbarService: SnackbarService,
     private routeActive: ActivatedRoute,) {
          this.routeActive.paramMap.subscribe((params) => {
             const idsol= params.get('idSolicitud')
@@ -44,6 +45,11 @@ export class AutorizacionComponent {
           });
 
           this.solicitudesSrv.setTipoSolicitud(this.tipoSolicitud);
+          this.mostrarSnackbar();
+  }
+
+  mostrarSnackbar() {
+    this.snackbarService.open('En este espacio puedes crear nuevas solicitudes de Autorización, para consultar o retomar una solicitud ve a la opción consultas', 'Info', 'info');
   }
 
   ngOnInit() {
@@ -68,7 +74,7 @@ export class AutorizacionComponent {
         this.currentStep = solicitud.result.paso;
         this.solicitudesSrv.setCurrentStep(this.currentStep);
       } else {
-        alert('La solicitud no existe');
+        this.snackbarService.open('Ha ocurrido un error la solcitud no existe', 'Error', 'error');
       }
     });
    }
@@ -99,7 +105,7 @@ export class AutorizacionComponent {
       this.currentStep++;
       this.solicitudesSrv.setCurrentStep(this.currentStep);
     } else {
-      alert('eror, por favor diligencia el formulario para continuar. ');
+      this.snackbarService.open('Por favor diligencia todos los campos del formulario y guarda para poder continuar', 'Advertencia', 'warning');
     }
     console.log(this.currentStep);
     this.textoBtnAtras =  this.currentStep==1? 'CANCELAR' : 'ATRÁS';

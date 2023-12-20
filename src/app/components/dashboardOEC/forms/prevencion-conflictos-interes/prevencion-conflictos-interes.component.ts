@@ -8,6 +8,7 @@ import {
 import { Router } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 import { authsState } from 'src/app/state/auth/auth.state';
 
 @Component({
@@ -66,7 +67,8 @@ export class PrevencionConflictosInteresComponent implements OnInit {
   constructor(
     private store: Store,
     private fb: FormBuilder,
-    private solicitudesSrv: SolicitudesService
+    private solicitudesSrv: SolicitudesService,
+    private snackbarService: SnackbarService,
   ) {
     this.conflictosForm = this.fb.group({
       idSolicitud: ['', [Validators.required]],

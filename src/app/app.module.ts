@@ -31,6 +31,7 @@ import { UpdatepasswordComponent } from './components/updatepassword/updatepassw
 import { AddressFormatPipe } from './diectives/pipes/address-format.pipe';
 import { VerCotizadorComponent } from './components/notRollAsigg/ver-cotizador/ver-cotizador.component';
 import { dashboardOecModule } from "./components/dashboardOEC/dashboardOec.module";
+import { SnackbarService } from './shared/snackbar/snackbar.service';
 
 @NgModule({
     declarations: [
@@ -40,7 +41,7 @@ import { dashboardOecModule } from "./components/dashboardOEC/dashboardOec.modul
         AddressFormatPipe,
         VerCotizadorComponent
     ],
-    providers: [{ provide: LocationStrategy, useClass: HashLocationStrategy }],
+    providers: [{ provide: LocationStrategy, useClass: HashLocationStrategy }, SnackbarService],
     bootstrap: [AppComponent],
     imports: [
         BrowserModule,
