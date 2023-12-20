@@ -50,10 +50,31 @@ export class IdentificacionOrganimoComponent implements OnInit {
   rolUser = '';
   nameUser = '';
 
+  componentDireccion = [
+    {
+      comp: 'Calle'
+    },
+    {
+      comp: 'Carrera'
+    },
+    {
+      comp: 'Autopista'
+    },
+    {
+      comp: 'Avenida'
+    },
+    {
+      comp: 'Diagonal'
+    },
+    {
+      comp: 'Transversal'
+    },
+  ]
+
   commonValidators = [
     Validators.required,
-    Validators.minLength(2),
-    Validators.maxLength(50),
+    Validators.minLength(1),
+    Validators.maxLength(100),
   ];
 
   numericValidators = [
@@ -93,15 +114,15 @@ export class IdentificacionOrganimoComponent implements OnInit {
         [
           Validators.required,
           Validators.minLength(4),
-          Validators.maxLength(50),
+          Validators.maxLength(80),
         ],
       ],
       nit: [
         '',
         [
           ...this.numericValidators,
-          Validators.minLength(9),
-          Validators.maxLength(9),
+          Validators.minLength(10),
+          Validators.maxLength(10),
         ],
       ],
       ciudad: ['', [Validators.required]],

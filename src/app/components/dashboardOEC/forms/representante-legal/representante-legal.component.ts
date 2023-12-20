@@ -92,7 +92,7 @@ export class RepresentanteLegalComponent implements OnInit {
     this.getDepto();
     this.solicitudesSrv.setbtnFInalPaso1(false);
     this.solicitudesSrv.setFormValidity(false);
-    this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
+    this.idSolicitud = '6';//this.solicitudesSrv.getIdSolicitud().toString();
     this.getUserData();
   }
 
@@ -268,12 +268,12 @@ export class RepresentanteLegalComponent implements OnInit {
       }
     };
 
-    if (this.docTitular != '' && this.tipoRespresentanteSelect == 1) {
+    if (this.docTitular != '' && this.formRepresentanteLegal.value.tipoRepresentante == 1) {
       this.enviarData(data);
     } else if (
       this.docSuplente != '' &&
       this.certificadoNombramiento != '' &&
-      this.tipoRespresentanteSelect !== 1
+      this.formRepresentanteLegal.value.tipoRepresentante !== 1
     ) {
       this.enviarData(data);
     } else {
