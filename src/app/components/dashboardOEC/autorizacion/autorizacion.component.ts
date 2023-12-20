@@ -13,7 +13,7 @@ import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 export class AutorizacionComponent {
 
   idSolicitud:string = '';
-  currentStep =1;
+  currentStep =3  ;
   isFormValid = false;
   btnFInalPaso1Valid = false;
   textoBtnAtras = 'Cancelar';
@@ -37,7 +37,7 @@ export class AutorizacionComponent {
     private routeActive: ActivatedRoute,) {
          this.routeActive.paramMap.subscribe((params) => {
             const idsol= params.get('idSolicitud')
-            this.idSolicitud = idsol?idsol:'';
+            this.idSolicitud = idsol?idsol:'0';
             if (this.idSolicitud !== '0') {
               this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
               this.getSolicitudById();

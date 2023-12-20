@@ -51,8 +51,18 @@
             </div>
         </div>
 
-        <div class="row">
+        <div class="row mb-3">
             <app-tablet [data]="data" [headers]="header" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>
+        </div>
+
+
+        <div class="row">
+            <div class="col-6">
+                <button mat-stroked-button color="primary" class="btnCancel" (click)="clickAtras()">ATRÁS</button>
+            </div>
+            <div class="col-6">
+                <button mat-raised-button color="primary" class="btnSgt" (click)="clickSiguiente()">SIGUIENTE ></button>
+            </div>
         </div>
     </div>
 </div>
@@ -86,7 +96,7 @@
                 <mat-form-field appearance="outline">
                     <mat-label>Actividad</mat-label>
                     <mat-select formControlName="actividad" (selectionChange)="getCities($event)">
-                        <mat-option *ngFor="let act of typeActividad" [value]="act.id">{{act.descripcion}}</mat-option>
+                        <mat-option *ngFor="let act of typeActividad" [value]="act.idActividad">{{act.descripcion}}</mat-option>
                     </mat-select>
                     <mat-error *ngIf="formActividadPersonal.get('actividad')?.hasError('required')">Campo requerido</mat-error>
                 </mat-form-field>
@@ -103,7 +113,7 @@
                 <mat-form-field appearance="outline">
                     <mat-label>Equipo</mat-label>
                     <mat-select formControlName="equipo" (selectionChange)="getCities($event)">
-                        <mat-option *ngFor="let depto of typeEquipo" [value]="depto.id">{{depto.descripcion}}</mat-option>
+                        <mat-option *ngFor="let depto of typeEquipo" [value]="depto.idClaseEquipo">{{depto.descripcion}}</mat-option>
                     </mat-select>
                     <mat-error *ngIf="formActividadPersonal.get('equipo')?.hasError('required')">Campo requerido</mat-error>
                 </mat-form-field>
