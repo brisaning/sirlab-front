@@ -1,11 +1,12 @@
 <div class="row">
   <div class="content">
+    <app-snackbar [message]="messageGeneral" [action]="action" [panelClass]="panelClass"></app-snackbar>
     <p class="title">Gestión Documental</p>
     <hr color="gray" width="100%" size="2" align="left" />
     <div class="table-container">
       <mat-grid-list cols="6" rowHeight="83px">
         <mat-grid-tile colspan="1" rowspan="1">
-          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="openModalObs()"
+          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="asignAllSolicitud()"
             [disabled]="asignacion == 0">
             ASIGNACIÓN AUTOMÁTICA
           </button>

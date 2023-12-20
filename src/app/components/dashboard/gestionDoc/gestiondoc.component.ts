@@ -1,4 +1,4 @@
-import { Component, ViewChild, TemplateRef } from '@angular/core';
+import { Component, ViewChild, TemplateRef, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { authsState } from 'src/app/state/auth/auth.state';
@@ -11,7 +11,7 @@ import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { DocManagementService } from 'src/app/services/docManagement/docManagement.service';
 import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
-
+import { SnackbarComponent } from 'src/app/shared/snackbar/snackbar.component';
 
 const ELEMENT_DATA: Solicitud[] = [];
 
@@ -68,6 +68,12 @@ export class GestiondocComponent {
   diasAplazamiento = 0;
   idestadoNuevo = 0;
   idusuarioNuevo = 0;
+  messageGeneral!: string;
+  action!: string;
+  panelClass!: string;
+
+  @ViewChild(SnackbarComponent)
+  snackbar!: SnackbarComponent;
 
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
@@ -126,7 +132,9 @@ export class GestiondocComponent {
     private dialogService: DialogService,
     private store: Store,
     private docManagementService: DocManagementService,
-    private generalHttpService: GeneralhttpService
+    private generalHttpService: GeneralhttpService,
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {
     this.idUser = this.AuthUserState.result?.idUser;
     this.getAllWorkFlowbyUser(this.idUser);
@@ -157,9 +165,30 @@ export class GestiondocComponent {
     this.docManagementService
       .getAllWorkFlowbyUser(idUser)
       .subscribe((response: any) => {
-        if (response.result) {
+        if (!response.isSuccess) this.showMsg(response.messages, 'info', 'info');
+        if (response.isSuccess) {
           this.solicitudTable = response.result;
           this.dataStatic = response.result;
+        }
+      });
+  }
+
+  showMsg(message: string, action: string, panelClass: string) {
+    this.messageGeneral = message;
+    this.action = action;
+    this.panelClass = panelClass;
+
+    this.cdr.detectChanges(); // Forzar una actualización del ciclo de detección de cambios
+
+    this.snackbar.openSuccessSnackBar();
+  }
+
+  asignAllSolicitud() {
+    this.docManagementService
+      .asignAllSolicitud(this.idUser)
+      .subscribe((response: any) => {
+        if (response.result) {
+          console.log(response.result)
         }
       });
   }
@@ -236,6 +265,9 @@ export class GestiondocComponent {
       this.actividad = null;
       this.observaciones = null;
       this.documentosdeOEC = 0;
+      this.diasAdic = 0;
+      this.agendamiento = 0;
+      this.cantidadParametros = 0;
       this.documentosdeOECTable = [];
     }
   }
@@ -290,12 +322,12 @@ export class GestiondocComponent {
     this.docManagementService.grabaWorkFlow(datos).subscribe(
       (respuesta: any) => {
         console.log('Solicitud POST exitosa', respuesta);
+        this.router.navigate(['/dashboard/gestion-documental']);
       },
       (error) => {
         console.error('Error en la solicitud POST', error);
       }
     );
-    this.getAllWorkFlowbyUser(this.idUser);
   }
 
   openModalCalendar() {
