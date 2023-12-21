@@ -12,6 +12,7 @@ import { Cities, Item } from 'src/app/core/models/general.model';
 import { DataService } from 'src/app/services/common/data.service';
 import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 import { authsState } from 'src/app/state/auth/auth.state';
 
 @Component({
@@ -63,7 +64,8 @@ export class RepresentanteLegalComponent implements OnInit {
     private gnralSrv: GeneralhttpService,
     private fb: FormBuilder,
     private store: Store,
-    private dataService: DataService
+    private dataService: DataService,
+    private snackbarService: SnackbarService,
   ) {
     this.formRepresentanteLegal = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(6)]],
@@ -73,7 +75,7 @@ export class RepresentanteLegalComponent implements OnInit {
         [
           Validators.required,
           Validators.minLength(6),
-          Validators.maxLength(12),
+          Validators.maxLength(10),
           Validators.pattern('^[0-9]*$'),
         ],
       ],
@@ -268,12 +270,12 @@ export class RepresentanteLegalComponent implements OnInit {
       }
     };
 
-    if (this.docTitular != '' && this.tipoRespresentanteSelect == 1) {
+    if (this.docTitular != '' && this.formRepresentanteLegal.value.tipoRepresentante == 1) {
       this.enviarData(data);
     } else if (
       this.docSuplente != '' &&
       this.certificadoNombramiento != '' &&
-      this.tipoRespresentanteSelect !== 1
+      this.formRepresentanteLegal.value.tipoRepresentante !== 1
     ) {
       this.enviarData(data);
     } else {

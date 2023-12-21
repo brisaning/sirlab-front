@@ -10,6 +10,7 @@ import { Action } from '../../../../core/const/action';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { Store } from '@ngxs/store';
 import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 @Component({
   selector: 'app-variables-asociadas',
@@ -149,6 +150,7 @@ export class VariablesAsociadasComponent {
     private store: Store,
     private solicitudesSrv: SolicitudesService,
     private gnralSrv: GeneralhttpService,
+    private snackbarService: SnackbarService,
   ) {
     this.formActividadPersonal = this.fb.group({
       actividad: ['', [Validators.required]],

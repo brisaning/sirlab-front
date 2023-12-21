@@ -16,11 +16,12 @@
             </div>
             <div class="col-6">
                 <mat-form-field appearance="outline">
-                    <mat-label>NIT</mat-label>
+                    <mat-label>NIT
+                        <span mat-raised-button matTooltip="Por favor, digita el NIT de 10 caracteres sin guiones ni espacios."><mat-icon>live_help</mat-icon></span></mat-label>
                     <input matInput type="text" placeholder="No." formControlName="nit">
                     <mat-error *ngIf="formIdentificacionOrganismo1.get('nit')?.hasError('required')">Campo requerido</mat-error>
-                    <mat-error *ngIf="formIdentificacionOrganismo1.get('nit')?.hasError('minlength')">El campo debe tener 9 caracteres</mat-error>
-                    <mat-error *ngIf="formIdentificacionOrganismo1.get('nit')?.hasError('maxlength')">El campo debe tener 9 caracteres</mat-error>
+                    <mat-error *ngIf="formIdentificacionOrganismo1.get('nit')?.hasError('minlength')">El campo debe tener 10 caracteres</mat-error>
+                    <mat-error *ngIf="formIdentificacionOrganismo1.get('nit')?.hasError('maxlength')">El campo debe tener 10 caracteres</mat-error>
                     <mat-error *ngIf="formIdentificacionOrganismo1.get('nit')?.hasError('pattern')">Debe contener solo números</mat-error>
                 </mat-form-field>
             </div>
@@ -54,10 +55,9 @@
             </div>
             <div class="col-3">
                 <mat-form-field appearance="outline">
-                    <mat-label>Campo 1</mat-label>
-                    <input matInput type="text" placeholder="Campo" formControlName="campo1" (blur)="changeForm()">
-                    <mat-error *ngIf="formIdentificacionOrganismo1.get('campo1')?.hasError('required')">Campo requerido
-                    </mat-error>
+                    <mat-select formControlName="campo1">
+                        <mat-option *ngFor="let comp of componentDireccion" [value]="comp.comp">{{comp.comp}}</mat-option>
+                    </mat-select>
                 </mat-form-field>
             </div>
             <div class="col-3">

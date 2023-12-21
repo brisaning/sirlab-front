@@ -4,6 +4,7 @@ import { Item, cargeFile } from 'src/app/core/models/general.model';
 import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
 import { authsState } from 'src/app/state/auth/auth.state';
 import { Store } from '@ngxs/store';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 @Component({
   selector: 'app-pqrs',
@@ -30,6 +31,7 @@ export class PqrsComponent implements OnInit{
   private fb: FormBuilder,
   public gnrSrv : GeneralhttpService,
   private store: Store,
+  private snackbarService: SnackbarService,
   )
   {
     this.pqrsForm = this.fb.group({

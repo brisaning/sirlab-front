@@ -17,6 +17,7 @@ import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { DataService } from 'src/app/services/common/data.service';
 import { FiltersComponent } from 'src/app/shared/filters/filters.component';
 import { matrizllenaModel } from 'src/app/core/models/parameters';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 @Component({
   selector: 'app-parameters-all-autorizacion',
@@ -85,7 +86,8 @@ export class ParametersAllAutorizacionComponent {
     private dialogService: DialogService,
     private fb: FormBuilder,
     private dataService: DataService,
-    private store: Store
+    private store: Store,
+    private snackbarService: SnackbarService,
   ) {
     this.parametersForm = this.fb.group({
       matriz: ['', [Validators.required]],

@@ -6,6 +6,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 @Component({
   selector: 'app-parameters-accreditation',
@@ -34,7 +35,7 @@ export class ParametersAccreditationComponent {
 
   constructor(
     private parametersService: ParametersService,
-    private router: Router,
+    private snackbarService: SnackbarService,
     private routeActive: ActivatedRoute,
     private dialogService: DialogService
   ) {}
@@ -58,7 +59,7 @@ export class ParametersAccreditationComponent {
         this.yourData = data;
         this.isLoading = true;
       } else {
-        alert('Error al realizar la consulta');
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
       }
     });
   }

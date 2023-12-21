@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { environment } from 'src/app/environment/environment';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 import { authsState } from 'src/app/state/auth/auth.state';
 
 @Component({
@@ -30,7 +31,7 @@ export class FirmayEnvioComponent implements OnInit{
   tipoSolicitud!: number;
 
   constructor(
-    private route: Router,
+    private snackbarService: SnackbarService,
     private solicitudesSrv: SolicitudesService,
     private store: Store,
     private fb: FormBuilder,

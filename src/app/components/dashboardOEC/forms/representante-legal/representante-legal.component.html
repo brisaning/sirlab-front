@@ -41,7 +41,7 @@
                         <mat-label>Número de identificación</mat-label>
                         <input matInput type="text" placeholder="Número de identificación" formControlName="identificationNumber">
                         <mat-error *ngIf="formRepresentanteLegal.get('identificationNumber')?.hasError('minlength')">El campo debe tener 6 caracteres</mat-error>
-                        <mat-error *ngIf="formRepresentanteLegal.get('identificationNumber')?.hasError('maxlength')">El campo debe tener 12 caracteres</mat-error>
+                        <mat-error *ngIf="formRepresentanteLegal.get('identificationNumber')?.hasError('maxlength')">El campo debe tener 10 caracteres</mat-error>
                         <mat-error *ngIf="formRepresentanteLegal.get('identificationNumber')?.hasError('pattern')">Debe contener solo números</mat-error>
                     </mat-form-field>
                 </div>
@@ -138,7 +138,7 @@
                 <h3>Adjuntar documentación</h3>
 
                 <h5>Por favor, considere que toda la documentación proporcionada debe presentarse en formato PDF, y estar vigente.</h5>
-                <p>Si está actuando en calidad de titular por favor cargar el "Documento de Identificación del Titular" de lo contrario cargar el "Documento de Identidad suplente o apoderado" y el "Documento que certifique su nombramiento a poder".</p>
+                <p class="mb-3">Si está actuando en calidad de titular por favor cargar el "Documento de Identificación del Titular" de lo contrario cargar el "Documento de Identidad suplente o apoderado" y el "Documento que certifique su nombramiento a poder".</p>
                 <br>
                 <div class="row mt-3">
                     <div class="col-6">
@@ -157,8 +157,6 @@
                         <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'docSuplente')"></app-file-input>
                     </div>
                 </div>
-
-                <h3>Opcional</h3>
 
                 <div class="row mt-3">
                     <div class="col-6">

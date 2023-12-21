@@ -9,6 +9,7 @@ import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { Store } from '@ngxs/store';
 import { authsState } from 'src/app/state/auth/auth.state';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 @Component({
   selector: 'app-parameters-metodos-autorizacion',
@@ -49,7 +50,7 @@ export class ParametersMetodosAutorizacionComponent {
 
   constructor(
     private parametersService: ParametersService,
-    private router: Router,
+    private snackbarService: SnackbarService,
     private routeActive: ActivatedRoute,
     private dialogService: DialogService,
     private fb: FormBuilder,

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DataService } from 'src/app/services/common/data.service';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 @Component({
   selector: 'app-acreditacion',
@@ -32,7 +33,7 @@ export class AcreditacionComponent {
 
   constructor(
     private solicitudesSrv: SolicitudesService,
-    private dataService: DataService,
+    private snackbarService: SnackbarService,
     private routeActive: ActivatedRoute,) {
          this.routeActive.paramMap.subscribe((params) => {
             const idsol= params.get('idSolicitud')
