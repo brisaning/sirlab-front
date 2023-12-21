@@ -115,20 +115,20 @@ export class FirmayEnvioComponent implements OnInit{
     .subscribe((data: any) => {
       console.log(data);
       if (data.isSuccess) {
-        alert('Datos guardados exitosamente');
+        this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
         this.contador++;
         this.textoBtnRetroceder = 'Volver a principal';
         this.solicitudesSrv.setbtnFInalPaso1(true);
         this.solicitudesSrv.setFormValidity(true);
         this.solicitudesSrv.setCurrentStep(8);
       } else {
-        alert('Ha ocurrido un error ' + data.messages);
+        this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
       }
     });
 
 
     } else {
-      alert('Por favor llena los campos del formulario y descarga el formato con su firma correspondiente');
+      this.snackbarService.open('Por favor llena los campos del formulario y descarga el formato con su firma correspondiente', 'Error', 'error');
     }
 
 

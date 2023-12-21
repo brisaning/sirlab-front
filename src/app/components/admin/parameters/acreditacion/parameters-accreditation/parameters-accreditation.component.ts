@@ -41,7 +41,6 @@ export class ParametersAccreditationComponent {
   ) {}
 
   ngOnInit() {
-    console.log('estoy en paramerCredeyditation');
     this.idParametro = this.routeActive.snapshot.params['idParametro'];
 
     if (this.idParametro == '1') {
@@ -69,7 +68,6 @@ export class ParametersAccreditationComponent {
 
 
   onSave() {
-    console.log(this.formGroup.value);
     this.formGroup.reset();
     this.matDialogRef.close();
   }
@@ -78,12 +76,12 @@ export class ParametersAccreditationComponent {
     this.matDialogRef = this.dialogService.openDialogTemplate({ template });
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      console.log(res);
+     // console.log(res);
     });
   }
 
   handleAction(actionElement: any) {
-    console.log(actionElement);
+    //console.log(actionElement);
    /*  if (Action.create === actionElement.action) {
       this.router.navigate([
         `/admin/parametros-componentes/${actionElement.element.idMatriz}`,

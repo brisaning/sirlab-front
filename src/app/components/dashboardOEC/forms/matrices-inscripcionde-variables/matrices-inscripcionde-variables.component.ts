@@ -228,13 +228,13 @@ export class MatricesInscripciondeVariablesComponent {
     .subscribe((data: any) => {
       console.log(data);
       if (data.isSuccess) {
-        alert('Datos guardados exitosamente');
+        this.snackbarService.open('Datos guardados correctamente', 'Correcto', 'success');
        // this.solicitudesSrv.setbtnFInalPaso1(true);
        // this.solicitudesSrv.setFormValidity(true);
 
     this.solicitudesService.setFormValidity(true);
       } else {
-        alert('Ha ocurrido un error ' + data.messages);
+        this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
       }
     });
   }

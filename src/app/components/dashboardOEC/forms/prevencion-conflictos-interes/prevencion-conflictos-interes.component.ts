@@ -134,7 +134,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
 
       this.formulariosDinamicos.push(nuevoFormulario);
     } else {
-      alert('Solo se permiten 4 formularios.');
+      this.snackbarService.open('Solo se permite agregar máximo 4 formularios', 'Error', 'error');
     }
   }
 
@@ -150,7 +150,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
 
       this.formulariosDinamicos2.push(nuevoFormulario);
     } else {
-      alert('Solo se permiten 4 formularios.');
+      this.snackbarService.open('Solo se permite agregar máximo 4 formularios', 'Error', 'error');
     }
   }
 
@@ -179,7 +179,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
       this.registerData();
     } else {
       this.solicitudesSrv.setFormValidity(false);
-      alert('Por favor ingresa los datos del servcio correspondiente.');
+      this.snackbarService.open('Por favor ingresa los datos del servcio correspondiente.', 'Error', 'error');
     }
 
   }
@@ -246,13 +246,11 @@ export class PrevencionConflictosInteresComponent implements OnInit {
         .subscribe((data: any) => {
           console.log(data);
           if (data.isSuccess) {
-            alert(
-              data.messages
-            );
+            this.snackbarService.open(data.messages, 'Correcto', 'success');
             this.solicitudesSrv.setFormValidity(true);
             this.solicitudesSrv.setbtnFInalPaso1(true);
           } else {
-            alert('Ha ocurrido un error' + data.messages);
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
         });
     }

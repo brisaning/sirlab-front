@@ -508,7 +508,7 @@ export class UsersComponent {
       this.action = 'UpdatePassword';
       this.editUserSubmit();
     } else {
-      alert('las contraseñas ingresadas no coinciden');
+      this.snackbarService.open('Las contraseñas ingresadas no coinciden', 'Error', 'error');
     }
   }
 
@@ -549,9 +549,9 @@ export class UsersComponent {
 
     this.usrSvc.AddRolUser(roles).subscribe((data: any) => {
       if (data) {
-        alert('permisos guardados correctamente');
+        this.snackbarService.open('Permisos guardados correctamente', 'Correcto', 'success');
       } else {
-        alert('Ha ocurrido un error');
+        this.snackbarService.open('Ha ocurrido un error', 'Error', 'error');
       }
       this.closeDialog();
     });

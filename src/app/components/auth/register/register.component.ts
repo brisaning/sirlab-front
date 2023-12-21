@@ -137,6 +137,7 @@ export class RegisterComponent {
         (data: any)=>{
           if (data['isSuccess']) {
             alert('Usuario creado exitosamente');
+            this.snackbarService.open('Usuario creado exitosamente', 'Correcto', 'success');
             this.route.navigate(['/auth/login'])
           }
         }

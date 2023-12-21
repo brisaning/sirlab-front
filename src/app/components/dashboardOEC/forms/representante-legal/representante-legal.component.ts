@@ -234,10 +234,10 @@ export class RepresentanteLegalComponent implements OnInit {
       .subscribe((data: any) => {
         console.log(data);
         if (data.isSuccess) {
-          alert('Datos guardados exitosamente');
+          this.snackbarService.open('Registro guardado correctamente', 'Correcto', 'success');
           this.contador++;
         } else {
-          alert('Ha ocurrido un error ' + data.messages);
+          this.snackbarService.open('Ha ocurrido un error ' + data.messages, 'Error', 'error');
         }
       });
   }
@@ -279,7 +279,7 @@ export class RepresentanteLegalComponent implements OnInit {
     ) {
       this.enviarData(data);
     } else {
-      alert('Por favor subir los documentos correspondientes');
+      this.snackbarService.open('Por favor subir los documentos correspondientes', 'Error', 'error');
     }
   }
 
@@ -289,11 +289,11 @@ export class RepresentanteLegalComponent implements OnInit {
       .subscribe((data: any) => {
         console.log(data);
         if (data.isSuccess) {
-          alert('Datos guardados exitosamente');
+          this.snackbarService.open('Registro guardado correctamente', 'Correcto', 'success');
           this.solicitudesSrv.setbtnFInalPaso1(true);
           this.solicitudesSrv.setFormValidity(true);
         } else {
-          alert('Ha ocurrido un error ' + data.messages);
+          this.snackbarService.open('Ha ocurrido un error ' + data.messages, 'Error', 'error');
         }
       });
   }

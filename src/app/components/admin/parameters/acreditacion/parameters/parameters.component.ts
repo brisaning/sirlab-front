@@ -41,7 +41,6 @@ export class ParametersComponent {
     this.yourData = this.dataStatic.filter((item: any) =>
       item.name.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
-    console.log(this.yourData);
     this.cdr.detectChanges();
     this.tableComp.cargeData();
   }
@@ -54,7 +53,6 @@ export class ParametersComponent {
   }
 
   handleAction(actionElement: any) {
-    //console.log(actionElement);
     let IdParametro = 0;
     switch (actionElement.action) {
       case Action.create :

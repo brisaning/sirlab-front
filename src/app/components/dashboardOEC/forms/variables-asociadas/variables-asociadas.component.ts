@@ -479,7 +479,7 @@ export class VariablesAsociadasComponent {
         .subscribe((data: any) => {
           console.log(data);
           if (data.isSuccess) {
-            alert('Datos guardados exitosamente');
+            this.snackbarService.open('Datos guardados correctamente', 'Correcto', 'success');
             this.solicitudesSrv.setbtnFInalPaso1(true);
             this.solicitudesSrv.setFormValidity(true);
           } else {

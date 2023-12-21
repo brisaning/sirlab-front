@@ -139,7 +139,7 @@ export class ParametersAllAutorizacionComponent {
         this.dataStatic = data;
         this.isLoading = true;
       } else {
-        alert('Error al realizar la consulta');
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
       }
     });
     this.isLoading = false;
@@ -234,10 +234,9 @@ export class ParametersAllAutorizacionComponent {
   deleteComponent() {
     this.parametersService.DeleteMatrizllena(this.dataSelect).subscribe((data) => {
       if (data) {
-        console.log(data);
-        alert('Registro creado correctamente');
+        this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
       } else {
-        alert('Ha ocurrido un error, por favor intenta màs tarde');
+        this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
       }
     });
   }
@@ -245,10 +244,9 @@ export class ParametersAllAutorizacionComponent {
   activeComponent() {
     this.parametersService.DeleteMatrizllena(this.dataSelect).subscribe((data) => {
       if (data) {
-        console.log(data);
-        alert('Registro creado correctamente');
+        this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
       } else {
-        alert('Ha ocurrido un error, por favor intenta màs tarde');
+        this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
       }
     });
   }

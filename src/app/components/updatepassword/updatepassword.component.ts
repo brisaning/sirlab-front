@@ -113,10 +113,10 @@ export class UpdatepasswordComponent {
           .subscribe((data: any) => {
             console.log(data);
             if (data['isSuccess']) {
-              alert('Tu clave se ha actualizado exitosamente');
+              this.snackbarService.open('Tu clave se ha actualizado exitosamente', 'Correcto', 'success');
               this.route.navigate(['/dashboard']);
             } else {
-              alert(data['messages']);
+              this.snackbarService.open(data.messages, 'Error', 'error');
             }
           });
 

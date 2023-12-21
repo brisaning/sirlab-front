@@ -334,9 +334,9 @@ export class RolesComponent implements OnInit {
           console.log(data);
           if (data.isSuccess) {
             this.dataSelect.idRol = data.idRol;
-            alert(data.messages);
+            this.snackbarService.open(data.messages, 'Correcto', 'success');
           } else {
-            alert(data.messages);
+            this.snackbarService.open(data.messages, 'Error', 'error');
             this.roleForm.reset();
           }
           this.closeDialog();
@@ -367,9 +367,9 @@ export class RolesComponent implements OnInit {
 
             if (data.isSuccess) {
               this.dataRol();
-              alert(data.messages);
+              this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
             } else {
-              alert(data.messages);
+              this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
 
             }
             this.roleForm.reset();
@@ -410,7 +410,7 @@ export class RolesComponent implements OnInit {
         this.updatetablaPerm();
         this.closeDialog();
       } else {
-        alert('error');
+        this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
       }
       this.dataRol();
     });
@@ -433,7 +433,7 @@ export class RolesComponent implements OnInit {
       this.dataAllRolesSeguridad[indexEncontrado].desAcceso = resultado;
     } else {
       if (this.moduloSelect.id == 0) {
-        alert('selecciona un modulo');
+        this.snackbarService.open('Selecciona un módulo por favor.', 'Info', 'info');
       } else {
         let arraAux: any = [...this.dataAllRolesSeguridad];
         elementosSeleccionados.map((element) => {
@@ -460,7 +460,7 @@ export class RolesComponent implements OnInit {
       if (data) {
         console.log(data);
         if (data.isSuccess) {
-          alert('El rol se ha eliminado correctamente.');
+          this.snackbarService.open('Se ha eliminado el registro correctamente', 'Correcto', 'success');
           this.dataRol();
         }
         if (
@@ -468,11 +468,11 @@ export class RolesComponent implements OnInit {
           data.messages ==
             'Rol tiene permisos.. por favor elimine los permisos primero'
         ) {
-          alert(data.messages);
+          this.snackbarService.open('Rol tiene permisos.. por favor elimine los permisos primero', 'Error', 'error');
         }
         this.closeDialog();
       } else {
-        alert('Ha ocurrido Un error intenta mas tarde.');
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
         this.closeDialog();
       }
     });

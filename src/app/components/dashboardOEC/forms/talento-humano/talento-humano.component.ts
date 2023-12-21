@@ -246,15 +246,15 @@ export class TalentoHumanoComponent implements OnInit {
         .subscribe((data: any) => {
           console.log(data);
           if (data.isSuccess) {
-            alert('Datos guardados exitosamente');
+            this.snackbarService.open('Registro guardado correctamente', 'Correcto', 'success');
             this.solicitudesSrv.setbtnFInalPaso1(true);
             this.solicitudesSrv.setFormValidity(true);
           } else {
-            alert('Ha ocurrido un error ' + data.messages);
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
         });
     } else {
-      alert('Por favor selecciona por lo menos un personal de talento humano.');
+      this.snackbarService.open('Por favor selecciona por lo menos un personal de talento humano.', 'Error', 'error');
     }
 
   }

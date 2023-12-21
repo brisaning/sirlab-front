@@ -108,11 +108,9 @@ export class ParametersArraysComponent implements OnInit {
   }
 
   onSearch() {
-    //console.log( this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>
       item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
-    console.log(this.yourData);
     this.tableComp.cargeData();
   }
 
@@ -140,7 +138,6 @@ export class ParametersArraysComponent implements OnInit {
         this.parametersService.insertMatriz(data).subscribe(
             data=>{
               if (data) {
-                console.log(data);
                 this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
                 this.getAllMatriz();
               } else {
@@ -152,7 +149,6 @@ export class ParametersArraysComponent implements OnInit {
         this.parametersService.editMatriz(data).subscribe(
           data=>{
             if (data) {
-              console.log(data);
               this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
               this.getAllMatriz();
             } else {
@@ -195,7 +191,6 @@ export class ParametersArraysComponent implements OnInit {
   }
 
   handleAction(actionElement: any) {
-    console.log(actionElement);
     if (Action.create === actionElement.action) {
       this.router.navigate([
         `/admin/parametros-componentes/${this.idParametro}/${actionElement.element.idMatriz}`,

@@ -129,7 +129,7 @@ idComponente='';
         this.dataStatic = data;
         this.isLoading = true;
       } else {
-        alert('Error al realizar la consulta');
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
       }
     });
   }
@@ -141,7 +141,7 @@ idComponente='';
         this.dataStatic2 = data;
         this.isLoading = true;
       } else {
-        alert('Error al realizar la consulta');
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
       }
     });
   }
@@ -189,20 +189,19 @@ idComponente='';
         this.parametersService.InsertActividad(data).subscribe((data) => {
           if (data) {
             console.log(data);
-            alert('Registro creado correctamente');
+            this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
              this.getAllActividad(this.idParametroMatriz, this.idComponente);
           } else {
-            alert('Ha ocurrido un error, por favor intenta màs tarde');
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
         });
       } else if (this.action == 'Editar') {
         this.parametersService.EditActividad(data).subscribe((data) => {
           if (data) {
-            console.log(data);
-            alert('Registro creado correctamente');
+            this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
              this.getAllActividad(this.idParametroMatriz, this.idComponente);
           } else {
-            alert('Ha ocurrido un error, por favor intenta màs tarde');
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
         });
       }

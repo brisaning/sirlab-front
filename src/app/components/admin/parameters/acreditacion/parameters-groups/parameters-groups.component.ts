@@ -123,11 +123,9 @@ export class ParametersGroupsComponent {
   }
 
   onSearch() {
-    //console.log( this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>
       item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
-    console.log(this.yourData);
     this.tableComp.cargeData();
   }
 
@@ -158,7 +156,6 @@ export class ParametersGroupsComponent {
         this.parametersService.InsertGrupo(data).subscribe(
             data=>{
               if (data) {
-                console.log(data);
                 this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
                 this.getAllGrupo();
               } else {
@@ -214,7 +211,6 @@ export class ParametersGroupsComponent {
   }
 
   handleAction(actionElement: any) {
-    console.log(actionElement);
     if (Action.create === actionElement.action) {
       this.router.navigate([
         `/admin/parametros-variables/${this.idParametro}/${this.idParametroMatriz}/${this.idComponente}/${this.idActividad}/${actionElement.element.idGrupo}`,

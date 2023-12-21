@@ -249,11 +249,11 @@ export class InformacionActividadesComponent implements OnInit {
             this.solicitudesSrv.setbtnFInalPaso1(true);
             this.solicitudesSrv.setFormValidity(true);
           } else {
-            alert('Ha ocurrido un error ' + data.messages);
+            this.snackbarService.open('Ha ocurrido un error ' + data.messages, 'Error', 'error');
           }
         });
     } else {
-      alert('Por favor selecciona por lo menos un personal de talento humano.');
+      this.snackbarService.open('Por favor agrega como mínimo un registro', 'Error', 'error');
     }
 
   }

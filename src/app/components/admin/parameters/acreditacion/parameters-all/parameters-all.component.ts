@@ -145,7 +145,6 @@ export class ParametersAllComponent {
   }
 
   onSearch() {
-    console.log(this.searchTerm.toLowerCase());
     this.parameters = this.dataStatic.filter(
       (item: any) =>
         item.matrizDescripcion
@@ -170,7 +169,7 @@ export class ParametersAllComponent {
           .toLowerCase()
           .includes(this.searchTerm.toLowerCase())
     );
- console.log(this.parameters);
+ //console.log(this.parameters);
     this.tableComp.cargeData();
 
   }
@@ -230,7 +229,6 @@ export class ParametersAllComponent {
   deleteComponent() {
     this.parametersService.DeleteMatrizllena(this.dataSelect).subscribe((data) => {
       if (data) {
-        console.log(data);
         this.snackbarService.open('Registro eliminado correctamente', 'Correcto', 'success');
       } else {
         this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
@@ -241,7 +239,6 @@ export class ParametersAllComponent {
   activeComponent() {
     this.parametersService.DeleteMatrizllena(this.dataSelect).subscribe((data) => {
       if (data) {
-        console.log(data);
         this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
       } else {
         this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');

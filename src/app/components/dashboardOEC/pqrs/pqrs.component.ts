@@ -86,7 +86,7 @@ export class PqrsComponent implements OnInit{
           promises.push(this.readFile(files[i], i));
         }
         else {
-          alert('solo es posible subir archivos .pdf');
+          this.snackbarService.open('solo es posible subir archivos .pdf', 'Error', 'error');
         }
       }
 
@@ -164,9 +164,9 @@ export class PqrsComponent implements OnInit{
       this.gnrSrv.InsertQuejas(dataSentPqrs).subscribe(
         (data:any)=>{
           if (data.isSuccess) {
-            alert('registro guardado correctamente');
+            this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
           } else {
-            alert('ha ocurrido un error, por favor intente mas tarde. ');
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
         }
       )
