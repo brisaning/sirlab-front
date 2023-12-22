@@ -1,54 +1,65 @@
 <div class="content">
-    <div class="row">
-        <div class="col title">
+    <div class="row" style="background-color: #EEF8FF;">
+        <div class="col title" style="display: table; height: 96px;">
             <h1>Solicitud de autorización</h1>
+            <!--   <button mat-button color="primary" class="btncolorGreenSirlab"><mat-icon>save</mat-icon>GUARDAR
+              BORRADOR</button> -->
         </div>
     </div>
     <div class="row">
-        <div class="col-3">
-
+        <div class="col-2">
+            <!-- <span class="ico" *ngIf="currentStep==1">1</span><span class="ico" *ngIf="currentStep==1" style="background-color: green !important;">✔</span>     -->
             <ul class="list-group">
-                <li class="list-group-item active">
-                    <a [routerLink]="" routerLinkActive="active-link">
-                        <span class="ico">1</span> Identificación organismo de evaluación de la conformidad </a>
-                </li>
-                <li class="list-group-item disabled">
-                    <a [routerLink]="" routerLinkActive="active-link">
-                        <span class="ico">2</span> Represente legal/ suplente o apoderado </a>
-                </li>
-                <li class="list-group-item disabled">
-                    <a [routerLink]="" routerLinkActive="active-link">
-                        <span class="ico">3</span> Información para prevenir posibles conflictos de interés </a>
-                </li>
-                <li class="list-group-item disabled">
-                    <a [routerLink]="" routerLinkActive="active-link">
-                        <span class="ico">4</span>Selección de Matrices e inscripción de variables </a>
-                </li>
-                <li class="list-group-item disabled">
-                    <a [routerLink]="" routerLinkActive="active-link">
-                        <span class="ico">5</span> Alcance </a>
-                </li>
-                <li class="list-group-item disabled">
-                    <a [routerLink]="" routerLinkActive="active-link">
-                        <span class="ico">6</span> Talento humano </a>
-                </li>
-                <li class="list-group-item disabled">
-                    <a [routerLink]="" routerLinkActive="active-link">
-                        <span class="ico">6</span> Firma y envio de la solicitud</a>
+                <li *ngFor="let tab of tabs" [class.list-group-item]="true" [class.active]="tab.id === currentStep" [class.disabled]="tab.disabled">
+                    <a (click)="changeTab(tab.id)" routerLinkActive="active-link">
+                        <span class="ico">{{ tab.id }}</span> {{ tab.label }}
+                    </a>
                 </li>
             </ul>
 
         </div>
-        <div class="col">
+        <div class="col-10">
             <div class="main">
-                <app-identificacion-organimo></app-identificacion-organimo>
-                <app-representante-legal></app-representante-legal>
-                <app-prevencion-conflictos-interes></app-prevencion-conflictos-interes>
-                <app-matrices-inscripcionde-variables></app-matrices-inscripcionde-variables>
-                <app-alcance></app-alcance>
-                <app-talento-humano></app-talento-humano>
-                <app-firmay-envio></app-firmay-envio>
+
+                <div class="row">
+                    <ng-container *ngIf="currentStep === 1">
+                        <app-identificacion-organimo [idSolicitud]="idSolicitud"></app-identificacion-organimo>
+                    </ng-container>
+                    <ng-container *ngIf="currentStep === 2">
+                        <app-representante-legal [idSolicitud]="idSolicitud"></app-representante-legal>
+                    </ng-container>
+                    <ng-container *ngIf="currentStep === 3">
+                        <app-variables-asociadas [idSolicitud]="idSolicitud"></app-variables-asociadas>
+                    </ng-container>
+                    <ng-container *ngIf="currentStep === 4">
+                        <app-matrices-inscripcionde-variables [idSolicitud]="idSolicitud"></app-matrices-inscripcionde-variables>
+                    </ng-container>
+                    <ng-container *ngIf="currentStep === 5">
+                        <app-alcance [idSolicitud]="idSolicitud"></app-alcance>
+                    </ng-container>
+                    <ng-container *ngIf="currentStep === 6">
+                        <app-talento-humano [idSolicitud]="idSolicitud"></app-talento-humano>
+                    </ng-container>
+                    <ng-container *ngIf="currentStep === 6 ||currentStep === 7 ">
+                        <app-firmay-envio [idSolicitud]="idSolicitud"></app-firmay-envio>
+                    </ng-container>
+                </div>
+                <div class="row m-3" *ngIf="btnFInalPaso1Valid">
+                    <div class="col-4">
+
+                    </div>
+                    <div class="col-4" *ngIf="currentStep !== 7">
+                        <button mat-stroked-button color="primary" class="btnCancel" (click)="atras()"> {{textoBtnAtras}} </button>
+                    </div>
+                    <div class="col-4" *ngIf="currentStep < 6 ">
+                        <button mat-stroked-button color="primary" class="btnSgt" (click)="siguiente()"> {{textBtnSiguiente}} </button>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
+
+
+
 </div>

@@ -9,6 +9,7 @@ import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { Action } from '../../../../core/const/action';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { Store } from '@ngxs/store';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 @Component({
   selector: 'app-talento-humano',
@@ -53,12 +54,16 @@ export class TalentoHumanoComponent implements OnInit {
   formTalentoHumano: FormGroup;
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
+  @Input()
+  tipoSolicitud!: number;
+
   constructor(
     private fb: FormBuilder,
     private cdr: ChangeDetectorRef,
     private dialogService: DialogService,
     private store: Store,
     private solicitudesSrv: SolicitudesService,
+    private snackbarService: SnackbarService,
   ) {
     this.formTalentoHumano = this.fb.group({
       nombre: ['', [  Validators.required,  Validators.minLength(6), Validators.maxLength(50) ]],

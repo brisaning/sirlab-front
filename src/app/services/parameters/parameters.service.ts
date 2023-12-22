@@ -27,6 +27,17 @@ export class ParametersService {
       );
   }
 
+
+  getMatrizLaboratorioSolicitud(id:string){
+    return this.http
+    .get<ApiResponseAcreditacion>(`${this.apiUrl}Parametros/GetMatrizLaboratorioSolicitud?IdSolicitud=${id}`)
+    .pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
   getAllMatriz(idParametro:number) {
     return this.http.get<ApiResponseAcreditacion>(`${this.apiUrl}Matriz/GetAllMatriz?acreditacionAutorizacion=${idParametro}`).pipe(
       map((dataResult) => {

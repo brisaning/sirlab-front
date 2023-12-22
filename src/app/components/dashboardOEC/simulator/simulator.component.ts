@@ -239,7 +239,6 @@ export class SimulatorComponent implements OnInit {
     if (Action.create === event.action) {
       this.parametersAdd.push(event.element);
       this.showTableMatrizAdd = true;
-      console.log(this.parametersAdd);
     }
     if (Action.delete === event.action) {
       this.parametersAdd = this.parametersAdd.filter(e => e != event.element);
@@ -250,7 +249,6 @@ export class SimulatorComponent implements OnInit {
     if (Action.create === event.action) {
       this.elementActividad.push(event.element);
       this.showTableMatrizAdd = true;
-      console.log(this.elementActividad);
     }
     if (Action.delete === event.action) {
       this.elementActividad = this.elementActividad.filter(e => e != event.element);

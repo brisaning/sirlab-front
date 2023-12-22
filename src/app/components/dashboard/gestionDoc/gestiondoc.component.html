@@ -1,51 +1,25 @@
 <div class="row">
   <div class="content">
+    <app-snackbar [message]="messageGeneral" [action]="action" [panelClass]="panelClass"></app-snackbar>
     <p class="title">Gestión Documental</p>
     <hr color="gray" width="100%" size="2" align="left" />
-    <div class="form">
+    <div class="table-container">
       <mat-grid-list cols="6" rowHeight="83px">
         <mat-grid-tile colspan="1" rowspan="1">
-          <mat-form-field appearance="outline">
-            <mat-label>Tipo de solicitud</mat-label>
-            <input matInput placeholder="Placeholder" />
-          </mat-form-field>
-        </mat-grid-tile>
-        <mat-grid-tile colspan="1" rowspan="1">
-          <mat-form-field appearance="outline">
-            <mat-label>Proceso</mat-label>
-            <input matInput placeholder="Placeholder" />
-          </mat-form-field>
-        </mat-grid-tile>
-        <mat-grid-tile colspan="1" rowspan="1">
-          <mat-form-field appearance="outline">
-            <mat-label>Actividad</mat-label>
-            <input matInput placeholder="Placeholder" />
-          </mat-form-field>
-        </mat-grid-tile>
-        <mat-grid-tile colspan="1" rowspan="1"> </mat-grid-tile>
-        <mat-grid-tile colspan="1" rowspan="1">
-          <button mat-raised-button color="primary" id="btnObservaciones" (click)="openModalLoadFiles()">
-            <mat-icon style="color: yellow">notification_important</mat-icon>
-            Tiene Observaciones
-          </button>
-        </mat-grid-tile>
-      </mat-grid-list>
-    </div>
-    <hr color="gray" width="100%" size="2" align="left" />
-    <div class="form">
-      <mat-grid-list cols="6" rowHeight="83px">
-        <mat-grid-tile colspan="1" rowspan="1">
-          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="openModalObs()" *ngIf="asignacion == 1">
+          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="asignAllSolicitud()"
+            [disabled]="asignacion == 0">
             ASIGNACIÓN AUTOMÁTICA
           </button>
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1">
-          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="openModalObs()" *ngIf="solicitud == 1">
+          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="openModalObs()"
+            [disabled]="solicitud == 0">
             VER SOLICITUD
           </button>
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1">
-          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="openModalObs()" *ngIf="datoOEC == 1">
+          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="openModalObs()"
+            [disabled]="datoOEC == 0">
             VER DATOS OEC
           </button>
         </mat-grid-tile>
@@ -63,14 +37,16 @@
           <mat-form-field appearance="outline">
             <mat-label>Buscar</mat-label>
             <mat-icon matSuffix>search</mat-icon>
-            <input matInput placeholder="Buscar..." />
+            <input matInput placeholder="Buscar..." [(ngModel)]="searchTerm" (input)="onSearch()" />
           </mat-form-field>
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Tipo de solicitud</mat-label>
-            <mat-select>
-              <mat-option value="suboption3">Seleccione...</mat-option>
+            <mat-select placeholder="Tipo de solicitud" [(ngModel)]="descripcionTipoSolicitud"
+              (ngModelChange)="onSearchSelect()">
+              <mat-option *ngFor="let option of options_tipo_solicitud" [value]="option.descripcion">{{
+                option.descripcion }}</mat-option>
             </mat-select>
           </mat-form-field>
         </mat-grid-tile>
@@ -79,6 +55,37 @@
     </div>
     <app-tablet [data]="solicitudTable" [headers]="headers" [actions]="actions"
       (actionClicked)="handleAction($event)"></app-tablet><br />
+    <hr color="gray" width="100%" size="2" align="left" />
+    <div class="form">
+      <mat-grid-list cols="6" rowHeight="100px">
+        <mat-grid-tile colspan="1" rowspan="1">
+          <mat-form-field appearance="outline">
+            <mat-label>Tipo de solicitud</mat-label>
+            <input [disabled]="tipoSolicitud == null" matInput [value]="tipoSolicitud" />
+          </mat-form-field>
+        </mat-grid-tile>
+        <mat-grid-tile colspan="1" rowspan="1">
+          <mat-form-field appearance="outline">
+            <mat-label>Proceso</mat-label>
+            <input [disabled]="proceso == null" matInput [value]="proceso" />
+          </mat-form-field>
+        </mat-grid-tile>
+        <mat-grid-tile colspan="1" rowspan="1">
+          <mat-form-field appearance="outline">
+            <mat-label>Actividad</mat-label>
+            <input [disabled]="actividad == null" matInput [value]="actividad" />
+          </mat-form-field>
+        </mat-grid-tile>
+        <mat-grid-tile colspan="1" rowspan="1"> </mat-grid-tile>
+        <mat-grid-tile colspan="1" rowspan="1">
+          <button [disabled]="observaciones == null" mat-raised-button color="primary" id="btnObservaciones"
+            (click)="openModalObs()">
+            <mat-icon style="color: yellow">notification_important</mat-icon>
+            Tiene Observaciones
+          </button>
+        </mat-grid-tile>
+      </mat-grid-list>
+    </div>
     <div class="padre" *ngIf="documentosdeOEC == 1">
       <div class="icon">
         <mat-icon style="color: #0062A9">folder_open</mat-icon>
@@ -104,7 +111,7 @@
         </mat-grid-tile>
       </mat-grid-list>
     </div>
-    <app-tablet *ngIf="documentosdeOEC == 1" [data]="solicitudTable" [headers]="headers" [actions]="actions"
+    <app-tablet *ngIf="documentosdeOEC == 1" [data]="documentosdeOECTable" [headers]="headersOEC" [actions]="actionsOEC"
       (actionClicked)="handleAction($event)"></app-tablet>
     <hr *ngIf="documentosdeOEC == 1" color="gray" width="100%" size="2" align="left" />
     <div class="form2" *ngIf="diasAdic == 1">
@@ -130,44 +137,34 @@
         </mat-grid-tile>
       </mat-grid-list>
     </div>
-    <hr color="gray" width="100%" size="2" align="left" />
+    <hr *ngIf="agendamiento == 1" color="gray" width="100%" size="2" align="left" />
     <br>
     <div class="padre" *ngIf="agendamiento == 1">
       <div class="subtitle">PROGRAMAR AGENDAMIENTO</div>
     </div>
     <br>
-    <div class="form2" *ngIf="agendamiento == 1">
+    <div class="form2" *ngIf="cantidadParametros > 0">
       <mat-grid-list cols="6" rowHeight="150px">
-        <mat-grid-tile colspan="2" rowspan="1">
-          <table class="table">
-            <th class="thtable" colspan="3">ORGANIZACIÓN</th>
-            <tbody>
-              <tr>
-                <td class="tdtitle">Item organización</td>
-              </tr>
-            </tbody>
-          </table>
-        </mat-grid-tile>
-        <mat-grid-tile colspan="2" rowspan="1">
+        <mat-grid-tile colspan="3" rowspan="1">
           <table class="table">
             <th class="thtable" colspan="3">NÚMERO TOTAL<br>DE PARÁMETROS A EVALUAR</th>
             <tbody>
               <tr>
                 <td class="tdtitle">Parámetros</td>
                 <td></td>
-                <td class="tdprice">25</td>
+                <td class="tdprice">{{cantidadParametros}}</td>
               </tr>
             </tbody>
           </table>
         </mat-grid-tile>
-        <mat-grid-tile colspan="2" rowspan="1">
+        <mat-grid-tile colspan="3" rowspan="1">
           <table class="table">
             <th class="thtable" colspan="3">NÚMERO TOTAL<br>DE DÍAS DE EVALUACIÓN</th>
             <tbody>
               <tr>
                 <td class="tdtitle">Días</td>
                 <td></td>
-                <td class="tdprice">40</td>
+                <td class="tdprice">{{diasEvaluacion}}</td>
               </tr>
             </tbody>
           </table>
@@ -229,7 +226,7 @@
     <app-tablet *ngIf="agendamiento == 1" [data]="solicitudTable" [headers]="headersVars" [actions]="actions2"
       (actionClicked)="handleAction($event)"></app-tablet><br />
     <hr color="gray" width="100%" size="2" align="left" />
-    <div class="form2">
+    <div class="form2" *ngIf="prorroga == 1">
       <mat-grid-list cols="6" rowHeight="83px">
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
@@ -242,29 +239,29 @@
         <mat-grid-tile colspan="1" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Días de aplazamiento</mat-label>
-            <mat-select>
-              <mat-option value="suboption3">15</mat-option>
-            </mat-select>
+            <input matInput [value]="diasAplazamiento" />
           </mat-form-field>
         </mat-grid-tile>
       </mat-grid-list>
     </div>
-    <hr color="gray" width="100%" size="2" align="left" />
+    <hr *ngIf="agendamiento == 1" color="gray" width="100%" size="2" align="left" />
     <div class="form2">
       <mat-grid-list cols="6" rowHeight="83px">
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Estado</mat-label>
-            <mat-select>
-              <mat-option value="suboption3">Proyección cotización</mat-option>
+            <mat-select placeholder="Estadp" [(ngModel)]="idestadoNuevo">
+              <mat-option *ngFor="let option of options_estados_nuevos" [value]="option.idEstadosSolicitud">{{
+                option.descripcion }}</mat-option>
             </mat-select>
           </mat-form-field>
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Enviar a</mat-label>
-            <mat-select>
-              <mat-option value="suboption3">Evaluador líder</mat-option>
+            <mat-select placeholder="Estadp" [(ngModel)]="idusuarioNuevo">
+              <mat-option *ngFor="let option of options_usuarios_reenviar" [value]="option.idUsuario">{{
+                option.nombres }} {{option.apellidos}}</mat-option>
             </mat-select>
           </mat-form-field>
         </mat-grid-tile>
@@ -283,7 +280,8 @@
       próximo responsable en el proceso pueda tenerlo en cuenta.
     </p>
     <mat-form-field class="example-full-width">
-      <textarea matInput placeholder="Observaciones del JR  sobre la solicitud etc.."></textarea>
+      <textarea matInput placeholder="Observaciones del JR  sobre la solicitud etc.."
+        [(ngModel)]="observacionesGenerales"></textarea>
     </mat-form-field>
     <div class="padre" *ngIf="orfeo == 1">
       <div class="icon">
@@ -315,11 +313,11 @@
       <div class="subtitle">Documentación del proceso de la solicitud</div>
     </div>
     <br>
-    <app-tablet *ngIf="documentos == 1" [data]="solicitudTable" [headers]="headers" [actions]="actions"
-      (actionClicked)="handleAction($event)"></app-tablet>
+    <app-tablet *ngIf="documentos == 1" [data]="documentosdeProcesoSolicitudTable" [headers]="headersOEC"
+      [actions]="actionsProcesoSolicitud" (actionClicked)="handleAction($event)"></app-tablet>
     <hr *ngIf="documentos == 1" color="gray" width="100%" size="2" align="left" />
     <div id="divBtnEnviar">
-      <button mat-raised-button color="primary" id="btnEnviar">ENVIAR</button>
+      <button mat-raised-button color="primary" id="btnEnviar" (click)="grabaWorkFlow()">ENVIAR</button>
     </div>
   </div>
 </div>
@@ -329,7 +327,7 @@
   <div mat-dialog-content>
     <mat-form-field>
       <mat-label>Textarea</mat-label>
-      <textarea matInput></textarea>
+      <textarea matInput [value]="observaciones"></textarea>
     </mat-form-field>
   </div>
   <div mat-dialog-actions>

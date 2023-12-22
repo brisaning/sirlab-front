@@ -17,6 +17,7 @@ import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { DataService } from 'src/app/services/common/data.service';
 import { FiltersComponent } from 'src/app/shared/filters/filters.component';
 import { matrizllenaModel } from 'src/app/core/models/parameters';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 @Component({
   selector: 'app-parameters-all',
@@ -81,7 +82,7 @@ export class ParametersAllComponent {
   constructor(
     private parametersService: ParametersService,
     private router: Router,
-    private routeActive: ActivatedRoute,
+    private snackbarService: SnackbarService,
     private dialogService: DialogService,
     private fb: FormBuilder,
     private dataService: DataService,
@@ -137,7 +138,7 @@ export class ParametersAllComponent {
         this.dataStatic = data;
         this.isLoading = true;
       } else {
-        alert('Error al realizar la consulta');
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
       }
     });
     this.isLoading = false;
@@ -230,9 +231,9 @@ export class ParametersAllComponent {
     this.parametersService.DeleteMatrizllena(this.dataSelect).subscribe((data) => {
       if (data) {
         console.log(data);
-        alert('Registro creado correctamente');
+        this.snackbarService.open('Registro eliminado correctamente', 'Correcto', 'success');
       } else {
-        alert('Ha ocurrido un error, por favor intenta màs tarde');
+        this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
       }
     });
   }
@@ -241,9 +242,9 @@ export class ParametersAllComponent {
     this.parametersService.DeleteMatrizllena(this.dataSelect).subscribe((data) => {
       if (data) {
         console.log(data);
-        alert('Registro creado correctamente');
+        this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
       } else {
-        alert('Ha ocurrido un error, por favor intenta màs tarde');
+        this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
       }
     });
   }

@@ -14,6 +14,7 @@ import {
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { requestChangePassword } from 'src/app/core/models/auth.model';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 @Component({
   selector: 'app-updatepassword',
@@ -36,7 +37,7 @@ export class UpdatepasswordComponent {
     private gnralSrv: GeneralhttpService,
     private route: Router,
     private fb: FormBuilder,
-    private ActiveRouter: ActivatedRoute,
+    private snackbarService: SnackbarService,
     private store: Store,
     private router: Router
   ) {

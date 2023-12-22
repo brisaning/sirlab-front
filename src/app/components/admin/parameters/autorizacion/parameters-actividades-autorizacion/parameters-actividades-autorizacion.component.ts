@@ -14,6 +14,7 @@ import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { Store } from '@ngxs/store';
 import { authsState } from 'src/app/state/auth/auth.state';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 @Component({
   selector: 'app-parameters-actividades-autorizacion',
@@ -66,7 +67,8 @@ idComponente='';
     private routeActive: ActivatedRoute,
     private dialogService: DialogService,
     private fb: FormBuilder,
-    private store: Store
+    private store: Store,
+    private snackbarService: SnackbarService,
   ) {
     this.parametersForm = this.fb.group({
       descripcion: ['', [Validators.required, Validators.minLength(6), this.noSpecialCharsValidator()]],

@@ -3,6 +3,7 @@ import { AuthService } from '../../../services/auth/auth.service';
 import { FormGroup, FormBuilder, Validators, FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { responseUserResult } from 'src/app/core/models/admin.model';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 @Component({
   selector: 'app-preregister',
   templateUrl: './preregister.component.html',
@@ -19,7 +20,8 @@ export class PreregisterComponent {
   constructor(
     private authSvc: AuthService,
      private route: Router,
-     private fb: FormBuilder
+     private fb: FormBuilder,
+     private snackbarService: SnackbarService
      ) {
 
       this.preregisterForm = this.fb.group({

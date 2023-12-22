@@ -68,31 +68,36 @@ export class LoginComponent implements AfterViewInit {
               //this.route.navigate(['/', 'dashboardOEC']);
 
               let rols = data.result.rols;
-              const adminObjects = rols.filter(
-                (rol: { descripcion: string | string[] }) =>
-                  rol.descripcion.includes('Administrador')
-              );
 
-              const OECObjects = rols.filter(
-                (rol: { descripcion: string | string[] }) =>
-                  rol.descripcion.includes('OEC')
-              );
+              if (rols.length <= 0) {
+                this.route.navigate(['/', 'cotizador']);
+              } else {
 
-              console.log('adminObjects', data.result.rols);
-              console.log('adminObjects', adminObjects);
-              console.log('OECObjects', OECObjects);
+                const adminObjects = rols.filter(
+                  (rol: { descripcion: string | string[] }) =>
+                    rol.descripcion.includes('Administrador')
+                );
 
-              if (adminObjects.length > 0) {
-                this.route.navigate(['/', 'admin']);
+                const OECObjects = rols.filter(
+                  (rol: { descripcion: string | string[] }) =>
+                    rol.descripcion.includes('OEC')
+                );
+
+                console.log('adminObjects', data.result.rols);
+                console.log('adminObjects', adminObjects);
+                console.log('OECObjects', OECObjects);
+
+                if (adminObjects.length > 0) {
+                  this.route.navigate(['/', 'admin']);
+                }
+                if (OECObjects.length > 0) {
+                  this.route.navigate(['/', 'dashboardOEC']);
+                }
+                if (adminObjects.length == 0 && OECObjects.length == 0) {
+                  this.route.navigate(['/', 'dashboard']);
+                }
+
               }
-              if (OECObjects.length > 0) {
-                this.route.navigate(['/', 'dashboardOEC']);
-              }
-              if (adminObjects.length == 0 && OECObjects.length == 0) {
-                this.route.navigate(['/', 'dashboard']);
-              }
-
-
 
 
               this.showMsg('Bienvenido a SIRLAB has iniciado correctamente. ', 'success', 'success');

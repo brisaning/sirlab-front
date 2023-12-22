@@ -1,3 +1,4 @@
+// snackbar.service.ts
 import { Injectable } from '@angular/core';
 import { MatSnackBar, MatSnackBarConfig } from '@angular/material/snack-bar';
 
@@ -7,14 +8,12 @@ import { MatSnackBar, MatSnackBarConfig } from '@angular/material/snack-bar';
 export class SnackbarService {
   constructor(private snackBar: MatSnackBar) {}
 
-  open(message: string, action: string = '', panelClass: string | string[] = ''): void {
-    const config: MatSnackBarConfig = {
+  open(message: string, action: string, panelClass: string | string[] = '') {
+    this.snackBar.open(message, action, {
       verticalPosition: 'top',
       horizontalPosition: 'center',
-      duration: 3000,
+      duration: 8000,
       panelClass: panelClass,
-    };
-
-    this.snackBar.open(message, action, config);
+    });
   }
 }

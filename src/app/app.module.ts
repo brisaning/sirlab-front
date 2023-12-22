@@ -29,38 +29,40 @@ import { LocationStrategy, HashLocationStrategy } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { UpdatepasswordComponent } from './components/updatepassword/updatepassword.component';
 import { AddressFormatPipe } from './diectives/pipes/address-format.pipe';
+import { VerCotizadorComponent } from './components/notRollAsigg/ver-cotizador/ver-cotizador.component';
+import { dashboardOecModule } from "./components/dashboardOEC/dashboardOec.module";
+import { SnackbarService } from './shared/snackbar/snackbar.service';
 
 @NgModule({
-  declarations: [
-    AppComponent,
-    RoleDirective,
-    UpdatepasswordComponent,
-    AddressFormatPipe
-  ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    MaterialModule,
-    LayoutsModule,
-    HttpClientModule,
-    ReactiveFormsModule,
-    BrowserAnimationsModule,
-    FlexLayoutModule,
-    NgbModule,
-    NgxsModule.forRoot(
-      [authsState], { developmentMode: !environment.production }
-    ),
-    NgxsStoragePluginModule.forRoot(),
-    NgxsLoggerPluginModule.forRoot({
-      disabled: environment.production
-    }),
-    NgxsReduxDevtoolsPluginModule.forRoot({
-      disabled: environment.production
-    }),
-    RouterModule.forRoot([])
-  ],
-
-  providers: [{ provide: LocationStrategy, useClass: HashLocationStrategy }],
-  bootstrap: [AppComponent]
+    declarations: [
+        AppComponent,
+        RoleDirective,
+        UpdatepasswordComponent,
+        AddressFormatPipe,
+        VerCotizadorComponent
+    ],
+    providers: [{ provide: LocationStrategy, useClass: HashLocationStrategy }, SnackbarService],
+    bootstrap: [AppComponent],
+    imports: [
+        BrowserModule,
+        AppRoutingModule,
+        MaterialModule,
+        LayoutsModule,
+        HttpClientModule,
+        ReactiveFormsModule,
+        BrowserAnimationsModule,
+        FlexLayoutModule,
+        NgbModule,
+        NgxsModule.forRoot([authsState], { developmentMode: !environment.production }),
+        NgxsStoragePluginModule.forRoot(),
+        NgxsLoggerPluginModule.forRoot({
+            disabled: environment.production
+        }),
+        NgxsReduxDevtoolsPluginModule.forRoot({
+            disabled: environment.production
+        }),
+        RouterModule.forRoot([]),
+        dashboardOecModule
+    ]
 })
 export class AppModule { }
