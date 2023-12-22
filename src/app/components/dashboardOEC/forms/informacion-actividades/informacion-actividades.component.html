@@ -1,0 +1,93 @@
+<div class="row headerForm">
+    <div class="col-8">
+        <h1>Información general de actividades a autorizar</h1>
+    </div>
+    <div class="col-1">
+        <h3>1 de 1</h3>
+    </div>
+    <div class="col-3 divBtnBorrador">
+        <button mat-button color="primary" class="btncolorGreenSirlab" (click)="GuardarPaso()"><mat-icon>save</mat-icon>GUARDAR BORRADOR</button>
+    </div>
+</div>
+
+<div class="row">
+    <p>A continuación, Registre la(s) actividad(es) y el personal responsable o coordinador del alcance relacionado con el proceso de autorización. Por favor, proporcione de manera detallada toda la información requerida, asegurándose de completar los campos
+        de manera precisa.
+    </p>
+    <h3>Actividades:</h3>
+    <ul>
+        <li>
+            Obligatorio: Operativos de control a fuentes móviles en circulación (Operativos en via).
+        </li>
+        <li>
+            Vistas de control / seguimiento Importadores, Ensambladores, Concesionarios, Etc.
+        </li>
+        <li>
+            Programas de gestión en reducción de emisiones o autorregulación.
+        </li>
+        <li>
+            Auditorías a Programas de revisión de emisiones (CDA`s, etc).
+        </li>
+    </ul>
+</div>
+
+<div class="row">
+    <div class="col-3 m-3">
+        <button mat-button color="primary" class="btn-primary" (click)="showFormTalentoHumano()">
+      <mat-icon matPrefix>add</mat-icon>
+      <span>AGREGAR PERSONAL</span>
+    </button>
+    </div>
+</div>
+
+<div class="row">
+    <app-tablet [data]="data" [headers]="header" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>
+</div>
+
+<ng-template #createTalentoH>
+    <form [formGroup]="formTalentoHumano">
+        <h2>Personal a evaluar </h2>
+        <p>
+            <mat-form-field appearance="outline">
+                <mat-label>Nombres</mat-label>
+                <input matInput type="text" placeholder="Nombres" formControlName="nombre">
+                <mat-error *ngIf="formTalentoHumano.get('nombre')?.hasError('required')">Campo requerido</mat-error>
+                <mat-error *ngIf="formTalentoHumano.get('nombre')?.hasError('minlength')">El campo debe tener mínimo 6 caracteres</mat-error>
+                <mat-error *ngIf="formTalentoHumano.get('nombre')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+            </mat-form-field>
+        </p>
+
+        <p>
+            <mat-form-field appearance="outline">
+                <mat-label>Cargo</mat-label>
+                <input matInput type="text" placeholder="Cargo" formControlName="cargo">
+                <mat-error *ngIf="formTalentoHumano.get('cargo')?.hasError('required')">Campo requerido</mat-error>
+                <mat-error *ngIf="formTalentoHumano.get('cargo')?.hasError('minlength')">El campo debe tener mínimo 6 caracteres</mat-error>
+                <mat-error *ngIf="formTalentoHumano.get('cargo')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+            </mat-form-field>
+        </p>
+
+        <p>
+            <mat-form-field appearance="outline">
+                <mat-label>Fecha Autorizacion</mat-label>
+                <input matInput [matDatepicker]="picker" formControlName="fechaAutorizacion">
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+                <mat-error *ngIf="formTalentoHumano.get('fechaAutorizacion')?.hasError('required')">Campo requerido</mat-error>
+            </mat-form-field>
+        </p>
+
+        <button mat-stroked-button (click)="closeDialog()" class="ml-3">Cancelar</button>
+        <button mat-stroked-button (click)="addTalentoHumano()">Agregar</button>
+    </form>
+</ng-template>
+
+<ng-template #deleteTalentoH>
+
+    <h1>
+        ¿Está seguro que desea eliminar este talento humano?
+    </h1>
+
+    <button mat-stroked-button (click)="closeDialog()" class="ml-3">Cancelar</button>
+    <button mat-stroked-button (click)="eliminarTalentoHumano()">Eliminar</button>
+</ng-template>

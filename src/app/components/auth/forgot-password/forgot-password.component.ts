@@ -4,6 +4,7 @@ import { UserCredentials } from '../../../core/models/auth.model';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { requestLoginForm } from '../../../core/models/auth.model'; // Importa la interfaz del modelo
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 @Component({
   selector: 'app-forgot-password',
@@ -22,7 +23,8 @@ export class ForgotPasswordComponent implements OnInit {
   constructor(
     private authSvc: AuthService,
      private route: Router,
-     private fb: FormBuilder
+     private fb: FormBuilder,
+     private snackbarService: SnackbarService,
      ) {
 
       this.loginForm = this.fb.group({

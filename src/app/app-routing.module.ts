@@ -6,6 +6,7 @@ import { AuthGuard } from './utils/guard/authGuard/auth.guard';
 import { OuthGuard } from './utils/guard/outhGuard/outh.guard';
 import { OecGuard } from './utils/guard/authGuard copy/oec.guard.spec';
 import { UpdatepasswordComponent } from './components/updatepassword/updatepassword.component';
+import { VerCotizadorComponent } from './components/notRollAsigg/ver-cotizador/ver-cotizador.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'auth', pathMatch: 'full' },
@@ -43,6 +44,10 @@ const routes: Routes = [
   {
     path: 'updatePassword',
     component: UpdatepasswordComponent,
+  },
+  {
+    path: 'cotizador',
+    component: VerCotizadorComponent,
   },
   {
     path: '**',

@@ -2,6 +2,7 @@ import { Component, ChangeDetectorRef, ViewChild } from '@angular/core';
 import { Action } from '../../../../../core/const/action';
 import { Router } from '@angular/router';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 const ELEMENT_DATA: any[] = [
   { id: 1, name: 'Oficios y plantillas' },
@@ -33,7 +34,8 @@ export class ParametersComponent {
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
 
-  constructor(private router: Router, private cdr: ChangeDetectorRef) {}
+  constructor(private router: Router, private cdr: ChangeDetectorRef,
+    private snackbarService: SnackbarService,) {}
 
   onSearch() {
     this.yourData = this.dataStatic.filter((item: any) =>
@@ -64,7 +66,7 @@ export class ParametersComponent {
           ]);
         }
         if (actionElement.element.id === 6 ) {
-          alert('No hay parametros para añadir');
+          this.snackbarService.open('No hay parámetros para añadir', 'Error', 'Error');
           break;
         }
         break;

@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { headerTable } from 'src/app/core/models/general.model';
 import { ApiResponseAcreditacion } from 'src/app/models/parameters';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
@@ -10,7 +10,7 @@ import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
   templateUrl: './alcance.component.html',
   styleUrls: ['./alcance.component.scss']
 })
-export class AlcanceComponent {
+export class AlcanceComponent implements OnInit {
 
   @Input()
   idSolicitud!: string;
@@ -18,6 +18,26 @@ export class AlcanceComponent {
 
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
+
+  /*  "idParametrosAcreditacion": 3,
+            "idMatriz": 4,
+            "matrizDescripcion": "SVCA",
+            "idComponente": 9,
+            "componenteDescripcion": "Calidad del Aire",
+            "idActividad": 15,
+            "actividadDescripcion": "---",
+            "idGrupo": 52,
+            "grupoDescripcion": "Material Particulado Menor a 10 micras",
+            "idVariable": 1183,
+            "variableDescripcion": "Ejercicio",
+            "idTecnica": 60,
+            "tecnicaDescripcion": "Revisión",
+            "idMetodo": 1,
+            "metodoDescripcion": "---",
+            "equivalencia": 0,
+            "idTipoSolicitud": 0,
+            "versionMetodo": "",
+            "intervaloTrabajo": "" */
 
   yourHeaders:headerTable[] = [
     { name: 'MATRIZ', descripcion: 'matrizDescripcion' },
@@ -37,43 +57,43 @@ export class AlcanceComponent {
 
   searchTerm = '';
 
+  @Input()
+  tipoSolicitud!: number;
 
   constructor(
     private parametersService: ParametersService,
     private solicitudesSrv: SolicitudesService,
   ) {
-    this.getAllMatriz();
+  }
+
+  ngOnInit(): void {
+    this.solicitudesSrv.setFormValidity(false);
+    this.solicitudesSrv.setbtnFInalPaso1(false);
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
+    this.getAllMatriz();
   }
 
   getAllMatriz() {
-    let idSol = parseInt(this.idSolicitud );
-    idSol = 1;
+
+    this.solicitudesSrv.setFormValidity(true);
+    this.solicitudesSrv.setbtnFInalPaso1(true);
+    console.log(this.idSolicitud);
     this.parametersService
-      .getAllParametros()
-      .subscribe((response: ApiResponseAcreditacion) => {
-        console.log(response.result.items[0]);
-        if (response.result.items) {
-          this.yourData = response.result.items.map((element) => {
+      .getMatrizLaboratorioSolicitud(this.idSolicitud )
+      .subscribe((response: any) => {
+        if (response.result) {
+          this.yourData = response.result.map((element: any) => {
+
             return {
-              idParametrosAcreditacion: element.idParametrosAcreditacion,
-              idMatriz: element.idMatriz,
               matrizDescripcion: element.matrizDescripcion,
-              idComponente: element.idComponente,
               componenteDescripcion: element.componenteDescripcion,
-              idActividad: element.idActividad,
               actividadDescripcion: element.actividadDescripcion,
-              idGrupo: element.idGrupo,
               grupoDescripcion: element.grupoDescripcion,
-              idVariable: element.idVariable,
               variableDescripcion: element.variableDescripcion,
-              idTecnica: element.idTecnica,
               tecnicaDescripcion: element.tecnicaDescripcion,
-              idMetodo: element.idMetodo,
               metodoDescripcion: element.metodoDescripcion,
-              idTipoSolicitud: element.idTecnica,
-              intervaloTrabajo: element.intervaloTrabajo,
-              versionMetodo: element.versionMetodo
+              versionMetodo: element.versionMetodo,
+              intervaloTrabajo: element.intervaloTrabajo
             };
           });
           this.dataStatic = this.yourData;

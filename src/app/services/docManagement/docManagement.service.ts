@@ -40,4 +40,14 @@ export class DocManagementService {
         })
       );
   }
+
+  grabaWorkFlow(data: any) {
+    return this.http
+      .post<responseHttp>(`${this.apiUrl}FlujoTrabajo/GrabaWorkflow`, data)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
 }

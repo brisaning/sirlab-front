@@ -14,6 +14,7 @@ import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { Store } from '@ngxs/store';
 import { authsState } from 'src/app/state/auth/auth.state';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 @Component({
   selector: 'app-parameters-activities',
@@ -55,7 +56,8 @@ idComponente='';
     private routeActive: ActivatedRoute,
     private dialogService: DialogService,
     private fb: FormBuilder,
-    private store: Store
+    private store: Store,
+    private snackbarService: SnackbarService,
   ) {
     this.parametersForm = this.fb.group({
       descripcion: ['', [Validators.required, Validators.minLength(6), this.noSpecialCharsValidator()]],
@@ -116,7 +118,7 @@ idComponente='';
         this.dataStatic = data;
         this.isLoading = true;
       } else {
-        alert('Error al realizar la consulta');
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
       }
     });
   }
@@ -155,20 +157,20 @@ idComponente='';
         this.parametersService.InsertActividad(data).subscribe((data) => {
           if (data) {
             console.log(data);
-            alert('Registro creado correctamente');
+            this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
              this.getAllActividad(this.idParametroMatriz, this.idComponente);
           } else {
-            alert('Ha ocurrido un error, por favor intenta màs tarde');
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
         });
       } else if (this.action == 'Editar') {
         this.parametersService.EditActividad(data).subscribe((data) => {
           if (data) {
             console.log(data);
-            alert('Registro creado correctamente');
+            this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
              this.getAllActividad(this.idParametroMatriz, this.idComponente);
           } else {
-            alert('Ha ocurrido un error, por favor intenta màs tarde');
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
         });
       }

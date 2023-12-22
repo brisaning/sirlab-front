@@ -38,6 +38,7 @@ import { requestChangePassword } from 'src/app/core/models/auth.model';
 import { RolesService } from 'src/app/services/admin/roles/roles.service';
 import { MatCheckboxChange } from '@angular/material/checkbox';
 import { Observable, map } from 'rxjs';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 @Component({
   selector: 'app-users',
@@ -123,7 +124,7 @@ export class UsersComponent {
   coincidirPassword = false;
 
   constructor(
-    private router: Router,
+    private snackbarService: SnackbarService,
     private usrSvc: UsersService,
     private cdr: ChangeDetectorRef,
     private dialogService: DialogService,

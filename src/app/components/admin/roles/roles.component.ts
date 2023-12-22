@@ -26,6 +26,7 @@ import { ModulesService } from 'src/app/services/admin/modules/modules.service';
 import { responseHttp } from 'src/app/core/models/admin.model';
 import { Store } from '@ngxs/store';
 import { authsState } from 'src/app/state/auth/auth.state';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 @Component({
   selector: 'app-roles',
@@ -135,6 +136,7 @@ export class RolesComponent implements OnInit {
     private fb: FormBuilder,
     private permSvc: PermissionsService,
     private store: Store,
+    private snackbarService: SnackbarService,
   ) {
     this.roleForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
