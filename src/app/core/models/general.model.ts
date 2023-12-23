@@ -22,6 +22,18 @@ export interface Cities {
   nombre: string;
 }
 
+export interface Actividades {
+  idActividad: number,
+  idMatriz: number,
+  idComponent: number,
+  descripcion: string,
+}
+
+export interface Equipos {
+  idClaseEquipo	:	number,
+  descripcion	:	string
+}
+
 export interface Item {
   id: number;
   descripcion: string;

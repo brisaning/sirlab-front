@@ -109,7 +109,6 @@ export class ParametersComponentsComponent {
   }
 
   getAllActividad(idMatriz: string | null) {
-    console.log(this.idParametro);
     this.parametersService
       .getComponentesPorMatriz(parseInt(this.idParametro), idMatriz)
       .subscribe((data) => {
@@ -124,12 +123,10 @@ export class ParametersComponentsComponent {
   }
 
   onSearch() {
-    console.log(this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>
       item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
 
     );
-    console.log(this.yourData);
     this.tableComp.cargeData();
   }
 
@@ -167,7 +164,6 @@ export class ParametersComponentsComponent {
           .InsertComponente(data)
           .subscribe((data) => {
             if (data) {
-              console.log(data);
               this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
             } else {
               this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
@@ -178,7 +174,6 @@ export class ParametersComponentsComponent {
       } else if (this.action == 'Editar') {
         this.parametersService.EditComponente(data).subscribe((data) => {
           if (data) {
-            console.log(data);
             this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
           } else {
             this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');

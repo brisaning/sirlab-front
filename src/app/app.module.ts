@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -32,6 +32,7 @@ import { AddressFormatPipe } from './diectives/pipes/address-format.pipe';
 import { VerCotizadorComponent } from './components/notRollAsigg/ver-cotizador/ver-cotizador.component';
 import { dashboardOecModule } from "./components/dashboardOEC/dashboardOec.module";
 import { SnackbarService } from './shared/snackbar/snackbar.service';
+import { InactivityTimerInterceptor } from './core/interceptors/authtentications';
 
 @NgModule({
     declarations: [
@@ -41,7 +42,15 @@ import { SnackbarService } from './shared/snackbar/snackbar.service';
         AddressFormatPipe,
         VerCotizadorComponent
     ],
-    providers: [{ provide: LocationStrategy, useClass: HashLocationStrategy }, SnackbarService],
+    providers: [
+        { provide: LocationStrategy, useClass: HashLocationStrategy },
+         SnackbarService,
+         {
+            provide: HTTP_INTERCEPTORS,
+            useClass: InactivityTimerInterceptor,
+            multi: true,
+          },
+        ],
     bootstrap: [AppComponent],
     imports: [
         BrowserModule,

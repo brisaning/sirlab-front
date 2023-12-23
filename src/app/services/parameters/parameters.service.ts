@@ -267,6 +267,23 @@ export class ParametersService {
     );
   }
 
+  getAllClaseEquipo() {
+    return this.http.get<any>(`${this.apiUrl}ClaseEquipo/GetAllClaseEquipo`).pipe(
+      map((result) => {
+        if (result.isSuccess) {
+          return result.result;
+        } else {
+          console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+          return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+        }
+      }),
+      catchError((error) => {
+        console.error(error); // Manejo de errores en la solicitud HTTP
+        return of(undefined); // Otra forma de devolver undefined en caso de error
+      })
+    );
+  }
+
   getAllMetodo() {
     return this.http.get<any>(`${this.apiUrl}Metodo/GetAllMetodo`).pipe(
       map((result) => {

@@ -91,25 +91,25 @@
             <div class="col-3">
                 <mat-form-field appearance="outline">
                     <mat-label>Campo 1</mat-label>
-                    <input matInput type="text" placeholder="Nombre" formControlName="campo5" (blur)="changeForm()">
+                    <input matInput type="text" placeholder="Campo" formControlName="campo5" (blur)="changeForm()">
                 </mat-form-field>
             </div>
             <div class="col-3">
                 <mat-form-field appearance="outline">
                     <mat-label>Campo 2</mat-label>
-                    <input matInput type="text" placeholder="Apellidos" formControlName="campo6" (blur)="changeForm()">
+                    <input matInput type="text" placeholder="campo" formControlName="campo6" (blur)="changeForm()">
                 </mat-form-field>
             </div>
             <div class="col-3">
                 <mat-form-field appearance="outline">
                     <mat-label>Campo 3</mat-label>
-                    <input matInput type="text" placeholder="Apellidos" formControlName="campo7" (blur)="changeForm()">
+                    <input matInput type="text" placeholder="campo" formControlName="campo7" (blur)="changeForm()">
                 </mat-form-field>
             </div>
             <div class="col-3">
                 <mat-form-field appearance="outline">
                     <mat-label>Campo 4</mat-label>
-                    <input matInput type="text" placeholder="Apellidos" formControlName="campo8" (blur)="changeForm()">
+                    <input matInput type="text" placeholder="campo" formControlName="campo8" (blur)="changeForm()">
                 </mat-form-field>
             </div>
         </div>
@@ -179,6 +179,7 @@
                             <input matInput type="text" placeholder="Correo electrónico" formControlName="email{{ i }}" />
                             <mat-error *ngIf="formIdentificacionOrganismo1.get('email' + i)?.hasError('required')">Campo requerido</mat-error>
                             <mat-error *ngIf="formIdentificacionOrganismo1.get('email' + i)?.hasError('email')">Correo electrónico no válido</mat-error>
+                            <mat-error *ngIf="formIdentificacionOrganismo1.get('email')?.hasError('pattern')">Debe contener un dominio valido</mat-error>
                         </mat-form-field>
                     </div>
                     <div class="col-1" *ngIf="i > 0">
@@ -267,7 +268,9 @@
                 <div class="col-3">
                     <mat-form-field appearance="outline">
                         <mat-label>Campo 1</mat-label>
-                        <input matInput type="text" placeholder="Campo" formControlName="campo1" (blur)="changeForm(i)">
+                        <mat-select formControlName="campo1">
+                            <mat-option *ngFor="let comp of componentDireccion" [value]="comp.comp">{{comp.comp}}</mat-option>
+                        </mat-select>
                         <mat-error *ngIf="formIdentificacionOrganismo2[i].get('campo1')?.hasError('required')">Campo requerido
                         </mat-error>
                     </mat-form-field>
@@ -303,25 +306,25 @@
                 <div class="col-3">
                     <mat-form-field appearance="outline">
                         <mat-label>Campo 1</mat-label>
-                        <input matInput type="text" placeholder="Nombre" formControlName="campo5" (blur)="changeForm(i)">
+                        <input matInput type="text" placeholder="Campo" formControlName="campo5" (blur)="changeForm(i)">
                     </mat-form-field>
                 </div>
                 <div class="col-3">
                     <mat-form-field appearance="outline">
                         <mat-label>Campo 2</mat-label>
-                        <input matInput type="text" placeholder="Apellidos" formControlName="campo6" (blur)="changeForm(i)">
+                        <input matInput type="text" placeholder="campo" formControlName="campo6" (blur)="changeForm(i)">
                     </mat-form-field>
                 </div>
                 <div class="col-3">
                     <mat-form-field appearance="outline">
                         <mat-label>Campo 3</mat-label>
-                        <input matInput type="text" placeholder="Apellidos" formControlName="campo7" (blur)="changeForm(i)">
+                        <input matInput type="text" placeholder="campo" formControlName="campo7" (blur)="changeForm(i)">
                     </mat-form-field>
                 </div>
                 <div class="col-3">
                     <mat-form-field appearance="outline">
                         <mat-label>Campo 4</mat-label>
-                        <input matInput type="text" placeholder="Apellidos" formControlName="campo8" (blur)="changeForm(i)">
+                        <input matInput type="text" placeholder="campo" formControlName="campo8" (blur)="changeForm(i)">
                     </mat-form-field>
                 </div>
             </div>
@@ -389,6 +392,7 @@
                                 <input matInput type="text" placeholder="Correo electrónico" formControlName="email{{ j }}" />
                                 <mat-error *ngIf="formIdentificacionOrganismo2[i].get('email' + j)?.hasError('required')">Campo requerido</mat-error>
                                 <mat-error *ngIf="formIdentificacionOrganismo2[i].get('email' + j)?.hasError('email')">Correo electrónico no válido</mat-error>
+                                <mat-error *ngIf="formIdentificacionOrganismo2[i].get('email')?.hasError('pattern')">Debe contener un dominio valido</mat-error>
                             </mat-form-field>
                         </div>
                         <div class="col-1" *ngIf="i > 0">

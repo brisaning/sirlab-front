@@ -92,13 +92,12 @@ export class ParametersTarifasComponent {
         this.dataStatic = data;
         this.isLoading = true;
       } else {
-        alert('Error al realizar la consulta');
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
       }
     });
   }
 
   onSearch() {
-    //console.log( this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>
       item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
@@ -130,11 +129,10 @@ export class ParametersTarifasComponent {
         this.parametersService.insertMatriz(data).subscribe(
             data=>{
               if (data) {
-                console.log(data);
-                alert('Registro creado correctamente');
+                this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
                 this.getAllMatriz();
               } else {
-                alert('Ha ocurrido un error, por favor intenta màs tarde')
+                this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
               }
             }
           );
@@ -142,11 +140,10 @@ export class ParametersTarifasComponent {
         this.parametersService.editMatriz(data).subscribe(
           data=>{
             if (data) {
-              console.log(data);
-              alert('Registro creado correctamente');
+              this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
               this.getAllMatriz();
             } else {
-              alert('Ha ocurrido un error, por favor intenta màs tarde')
+              this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
             }
           }
         );
@@ -180,7 +177,6 @@ export class ParametersTarifasComponent {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 

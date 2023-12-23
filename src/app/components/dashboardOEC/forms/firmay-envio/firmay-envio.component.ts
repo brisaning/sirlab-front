@@ -1,9 +1,12 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { environment } from 'src/app/environment/environment';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
+import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
+import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 import { authsState } from 'src/app/state/auth/auth.state';
 
@@ -12,14 +15,22 @@ import { authsState } from 'src/app/state/auth/auth.state';
   templateUrl: './firmay-envio.component.html',
   styleUrls: ['./firmay-envio.component.scss']
 })
-export class FirmayEnvioComponent implements OnInit{
+export class FirmayEnvioComponent implements OnInit {
 
   @Input()
   idSolicitud!: string;
 
+  @Input()
+  tipoSolicitud!: number;
+
+  @ViewChild('delete', { static: true })
+  deleteTemplate!: TemplateRef<any>;
+
+  private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
+
   responsableForm: FormGroup;
   isAuthenticated = this.store.selectSnapshot(authsState);
-  rolUser= '';
+  rolUser = '';
   nameUser = '';
   documentoSolicituAcreditacion = '';
   private apiUrl = environment.urlBaseSolicitud;
@@ -27,14 +38,12 @@ export class FirmayEnvioComponent implements OnInit{
   generoPdf = false;
   textoBtnRetroceder = 'ATRÁS';
 
-  @Input()
-  tipoSolicitud!: number;
-
   constructor(
     private snackbarService: SnackbarService,
     private solicitudesSrv: SolicitudesService,
     private store: Store,
     private fb: FormBuilder,
+    private dialogService: DialogService
   ) {
     this.responsableForm = this.fb.group({
       responsable: ['', [Validators.required]],
@@ -67,28 +76,28 @@ export class FirmayEnvioComponent implements OnInit{
       this.isAuthenticated?.result?.apellidos;
   }
 
-  descargarPDF(){
-      let id = parseInt(this.idSolicitud);
-      this.solicitudesSrv.getDescargaArchivo(15).subscribe((data: any) => {
-        console.log(this.apiUrl, data);
-        let   base64String = data.result.base64;
-        const byteCharacters = atob(base64String);
-        const byteNumbers = new Array(byteCharacters.length);
-        for (let i = 0; i < byteCharacters.length; i++) {
-          byteNumbers[i] = byteCharacters.charCodeAt(i);
-        }
-        const byteArray = new Uint8Array(byteNumbers);
+  descargarPDF() {
+    let id = parseInt(this.idSolicitud);
+    this.solicitudesSrv.getDescargaArchivo(15).subscribe((data: any) => {
+      console.log(this.apiUrl, data);
+      let base64String = data.result.base64;
+      const byteCharacters = atob(base64String);
+      const byteNumbers = new Array(byteCharacters.length);
+      for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+      }
+      const byteArray = new Uint8Array(byteNumbers);
 
 
-        const blob = new Blob([byteArray], { type: 'application/pdf' });
+      const blob = new Blob([byteArray], { type: 'application/pdf' });
 
 
-        const blobUrl = URL.createObjectURL(blob);
+      const blobUrl = URL.createObjectURL(blob);
 
-        window.open(blobUrl, '_blank');
+      window.open(blobUrl, '_blank');
 
-        this.generoPdf = true;
-      });
+      this.generoPdf = true;
+    });
 
   }
 
@@ -98,39 +107,58 @@ export class FirmayEnvioComponent implements OnInit{
     }
   }
 
-  enviar(){
+  enviar(confirmado: string = "No") {
 
-    console.log( this.generoPdf);
-
-    if (this.responsableForm.valid  && this.generoPdf== true ) {
-       let data = {
-      IdSolicitud:this.idSolicitud,
-      responsable: this.responsableForm.value.responsable,
-      cargo: this.responsableForm.value.cargo,
-      base64:  this.documentoSolicituAcreditacion,
+    if (confirmado == "No") {
+      this.openDialogWithTemplate(this.deleteTemplate);
     }
 
-    this.solicitudesSrv
-    .InsertFirmaYenvioSolicitud(data)
-    .subscribe((data: any) => {
-      console.log(data);
-      if (data.isSuccess) {
-        alert('Datos guardados exitosamente');
-        this.contador++;
-        this.textoBtnRetroceder = 'Volver a principal';
-        this.solicitudesSrv.setbtnFInalPaso1(true);
-        this.solicitudesSrv.setFormValidity(true);
-        this.solicitudesSrv.setCurrentStep(8);
+    else {
+      if (this.responsableForm.valid && this.generoPdf == true) {
+        let data = {
+          IdSolicitud: this.idSolicitud,
+          responsable: this.responsableForm.value.responsable,
+          cargo: this.responsableForm.value.cargo,
+          base64: this.documentoSolicituAcreditacion,
+        }
+
+        this.solicitudesSrv
+          .InsertFirmaYenvioSolicitud(data)
+          .subscribe((data: any) => {
+            console.log(data);
+            if (data.isSuccess) {
+              this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
+              this.contador++;
+              this.textoBtnRetroceder = 'Volver a principal';
+              this.solicitudesSrv.setbtnFInalPaso1(true);
+              this.solicitudesSrv.setFormValidity(true);
+              this.solicitudesSrv.setCurrentStep(8);
+            } else {
+              this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
+            }
+          });
       } else {
-        alert('Ha ocurrido un error ' + data.messages);
+        this.snackbarService.open('Por favor llena los campos del formulario y descarga el formato con su firma correspondiente', 'Error', 'error');
       }
-    });
-
-
-    } else {
-      alert('Por favor llena los campos del formulario y descarga el formato con su firma correspondiente');
     }
 
 
   }
+
+  openDialogWithTemplate(
+    templateSelect: TemplateRef<any>,
+    height = '540px',
+    width = '400px'
+  ) {
+    this.matDialogRef = this.dialogService.openDialogTemplate(
+      { template: templateSelect },
+      height,
+      width
+    );
+
+    this.matDialogRef.afterClosed().subscribe((res) => {
+      //  console.log(res);
+    });
+  }
+
 }

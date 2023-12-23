@@ -64,7 +64,6 @@ export class ModulesComponent implements OnInit {
         this.data = data.result.map((element) => {
           return { descripcion: element.descripcion.trim(), id: element.idRol };
         });
-        console.log(this.data);
         this.dataStatic = this.data;
         this.cdr.detectChanges();
         this.tableComp.cargeData();

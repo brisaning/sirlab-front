@@ -111,7 +111,7 @@ export class ParametersMetodosAutorizacionComponent {
         this.dataStatic = data;
         this.isLoading = true;
       } else {
-        alert('Error al realizar la consulta');
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
       }
     });
   }
@@ -181,21 +181,19 @@ export class ParametersMetodosAutorizacionComponent {
       if (this.action == 'Crear') {
         this.parametersService.InsertMetodo(data).subscribe((data) => {
           if (data) {
-            console.log(data);
-            alert('Registro creado correctamente');
+            this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
             this.getAllMetodo();
           } else {
-            alert('Ha ocurrido un error, por favor intenta màs tarde');
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
         });
       } else if (this.action == 'Editar') {
         this.parametersService.EditMetodo(data).subscribe((data) => {
           if (data) {
-            console.log(data);
-            alert('Registro creado correctamente');
+            this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
             this.getAllMetodo();
           } else {
-            alert('Ha ocurrido un error, por favor intenta màs tarde');
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
         });
       }

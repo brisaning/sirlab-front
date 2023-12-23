@@ -18,6 +18,7 @@ export class AcreditacionComponent {
   textoBtnAtras = 'ATRÁS';
   textBtnSiguiente = 'SIGUIENTE';
   tipoSolicitud = 1;
+  stepFinish = 4;
 
   //pasos:  identificacionOrgnismo - representanteLegal -PrevencioConflicto - seleccionMatrice - alcance - TalentoHumano - firmayEnvio
 
@@ -69,7 +70,7 @@ export class AcreditacionComponent {
         this.currentStep = solicitud.result.paso;
         this.solicitudesSrv.setCurrentStep(this.currentStep);
       } else {
-        alert('La solicitud no existe');
+        this.snackbarService.open('No se encuentra la solicitus', 'Error', 'error');
       }
     });
    }
@@ -100,7 +101,7 @@ export class AcreditacionComponent {
       this.currentStep++;
       this.solicitudesSrv.setCurrentStep(this.currentStep);
     } else {
-      alert('eror, por favor diligencia el formulario para continuar. ');
+      this.snackbarService.open('por favor diligencia el formulario para continuar', 'Error', 'error');
     }
     console.log(this.currentStep);
     this.textoBtnAtras =  this.currentStep==1? 'CANCELAR' : 'ATRÁS';

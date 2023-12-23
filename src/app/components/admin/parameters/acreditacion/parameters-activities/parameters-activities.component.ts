@@ -124,11 +124,9 @@ idComponente='';
   }
 
   onSearch() {
-    console.log(this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>
       item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
-    console.log(this.yourData);
     this.tableComp.cargeData();
   }
 
@@ -156,7 +154,6 @@ idComponente='';
       if (this.action == 'Crear') {
         this.parametersService.InsertActividad(data).subscribe((data) => {
           if (data) {
-            console.log(data);
             this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
              this.getAllActividad(this.idParametroMatriz, this.idComponente);
           } else {
@@ -166,7 +163,6 @@ idComponente='';
       } else if (this.action == 'Editar') {
         this.parametersService.EditActividad(data).subscribe((data) => {
           if (data) {
-            console.log(data);
             this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
              this.getAllActividad(this.idParametroMatriz, this.idComponente);
           } else {
@@ -207,7 +203,6 @@ idComponente='';
   }
 
   handleAction(actionElement: any) {
-    console.log(actionElement);
     if (Action.create === actionElement.action) {
       this.router.navigate([
         `/admin/parametros-grupos/${this.idParametro}/${this.idParametroMatriz}/${this.idComponente}/${actionElement.element.idActividad}`,

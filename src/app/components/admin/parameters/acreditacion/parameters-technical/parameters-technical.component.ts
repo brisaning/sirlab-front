@@ -116,9 +116,8 @@ export class ParametersTechnicalComponent {
           this.dataStatic = data;
           this.isLoading = true;
         } else {
-          alert('Error al realizar la consulta');
+          this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
         }
-        console.log(this.yourData);
       });
   }
 
@@ -151,11 +150,9 @@ export class ParametersTechnicalComponent {
   }
 
   onSearch() {
-    //console.log( this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>
       item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
-    console.log(this.yourData);
     this.tableComp.cargeData();
   }
 
@@ -182,27 +179,24 @@ export class ParametersTechnicalComponent {
       fechaModificacion: new Date(),
     };
 
-    console.log(data);
 
     if (this.parametersForm.valid) {
       if (this.action == 'Crear') {
         this.parametersService.InsertTecnica(data).subscribe((data) => {
           if (data) {
-            console.log(data);
-            alert('Registro creado correctamente');
+            this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
             this.getAllMatriz();
           } else {
-            alert('Ha ocurrido un error, por favor intenta màs tarde');
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
         });
       } else if (this.action == 'Editar') {
         this.parametersService.EditTecnica(data).subscribe((data) => {
-          if (data) {
-            console.log(data);
-            alert('Registro creado correctamente');
+          if (data) {;
+            this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
             this.getAllMatriz();
           } else {
-            alert('Ha ocurrido un error, por favor intenta màs tarde');
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
         });
       }
@@ -239,7 +233,6 @@ export class ParametersTechnicalComponent {
         descripcion: actionElement.element.descripcion,
         id: actionElement.element.idTecnica,
       });
-      console.log(this.parametersForm);
       this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
     }
   }

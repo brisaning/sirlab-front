@@ -83,7 +83,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     Validators.pattern('^[0-9]*$'),
   ];
 
-  emailValidators = [...this.commonValidators, Validators.email];
+  emailValidators = [...this.commonValidators, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)];
 
   phoneValidators = [
     ...this.commonValidators,
@@ -326,7 +326,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
       this.formIdentificacionOrganismo2.push(nuevoFormulario);
     } else {
-      alert('Solo se permiten 4 formularios.');
+      this.snackbarService.open('Solo puede agregar máximo 4 formularios', 'Info', 'info');
     }
   }
 
@@ -527,14 +527,12 @@ export class IdentificacionOrganimoComponent implements OnInit {
       .subscribe((data: any) => {
         console.log(data);
         if (data.isSuccess) {
-          alert(
-            'La solicitud ha sido creada exitosamente, puede continuar diligenciando el registro. '
-          );
+          this.snackbarService.open('La solicitud ha sido creada exitosamente, puede continuar diligenciando el registro. ', 'Correcto', 'success');
           this.idSolicitud = data.result.idSolicitudAutorizacion;
           this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
           this.contador++;
         } else {
-          alert(data.messages);
+          this.snackbarService.open(data.messages, 'Error', 'error');
         }
       });
   }
@@ -561,10 +559,10 @@ export class IdentificacionOrganimoComponent implements OnInit {
       .subscribe((data: any) => {
         console.log(data);
         if (data.isSuccess) {
-          alert('Datos guardados exitosamente');
+          this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           this.contador++;
         } else {
-          alert(data.messages);
+          this.snackbarService.open(data.messages, 'Error', 'error');
         }
       });
   }
@@ -606,15 +604,15 @@ export class IdentificacionOrganimoComponent implements OnInit {
         .subscribe((data: any) => {
           console.log(data);
           if (data.isSuccess) {
-            alert('Datos guardados exitosamente');
+            this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
             this.solicitudesSrv.setbtnFInalPaso1(true);
             this.solicitudesSrv.setFormValidity(true);
           } else {
-            alert('Ha ocurrido un error ' + data.messages);
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
         });
     } else {
-      alert('Debes subir los archivos de RUT Y Cámara de comercio');
+      this.snackbarService.open('Debes subir los archivos de RUT Y Cámara de comercio', 'Error', 'error');
     }
   }
 

@@ -33,7 +33,7 @@ export class LoginComponent implements AfterViewInit {
     private cdr: ChangeDetectorRef
   ) {
     this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
+      email: ['', [Validators.required, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)]],
       password: ['', [Validators.required, Validators.minLength(6)]],
     });
     this.message = '';

@@ -117,17 +117,15 @@ export class ParametersGroupsComponent {
         this.dataStatic = data;
         this.isLoading = true;
       } else {
-        alert('Error al realizar la consulta');
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
       }
     });
   }
 
   onSearch() {
-    //console.log( this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>
       item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
-    console.log(this.yourData);
     this.tableComp.cargeData();
   }
 
@@ -158,11 +156,10 @@ export class ParametersGroupsComponent {
         this.parametersService.InsertGrupo(data).subscribe(
             data=>{
               if (data) {
-                console.log(data);
-                alert('Registro creado correctamente');
+                this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
                 this.getAllGrupo();
               } else {
-                alert('Ha ocurrido un error, por favor intenta màs tarde')
+                this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
               }
             }
           );
@@ -170,11 +167,10 @@ export class ParametersGroupsComponent {
         this.parametersService.EditGrupo(data).subscribe(
           data=>{
             if (data) {
-              console.log(data);
-              alert('Registro creado correctamente');
+              this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
               this.getAllGrupo();
             } else {
-              alert('Ha ocurrido un error, por favor intenta màs tarde')
+              this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
             }
           }
         );
@@ -215,7 +211,6 @@ export class ParametersGroupsComponent {
   }
 
   handleAction(actionElement: any) {
-    console.log(actionElement);
     if (Action.create === actionElement.action) {
       this.router.navigate([
         `/admin/parametros-variables/${this.idParametro}/${this.idParametroMatriz}/${this.idComponente}/${this.idActividad}/${actionElement.element.idGrupo}`,

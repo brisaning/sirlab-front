@@ -23,25 +23,25 @@
 
                 <div class="row">
                     <ng-container *ngIf="currentStep === 1">
-                        <app-identificacion-organimo [idSolicitud]="idSolicitud"></app-identificacion-organimo>
+                        <app-identificacion-organimo [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-identificacion-organimo>
                     </ng-container>
                     <ng-container *ngIf="currentStep === 2">
-                        <app-representante-legal [idSolicitud]="idSolicitud"></app-representante-legal>
+                        <app-representante-legal [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-representante-legal>
                     </ng-container>
                     <ng-container *ngIf="currentStep === 3">
-                        <app-variables-asociadas [idSolicitud]="idSolicitud"></app-variables-asociadas>
+                        <app-variables-asociadas [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-variables-asociadas>
                     </ng-container>
                     <ng-container *ngIf="currentStep === 4">
-                        <app-matrices-inscripcionde-variables [idSolicitud]="idSolicitud"></app-matrices-inscripcionde-variables>
+                        <app-matrices-inscripcionde-variables [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-matrices-inscripcionde-variables>
                     </ng-container>
                     <ng-container *ngIf="currentStep === 5">
-                        <app-alcance [idSolicitud]="idSolicitud"></app-alcance>
+                        <app-alcance [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-alcance>
                     </ng-container>
                     <ng-container *ngIf="currentStep === 6">
-                        <app-talento-humano [idSolicitud]="idSolicitud"></app-talento-humano>
+                        <app-talento-humano [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-talento-humano>
                     </ng-container>
                     <ng-container *ngIf="currentStep === 6 ||currentStep === 7 ">
-                        <app-firmay-envio [idSolicitud]="idSolicitud"></app-firmay-envio>
+                        <app-firmay-envio [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-firmay-envio>
                     </ng-container>
                 </div>
                 <div class="row m-3" *ngIf="btnFInalPaso1Valid">

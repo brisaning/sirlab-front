@@ -50,7 +50,7 @@ export class RegisterComponent {
         ],
       ],
       locateexpidition: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
+      email: ['', [Validators.required, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)]],
       authorizemessages: [null, [Validators.requiredTrue]],
       termsandconditions: [null, [Validators.requiredTrue]],
     });
@@ -137,6 +137,7 @@ export class RegisterComponent {
         (data: any)=>{
           if (data['isSuccess']) {
             alert('Usuario creado exitosamente');
+            this.snackbarService.open('Usuario creado exitosamente', 'Correcto', 'success');
             this.route.navigate(['/auth/login'])
           }
         }
