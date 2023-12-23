@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, catchError, map, of, throwError } from 'rxjs';
+import { Observable, catchError, map, of, throwError, timer } from 'rxjs';
+import { tap, switchMap, take } from 'rxjs/operators';
+
 import { environment } from 'src/app/environment/environment';
 
 import { Store, Select } from '@ngxs/store';
@@ -26,19 +28,32 @@ export class AuthService {
   router: any;
   // private isAuthenticated: boolean = false;
 
-  constructor(private http: HttpClient, private store: Store) {
+  private inactivityTimer$ = timer(300000); 
+
+
+  constructor(
+    private http: HttpClient, 
+    private store: Store,
+    ) {
     this.auth = this.store.select((state) => state.auth.auth);
 
   }
 
+  resetInactivityTimer() {
+    console.log('entre al reset timmer');
+    this.inactivityTimer$ = timer(300000);
+  }
+
   login(email: string, password: string): Observable<reponseAuth> {
+    
     const data = { user:email, password:password };
 
     return this.http.post<reponseAuth>(`${this.apiUrl}Usuarios/Autentication`, JSON.stringify(data), this.httpOptions).pipe(
       map((result) => {
         console.log(result);
         if (result.isSuccess || result.messages == 'El usuario no esta activo') {
-          this.store.dispatch(new LoginAction(result));
+          this.store.dispatch(new LoginAction(result)); 
+          this.resetInactivityTimer();
         }
         return result;
       }),
@@ -46,6 +61,15 @@ export class AuthService {
         console.error('Error en la solicitud:', error);
         // Puedes manejar el error aquí si es necesario
         throw error; // Lanza el error en lugar de retornar 'false'
+      })
+    );
+  }
+
+  observeInactivityTimer() {
+    return this.inactivityTimer$.pipe(
+      take(1),
+      tap(() => {
+        this.logout();
       })
     );
   }

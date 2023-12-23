@@ -49,6 +49,7 @@
                             <mat-label>Nombres</mat-label>
                             <input matInput type="text" placeholder="Nombre" formControlName="name">
                             <mat-error *ngIf="userForm.get('name')?.hasError('required')">Campo requerido</mat-error>
+                            <mat-error *ngIf="userForm.get('name')?.hasError('noNumbers')">El campo no debe contener números. </mat-error>
                         </mat-form-field>
                     </p>
                 </div>
@@ -58,6 +59,7 @@
                             <mat-label>Apellidos</mat-label>
                             <input matInput type="text" placeholder="Apellidos" formControlName="lastname">
                             <mat-error *ngIf="userForm.get('lastname')?.hasError('required')">Campo requerido</mat-error>
+                            <mat-error *ngIf="userForm.get('lastname')?.hasError('noNumbers')">El campo no debe contener números. </mat-error>
                         </mat-form-field>
                     </p>
                 </div>
@@ -102,9 +104,10 @@
                         <p>
                             <mat-form-field appearance="outline">
                                 <mat-label>Correo</mat-label>
-                                <input matInput type="email" placeholder="Ex. Pizza" formControlName="email" placeholder="mail@ejemplo.com">
+                                <input matInput type="email" formControlName="email" placeholder="mail@ejemplo.com">
                                 <mat-error *ngIf="userForm.get('email')?.hasError('required')">Campo requerido</mat-error>
                                 <mat-error *ngIf="userForm.get('email')?.hasError('email')">Correo electrónico inválido</mat-error>
+                                <mat-error *ngIf="userForm.get('email')?.hasError('pattern')">Debe contener un dominio valido</mat-error>
                             </mat-form-field>
                         </p>
                     </div>
@@ -156,14 +159,21 @@
     </ng-template>
 
     <ng-template #editPassword>
+        <h2>Cambiar contraseña</h2>
+        <p>Indicaciones para crear la contraseña: </p>
+        <ul>
+            <li>Debe incluir tanto letras mayúsculas como minúsculas</li>
+            <li>Debe contener números y signos especiales como: '%' , '-' , '.' , y "&#64;".</li>
+            <li>La longitud ideal es de 8 a 10 caracteres.</li>
+        </ul>
         <form [formGroup]="updatePasswordForm" (ngSubmit)="updatePassword()">
-            <h2>Cambiar contraseña</h2>
             <p>
                 <mat-form-field appearance="outline">
                     <mat-label>Nueva contraseña</mat-label>
-                    <input matInput type="password" placeholder="******" formControlName="NewPassword">
+                    <input matInput [type]="viewPass ? 'text' : 'password'" placeholder="******" formControlName="NewPassword">
+                    <mat-icon matSuffix  (click)="changeViewPassword()" >remove_red_eye</mat-icon>
                     <mat-error *ngIf="updatePasswordForm.get('NewPassword')?.hasError('required')">Campo requerido</mat-error>
-                    <mat-error *ngIf="updatePasswordForm.get('NewPassword')?.hasError('pattern')">Debe contener números y signos especiales como: '%' , '-' , '.' , y "&#64;".</mat-error>
+                    <mat-error *ngIf="updatePasswordForm.get('NewPassword')?.hasError('pattern')">Por favor valida que cumplas con las indicaciones de la contraseña.</mat-error>
                     <mat-error *ngIf="updatePasswordForm.get('NewPassword')?.hasError('minlength')">El campo debe tener mínimo 8 caracteres</mat-error>
                     <mat-error *ngIf="updatePasswordForm.get('NewPassword')?.hasError('maxlength')">El campo debe tener máximo 10 caracteres</mat-error>
                 </mat-form-field>
@@ -174,7 +184,6 @@
                     <mat-label>Nueva contraseña</mat-label>
                     <input matInput type="password" placeholder="******" formControlName="RepetNewPassword">
                     <mat-error *ngIf="updatePasswordForm.get('RepetNewPassword')?.hasError('required')">Campo requerido</mat-error>
-                    <mat-error *ngIf="updatePasswordForm.get('RepetNewPassword')?.hasError('pattern')">Debe contener números y signos especiales como: '%' , '-' , '.' , y "&#64;".</mat-error>
                     <mat-error *ngIf="updatePasswordForm.get('RepetNewPassword')?.hasError('minlength')">El campo debe tener mínimo 8 caracteres</mat-error>
                     <mat-error *ngIf="updatePasswordForm.get('RepetNewPassword')?.hasError('maxlength')">El campo debe tener máximo 10 caracteres</mat-error>
                 </mat-form-field>

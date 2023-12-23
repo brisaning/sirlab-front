@@ -13,7 +13,7 @@ import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 export class AutorizacionComponent {
 
   idSolicitud:string = '';
-  currentStep =3  ;
+  currentStep =1;
   isFormValid = false;
   btnFInalPaso1Valid = false;
   textoBtnAtras = 'Cancelar';

@@ -32,6 +32,8 @@ export class UpdatepasswordComponent {
   idUser = 0;
   coincidirPassword = true;
 
+  viewPass = false;
+
   constructor(
     private authSvc: AuthService,
     private gnralSrv: GeneralhttpService,
@@ -49,7 +51,7 @@ export class UpdatepasswordComponent {
           Validators.required,
           Validators.minLength(8),
           Validators.maxLength(10),
-          Validators.pattern(/^[A-Za-z0-9%-.@]*$/),
+          Validators.pattern(/^(?=.*((\S*\d){1,}))(?=.*((\S*[A-Z]){1,}))(?=.*[a-z])(?=.*[\W])\S{8,}$/),
         ],
       ],
       RepetNewPassword: [
@@ -58,7 +60,7 @@ export class UpdatepasswordComponent {
           Validators.required,
           Validators.minLength(8),
           Validators.maxLength(10),
-          Validators.pattern(/^[A-Za-z0-9%-.@]*$/),
+          Validators.pattern(/^(?=.*((\S*\d){1,}))(?=.*((\S*[A-Z]){1,}))(?=.*[a-z])(?=.*[\W])\S{8,}$/),
         ],
       ],
     });
@@ -79,6 +81,11 @@ export class UpdatepasswordComponent {
       this.coincidirPassword = false;
     }
   }
+
+  changeViewPassword(){
+    this.viewPass = this.viewPass? false: true;
+  }
+
 
   onSubmit() {
     const now = new Date();

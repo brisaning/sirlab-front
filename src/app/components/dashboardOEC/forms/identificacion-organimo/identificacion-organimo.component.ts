@@ -83,7 +83,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     Validators.pattern('^[0-9]*$'),
   ];
 
-  emailValidators = [...this.commonValidators, Validators.email];
+  emailValidators = [...this.commonValidators, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)];
 
   phoneValidators = [
     ...this.commonValidators,

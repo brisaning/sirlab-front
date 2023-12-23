@@ -10,7 +10,7 @@
         <div class="col-2">
             <!-- <span class="ico" *ngIf="currentStep==1">1</span><span class="ico" *ngIf="currentStep==1" style="background-color: green !important;">✔</span>     -->
             <ul class="list-group">
-                <li *ngFor="let tab of tabs" [class.list-group-item]="true" [class.active]="tab.id === currentStep" [class.disabled]="tab.disabled">
+                <li *ngFor="let tab of tabs; let i = index" [class.list-group-item]="true" [class.active]="tab.id === currentStep" [ngClass]="{'disabled': i >= stepFinish}">
                     <a (click)="changeTab(tab.id)" routerLinkActive="active-link">
                         <span class="ico">{{ tab.id }}</span> {{ tab.label }}
                     </a>

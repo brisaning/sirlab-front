@@ -78,7 +78,7 @@
                     <div class="row">
                         <div class="col-8"></div>
                         <div class="col-4">
-                            <button mat-stroked-button color="primary" class="btnSgt" (click)="enviar()"> Finalizar </button>
+                            <button mat-stroked-button color="primary" class="btnSgt" (click)="enviar('No')"> Finalizar </button>
                         </div>
 
                     </div>
@@ -109,3 +109,12 @@
         </div>
     </div>
 </div>
+
+<ng-template #delete>
+    <h1 mat-dialog-title>¿Está Esta Seguro que desea enviar la solicitud?</h1>
+    <div mat-dialog-content> Tenga en cuenta que una vez enviada la solicitud, esta ya no podrá ser modificada. </div>
+    <div mat-dialog-actions>
+        <button mat-button (click)="enviar('Si')">Aceptar</button>
+        <button mat-button mat-dialog-close>Cerrar</button>
+    </div>
+</ng-template>

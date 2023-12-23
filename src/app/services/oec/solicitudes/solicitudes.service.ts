@@ -421,6 +421,20 @@ export class SolicitudesService {
     );
   }
 
+  InsertRegistroActividadEquipos(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/InsertRegistroActividadEquipos`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+          console.log('Respuesta de la API:', response);
+          return response; // Devuelve la respuesta exitosa
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
   getTalentoHumanoSolicitud(id: number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}Solicitud/getTalentoHumanoSolicitud?id=${id}`).pipe(
       map((dataResult) => {

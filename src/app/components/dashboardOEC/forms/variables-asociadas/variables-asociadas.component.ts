@@ -24,6 +24,9 @@ export class VariablesAsociadasComponent {
   @Input()
   idSolicitud!: string;
 
+  @Input()
+  tipoSolicitud!: number;
+
   contador = 0;
 
   @ViewChild('createActividadPersonal', { static: true })
@@ -412,20 +415,23 @@ export class VariablesAsociadasComponent {
     if (this.formActividadPersonal.valid) {
 
       let data: any = {
-        actividad : this.formActividadPersonal.value.actividad,
-        equipo : this.formActividadPersonal.value.equipo,
+        idSolicitud: this.tipoSolicitud,
+        IdTipoSolicitud: this.tipoSolicitud,
+        idActividad : this.formActividadPersonal.value.actividad,
+        idClaseEquipo : this.formActividadPersonal.value.equipo,
         marcaEquipo : this.formActividadPersonal.value.marcaEquipo,
-        noSerie : this.formActividadPersonal.value.noSerie,
+        numeroSerie : this.formActividadPersonal.value.noSerie,
         marcaBanco : this.formActividadPersonal.value.marcaBanco,
-        noSerieBanco : this.formActividadPersonal.value.noSerieBanco,
+        serieBanco : this.formActividadPersonal.value.noSerieBanco,
         softwareAplicacion : this.formActividadPersonal.value.softwareAplicacion,
         proveedorSoftware : this.formActividadPersonal.value.proveedorSoftware,
         sede : this.formActividadPersonal.value.sede,
-        dpeto : this.formActividadPersonal.value.dpeto,
-        ciudad : this.formActividadPersonal.value.ciudad,
+        idDepartamento : this.formActividadPersonal.value.dpeto,
+        idCiudad : this.formActividadPersonal.value.ciudad,
         direccion : this.formActividadPersonal.value.direccion,
-        ficha_tecnica : this.formActividadPersonal.value.ficha_tecnica,
-        carta_proveedor : this.formActividadPersonal.value.carta_proveedor,
+        fichaTecnica : this.formActividadPersonal.value.ficha_tecnica,
+        cartaProveedor : this.formActividadPersonal.value.carta_proveedor,
+        usuarioCreacion: this.rolUser + '-' + this.nameUser,
       }
 
       this.data.push(data);
@@ -433,12 +439,13 @@ export class VariablesAsociadasComponent {
       this.formActividadPersonal.reset();
 
       this.solicitudesSrv
-        .InsertActividadPersonalSolicitud(data)
+        .InsertRegistroActividadEquipos(data)
         .subscribe((data: any) => {
           console.log(data);
           if (data.isSuccess) {
+            this.snackbarService.open('Registro guardado correctamente.', 'Correcto', 'success');
           } else {
-
+            this.snackbarService.open('Ha ocurrido u error, por favor intenta más tarde', 'Error', 'error');
           }
         });
 

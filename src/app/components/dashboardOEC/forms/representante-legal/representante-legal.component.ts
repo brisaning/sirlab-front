@@ -83,7 +83,7 @@ export class RepresentanteLegalComponent implements OnInit {
       cidadExpidition: ['', Validators.required],
       deptoResidencia: ['', Validators.required],
       cidadResidencia: ['', Validators.required],
-      email1: ['', [Validators.required, Validators.email]],
+      email1: ['', [Validators.required, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)]],
       email2: ['', Validators.nullValidator],
       email3: ['', Validators.nullValidator],
       email4: ['', Validators.nullValidator],

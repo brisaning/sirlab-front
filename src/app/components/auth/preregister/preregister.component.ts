@@ -25,7 +25,7 @@ export class PreregisterComponent {
      ) {
 
       this.preregisterForm = this.fb.group({
-        email: ['', [Validators.required, Validators.email]]
+        email: ['', [Validators.required, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)]]
       });
 
      }

@@ -104,6 +104,7 @@
                                 <input matInput type="text" placeholder="Correo electrónico" formControlName="email{{ i }}" />
                                 <mat-error *ngIf="formRepresentanteLegal.get('email' + i)?.hasError('required')">Campo requerido</mat-error>
                                 <mat-error *ngIf="formRepresentanteLegal.get('email' + i)?.hasError('email')">Correo electrónico no válido</mat-error>
+                                <mat-error *ngIf="formRepresentanteLegal.get('email')?.hasError('pattern')">Debe contener un dominio valido</mat-error>
                             </mat-form-field>
                         </div>
                         <div class="col-1" *ngIf="i > 0">
