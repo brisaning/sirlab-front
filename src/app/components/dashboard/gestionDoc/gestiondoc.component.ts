@@ -111,10 +111,18 @@ export class GestiondocComponent {
     { name: 'RESPONSABLE', descripcion: 'entidad' }
   ];
 
+  headersOrfeo: headerTable[] = [
+    { name: 'DESCRIPCIÓN DEL OFICIO', descripcion: 'descripcion' },
+    { name: 'NÚMERO DE RADICADO', descripcion: 'radicado' },
+    { name: 'FECHA DE RADICADO', descripcion: 'tipoDocumento' },
+    { name: 'TIPO DE DOCUMENTO', descripcion: 'tipoDocumento' }
+  ];
+
   actions: actionTable[] = [{ icon: 'check_box_outline_blank', id: 8 }];
   actions2: actionTable[] = [{ icon: 'edit', id: 2 }, { icon: 'delete', id: 3 }];
   actionsOEC: actionTable[] = [{ icon: 'visibility', id: 10 }, { icon: 'download', id: 11 }];
   actionsProcesoSolicitud: actionTable[] = [{ icon: 'visibility', id: 10 }, { icon: 'download', id: 11 }, { icon: 'publish', id: 12 }];
+  actionsorfeo: actionTable[] = [{ icon: 'admin_neds', id: 13 }];
 
   options_tipo_solicitud: any[] = [];
   options_estados_nuevos: any[] = [];
@@ -122,6 +130,7 @@ export class GestiondocComponent {
 
   solicitudTable = ELEMENT_DATA;
   documentosdeOECTable: any[] = [];
+  documentosdeOrfeoTable: any[] = [];
   documentosdeProcesoSolicitudTable: any[] = [];
   dataStatic: any[] = [];
 

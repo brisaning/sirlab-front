@@ -143,7 +143,7 @@
       <div class="subtitle">PROGRAMAR AGENDAMIENTO</div>
     </div>
     <br>
-    <div class="form2" *ngIf="cantidadParametros > 0">
+    <div class="form2" *ngIf="agendamiento == 1">
       <mat-grid-list cols="6" rowHeight="150px">
         <mat-grid-tile colspan="3" rowspan="1">
           <table class="table">
@@ -290,7 +290,7 @@
       <div class="subtitle">Radicado del oficio ORFEO</div>
     </div>
     <br>
-    <app-tablet *ngIf="orfeo == 1" [data]="solicitudTable" [headers]="headers" [actions]="actions"
+    <app-tablet *ngIf="orfeo == 1" [data]="documentosdeOrfeoTable" [headers]="headersOrfeo" [actions]="actionsorfeo"
       (actionClicked)="handleAction($event)"></app-tablet>
     <hr color="gray" width="100%" size="2" align="left" />
     <br>
