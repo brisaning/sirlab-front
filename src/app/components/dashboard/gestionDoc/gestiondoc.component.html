@@ -53,8 +53,50 @@
         <mat-grid-tile colspan="1" rowspan="1"> </mat-grid-tile>
       </mat-grid-list>
     </div>
-    <app-tablet [data]="solicitudTable" [headers]="headers" [actions]="actions"
-      (actionClicked)="handleAction($event)"></app-tablet><br />
+    <!--<app-tablet [data]="solicitudTable" [headers]="headers" [actions]="actions"
+      (actionClicked)="handleAction($event)"></app-tablet>-->
+
+    <table class="tableSolicitud">
+      <thead>
+        <tr>
+          <th style="
+                background-color: #5785a6;
+                font-weight: bold;
+                color: #fff;
+                height: 48px;
+              "></th>
+          <th *ngFor="let title of headers" scope="col" style="
+                background-color: #5785a6;
+                font-weight: bold;
+                color: #fff;
+                height: 48px;
+              ">
+            {{ title.name }}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let parameter of solicitudTable; index as i">
+          <td>
+            <mat-radio-button style="color:#0062A9" value={{parameter.nroSolicitud}}
+              (click)="toggleCheckbox(parameter.idWorkFlow, parameter.idSolicitud, parameter.idConfiguraFlujo)"></mat-radio-button>
+          </td>
+          <td>
+            {{ parameter.nroSolicitud }}
+          </td>
+          <td>{{ parameter.fechaEnvio }}</td>
+          <td>{{ parameter.nombreOrganizacion }}</td>
+          <td>{{ parameter.proceso }}</td>
+          <td>{{ parameter.tipoSolicitud }}</td>
+          <td>{{ parameter.estadoSolicitud }}</td>
+          <td>{{ parameter.usuario }}</td>
+          <td>{{ parameter.fechaLimite }}</td>
+
+        </tr>
+      </tbody>
+    </table>
+
+    <br />
     <hr color="gray" width="100%" size="2" align="left" />
     <div class="form">
       <mat-grid-list cols="6" rowHeight="100px">
@@ -101,14 +143,14 @@
             <input matInput placeholder="Buscar..." />
           </mat-form-field>
         </mat-grid-tile>
-        <mat-grid-tile colspan="1" rowspan="1">
+        <!--<mat-grid-tile colspan="1" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Tipo de documento</mat-label>
             <mat-select>
               <mat-option value="suboption3">Seleccione...</mat-option>
             </mat-select>
           </mat-form-field>
-        </mat-grid-tile>
+        </mat-grid-tile>-->
       </mat-grid-list>
     </div>
     <app-tablet *ngIf="documentosdeOEC == 1" [data]="documentosdeOECTable" [headers]="headersOEC" [actions]="actionsOEC"
@@ -250,7 +292,7 @@
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Estado</mat-label>
-            <mat-select placeholder="Estadp" [(ngModel)]="idestadoNuevo">
+            <mat-select placeholder="Estado" [(ngModel)]="idestadoNuevo">
               <mat-option *ngFor="let option of options_estados_nuevos" [value]="option.idEstadosSolicitud">{{
                 option.descripcion }}</mat-option>
             </mat-select>
@@ -290,7 +332,7 @@
       <div class="subtitle">Radicado del oficio ORFEO</div>
     </div>
     <br>
-    <app-tablet *ngIf="orfeo == 1" [data]="documentosdeOrfeoTable" [headers]="headersOrfeo" [actions]="actionsorfeo"
+    <app-tablet *ngIf="orfeo == 1" [data]="documentosdeOrfeoTable" [headers]="headersOrfeo" [actions]="actionsOrfeo"
       (actionClicked)="handleAction($event)"></app-tablet>
     <hr color="gray" width="100%" size="2" align="left" />
     <br>
