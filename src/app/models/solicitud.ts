@@ -124,5 +124,5 @@ export interface Solicitud {
     string;
     veces
     :
-    number
+    number;
 }
