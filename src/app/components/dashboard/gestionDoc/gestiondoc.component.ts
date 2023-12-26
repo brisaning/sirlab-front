@@ -97,7 +97,7 @@ export class GestiondocComponent {
     { name: 'TIPO SOLICITUD', descripcion: 'tipoSolicitud' },
     { name: 'ESTADO', descripcion: 'estadoSolicitud' },
     { name: 'EVALUADORES', descripcion: 'usuario' },
-    { name: 'FECHA LIMITE', descripcion: 'fechaLimite' },
+    { name: 'FECHA LIMITE', descripcion: 'fechaLimite' }
   ];
 
   headersOEC: headerTable[] = [
@@ -114,7 +114,7 @@ export class GestiondocComponent {
   headersOrfeo: headerTable[] = [
     { name: 'DESCRIPCIÓN DEL OFICIO', descripcion: 'descripcion' },
     { name: 'NÚMERO DE RADICADO', descripcion: 'radicado' },
-    { name: 'FECHA DE RADICADO', descripcion: 'tipoDocumento' },
+    { name: 'FECHA DE RADICADO', descripcion: 'camino' },
     { name: 'TIPO DE DOCUMENTO', descripcion: 'tipoDocumento' }
   ];
 
@@ -122,7 +122,7 @@ export class GestiondocComponent {
   actions2: actionTable[] = [{ icon: 'edit', id: 2 }, { icon: 'delete', id: 3 }];
   actionsOEC: actionTable[] = [{ icon: 'visibility', id: 10 }, { icon: 'download', id: 11 }];
   actionsProcesoSolicitud: actionTable[] = [{ icon: 'visibility', id: 10 }, { icon: 'download', id: 11 }, { icon: 'publish', id: 12 }];
-  actionsorfeo: actionTable[] = [{ icon: 'admin_neds', id: 13 }];
+  actionsOrfeo: actionTable[] = [{ icon: 'visibility', id: 10 }];
 
   options_tipo_solicitud: any[] = [];
   options_estados_nuevos: any[] = [];
@@ -248,6 +248,8 @@ export class GestiondocComponent {
           this.observaciones = response.result.observaciones;
           this.documentosdeOEC = response.result.documentosdeOEC;
           this.documentosdeOECTable = response.result.documentosOEC;
+          this.documentosdeOrfeoTable = response.result.documentosOrfeo;
+          this.documentosdeProcesoSolicitudTable = response.result.documentosInternos;
           this.cantidadParametros = response.result.cantidadParametros;
           this.diasEvaluacion = response.result.diasEvaluacion;
           this.prorroga = response.result.prorroga;
@@ -258,27 +260,14 @@ export class GestiondocComponent {
       });
   }
 
+  // Función para manejar el clic en un checkbox
+  toggleCheckbox(idWorkFlow: any, idSolicitud: any, idConfiguraFlujo: any): void {
+    this.getSolicitudbyGestion(idWorkFlow, idSolicitud, idConfiguraFlujo)
+  }
+
 
   handleAction(event: any) {
-    if (Action.noCheck === event.action) {
-      this.actions.pop();
-      this.actions.push({ icon: 'check_box', id: 9 });
-      console.log(event);
-      this.getSolicitudbyGestion(event.element.idWorkFlow, event.element.idSolicitud, event.element.idConfiguraFlujo)
-    }
-    if (Action.check === event.action) {
-      this.actions.pop();
-      this.actions.push({ icon: 'check_box_outline_blank', id: 8 });
-      this.tipoSolicitud = null;
-      this.proceso = null;
-      this.actividad = null;
-      this.observaciones = null;
-      this.documentosdeOEC = 0;
-      this.diasAdic = 0;
-      this.agendamiento = 0;
-      this.cantidadParametros = 0;
-      this.documentosdeOECTable = [];
-    }
+    console.log(event.action);
   }
 
   // Método para enviar datos al servidor
@@ -321,8 +310,8 @@ export class GestiondocComponent {
       idRolNuevo: this.idRolNuevo,
       diasProrroga: this.diasProrroga,
       documentosOEC: this.documentosdeOECTable,
-      documentosInternos: [],
-      documentosOrfeo: [],
+      documentosInternos: this.documentosdeProcesoSolicitudTable,
+      documentosOrfeo: this.documentosdeOrfeoTable,
       usuariosReenviar: this.options_usuarios_reenviar,
       estadosNuevos: this.options_estados_nuevos,
       agenda: []
