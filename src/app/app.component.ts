@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from './services/auth/auth.service';
 import { Router } from '@angular/router';
+import { SnackbarService } from './shared/snackbar/snackbar.service';
 
 @Component({
   selector: 'app-root',
@@ -12,7 +13,8 @@ export class AppComponent implements OnInit {
 
   constructor(
     private route: Router,
-    private authService : AuthService){
+    private authService : AuthService,
+    private snackbarService: SnackbarService,){
 
   }
 
@@ -22,6 +24,11 @@ export class AppComponent implements OnInit {
       // Lógica de cierre de sesión aquí
       this.authService.logout();
       this.route.navigate(['/auth/login']);
+      this.snackbarService.open('La sessión se ha cerrado por falta de actividad.', 'Advertencia', 'warning');
     });
+  }
+
+  detectActividad() {
+   this.authService.resetInactivityTimer();
   }
 }

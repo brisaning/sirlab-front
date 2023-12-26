@@ -347,7 +347,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
           break;
 
         case 1:
-          console.log(this.formIdentificacionOrganismo2);
+          //console.log(this.formIdentificacionOrganismo2);
           this.armarDataForm2();
           /*  if (!this.formIdentificacionOrganismo2[1].valid) {
             this.contador++;
@@ -486,7 +486,12 @@ export class IdentificacionOrganimoComponent implements OnInit {
         usuarioCreacion: this.rolUser + '-' + this.nameUser,
       };
     });
-    this.registerpaso2();
+    if (this.formIdentificacionOrganismo2[0].valid) {
+      this.registerpaso2();
+    } else {
+      this.contador++;
+    }
+    
   }
 
   registerpaso1() {
@@ -548,13 +553,13 @@ export class IdentificacionOrganimoComponent implements OnInit {
         sedes: this.sedesArr,
         date: fechaFormateada,
         paso: 0,
-        pasoDescipcion: 'ificacionOrganismo',
+        pasoDescipcion: 'identificacionOrganismo',
       },
       paso3: null,
     };
-    console.log('dadadadatatata', data);
-
-    this.solicitudesSrv
+    //console.log('dadadadatatata', data);
+  
+      this.solicitudesSrv
       .InsertIdentificacionOrganismoSolicitud(data)
       .subscribe((data: any) => {
         console.log(data);
@@ -565,6 +570,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
           this.snackbarService.open(data.messages, 'Error', 'error');
         }
       });
+    
   }
 
   registerPaso3() {
