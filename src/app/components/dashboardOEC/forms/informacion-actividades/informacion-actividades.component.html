@@ -33,7 +33,7 @@
 
 <div class="row">
     <div class="col-3 m-3">
-        <button mat-button color="primary" class="btn-primary" (click)="showFormTalentoHumano()">
+        <button mat-button color="primary" class="btn-primary" (click)="showformActividadPersonal()">
       <mat-icon matPrefix>add</mat-icon>
       <span>Registrar actividad y personalg</span>
     </button>
@@ -45,37 +45,118 @@
 </div>
 
 <ng-template #createTalentoH>
-    <form [formGroup]="formTalentoHumano">
-        <h2>Personal a evaluar </h2>
-        <p>
-            <mat-form-field appearance="outline">
-                <mat-label>Nombres</mat-label>
-                <input matInput type="text" placeholder="Nombres" formControlName="nombre">
-                <mat-error *ngIf="formTalentoHumano.get('nombre')?.hasError('required')">Campo requerido</mat-error>
-                <mat-error *ngIf="formTalentoHumano.get('nombre')?.hasError('minlength')">El campo debe tener mínimo 6 caracteres</mat-error>
-                <mat-error *ngIf="formTalentoHumano.get('nombre')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
-            </mat-form-field>
-        </p>
+    <form [formGroup]="formActividadPersonal">
+        <h2>Registrar Actividad y  Personal </h2>
+        <div class="row">
+            <div class="col-12">
+                <mat-form-field appearance="outline">
+                    <mat-label>Actividad</mat-label>
+                    <mat-select formControlName="actividad">
+                        <mat-option *ngFor="let act of typeActividad" [value]="act.idActividad">{{act.descripcion}}</mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="formActividadPersonal.get('actividad')?.hasError('required')">Campo requerido</mat-error>
+                </mat-form-field>
+            </div>
+        </div>
 
-        <p>
-            <mat-form-field appearance="outline">
-                <mat-label>Cargo</mat-label>
-                <input matInput type="text" placeholder="Cargo" formControlName="cargo">
-                <mat-error *ngIf="formTalentoHumano.get('cargo')?.hasError('required')">Campo requerido</mat-error>
-                <mat-error *ngIf="formTalentoHumano.get('cargo')?.hasError('minlength')">El campo debe tener mínimo 6 caracteres</mat-error>
-                <mat-error *ngIf="formTalentoHumano.get('cargo')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
-            </mat-form-field>
-        </p>
+        <h3>Información personal relacionada al proceso de mediación</h3>
 
-        <p>
-            <mat-form-field appearance="outline">
-                <mat-label>Fecha Autorizacion</mat-label>
-                <input matInput [matDatepicker]="picker" formControlName="fechaAutorizacion">
-                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-                <mat-datepicker #picker></mat-datepicker>
-                <mat-error *ngIf="formTalentoHumano.get('fechaAutorizacion')?.hasError('required')">Campo requerido</mat-error>
-            </mat-form-field>
-        </p>
+        <div class="row">
+            <div class="col-12">
+                <mat-form-field appearance="outline">
+                    <mat-label>Nombre completo</mat-label>
+                    <input matInput type="text" placeholder="Marca equipo" formControlName="nombres">
+                    <mat-error *ngIf="formActividadPersonal.get('nombres')?.hasError('required')">Campo requerido</mat-error>
+                    <mat-error *ngIf="formActividadPersonal.get('nombres')?.hasError('minlength')">El campo debe tener mínimo 3 caracteres</mat-error>
+                    <mat-error *ngIf="formActividadPersonal.get('nombres')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-6">
+                <mat-form-field appearance="outline">
+                    <mat-label>Número de identificación</mat-label>
+                    <input matInput type="text" placeholder="Marca equipo" formControlName="numeroIdentificacion">
+                    <mat-error *ngIf="formActividadPersonal.get('numeroIdentificacion')?.hasError('required')">Campo requerido</mat-error>
+                    <mat-error *ngIf="formActividadPersonal.get('numeroIdentificacion')?.hasError('minlength')">El campo debe tener 7 caracteres</mat-error>
+                    <mat-error *ngIf="formActividadPersonal.get('numeroIdentificacion')?.hasError('maxlength')">El campo debe tener 10 caracteres</mat-error>
+                    <mat-error *ngIf="formActividadPersonal.get('numeroIdentificacion')?.hasError('pattern')">Debe contener solo números</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col-6">
+                <mat-form-field appearance="outline">
+                    <mat-label>Cargo</mat-label>
+                    <input matInput type="text" placeholder="Auxiliar administrativo" formControlName="noSerie" />
+                    <mat-error *ngIf="formActividadPersonal.get('cargo')?.hasError('required')">Campo requerido</mat-error>
+                    <mat-error *ngIf="formActividadPersonal.get('cargo')?.hasError('minlength')">El campo debe tener mínimo 3 caracteres</mat-error>
+                    <mat-error *ngIf="formActividadPersonal.get('cargo')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-6">
+                <mat-form-field appearance="outline">
+                    <mat-label>Formación académica</mat-label>
+                    <mat-select formControlName="formacionAcademica">
+                        <mat-option *ngFor="let act of formacionAcademica" [value]="act.id">{{act.descripcion}}</mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="formActividadPersonal.get('formacionAcademica')?.hasError('required')">Campo requerido</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col-6">
+                <mat-form-field appearance="outline">
+                    <mat-label>Experiencia especificada</mat-label>
+                    <input matInput type="text" placeholder="Experiencia en recogimiento de requerientos" formControlName="experiencia">
+                    <mat-error *ngIf="formActividadPersonal.get('experiencia')?.hasError('required')">Campo requerido</mat-error>
+                    <mat-error *ngIf="formActividadPersonal.get('experiencia')?.hasError('minlength')">El campo debe tener mínimo 3 caracteres</mat-error>
+                    <mat-error *ngIf="formActividadPersonal.get('experiencia')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="row">
+            <h3>Curso relacionado*</h3>
+            <div class="col-12">
+                <mat-form-field appearance="outline">
+                    <mat-label>Curso de Actualización (Mínimo 40 horas) </mat-label>
+                    <input matInput type="text" placeholder="Curso en ..." formControlName="cursoRelacionado">
+                    <mat-error *ngIf="formActividadPersonal.get('cursoRelacionado')?.hasError('required')">Campo requerido</mat-error>
+                    <mat-error *ngIf="formActividadPersonal.get('cursoRelacionado')?.hasError('minlength')">El campo debe tener mínimo 3 caracteres</mat-error>
+                    <mat-error *ngIf="formActividadPersonal.get('cursoRelacionado')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <h3>Soporte documental</h3>
+
+        <div class="row mt-3">
+            <div class="col-6">
+                <label>Documento soporte académico</label><br>
+            </div>
+            <div class="col-6">
+                <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'soporteAcademico')"></app-file-input>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-6">
+                <label>Documento soporte experiencia</label><br>
+            </div>
+            <div class="col-6">
+                <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'soporteExperiencia')"></app-file-input>
+            </div>    
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-6">
+                <label>Documento soporte curso</label><br>
+            </div>
+            <div class="col-6">
+                <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'soporteCurso')"></app-file-input>
+            </div>
+        </div>
 
         <button mat-stroked-button (click)="closeDialog()" class="ml-3">Cancelar</button>
         <button mat-stroked-button (click)="addTalentoHumano()">Agregar</button>

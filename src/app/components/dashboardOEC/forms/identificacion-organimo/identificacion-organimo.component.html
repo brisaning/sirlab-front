@@ -48,7 +48,7 @@
                         <div class="col-11" *ngIf="formIdentificacionOrganismo1.get('actividad' + i)">
                             <mat-form-field appearance="outline">
                                 <mat-label>Actividad {{ i }}</mat-label>
-                                <mat-select formControlName="actividad{{ i }}">
+                                <mat-select formControlName="actividad{{ i }}" (selectionChange)="changeAct($event)">
                                     <mat-option *ngFor="let tipoOrg of tipoOrganiList" [value]="tipoOrg.idTipoOrganizacion">{{tipoOrg.descripcion}}</mat-option>
                                 </mat-select>
                                 <mat-error *ngIf="formIdentificacionOrganismo1.get('actividad' + i)?.hasError('required')">Campo requerido</mat-error>

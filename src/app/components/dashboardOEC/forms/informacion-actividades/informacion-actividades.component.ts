@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, Input, OnInit, TemplateRef, ViewChild } f
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { authsState } from 'src/app/state/auth/auth.state';
-import { actionTable, headerTable } from 'src/app/core/models/general.model';
+import { Actividades, Item, actionTable, headerTable } from 'src/app/core/models/general.model';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
@@ -50,9 +50,28 @@ export class InformacionActividadesComponent implements OnInit {
   nameUser = '';
   actividad = '';
   elementSelect:any = {};
-  formTalentoHumano: FormGroup;
+  formActividadPersonal: FormGroup;
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
+  soporteAcademico = '';
+  soporteExperiencia = '';
+  soporteCurso = '';
+
+  typeActividad: Actividades[] = [];
+  formacionAcademica: Item[] = [
+    {
+      id: 1,
+      descripcion: 'Técnico',
+    },
+    {
+      id: 2,
+      descripcion: 'Tecnológo',
+    },
+    {
+      id: 3,
+      descripcion: 'Profesional',
+    },
+  ];
   @Input()
   tipoSolicitud!: number;
 
@@ -64,10 +83,17 @@ export class InformacionActividadesComponent implements OnInit {
     private solicitudesSrv: SolicitudesService,
     private snackbarService: SnackbarService,
   ) {
-    this.formTalentoHumano = this.fb.group({
-      nombre: ['', [  Validators.required,  Validators.minLength(6), Validators.maxLength(50) ]],
-      cargo:  ['', [  Validators.required,  Validators.minLength(6), Validators.maxLength(50)]],
-      fechaAutorizacion : ['', [  Validators.required, ]]
+    this.formActividadPersonal = this.fb.group({
+      actividad: ['', [  Validators.required ]],
+      nombres: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
+      numeroIdentificacion: ['', [Validators.required, Validators.minLength(7), Validators.maxLength(10), Validators.pattern('^[0-9]*$'),]],
+      cargo: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
+      experiencia:  ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50)]],
+      formacionAcademica: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
+      cursoRelacionado:  ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50)]],
+      soporte_acdemico: ['', [Validators.required]],
+      soporte_experiencia: ['', [Validators.required]],
+      soporte_curso: ['', [Validators.required]],
     });
     this.getUserData();
   }
@@ -87,7 +113,7 @@ export class InformacionActividadesComponent implements OnInit {
       this.actividad=='ver';
     }  else if (Action.update === actionElement.action) {
       const fechaSeleccionada = new Date(actionElement.element.fechaConFormato);
-      this.formTalentoHumano.patchValue({
+      this.formActividadPersonal.patchValue({
         nombre: actionElement.element.nombre,
         cargo: actionElement.element.nombre,
         fechaAutorizacion: fechaSeleccionada
@@ -115,8 +141,8 @@ export class InformacionActividadesComponent implements OnInit {
       });
   }
 
-  showFormTalentoHumano(){
-    this.formTalentoHumano.reset();
+  showformActividadPersonal(){
+    this.formActividadPersonal.reset();
     this.actividad='crear';
     this.openDialogWithTemplate(this.createTalentoHumanoTemplate, '500px', '600px');
   }
@@ -140,7 +166,7 @@ export class InformacionActividadesComponent implements OnInit {
 
   addTalentoHumano(){
 
-    if (this.formTalentoHumano.valid) {
+    if (this.formActividadPersonal.valid) {
       const fechaFormateada = this.formatFecha();
       const showFechaAux = fechaFormateada.split('T');
       const showFecha = showFechaAux[0];
@@ -148,11 +174,11 @@ export class InformacionActividadesComponent implements OnInit {
     const index = this.data.length + 1;
 
       const info = {
-        nombre: this.formTalentoHumano.value.nombre,
-        cargo: this.formTalentoHumano.value.cargo,
+        nombre: this.formActividadPersonal.value.nombre,
+        cargo: this.formActividadPersonal.value.cargo,
         fecha: showFecha,
         fechaConFormato : fechaFormateada,
-        fechaSinformato: this.formTalentoHumano.value.fechaAutorizacion,
+        fechaSinformato: this.formActividadPersonal.value.fechaAutorizacion,
         index: index
       }
 
@@ -174,7 +200,7 @@ export class InformacionActividadesComponent implements OnInit {
 
 
   formatFecha(){
-    const fechaSeleccionada = this.formTalentoHumano.value.fechaAutorizacion;
+    const fechaSeleccionada = this.formActividadPersonal.value.fechaAutorizacion;
     const fechaObjeto = new Date(fechaSeleccionada);
     const year = fechaObjeto.getFullYear();
     const month = fechaObjeto.getMonth() + 1;
@@ -258,6 +284,19 @@ export class InformacionActividadesComponent implements OnInit {
 
   }
 
+  handleFileChange(base64File: string, namefile = '') {
+    // Manejar el archivo en base64, por ejemplo, enviarlo al servidor
+    //console.log('Archivo en base64:', base64File);
+
+    if (namefile == 'soporteAcademico') {
+      this.soporteAcademico = base64File;
+    } else if (namefile == 'soporteExperiencia') {
+      this.soporteExperiencia = base64File;
+    }
+    if (namefile == 'soporteCurso') {
+      this.soporteCurso = base64File;
+    }
+  }
 
   closeDialog() {
     this.dialogService.closeDialog(this.matDialogRef);
