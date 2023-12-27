@@ -35,6 +35,7 @@ export class SolicitudesService {
   private currentStep = new Subject<number>();
   private formValidSubject = new Subject<boolean>();
   private btnFInalPaso1ValidSubject = new Subject<boolean>();
+  private tipoOrganismo = 0;
 
   constructor(private http: HttpClient) {
 
@@ -54,6 +55,14 @@ export class SolicitudesService {
 
   setTipoSolicitud(tipo: number) {
     this.tipoSolicitud = tipo;
+  }
+
+  getTipotipoOrganismo() {
+    return this.tipoOrganismo
+  }
+
+  setTipotipoOrganismo(tipo: number) {
+    this.tipoOrganismo = tipo;
   }
 
   getCurrentStep() {
@@ -198,7 +207,6 @@ export class SolicitudesService {
   }
 
   InsertIdentificacionOrganismoSolicitud(data: any) {
-    //http://181.224.34.32:4002/solicitud/Api/
     return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/InsertSolicitudAutorizacionPaso`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response) {

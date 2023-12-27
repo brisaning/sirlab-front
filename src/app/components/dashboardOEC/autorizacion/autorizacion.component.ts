@@ -19,7 +19,7 @@ export class AutorizacionComponent {
   textoBtnAtras = 'Cancelar';
   textBtnSiguiente = 'SIGUIENTE';
   tipoSolicitud = 2;
-
+  stepFinish = 4;
   //pasos:  identificacionOrgnismo - representanteLegal -PrevencioConflicto - seleccionMatrice - alcance - TalentoHumano - firmayEnvio
 
   tabs: { id: number, label: string, disabled: boolean }[] = [
