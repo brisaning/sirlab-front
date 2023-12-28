@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { authsState } from 'src/app/state/auth/auth.state';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
-import { Solicitud } from 'src/app/models/solicitud';
+import { Documentos, Solicitud } from 'src/app/models/solicitud';
 import { headerTable, actionTable } from 'src/app/core/models/general.model';
 import { Action } from 'src/app/core/const/action';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
@@ -12,8 +12,10 @@ import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/d
 import { DocManagementService } from 'src/app/services/docManagement/docManagement.service';
 import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
 import { SnackbarComponent } from 'src/app/shared/snackbar/snackbar.component';
+import { responseDate } from 'src/app/core/models/admin.model';
 
 const ELEMENT_DATA: Solicitud[] = [];
+const ELEMENT_DATA_DOCS: Documentos[] = [];
 
 @Component({
   selector: 'app-gestiondoc',
@@ -41,7 +43,6 @@ export class GestiondocComponent {
   idRolNuevo = 0;
   idEstado = 0;
   diasProrroga = 0;
-  agenda = null;
   observaciones = null;
   observacionesGenerales = '';
   asignacion = 0;
@@ -81,6 +82,9 @@ export class GestiondocComponent {
   @ViewChild('modal', { static: true })
   modalTemplate!: TemplateRef<any>;
 
+  @ViewChild('modalAgenda', { static: true })
+  modalAgendaTemplate!: TemplateRef<any>;
+
   @ViewChild('modalObs', { static: true })
   modalObsTemplate!: TemplateRef<any>;
 
@@ -114,7 +118,7 @@ export class GestiondocComponent {
   headersOrfeo: headerTable[] = [
     { name: 'DESCRIPCIÓN DEL OFICIO', descripcion: 'descripcion' },
     { name: 'NÚMERO DE RADICADO', descripcion: 'radicado' },
-    { name: 'FECHA DE RADICADO', descripcion: 'camino' },
+    { name: 'FECHA DE RADICADO', descripcion: 'fechaRadicado' },
     { name: 'TIPO DE DOCUMENTO', descripcion: 'tipoDocumento' }
   ];
 
@@ -122,17 +126,24 @@ export class GestiondocComponent {
   actions2: actionTable[] = [{ icon: 'edit', id: 2 }, { icon: 'delete', id: 3 }];
   actionsOEC: actionTable[] = [{ icon: 'visibility', id: 10 }, { icon: 'download', id: 11 }];
   actionsProcesoSolicitud: actionTable[] = [{ icon: 'visibility', id: 10 }, { icon: 'download', id: 11 }, { icon: 'publish', id: 12 }];
-  actionsOrfeo: actionTable[] = [{ icon: 'visibility', id: 10 }];
+  actionsOrfeo: actionTable[] = [{ icon: 'calendar_today', id: 2 }];
 
   options_tipo_solicitud: any[] = [];
   options_estados_nuevos: any[] = [];
   options_usuarios_reenviar: any[] = [];
 
   solicitudTable = ELEMENT_DATA;
-  documentosdeOECTable: any[] = [];
-  documentosdeOrfeoTable: any[] = [];
-  documentosdeProcesoSolicitudTable: any[] = [];
-  dataStatic: any[] = [];
+  documentosdeOECTable = ELEMENT_DATA_DOCS;
+  documentosdeOrfeoTable = ELEMENT_DATA_DOCS;
+  documentosdeProcesoSolicitudTable = ELEMENT_DATA_DOCS;
+  agendaTable: any[] = [];
+  dataStatic = ELEMENT_DATA;
+  elementDoc!: any;
+  noRadicado!: number;
+  fechaRadicado!: any;
+  fechaDesde!: any;
+  fechaHasta!: any;
+  tipoVisita!: string;
 
   searchTerm = '';
   descripcionTipoSolicitud = '';
@@ -255,7 +266,7 @@ export class GestiondocComponent {
           this.prorroga = response.result.prorroga;
           this.options_estados_nuevos = response.result.estadosNuevos;
           this.options_usuarios_reenviar = response.result.usuariosReenviar;
-          this.agenda = response.result.agenda;
+          this.agendaTable = response.result.agenda;
         }
       });
   }
@@ -265,9 +276,25 @@ export class GestiondocComponent {
     this.getSolicitudbyGestion(idWorkFlow, idSolicitud, idConfiguraFlujo)
   }
 
+  // Función para traer fecha hasta en agendamiento
+  buscaUltimaFecha() {
+    this.docManagementService.buscaUltimaFecha(this.fechaDesde, this.diasEvaluacion).subscribe((response: responseDate) => {
+      const date = new Date(response.result.fecharesponse);
+      const month = date.getMonth();
+      const year = date.getFullYear();
+      const day = date.getDay();
+      const fechaHastaFormat = new Date(year, month, day);
+      this.fechaHasta = fechaHastaFormat;
+    })
+  }
+
 
   handleAction(event: any) {
     console.log(event.action);
+    if (Action.see == event.action || Action.download == event.action) {
+      const pdfUrl = event.element.camino;
+      window.open(pdfUrl, '_blank');
+    }
   }
 
   // Método para enviar datos al servidor
@@ -328,22 +355,49 @@ export class GestiondocComponent {
     );
   }
 
-  openModalCalendar() {
-    this.openDialogWithTemplate(this.modalTemplate, '504px', '424px');
+  // Método para asignar responsables automaticamente
+  agendamientoAutomatico() {
+    const datos = {
+      fechainic: this.fechaDesde,
+      fechafin: this.fechaHasta,
+      idSolicitud: this.idSolicitud,
+      tipodeVisita: this.idSolicitud
+    };
+
+    this.docManagementService.agendamientoAutomatico(datos).subscribe(
+      (respuesta: any) => {
+        console.log('Solicitud POST exitosa', respuesta);
+      },
+      (error) => {
+        console.error('Error en la solicitud POST', error);
+      }
+    );
   }
 
   openModalObs() {
-    this.openDialogWithTemplate(this.modalObsTemplate, '504px', '401px');
+    this.openDialogWithTemplate(this.modalObsTemplate, '401px', '504px');
+  }
+
+  openModalAgenda() {
+    this.openDialogWithTemplate(this.modalAgendaTemplate, '1040px', '970px');
   }
 
   openModalLoadFiles() {
-    this.openDialogWithTemplate(this.modalFileTemplate, '504px', '424px');
+    this.openDialogWithTemplate(this.modalFileTemplate, '424px', '504px');
+  }
+
+  openModalAddRadicado(e: any) {
+    if (e.element.yagrabado == 1) {
+      console.log('item no editable');
+    }
+    this.elementDoc = e.element;
+    this.openDialogWithTemplate(this.modalTemplate, '444px', '544px');
   }
 
   openDialogWithTemplate(
     templateSelect: TemplateRef<any>,
-    height = '540px',
-    width = '400px'
+    height = '424px',
+    width = '504px'
   ) {
     this.matDialogRef = this.dialogService.openDialogTemplate(
       { template: templateSelect },
@@ -354,5 +408,13 @@ export class GestiondocComponent {
     this.matDialogRef.afterClosed().subscribe((res) => {
       //  console.log(res);
     });
+  }
+
+  addRadicado() {
+    this.elementDoc.radicado = this.noRadicado;
+    const fechaFormateada = this.fechaRadicado.toISOString();
+    this.elementDoc.fechaRadicado = fechaFormateada;
+    this.documentosdeOrfeoTable.push(this.elementDoc);
+    this.elementDoc = null;
   }
 }
