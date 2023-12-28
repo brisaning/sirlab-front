@@ -219,15 +219,16 @@
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Tipo de visita</mat-label>
-            <mat-select>
-              <mat-option value="suboption3">Etapa 1 o Etapa 2</mat-option>
+            <mat-select [(ngModel)]="tipoVisita">
+              <mat-option value="1">Etapa 1</mat-option>
+              <mat-option value="2">Etapa 2</mat-option>
             </mat-select>
           </mat-form-field>
         </mat-grid-tile>
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Fecha desde</mat-label>
-            <input matInput [matDatepicker]="picker">
+            <input matInput [matDatepicker]="picker" [(ngModel)]="fechaDesde" (ngModelChange)="buscaUltimaFecha()">
             <mat-hint>MM/DD/YYYY</mat-hint>
             <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
             <mat-datepicker #picker></mat-datepicker>
@@ -236,7 +237,7 @@
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Fecha hasta</mat-label>
-            <input matInput [matDatepicker]="picker">
+            <input matInput [matDatepicker]="picker" [(ngModel)]="fechaHasta">
             <mat-hint>MM/DD/YYYY</mat-hint>
             <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
             <mat-datepicker #picker></mat-datepicker>
@@ -251,7 +252,7 @@
     <div class="form2" *ngIf="agendamiento == 1">
       <mat-grid-list cols="6" rowHeight="83px">
         <mat-grid-tile colspan="2" rowspan="1">
-          <button mat-raised-button color="basic" id="btnAsigAuto" (click)="openModalObs()">
+          <button mat-raised-button color="basic" id="btnAsigAuto" (click)="agendamientoAutomatico()">
             ASIGNAR Responsables automaticamente +
           </button>
         </mat-grid-tile>
@@ -259,13 +260,13 @@
 
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1">
-          <button mat-raised-button color="basic" id="btnAsigManual" (click)="openModalObs()">
+          <button mat-raised-button color="basic" id="btnAsigManual" (click)="openModalAgenda()">
             Asignar manualmente +
           </button>
         </mat-grid-tile>
       </mat-grid-list>
     </div>
-    <app-tablet *ngIf="agendamiento == 1" [data]="solicitudTable" [headers]="headersVars" [actions]="actions2"
+    <app-tablet *ngIf="agendamiento == 1" [data]="agendaTable" [headers]="headersVars" [actions]="actions2"
       (actionClicked)="handleAction($event)"></app-tablet><br />
     <hr color="gray" width="100%" size="2" align="left" />
     <div class="form2" *ngIf="prorroga == 1">
@@ -333,7 +334,7 @@
     </div>
     <br>
     <app-tablet *ngIf="orfeo == 1" [data]="documentosdeOrfeoTable" [headers]="headersOrfeo" [actions]="actionsOrfeo"
-      (actionClicked)="handleAction($event)"></app-tablet>
+      (actionClicked)="openModalAddRadicado($event)"></app-tablet>
     <hr color="gray" width="100%" size="2" align="left" />
     <br>
     <div class="form2" *ngIf="documentos == 1">
@@ -379,25 +380,28 @@
   </div>
 </ng-template>
 
-<ng-template #modal><mat-icon style="color: #0062A9">calendar_today</mat-icon>
-  <label mat-dialog-title class="label-modal">&nbsp; Agregar No. Radicado</label>
-  <div mat-dialog-content>
-    <mat-form-field appearance="outline">
+<ng-template #modal>
+  <div mat-dialog-title class="modalTitle">
+    <mat-label class="label-modal"><mat-icon style="color: #0062A9">calendar_today</mat-icon>&nbsp;Agregar No.
+      Radicado</mat-label>
+  </div>
+  <div mat-dialog-content class="modalContent">
+    <mat-form-field class="modalFormField" appearance="outline" style="width: 424px;">
       <mat-label>No. Radicado</mat-label>
-      <input matInput placeholder="Placeholder">
+      <input matInput placeholder="No. Radicado" style="width: 100%; height: 56px;" [(ngModel)]="noRadicado">
     </mat-form-field>
-    <mat-form-field appearance="outline">
+    <mat-form-field class="modalFormField" appearance="outline" style="width: 424px;">
       <mat-label>Fecha Radicado</mat-label>
-      <input matInput [matDatepicker]="picker">
+      <input matInput [matDatepicker]="picker" style="width: 100%; height: 56px;" [(ngModel)]="fechaRadicado">
       <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
       <mat-datepicker #picker></mat-datepicker>
     </mat-form-field>
   </div>
-  <div mat-dialog-actions>
-    <button mat-stroked-button color="primary" mat-dialog-close>
+  <div mat-dialog-actions class="modalActions">
+    <button mat-stroked-button color="primary" mat-dialog-close class="cancelButton">
       CANCELAR
     </button>
-    <button mat-raised-button color="primary" mat-dialog-close>
+    <button mat-raised-button color="primary" mat-dialog-close class="addButton" (click)="addRadicado()">
       AGREGAR
     </button>
   </div>
@@ -421,6 +425,32 @@
       CANCELAR
     </button>
     <button mat-raised-button color="primary" mat-dialog-close>
+      AGREGAR
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #modalAgenda>
+  <div mat-dialog-title class="modalTitle">
+    <mat-label class="label-modal">Asignar responsables</mat-label>
+  </div>
+  <div mat-dialog-content class="modalContent">
+    <mat-form-field class="modalFormField" appearance="outline" style="width: 424px;">
+      <mat-label>No. Radicado</mat-label>
+      <input matInput placeholder="No. Radicado" style="width: 100%; height: 56px;" [(ngModel)]="noRadicado">
+    </mat-form-field>
+    <mat-form-field class="modalFormField" appearance="outline" style="width: 424px;">
+      <mat-label>Fecha Radicado</mat-label>
+      <input matInput [matDatepicker]="picker" style="width: 100%; height: 56px;" [(ngModel)]="fechaRadicado">
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+  </div>
+  <div mat-dialog-actions class="modalActions">
+    <button mat-stroked-button color="primary" mat-dialog-close class="cancelButton">
+      CANCELAR
+    </button>
+    <button mat-raised-button color="primary" mat-dialog-close class="addButton" (click)="addRadicado()">
       AGREGAR
     </button>
   </div>

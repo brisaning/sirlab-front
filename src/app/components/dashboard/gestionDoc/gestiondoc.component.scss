@@ -118,8 +118,7 @@ mat-form-field+mat-form-field {
 
 .table {
   border: 1pt gray;
-  width: 335px;
-  height: 112px;
+  width: 100%;
 }
 
 .thtable {
@@ -161,4 +160,55 @@ mat-form-field+mat-form-field {
 .tableSolicitud {
   border: 1pt gray;
   width: 100%;
+}
+
+.modalTitle {
+  margin-bottom: 8%;
+}
+
+.label-modal {
+  height: 24px;
+  font-family: 'Lato';
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 19.2px;
+}
+
+.modalContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.modalFormField {
+  width: 100%; /* Asegura que los campos de formulario ocupen todo el ancho disponible */
+  margin-bottom: 10px; /* Añade un espacio entre los campos de formulario */
+}
+
+.modalActions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.cancelButton {
+  margin-right: auto;  
+  /* Mueve el botón "Cancelar" a la izquierda */
+  width: 120px;
+  height: 48px;
+  font-family: 'LibreFranklin-Regular';
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+}
+
+.addButton {
+  margin-left: auto;  
+  /* Mueve el botón "Agregar" a la derecha */
+  width: 120px;
+  height: 48px;
+  font-family: 'LibreFranklin-Regular';
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
 }
