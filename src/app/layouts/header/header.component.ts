@@ -12,7 +12,7 @@ import { authsState } from 'src/app/state/auth/auth.state';
 export class HeaderComponent {
   title = 'app';
   isAdmin: boolean = false;
-
+  
   constructor(
     private store: Store,
     private router: Router,
@@ -29,6 +29,7 @@ export class HeaderComponent {
       if (adminObjects.length > 0) {
         this.isAdmin = true;
       }
+
     }
   }
 

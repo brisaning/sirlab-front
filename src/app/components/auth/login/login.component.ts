@@ -26,6 +26,8 @@ export class LoginComponent implements AfterViewInit {
 
   loginForm: FormGroup;
 
+  viewPass = false;
+
   constructor(
     private authSvc: AuthService,
     private route: Router,
@@ -125,5 +127,9 @@ export class LoginComponent implements AfterViewInit {
     } else {
       this.showMsg('Debs enviar toda la info', 'error', 'error');
     }
+  }
+
+  changeViewPassword(){
+    this.viewPass = this.viewPass? false: true;
   }
 }
