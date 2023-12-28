@@ -178,6 +178,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       const origen= params.get('origen');
       if (origen == 'verSolicitud') {
         this.formIdentificacionOrganismo1.disable();
+        this.formIdentificacionOrganismo2[0].disable();
       }
     });
     if (this.tipoSolicitud == 2) {

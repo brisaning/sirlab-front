@@ -13,7 +13,8 @@ export class MenuUserComponent {
   isAdmin: boolean = false;
   isDasboard: boolean =  false;
   shouldStopPropagation = true;
-  nombre: string
+  nombre: string;
+  isOec : boolean = false;
 
   constructor(
     private store: Store,
@@ -32,6 +33,9 @@ export class MenuUserComponent {
         rol.descripcion.includes('OEC')
     );
 
+    if (OECObjects.length > 0) {
+      this.isOec = true;
+    }
 
     if (adminObjects.length > 0) {
       this.isAdmin = true;

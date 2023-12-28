@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { AuthService } from './services/auth/auth.service';
 import { Router } from '@angular/router';
 import { SnackbarService } from './shared/snackbar/snackbar.service';
@@ -13,22 +13,24 @@ export class AppComponent implements OnInit {
 
   constructor(
     private route: Router,
-    private authService : AuthService,
-    private snackbarService: SnackbarService,){
+    private authService: AuthService,
+    private snackbarService: SnackbarService,) {
 
   }
 
   ngOnInit() {
     // Suscribe al observable para manejar el cierre de sesión
     this.authService.observeInactivityTimer().subscribe(() => {
-      // Lógica de cierre de sesión aquí
-    /*   this.authService.logout();
+      this.authService.logout();
       this.route.navigate(['/auth/login']);
       this.snackbarService.open('La sessión se ha cerrado por falta de actividad.', 'Advertencia', 'warning');
-    */ });
+    });
   }
 
-  detectActividad() {
-   this.authService.resetInactivityTimer();
+
+  @HostListener('document:mousemove', ['$event'])
+  @HostListener('document:keypress', ['$event'])
+  handleActivity(event: Event) {
+    this.authService.resetInactivityTimer();
   }
 }
