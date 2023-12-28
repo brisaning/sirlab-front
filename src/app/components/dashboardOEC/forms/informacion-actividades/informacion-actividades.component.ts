@@ -10,6 +10,8 @@ import { Action } from '../../../../core/const/action';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { Store } from '@ngxs/store';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
+import { ParametersService } from 'src/app/services/parameters/parameters.service';
+import { take } from 'rxjs';
 
 @Component({
   selector: 'app-informacion-actividades',
@@ -30,13 +32,17 @@ export class InformacionActividadesComponent implements OnInit {
   tableComp!: TabletComponent;
 
   header: headerTable[] = [
-    { name: 'Nombres', descripcion: 'nombre' },
-    { name: 'Cargo autorizado', descripcion: 'cargo' },
-    { name: 'Fecha autorización', descripcion: 'fecha' }
+    { name: 'actividad', descripcion: 'actividad' },
+    { name: 'Nombres', descripcion: 'nombres' },
+    { name: 'NumeroIdentificacion autorizado', descripcion: 'numeroIdentificacion' },
+    { name: 'Cargo', descripcion: 'cargo' },
+    { name: 'Experiencia', descripcion: 'experiencia' },
+    { name: 'Formacion Academíca', descripcion: 'formacionAcademica' },
+    { name: 'Curso Relacionado', descripcion: 'cursoRelacionado' },
   ];
 
   data: any[] = [];
-
+  tipoActividadOrg = 0;
   actions: actionTable[] =
   [
     { icon: 'visibility', id: 4 },
@@ -52,11 +58,7 @@ export class InformacionActividadesComponent implements OnInit {
   elementSelect:any = {};
   formActividadPersonal: FormGroup;
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
-
-  soporteAcademico = '';
-  soporteExperiencia = '';
-  soporteCurso = '';
-
+  mostarFormActiPersonal = false;
   typeActividad: Actividades[] = [];
   formacionAcademica: Item[] = [
     {
@@ -72,6 +74,20 @@ export class InformacionActividadesComponent implements OnInit {
       descripcion: 'Profesional',
     },
   ];
+
+  selectOption = [
+    {
+      id: 1,
+      name: 'Si',
+    },
+    {
+      id: 2,
+      name: 'No',
+    },
+  ];
+
+  inclusionAct = '';
+
   @Input()
   tipoSolicitud!: number;
 
@@ -82,6 +98,7 @@ export class InformacionActividadesComponent implements OnInit {
     private store: Store,
     private solicitudesSrv: SolicitudesService,
     private snackbarService: SnackbarService,
+    private parametersService: ParametersService
   ) {
     this.formActividadPersonal = this.fb.group({
       actividad: ['', [  Validators.required ]],
@@ -96,11 +113,25 @@ export class InformacionActividadesComponent implements OnInit {
       soporte_curso: ['', [Validators.required]],
     });
     this.getUserData();
+    this.getAllActividad();
   }
 
   ngOnInit(): void {
-
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
+    this.tipoActividadOrg = this.solicitudesSrv.getTipotipoOrganismo();
+    console.log('tipoActividadOrg', this.tipoActividadOrg);
+    this.mostarFormActiPersonal = this.tipoActividadOrg==1 ? true: false;
+  }
+
+  getAllActividad() {
+    this.parametersService.getAllActividad().subscribe((data) => {
+      if (data) {
+        this.typeActividad = data;
+      } else {
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
+      }
+    });
+
   }
 
   handleAction(actionElement: any) {
@@ -125,8 +156,6 @@ export class InformacionActividadesComponent implements OnInit {
       this.actividad='eliminar';
         this.openDialogWithTemplate(this.deleteHumanoTemplate, '300px', '600px');
     }
-
-
   }
 
   openDialogCustom(name: string, descr: string) {
@@ -163,9 +192,9 @@ export class InformacionActividadesComponent implements OnInit {
     });
   }
 
+  addActividadPersonal(){
 
-  addTalentoHumano(){
-
+    console.log(this.formActividadPersonal);
     if (this.formActividadPersonal.valid) {
       const fechaFormateada = this.formatFecha();
       const showFechaAux = fechaFormateada.split('T');
@@ -174,12 +203,13 @@ export class InformacionActividadesComponent implements OnInit {
     const index = this.data.length + 1;
 
       const info = {
-        nombre: this.formActividadPersonal.value.nombre,
-        cargo: this.formActividadPersonal.value.cargo,
-        fecha: showFecha,
-        fechaConFormato : fechaFormateada,
-        fechaSinformato: this.formActividadPersonal.value.fechaAutorizacion,
-        index: index
+        actividad: this.formActividadPersonal.value.actividad,
+        nombres: this.formActividadPersonal.value.nombres,
+        numeroIdentificacion: this.formActividadPersonal.value.numeroIdentificacion,
+        cargo : this.formActividadPersonal.value.cargo,
+        experiencia: this.formActividadPersonal.value.experiencia,
+        formacionAcademica : this.formActividadPersonal.value.formacionAcademica,
+        cursoRelacionado: this.formActividadPersonal.value.cursoRelacionado
       }
 
       console.log(this.actividad, info);
@@ -284,17 +314,42 @@ export class InformacionActividadesComponent implements OnInit {
 
   }
 
+  atras(){
+    this.solicitudesSrv.getCurrentStep().subscribe(currentStep => {
+      this.solicitudesSrv.setCurrentStep(3);
+    });
+  }
+
+  siguiente(){
+    console.log(this.inclusionAct);
+    if (this.inclusionAct == '') {
+      this.snackbarService.open('Por favor selecciona una opción para continuar', 'Advertencia', 'warning'); 
+    } else if(this.inclusionAct == 'Si') {
+      this.mostarFormActiPersonal = true;
+    } else if (this.inclusionAct == 'No') {
+      this.solicitudesSrv.getCurrentStep().subscribe(currentStep => {
+        this.solicitudesSrv.setCurrentStep(5);
+      });
+    }
+  }
+
   handleFileChange(base64File: string, namefile = '') {
     // Manejar el archivo en base64, por ejemplo, enviarlo al servidor
     //console.log('Archivo en base64:', base64File);
 
     if (namefile == 'soporteAcademico') {
-      this.soporteAcademico = base64File;
+      this.formActividadPersonal.patchValue({
+        soporte_acdemico: base64File
+      });
     } else if (namefile == 'soporteExperiencia') {
-      this.soporteExperiencia = base64File;
+      this.formActividadPersonal.patchValue({
+        soporte_experiencia: base64File
+      });
     }
     if (namefile == 'soporteCurso') {
-      this.soporteCurso = base64File;
+      this.formActividadPersonal.patchValue({
+        soporte_curso: base64File
+      });
     }
   }
 

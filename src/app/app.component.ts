@@ -22,10 +22,10 @@ export class AppComponent implements OnInit {
     // Suscribe al observable para manejar el cierre de sesión
     this.authService.observeInactivityTimer().subscribe(() => {
       // Lógica de cierre de sesión aquí
-      this.authService.logout();
+    /*   this.authService.logout();
       this.route.navigate(['/auth/login']);
       this.snackbarService.open('La sessión se ha cerrado por falta de actividad.', 'Advertencia', 'warning');
-    });
+    */ });
   }
 
   detectActividad() {

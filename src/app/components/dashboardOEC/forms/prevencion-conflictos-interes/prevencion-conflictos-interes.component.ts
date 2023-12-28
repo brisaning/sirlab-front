@@ -112,10 +112,6 @@ export class PrevencionConflictosInteresComponent implements OnInit {
   }
 
   onChangePregunta() {
-    // Lógica para manejar el cambio de la opción seleccionada
-    console.log('Opción seleccionada:', this.servcioConsultoriaSelect);
-    // Puedes llamar a la función 'change(pregunta)' aquí si es necesario.
-    // change(this.servcioConsultoriaSelect);
   }
 
   changeForm() {

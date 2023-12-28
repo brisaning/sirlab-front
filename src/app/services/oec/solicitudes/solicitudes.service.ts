@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, Subject, catchError, map, of, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, Subject, catchError, map, of, throwError } from 'rxjs';
 import { environment } from 'src/app/environment/environment';
 
 import { responseRegister } from 'src/app/core/models/auth.model';
@@ -32,7 +32,7 @@ export class SolicitudesService {
 
   private idSolicitud = 0;
   private tipoSolicitud =1; // 1 acreditación 2 autorización
-  private currentStep = new Subject<number>();
+  private currentStep = new BehaviorSubject<number>(1)
   private formValidSubject = new Subject<boolean>();
   private btnFInalPaso1ValidSubject = new Subject<boolean>();
   private tipoOrganismo = 0;

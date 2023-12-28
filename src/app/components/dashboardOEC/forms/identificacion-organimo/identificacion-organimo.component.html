@@ -40,8 +40,6 @@
                 </div>
             </div>
 
-
-
             <div class="row">
                 <div class="col-6">
                     <div class="row" *ngFor="let i of contadorActividad">
@@ -65,16 +63,7 @@
          <button mat-stroked-button color="primary" (click)="agregarActividad()">AGREGAR ACTIVIDAD +</button>
                 </div>
             </div>
-
-
         </div>
-
-
-
-
-
-
-
 
 
         <div class="row">
@@ -355,6 +344,7 @@
                 <h4>Vía secundaria</h4>
                 <div class="col-3">
                     <mat-form-field appearance="outline">
+                        
                         <mat-label>Campo 1</mat-label>
                         <input matInput type="text" placeholder="Campo" formControlName="campo5" (blur)="changeForm(i)">
                     </mat-form-field>
