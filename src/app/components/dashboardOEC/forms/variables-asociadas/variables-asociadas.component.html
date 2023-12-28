@@ -95,7 +95,7 @@
             <div class="col-6">
                 <mat-form-field appearance="outline">
                     <mat-label>Actividad</mat-label>
-                    <mat-select formControlName="actividad" (selectionChange)="getCities($event)">
+                    <mat-select formControlName="actividad">
                         <mat-option *ngFor="let act of typeActividad" [value]="act.idActividad">{{act.descripcion}}</mat-option>
                     </mat-select>
                     <mat-error *ngIf="formActividadPersonal.get('actividad')?.hasError('required')">Campo requerido</mat-error>

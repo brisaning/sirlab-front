@@ -4,6 +4,7 @@ import { Observable, catchError, map, of } from 'rxjs';
 import { environment } from 'src/app/environment/environment';
 import { ReposeAllCities, ResponseTypeQuejas } from 'src/app/core/models/general.model';
 import { responseHttp } from 'src/app/core/models/admin.model';
+import { tipoOrganiList } from 'src/app/core/models/solicitudes';
 
 @Injectable({
   providedIn: 'root'
@@ -44,6 +45,23 @@ export class GeneralhttpService {
 
   getAllDepartamento() {
     return this.http.get<ReposeAllCities>(`${this.ApiSolicitud}Departamento/GetAllDepartamentoes`).pipe(
+      map(result => {
+        if (result.isSuccess) {
+          return result.result;
+        } else {
+          console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+          return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+        }
+      }),
+      catchError(error => {
+        console.error(error); // Manejo de errores en la solicitud HTTP
+        return of(undefined); // Otra forma de devolver undefined en caso de error
+      })
+    );
+  }
+
+  GetAllTipoOrganizaciones() {
+    return this.http.get<tipoOrganiList>(`${this.ApiSolicitud}TipoOrganizacion/GetAllTipoOrganizaciones`).pipe(
       map(result => {
         if (result.isSuccess) {
           return result.result;

@@ -3,7 +3,7 @@ import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.ser
 import { ActivatedRoute } from '@angular/router';
 import { DataService } from 'src/app/services/common/data.service';
 import { identificacionOrganismo } from 'src/app/core/models/solicitudes';
-import { ApiResponse } from 'src/app/core/models/solicitudes';
+import { tipoOrganiListResult } from 'src/app/core/models/solicitudes';
 import { responseRegister } from 'src/app/core/models/auth.model';
 import {
   FormGroup,
@@ -42,6 +42,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
   contadorEMailForm1: number[] = [1];
   contadorTelefonoForm1: number[] = [1];
+  contadorActividad: number[] = [1];
 
   rutFile = '';
   camaraComercioFile = '';
@@ -71,6 +72,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
       comp: 'Transversal'
     },
   ]
+
+  tipoOrganiList:tipoOrganiListResult[] = [];
 
   commonValidators = [
     Validators.required,
@@ -107,7 +110,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
     private store: Store,
     private fb: FormBuilder,
     private snackbarService: SnackbarService,
-    private dataService: DataService
+    private dataService: DataService,
+    private routeActive: ActivatedRoute
   ) {
     this.formIdentificacionOrganismo1 = this.fb.group({
       razonSocial: [
@@ -170,8 +174,21 @@ export class IdentificacionOrganimoComponent implements OnInit {
   ngOnInit(): void {
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
     this.tipoSolicitud = this.solicitudesSrv.getTipoSolicitud();
+    this.routeActive.paramMap.subscribe((params) => {
+      const origen= params.get('origen');
+      if (origen == 'verSolicitud') {
+        this.formIdentificacionOrganismo1.disable();
+      }
+    });
+    if (this.tipoSolicitud == 2) {
+      this.formIdentificacionOrganismo1.addControl('typoOrganizacion', this.fb.control('', Validators.required));
+      this.formIdentificacionOrganismo1.addControl('actividad1', this.fb.control('', Validators.required));
+      this.formIdentificacionOrganismo1.addControl('actividad2', this.fb.control('', Validators.required));
+      this.formIdentificacionOrganismo1.addControl('actividad3', this.fb.control('', Validators.required));
+    }
     this.getDepto();
     this.getUserData();
+    this.getOrganismoTipo();
   }
 
   idDepetoSelect = 0;
@@ -222,7 +239,6 @@ export class IdentificacionOrganimoComponent implements OnInit {
   }
 
   getCities(element: any) {
-    console.log(element);
     let id = this.idDepetoSelect !== 0 ? element: element.value;
     this.gnralSrv.getCiudadByDeptoId(id).subscribe((data) => {
       if (data !== undefined) {
@@ -239,6 +255,10 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
   }
 
+  changeAct(element:any){
+    this.solicitudesSrv.setCurrentStep(element.value);
+  }
+
   getDepto() {
     this.gnralSrv.getAllDepartamento().subscribe((data) => {
       if (data !== undefined) {
@@ -251,6 +271,14 @@ export class IdentificacionOrganimoComponent implements OnInit {
         // Manejar el caso de respuesta no exitosa aquí
         //console.error('La solicitud no fue exitosa');
       }
+    });
+  }
+
+  getOrganismoTipo() {
+    this.gnralSrv.GetAllTipoOrganizaciones().subscribe((data) => {
+      if (data !== undefined) {
+        this.tipoOrganiList = data;
+      } else {}
     });
   }
 
@@ -347,7 +375,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
           break;
 
         case 1:
-          console.log(this.formIdentificacionOrganismo2);
+          //console.log(this.formIdentificacionOrganismo2);
           this.armarDataForm2();
           /*  if (!this.formIdentificacionOrganismo2[1].valid) {
             this.contador++;
@@ -405,6 +433,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       this.contadorTelefonoForm1.push(nuevoIndice);
     }
   }
+  
 
   agregarEmail() {
     if (this.contadorEMailForm1.length < 4) {
@@ -419,6 +448,29 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
       this.contadorEMailForm1.push(nuevoIndice);
     }
+  }
+
+  agregarActividad() {
+    if (this.contadorActividad.length < 3) {
+      const nuevoIndice = this.contadorActividad.length + 1;
+      const actividadControlName = `actividad${nuevoIndice}`;
+
+      const newActividadControl = this.fb.control('', [Validators.nullValidator]);
+      this.formIdentificacionOrganismo1.addControl(
+        actividadControlName,
+        newActividadControl
+      );
+
+      this.contadorActividad.push(nuevoIndice);
+    }
+  }
+
+  eliminarActividad(index: number) {
+    const actividadControlName = `email${index + 1}`;
+    this.formIdentificacionOrganismo1.removeControl(actividadControlName);
+    this.contadorActividad = this.contadorActividad.filter(
+      (i) => i !== index + 1
+    );
   }
 
   eliminarEmail(index: number) {
@@ -486,7 +538,12 @@ export class IdentificacionOrganimoComponent implements OnInit {
         usuarioCreacion: this.rolUser + '-' + this.nameUser,
       };
     });
-    this.registerpaso2();
+    if (this.formIdentificacionOrganismo2[0].valid) {
+      this.registerpaso2();
+    } else {
+      this.contador++;
+    }
+    
   }
 
   registerpaso1() {
@@ -511,6 +568,12 @@ export class IdentificacionOrganimoComponent implements OnInit {
           { descripcionEmail: this.formIdentificacionOrganismo1.value.email2 },
           { descripcionEmail: this.formIdentificacionOrganismo1.value.email3 },
           { descripcionEmail: this.formIdentificacionOrganismo1.value.email4 },
+        ],
+        TipoOrganizacion: this.formIdentificacionOrganismo1.value.typoOrganizacion,
+        actividades: [
+          { descripcionctividad: this.formIdentificacionOrganismo1.value.actividad1 },
+          { descripcionctividad: this.formIdentificacionOrganismo1.value.actividad2 },
+          { descripcionctividad: this.formIdentificacionOrganismo1.value.actividad3 }
         ],
         date: fechaFormateada,
         paso: 1,
@@ -548,13 +611,13 @@ export class IdentificacionOrganimoComponent implements OnInit {
         sedes: this.sedesArr,
         date: fechaFormateada,
         paso: 0,
-        pasoDescipcion: 'ificacionOrganismo',
+        pasoDescipcion: 'identificacionOrganismo',
       },
       paso3: null,
     };
-    console.log('dadadadatatata', data);
-
-    this.solicitudesSrv
+    //console.log('dadadadatatata', data);
+  
+      this.solicitudesSrv
       .InsertIdentificacionOrganismoSolicitud(data)
       .subscribe((data: any) => {
         console.log(data);
@@ -565,6 +628,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
           this.snackbarService.open(data.messages, 'Error', 'error');
         }
       });
+    
   }
 
   registerPaso3() {

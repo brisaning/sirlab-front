@@ -169,24 +169,6 @@ export class UsersComponent {
       ],
       locateexpidition: ['', Validators.required],
       email: ['', [Validators.required, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)]],
-      /*  NewPassword: [
-        '',
-        [
-          Validators.required,
-          Validators.minLength(8),
-          Validators.maxLength(10),
-          Validators.pattern(/^[A-Za-z0-9%-.@]*$/),
-        ],
-      ],
-      RepetNewPassword: [
-        '',
-        [
-          Validators.required,
-          Validators.minLength(8),
-          Validators.maxLength(10),
-          Validators.pattern(/^[A-Za-z0-9%-.@]*$/),
-        ],
-      ], */
     });
 
     this.updatePasswordForm = this.fb.group({

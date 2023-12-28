@@ -15,6 +15,12 @@ export interface Item {
   // Agrega cualquier otra propiedad que sea relevante
 }
 
+export interface OrigenAutorizacionAcreditacion {
+  opcn: 'verSolicitud' | 'editarSolicitud' | 'editarSolicitud' | 'editarOrganizacion';
+}
+
+//1= Editar Organización // 2 Crear o editar solicitud // 3 = consultar solicitud;
+
 export interface Cities {
   idCiudad: number;
   idDepartamento: number;
@@ -30,8 +36,8 @@ export interface Actividades {
 }
 
 export interface Equipos {
-  idClaseEquipo	:	number,
-  descripcion	:	string
+  idClaseEquipo: number,
+  descripcion: string
 }
 
 export interface Item {
@@ -90,7 +96,7 @@ export interface cargeFile {
   radicado: string;
   descripcion: string;
   camino: string;
-  docBase64:string;
+  docBase64: string;
 }
 
 interface Contacto {

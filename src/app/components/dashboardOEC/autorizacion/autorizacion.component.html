@@ -10,7 +10,7 @@
         <div class="col-2">
             <!-- <span class="ico" *ngIf="currentStep==1">1</span><span class="ico" *ngIf="currentStep==1" style="background-color: green !important;">✔</span>     -->
             <ul class="list-group">
-                <li *ngFor="let tab of tabs" [class.list-group-item]="true" [class.active]="tab.id === currentStep" [class.disabled]="tab.disabled">
+                <li *ngFor="let tab of tabs; let i = index" [class.list-group-item]="true" [class.active]="tab.id === currentStep" [ngClass]="{'disabled': i >= stepFinish}" [class.disabled]="tab.disabled">
                     <a (click)="changeTab(tab.id)" routerLinkActive="active-link">
                         <span class="ico">{{ tab.id }}</span> {{ tab.label }}
                     </a>
@@ -32,7 +32,7 @@
                         <app-variables-asociadas [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-variables-asociadas>
                     </ng-container>
                     <ng-container *ngIf="currentStep === 4">
-                        <app-matrices-inscripcionde-variables [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-matrices-inscripcionde-variables>
+                        <app-informacion-actividades [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-informacion-actividades>
                     </ng-container>
                     <ng-container *ngIf="currentStep === 5">
                         <app-alcance [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-alcance>

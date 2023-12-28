@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, Subject, catchError, map, of, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, Subject, catchError, map, of, throwError } from 'rxjs';
 import { environment } from 'src/app/environment/environment';
 
 import { responseRegister } from 'src/app/core/models/auth.model';
@@ -32,9 +32,10 @@ export class SolicitudesService {
 
   private idSolicitud = 0;
   private tipoSolicitud =1; // 1 acreditación 2 autorización
-  private currentStep = new Subject<number>();
+  private currentStep = new BehaviorSubject<number>(1)
   private formValidSubject = new Subject<boolean>();
   private btnFInalPaso1ValidSubject = new Subject<boolean>();
+  private tipoOrganismo = 0;
 
   constructor(private http: HttpClient) {
 
@@ -54,6 +55,14 @@ export class SolicitudesService {
 
   setTipoSolicitud(tipo: number) {
     this.tipoSolicitud = tipo;
+  }
+
+  getTipotipoOrganismo() {
+    return this.tipoOrganismo
+  }
+
+  setTipotipoOrganismo(tipo: number) {
+    this.tipoOrganismo = tipo;
   }
 
   getCurrentStep() {
@@ -198,7 +207,6 @@ export class SolicitudesService {
   }
 
   InsertIdentificacionOrganismoSolicitud(data: any) {
-    //http://181.224.34.32:4002/solicitud/Api/
     return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/InsertSolicitudAutorizacionPaso`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response) {

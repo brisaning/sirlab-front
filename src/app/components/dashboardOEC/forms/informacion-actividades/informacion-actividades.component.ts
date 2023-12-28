@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, Input, OnInit, TemplateRef, ViewChild } f
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { authsState } from 'src/app/state/auth/auth.state';
-import { actionTable, headerTable } from 'src/app/core/models/general.model';
+import { Actividades, Item, actionTable, headerTable } from 'src/app/core/models/general.model';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
@@ -10,6 +10,8 @@ import { Action } from '../../../../core/const/action';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { Store } from '@ngxs/store';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
+import { ParametersService } from 'src/app/services/parameters/parameters.service';
+import { take } from 'rxjs';
 
 @Component({
   selector: 'app-informacion-actividades',
@@ -30,13 +32,17 @@ export class InformacionActividadesComponent implements OnInit {
   tableComp!: TabletComponent;
 
   header: headerTable[] = [
-    { name: 'Nombres', descripcion: 'nombre' },
-    { name: 'Cargo autorizado', descripcion: 'cargo' },
-    { name: 'Fecha autorización', descripcion: 'fecha' }
+    { name: 'actividad', descripcion: 'actividad' },
+    { name: 'Nombres', descripcion: 'nombres' },
+    { name: 'NumeroIdentificacion autorizado', descripcion: 'numeroIdentificacion' },
+    { name: 'Cargo', descripcion: 'cargo' },
+    { name: 'Experiencia', descripcion: 'experiencia' },
+    { name: 'Formacion Academíca', descripcion: 'formacionAcademica' },
+    { name: 'Curso Relacionado', descripcion: 'cursoRelacionado' },
   ];
 
   data: any[] = [];
-
+  tipoActividadOrg = 0;
   actions: actionTable[] =
   [
     { icon: 'visibility', id: 4 },
@@ -50,8 +56,37 @@ export class InformacionActividadesComponent implements OnInit {
   nameUser = '';
   actividad = '';
   elementSelect:any = {};
-  formTalentoHumano: FormGroup;
+  formActividadPersonal: FormGroup;
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
+  mostarFormActiPersonal = false;
+  typeActividad: Actividades[] = [];
+  formacionAcademica: Item[] = [
+    {
+      id: 1,
+      descripcion: 'Técnico',
+    },
+    {
+      id: 2,
+      descripcion: 'Tecnológo',
+    },
+    {
+      id: 3,
+      descripcion: 'Profesional',
+    },
+  ];
+
+  selectOption = [
+    {
+      id: 1,
+      name: 'Si',
+    },
+    {
+      id: 2,
+      name: 'No',
+    },
+  ];
+
+  inclusionAct = '';
 
   @Input()
   tipoSolicitud!: number;
@@ -63,18 +98,40 @@ export class InformacionActividadesComponent implements OnInit {
     private store: Store,
     private solicitudesSrv: SolicitudesService,
     private snackbarService: SnackbarService,
+    private parametersService: ParametersService
   ) {
-    this.formTalentoHumano = this.fb.group({
-      nombre: ['', [  Validators.required,  Validators.minLength(6), Validators.maxLength(50) ]],
-      cargo:  ['', [  Validators.required,  Validators.minLength(6), Validators.maxLength(50)]],
-      fechaAutorizacion : ['', [  Validators.required, ]]
+    this.formActividadPersonal = this.fb.group({
+      actividad: ['', [  Validators.required ]],
+      nombres: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
+      numeroIdentificacion: ['', [Validators.required, Validators.minLength(7), Validators.maxLength(10), Validators.pattern('^[0-9]*$'),]],
+      cargo: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
+      experiencia:  ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50)]],
+      formacionAcademica: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
+      cursoRelacionado:  ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50)]],
+      soporte_acdemico: ['', [Validators.required]],
+      soporte_experiencia: ['', [Validators.required]],
+      soporte_curso: ['', [Validators.required]],
     });
     this.getUserData();
+    this.getAllActividad();
   }
 
   ngOnInit(): void {
-
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
+    this.tipoActividadOrg = this.solicitudesSrv.getTipotipoOrganismo();
+    console.log('tipoActividadOrg', this.tipoActividadOrg);
+    this.mostarFormActiPersonal = this.tipoActividadOrg==1 ? true: false;
+  }
+
+  getAllActividad() {
+    this.parametersService.getAllActividad().subscribe((data) => {
+      if (data) {
+        this.typeActividad = data;
+      } else {
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
+      }
+    });
+
   }
 
   handleAction(actionElement: any) {
@@ -87,7 +144,7 @@ export class InformacionActividadesComponent implements OnInit {
       this.actividad=='ver';
     }  else if (Action.update === actionElement.action) {
       const fechaSeleccionada = new Date(actionElement.element.fechaConFormato);
-      this.formTalentoHumano.patchValue({
+      this.formActividadPersonal.patchValue({
         nombre: actionElement.element.nombre,
         cargo: actionElement.element.nombre,
         fechaAutorizacion: fechaSeleccionada
@@ -99,8 +156,6 @@ export class InformacionActividadesComponent implements OnInit {
       this.actividad='eliminar';
         this.openDialogWithTemplate(this.deleteHumanoTemplate, '300px', '600px');
     }
-
-
   }
 
   openDialogCustom(name: string, descr: string) {
@@ -115,8 +170,8 @@ export class InformacionActividadesComponent implements OnInit {
       });
   }
 
-  showFormTalentoHumano(){
-    this.formTalentoHumano.reset();
+  showformActividadPersonal(){
+    this.formActividadPersonal.reset();
     this.actividad='crear';
     this.openDialogWithTemplate(this.createTalentoHumanoTemplate, '500px', '600px');
   }
@@ -137,10 +192,10 @@ export class InformacionActividadesComponent implements OnInit {
     });
   }
 
+  addActividadPersonal(){
 
-  addTalentoHumano(){
-
-    if (this.formTalentoHumano.valid) {
+    console.log(this.formActividadPersonal);
+    if (this.formActividadPersonal.valid) {
       const fechaFormateada = this.formatFecha();
       const showFechaAux = fechaFormateada.split('T');
       const showFecha = showFechaAux[0];
@@ -148,12 +203,13 @@ export class InformacionActividadesComponent implements OnInit {
     const index = this.data.length + 1;
 
       const info = {
-        nombre: this.formTalentoHumano.value.nombre,
-        cargo: this.formTalentoHumano.value.cargo,
-        fecha: showFecha,
-        fechaConFormato : fechaFormateada,
-        fechaSinformato: this.formTalentoHumano.value.fechaAutorizacion,
-        index: index
+        actividad: this.formActividadPersonal.value.actividad,
+        nombres: this.formActividadPersonal.value.nombres,
+        numeroIdentificacion: this.formActividadPersonal.value.numeroIdentificacion,
+        cargo : this.formActividadPersonal.value.cargo,
+        experiencia: this.formActividadPersonal.value.experiencia,
+        formacionAcademica : this.formActividadPersonal.value.formacionAcademica,
+        cursoRelacionado: this.formActividadPersonal.value.cursoRelacionado
       }
 
       console.log(this.actividad, info);
@@ -174,7 +230,7 @@ export class InformacionActividadesComponent implements OnInit {
 
 
   formatFecha(){
-    const fechaSeleccionada = this.formTalentoHumano.value.fechaAutorizacion;
+    const fechaSeleccionada = this.formActividadPersonal.value.fechaAutorizacion;
     const fechaObjeto = new Date(fechaSeleccionada);
     const year = fechaObjeto.getFullYear();
     const month = fechaObjeto.getMonth() + 1;
@@ -258,6 +314,44 @@ export class InformacionActividadesComponent implements OnInit {
 
   }
 
+  atras(){
+    this.solicitudesSrv.getCurrentStep().subscribe(currentStep => {
+      this.solicitudesSrv.setCurrentStep(3);
+    });
+  }
+
+  siguiente(){
+    console.log(this.inclusionAct);
+    if (this.inclusionAct == '') {
+      this.snackbarService.open('Por favor selecciona una opción para continuar', 'Advertencia', 'warning'); 
+    } else if(this.inclusionAct == 'Si') {
+      this.mostarFormActiPersonal = true;
+    } else if (this.inclusionAct == 'No') {
+      this.solicitudesSrv.getCurrentStep().subscribe(currentStep => {
+        this.solicitudesSrv.setCurrentStep(5);
+      });
+    }
+  }
+
+  handleFileChange(base64File: string, namefile = '') {
+    // Manejar el archivo en base64, por ejemplo, enviarlo al servidor
+    //console.log('Archivo en base64:', base64File);
+
+    if (namefile == 'soporteAcademico') {
+      this.formActividadPersonal.patchValue({
+        soporte_acdemico: base64File
+      });
+    } else if (namefile == 'soporteExperiencia') {
+      this.formActividadPersonal.patchValue({
+        soporte_experiencia: base64File
+      });
+    }
+    if (namefile == 'soporteCurso') {
+      this.formActividadPersonal.patchValue({
+        soporte_curso: base64File
+      });
+    }
+  }
 
   closeDialog() {
     this.dialogService.closeDialog(this.matDialogRef);

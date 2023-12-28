@@ -28,7 +28,7 @@ export class AuthService {
   router: any;
   // private isAuthenticated: boolean = false;
 
-  private inactivityTimer$ = timer(300000); 
+  private inactivityTimer$ = timer(90000000000000); 
 
 
   constructor(
@@ -41,7 +41,7 @@ export class AuthService {
 
   resetInactivityTimer() {
     console.log('entre al reset timmer');
-    this.inactivityTimer$ = timer(300000);
+    this.inactivityTimer$ = timer(90000000000000);
   }
 
   login(email: string, password: string): Observable<reponseAuth> {
@@ -66,10 +66,9 @@ export class AuthService {
   }
 
   observeInactivityTimer() {
+    console.log('jiojojojojoj', this.inactivityTimer$);
     return this.inactivityTimer$.pipe(
-      take(1),
       tap(() => {
-        this.logout();
       })
     );
   }
