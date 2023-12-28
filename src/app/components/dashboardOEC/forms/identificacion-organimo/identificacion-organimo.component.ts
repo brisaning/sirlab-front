@@ -110,7 +110,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
     private store: Store,
     private fb: FormBuilder,
     private snackbarService: SnackbarService,
-    private dataService: DataService
+    private dataService: DataService,
+    private routeActive: ActivatedRoute
   ) {
     this.formIdentificacionOrganismo1 = this.fb.group({
       razonSocial: [
@@ -173,6 +174,12 @@ export class IdentificacionOrganimoComponent implements OnInit {
   ngOnInit(): void {
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
     this.tipoSolicitud = this.solicitudesSrv.getTipoSolicitud();
+    this.routeActive.paramMap.subscribe((params) => {
+      const origen= params.get('origen');
+      if (origen == 'verSolicitud') {
+        this.formIdentificacionOrganismo1.disable();
+      }
+    });
     if (this.tipoSolicitud == 2) {
       this.formIdentificacionOrganismo1.addControl('typoOrganizacion', this.fb.control('', Validators.required));
       this.formIdentificacionOrganismo1.addControl('actividad1', this.fb.control('', Validators.required));
