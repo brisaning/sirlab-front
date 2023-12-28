@@ -72,6 +72,7 @@ export class GestiondocComponent {
   messageGeneral!: string;
   action!: string;
   panelClass!: string;
+  isLoading: boolean = false;
 
   @ViewChild(SnackbarComponent)
   snackbar!: SnackbarComponent;
@@ -189,6 +190,7 @@ export class GestiondocComponent {
         if (response.isSuccess) {
           this.solicitudTable = response.result;
           this.dataStatic = response.result;
+          this.isLoading = true;
         }
       });
   }
@@ -208,7 +210,8 @@ export class GestiondocComponent {
       .asignAllSolicitud(this.idUser)
       .subscribe((response: any) => {
         if (response.result) {
-          console.log(response.result)
+          console.log(response.result);
+          location.reload();
         }
       });
   }
@@ -219,7 +222,6 @@ export class GestiondocComponent {
       .subscribe((response: any) => {
         if (response) {
           this.options_tipo_solicitud = response;
-          console.log(this.options_tipo_solicitud);
         }
       });
   }
@@ -256,7 +258,6 @@ export class GestiondocComponent {
           this.proceso = response.result.proceso;
           this.idActividad = response.result.idActividad;
           this.actividad = response.result.actividad;
-          this.observaciones = response.result.observaciones;
           this.documentosdeOEC = response.result.documentosdeOEC;
           this.documentosdeOECTable = response.result.documentosOEC;
           this.documentosdeOrfeoTable = response.result.documentosOrfeo;
@@ -290,69 +291,79 @@ export class GestiondocComponent {
 
 
   handleAction(event: any) {
-    console.log(event.action);
     if (Action.see == event.action || Action.download == event.action) {
       const pdfUrl = event.element.camino;
       window.open(pdfUrl, '_blank');
+      let indiceAReemplazar = this.documentosdeOECTable.indexOf(event.element);
+
+      if (indiceAReemplazar !== -1) {
+        event.element.hecho = 1;
+        this.documentosdeOECTable.splice(indiceAReemplazar, 1, event.element);
+      }
     }
   }
 
   // Método para enviar datos al servidor
   grabaWorkFlow() {
-    const datos = {
-      nroSolicitud: this.nroSolicitud,
-      fechaEnvio: this.fechaEnvio,
-      nombreOrganizacion: this.nombreOrganizacion,
-      proceso: this.proceso,
-      idestado: this.idEstado,
-      idActividad: this.idActividad,
-      actividad: this.actividad,
-      idestadoNuevo: this.idestadoNuevo,
-      estadoSolicitud: this.estadoSolicitud,
-      usuario: this.usuario,
-      tipoSolicitud: this.tipoSolicitud,
-      fechaLimite: this.fechaLimite,
-      idWorkFlow: this.idWorkFlow,
-      idUsuario: this.idUsuario,
-      idSolicitud: this.idSolicitud,
-      observaciones: this.observacionesGenerales,
-      idRol: this.idRol,
-      asignacion: this.asignacion,
-      agendamiento: this.agendamiento,
-      datoOEC: this.datoOEC,
-      solicitud: this.solicitud,
-      diasAdic: this.diasAdic,
-      documentos: this.documentos,
-      orfeo: this.orfeo,
-      documentosdeOEC: this.documentosdeOEC,
-      veces: this.veces,
-      idConfiguraFlujo: this.idConfiguraFlujo,
-      cantidadParametros: this.cantidadParametros,
-      diasEvaluacion: this.diasEvaluacion,
-      idPlantilla: this.idPlantilla,
-      isSucess: true,
-      messages: this.messages,
-      prorroga: this.prorroga,
-      idusuarioNuevo: this.idusuarioNuevo,
-      idRolNuevo: this.idRolNuevo,
-      diasProrroga: this.diasProrroga,
-      documentosOEC: this.documentosdeOECTable,
-      documentosInternos: this.documentosdeProcesoSolicitudTable,
-      documentosOrfeo: this.documentosdeOrfeoTable,
-      usuariosReenviar: this.options_usuarios_reenviar,
-      estadosNuevos: this.options_estados_nuevos,
-      agenda: []
-    };
+    if (this.idestadoNuevo === 0 || this.idusuarioNuevo === 0) {
+      this.showMsg("Debes seleccionar un Estado y Enviar a", 'info', 'info');
+    } else {
 
-    this.docManagementService.grabaWorkFlow(datos).subscribe(
-      (respuesta: any) => {
-        console.log('Solicitud POST exitosa', respuesta);
-        this.router.navigate(['/dashboard/gestion-documental']);
-      },
-      (error) => {
-        console.error('Error en la solicitud POST', error);
-      }
-    );
+      const datos = {
+        nroSolicitud: this.nroSolicitud,
+        fechaEnvio: this.fechaEnvio,
+        nombreOrganizacion: this.nombreOrganizacion,
+        proceso: this.proceso,
+        idestado: this.idEstado,
+        idActividad: this.idActividad,
+        actividad: this.actividad,
+        idestadoNuevo: this.idestadoNuevo,
+        estadoSolicitud: this.estadoSolicitud,
+        usuario: this.usuario,
+        tipoSolicitud: this.tipoSolicitud,
+        fechaLimite: this.fechaLimite,
+        idWorkFlow: this.idWorkFlow,
+        idUsuario: this.idUsuario,
+        idSolicitud: this.idSolicitud,
+        observaciones: this.observacionesGenerales,
+        idRol: this.idRol,
+        asignacion: this.asignacion,
+        agendamiento: this.agendamiento,
+        datoOEC: this.datoOEC,
+        solicitud: this.solicitud,
+        diasAdic: this.diasAdic,
+        documentos: this.documentos,
+        orfeo: this.orfeo,
+        documentosdeOEC: this.documentosdeOEC,
+        veces: this.veces,
+        idConfiguraFlujo: this.idConfiguraFlujo,
+        cantidadParametros: this.cantidadParametros,
+        diasEvaluacion: this.diasEvaluacion,
+        idPlantilla: this.idPlantilla,
+        isSucess: true,
+        messages: this.messages,
+        prorroga: this.prorroga,
+        idusuarioNuevo: this.idusuarioNuevo,
+        idRolNuevo: this.idRolNuevo,
+        diasProrroga: this.diasProrroga,
+        documentosOEC: this.documentosdeOECTable,
+        documentosInternos: this.documentosdeProcesoSolicitudTable,
+        documentosOrfeo: this.documentosdeOrfeoTable,
+        usuariosReenviar: this.options_usuarios_reenviar,
+        estadosNuevos: this.options_estados_nuevos,
+        agenda: this.agendaTable
+      };
+
+      this.docManagementService.grabaWorkFlow(datos).subscribe(
+        (respuesta: any) => {
+          console.log('Solicitud POST exitosa', respuesta);
+          location.reload();
+        },
+        (error) => {
+          console.error('Error en la solicitud POST', error);
+        }
+      );
+    }
   }
 
   // Método para asignar responsables automaticamente
@@ -361,7 +372,7 @@ export class GestiondocComponent {
       fechainic: this.fechaDesde,
       fechafin: this.fechaHasta,
       idSolicitud: this.idSolicitud,
-      tipodeVisita: this.idSolicitud
+      tipodeVisita: this.tipoVisita
     };
 
     this.docManagementService.agendamientoAutomatico(datos).subscribe(
@@ -411,10 +422,15 @@ export class GestiondocComponent {
   }
 
   addRadicado() {
-    this.elementDoc.radicado = this.noRadicado;
-    const fechaFormateada = this.fechaRadicado.toISOString();
-    this.elementDoc.fechaRadicado = fechaFormateada;
-    this.documentosdeOrfeoTable.push(this.elementDoc);
-    this.elementDoc = null;
+    let indiceAReemplazar = this.documentosdeOrfeoTable.indexOf(this.elementDoc);
+
+    if (indiceAReemplazar !== -1) {
+      this.elementDoc.radicado = this.noRadicado;
+      const fechaFormateada = this.fechaRadicado.toISOString();
+      this.elementDoc.fechaRadicado = fechaFormateada;
+      this.elementDoc.hecho = 1;
+      this.documentosdeOrfeoTable.splice(indiceAReemplazar, 1, this.elementDoc);
+      this.elementDoc = null;
+    }
   }
 }

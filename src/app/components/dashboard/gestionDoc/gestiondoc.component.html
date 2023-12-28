@@ -55,7 +55,7 @@
     </div>
     <!--<app-tablet [data]="solicitudTable" [headers]="headers" [actions]="actions"
       (actionClicked)="handleAction($event)"></app-tablet>-->
-
+    <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
     <table class="tableSolicitud">
       <thead>
         <tr>
@@ -103,19 +103,19 @@
         <mat-grid-tile colspan="1" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Tipo de solicitud</mat-label>
-            <input [disabled]="tipoSolicitud == null" matInput [value]="tipoSolicitud" />
+            <input matInput [value]="tipoSolicitud" disabled />
           </mat-form-field>
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Proceso</mat-label>
-            <input [disabled]="proceso == null" matInput [value]="proceso" />
+            <input matInput [value]="proceso" disabled />
           </mat-form-field>
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Actividad</mat-label>
-            <input [disabled]="actividad == null" matInput [value]="actividad" />
+            <input matInput [value]="actividad" disabled />
           </mat-form-field>
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1"> </mat-grid-tile>
@@ -274,8 +274,9 @@
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Prorroga</mat-label>
-            <mat-select>
-              <mat-option value="suboption3">Aceptar / Rechazar</mat-option>
+            <mat-select [(ngModel)]="prorroga">
+              <mat-option value="0">Aceptar</mat-option>
+              <mat-option value="1">Rechazar</mat-option>
             </mat-select>
           </mat-form-field>
         </mat-grid-tile>
@@ -293,7 +294,7 @@
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Estado</mat-label>
-            <mat-select placeholder="Estado" [(ngModel)]="idestadoNuevo">
+            <mat-select placeholder="Estado" [(ngModel)]="idestadoNuevo" required>
               <mat-option *ngFor="let option of options_estados_nuevos" [value]="option.idEstadosSolicitud">{{
                 option.descripcion }}</mat-option>
             </mat-select>
@@ -302,7 +303,7 @@
         <mat-grid-tile colspan="1" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Enviar a</mat-label>
-            <mat-select placeholder="Estadp" [(ngModel)]="idusuarioNuevo">
+            <mat-select placeholder="Enviar a" [(ngModel)]="idusuarioNuevo" required>
               <mat-option *ngFor="let option of options_usuarios_reenviar" [value]="option.idUsuario">{{
                 option.nombres }} {{option.apellidos}}</mat-option>
             </mat-select>
@@ -323,8 +324,9 @@
       próximo responsable en el proceso pueda tenerlo en cuenta.
     </p>
     <mat-form-field class="example-full-width">
-      <textarea matInput placeholder="Observaciones del JR  sobre la solicitud etc.."
-        [(ngModel)]="observacionesGenerales"></textarea>
+      <textarea matInput placeholder="Observaciones del JR sobre la solicitud etc.."
+        [(ngModel)]="observacionesGenerales" #obsv maxlength="300"></textarea>
+      <mat-hint align="end">{{obsv.value.length}} / 300</mat-hint>
     </mat-form-field>
     <div class="padre" *ngIf="orfeo == 1">
       <div class="icon">
@@ -360,7 +362,7 @@
       [actions]="actionsProcesoSolicitud" (actionClicked)="handleAction($event)"></app-tablet>
     <hr *ngIf="documentos == 1" color="gray" width="100%" size="2" align="left" />
     <div id="divBtnEnviar">
-      <button mat-raised-button color="primary" id="btnEnviar" (click)="grabaWorkFlow()">ENVIAR</button>
+      <button type="submit" mat-raised-button color="primary" id="btnEnviar" (click)="grabaWorkFlow()">ENVIAR</button>
     </div>
   </div>
 </div>
