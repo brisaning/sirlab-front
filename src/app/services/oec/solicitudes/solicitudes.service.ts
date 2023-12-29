@@ -302,6 +302,14 @@ export class SolicitudesService {
     );
   }
 
+  getEnvioSolicitud( id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ObtenerEnvioSolicitud?IdSolicitud=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
 
   InsertRepresentanteLegalSolicitud(data:any){
     return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/InsertSolicitudRepresentante`, JSON.stringify(data), this.httpOptions).pipe(

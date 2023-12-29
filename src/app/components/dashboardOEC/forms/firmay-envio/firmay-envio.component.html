@@ -70,8 +70,11 @@
                         <div class="col-4">
                             <label>Documento Solicitud de acreditación</label><br>
                         </div>
-                        <div class="col-6">
+                        <div class="col-6" *ngIf="origen != 'verSolicitud'">
                             <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'documentoSolicituAcreditacion')"></app-file-input>
+                        </div>
+                        <div class="col-6" *ngIf="origen == 'verSolicitud'">
+                            {{documentoSolicituAcreditacion}}
                         </div>
                     </div>
 
