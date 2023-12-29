@@ -3,7 +3,7 @@
         <h1>Información para prevenir posibles conflictos de interés</h1>
     </div>
     <div class="col-3 divBtnBorrador">
-        <button mat-button color="primary" class="btncolorGreenSirlab" (click)="enviarPeticion()"><mat-icon>save</mat-icon>GUARDAR BORRADOR</button>
+        <button mat-button color="primary" class="btncolorGreenSirlab" [disabled]="this.origen == 'verSolicitud'" (click)="enviarPeticion()"><mat-icon>save</mat-icon>GUARDAR BORRADOR</button>
     </div>
     <div class="col">
 
@@ -17,9 +17,9 @@
             <div class="col-6">
                 <div appearance="outline">
                     <label></label>
-                    <select class="form-select" [(ngModel)]="servcioConsultoriaSelect" (change)="onChangePregunta()">
-                <option *ngFor="let pregunta of selectOption" [ngValue]="pregunta">{{pregunta.name}}</option>
-            </select>
+                    <select class="form-select" [(ngModel)]="servcioConsultoriaSelect" (change)="onChangePregunta()" [disabled]="origen == 'verSolicitud'">
+                        <option *ngFor="let pregunta of selectOption" [ngValue]="pregunta">{{pregunta.name}}</option>
+                    </select>
                 </div>
             </div>
         </div>
@@ -90,7 +90,7 @@
             <div class="col-6">
                 <div appearance="outline">
                     <label></label>
-                    <select class="form-select" [(ngModel)]="auditoriaInternaSelect" (change)="onChangePregunta()">
+                    <select class="form-select" [(ngModel)]="auditoriaInternaSelect" (change)="onChangePregunta()" [disabled]="origen == 'verSolicitud'">
                         <option *ngFor="let pregunta of selectOption" [ngValue]="pregunta">{{pregunta.name}}</option>
                     </select>
                 </div>

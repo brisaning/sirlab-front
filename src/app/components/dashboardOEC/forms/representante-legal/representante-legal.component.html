@@ -6,7 +6,7 @@
         <h3>{{contador + 1}} de 2</h3>
     </div>
     <div class="col-3 divBtnBorrador">
-        <button mat-button color="primary" class="btncolorGreenSirlab" (click)="formChange('siguiente')"><mat-icon>save</mat-icon>GUARDAR BORRADOR</button>
+        <button mat-button color="primary" class="btncolorGreenSirlab" [disabled]="this.origen == 'verSolicitud'" (click)="formChange('siguiente')"><mat-icon>save</mat-icon>GUARDAR BORRADOR</button>
     </div>
 </div>
 
@@ -30,7 +30,7 @@
                 <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Tipo de representante</mat-label>
-                        <mat-select formControlName="tipoRepresentante">
+                        <mat-select formControlName="tipoRepresentante" [(ngModel)]="tipoRepSelect">
                             <mat-option *ngFor="let TypeDoc of tipoRepresentante" [value]="TypeDoc.id">{{TypeDoc.name}}</mat-option>
                         </mat-select>
                         <mat-error *ngIf="formRepresentanteLegal.get('tipoRepresentante')?.hasError('required')">Campo requerido</mat-error>
@@ -145,8 +145,11 @@
                     <div class="col-6">
                         <label>Documento de Identificación del Titular</label><br>
                     </div>
-                    <div class="col-6">
+                    <div class="col-6" *ngIf="origen != 'verSolicitud'">
                         <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'docTitular')"></app-file-input>
+                    </div>
+                    <div class="col-6" *ngIf="origen == 'verSolicitud'">
+                        {{docTitular}}
                     </div>
                 </div>
 
@@ -154,8 +157,11 @@
                     <div class="col-6">
                         <label>Documento de Identidad suplente o apoderado</label><br>
                     </div>
-                    <div class="col-6">
+                    <div class="col-6" *ngIf="origen != 'verSolicitud'">
                         <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'docSuplente')"></app-file-input>
+                    </div>
+                    <div class="col-6" *ngIf="origen == 'verSolicitud'">
+                        {{docSuplente}}
                     </div>
                 </div>
 
@@ -163,8 +169,11 @@
                     <div class="col-6">
                         <label>Documento que certifique su nombramiento a poder</label><br>
                     </div>
-                    <div class="col-6">
+                    <div class="col-6" *ngIf="origen != 'verSolicitud'">
                         <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'certificadoNombramiento')"></app-file-input>
+                    </div>
+                    <div class="col-6" *ngIf="origen == 'verSolicitud'">
+                        {{certificadoNombramiento}}
                     </div>
                 </div>
             </form>

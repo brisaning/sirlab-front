@@ -1,6 +1,5 @@
 <div class="row contentLogin">
     <app-loading *ngIf="isLoading"></app-loading>
-    <app-snackbar [message]="message" [action]="action" [panelClass]="panelClass"></app-snackbar>
     <div class="col ">
         <div class="divLogo">
             <a routerLink="/"><img class="imgLogoSirlab" src="../../../../assets/img/logo_sirlab.webp" alt=""></a>
@@ -42,3 +41,4 @@
         </div>
     </div>
 </div>
+<app-snackbar [message]="message" [action]="action" [panelClass]="panelClass"></app-snackbar>

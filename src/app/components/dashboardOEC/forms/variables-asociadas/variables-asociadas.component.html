@@ -6,7 +6,7 @@
         <h3>{{contador + 1}} de 2</h3>
     </div>
     <div class="col-3 divBtnBorrador">
-        <button mat-button color="primary" class="btncolorGreenSirlab" (click)="GuardarPaso()"><mat-icon>save</mat-icon>GUARDAR BORRADOR</button>
+        <button mat-button color="primary" class="btncolorGreenSirlab" [disabled]="this.origen == 'verSolicitud'" (click)="GuardarPaso()"><mat-icon>save</mat-icon>GUARDAR BORRADOR</button>
     </div>
 </div>
 

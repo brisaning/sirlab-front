@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { DataService } from 'src/app/services/common/data.service';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
@@ -18,7 +17,7 @@ export class AcreditacionComponent {
   textoBtnAtras = 'ATRÁS';
   textBtnSiguiente = 'SIGUIENTE';
   tipoSolicitud = 1;
-  stepFinish = 4;
+  stepFinish = 7;
 
   //pasos:  identificacionOrgnismo - representanteLegal -PrevencioConflicto - seleccionMatrice - alcance - TalentoHumano - firmayEnvio
 
@@ -64,7 +63,6 @@ export class AcreditacionComponent {
    if (this.idSolicitud && this.idSolicitud!== '0' ) {
     let idSol = parseInt(this.idSolicitud);
     this.solicitudesSrv.getSolicitudById(idSol).subscribe((solicitud : any)=> {
-      console.log('entro', solicitud);
       if (solicitud.result.existe){
         this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
         this.currentStep = solicitud.result.paso;

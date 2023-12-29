@@ -5,7 +5,7 @@ import {
   Validators,
   FormControl,
 } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
@@ -69,6 +69,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     private fb: FormBuilder,
     private solicitudesSrv: SolicitudesService,
     private snackbarService: SnackbarService,
+    private routeActive: ActivatedRoute
   ) {
     this.conflictosForm = this.fb.group({
       idSolicitud: ['', [Validators.required]],
@@ -77,6 +78,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     });
   }
 
+  origen :any;
   ngOnInit(): void {
     this.agregarNuevoFormulario();
     this.agregarNuevoFormulario2();
@@ -88,8 +90,16 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     this.solicitudesSrv.setFormValidity(false);
     this.solicitudesSrv.setbtnFInalPaso1(false);
     this.getUserData();
+    this.getDataSolicitud();
 
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
+    this.routeActive.paramMap.subscribe((params) => {
+      this.origen= params.get('origen');
+      if (this.origen == 'verSolicitud') {
+        this.solicitudesSrv.setbtnFInalPaso1(true);
+        this.solicitudesSrv.setFormValidity(true);
+      }
+    });
   }
 
   getUserData() {
@@ -111,6 +121,66 @@ export class PrevencionConflictosInteresComponent implements OnInit {
       this.isAuthenticated?.result?.apellidos;
   }
 
+  getDataSolicitud() {
+    let isSol = parseInt(this.idSolicitud);
+    console.log(isSol);
+    this.solicitudesSrv
+      .getConflictoInteres(4, isSol, this.tipoSolicitud)
+      .subscribe((data: any) => {
+        if (data !== undefined) {
+          console.log(data);
+          this.organizarData(data);
+        } else {
+
+        }
+      });
+  }
+
+  organizarData(data:any){
+    let asesoresGestion:any[] = data.result.asesoresGestion;
+    let asesoresAuditoria:any[] = data.result.asesoresAuditoria;
+    if (asesoresGestion.length>0) {
+      this.servcioConsultoriaSelect = this.selectOption[0];
+
+      for (let i = 0; i < asesoresGestion.length; i++) {
+        const data = asesoresGestion[i];
+        if (i>0) {
+          this.agregarNuevoFormulario(data);
+        } else {
+          this.formulariosDinamicos[0].patchValue({
+            nombre: data.nombreRepresentante,
+            tipoRepresentante: data.idTipoPersona,
+            nombreAsesor: data.nombreAsesor,
+            fechaRadicado: data.fechaFinalInforme,
+          });
+        }
+      }
+
+    }else {
+      this.servcioConsultoriaSelect = this.selectOption[1];
+    }
+
+    if (asesoresAuditoria.length>0) {
+      this.auditoriaInternaSelect = this.selectOption[0];
+      for (let i = 0; i < asesoresAuditoria.length; i++) {
+        const data = asesoresAuditoria[i];
+        if (i>0) {
+          this.agregarNuevoFormulario2(data);
+        } else {
+          this.formulariosDinamicos2[0].patchValue({
+            nombre2: data.nombreRepresentante,
+            tipoRepresentante2: data.idTipoPersona,
+            nombreAsesor2: data.nombreAsesor,
+            fechaRadicado2: data.fechaFinalInforme,
+          });
+        }
+      }
+    } else {
+      this.auditoriaInternaSelect = this.selectOption[1];
+    }
+
+  }
+
   onChangePregunta() {
   }
 
@@ -118,14 +188,14 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     console.log(this.formulariosDinamicos);
   }
 
-  agregarNuevoFormulario() {
+  agregarNuevoFormulario(datos:any = '') {
     if (this.formulariosDinamicos.length < 4) {
       // Máximo de 4 formularios
       const nuevoFormulario = this.fb.group({
-        nombre: ['', Validators.required],
-        tipoRepresentante: ['', Validators.required],
-        nombreAsesor: ['', Validators.required],
-        fechaRadicado: ['', Validators.required],
+        nombre: [datos.nombreRepresentante || '', Validators.required],
+        tipoRepresentante: [datos.idTipoPersona || '', Validators.required],
+        nombreAsesor: [datos.nombreAsesor || '', Validators.required],
+        fechaRadicado: [datos.fechaFinalInforme || '', Validators.required]
       });
 
       this.formulariosDinamicos.push(nuevoFormulario);
@@ -134,14 +204,14 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     }
   }
 
-  agregarNuevoFormulario2() {
+  agregarNuevoFormulario2(datos:any = '') {
     if (this.formulariosDinamicos2.length < 4) {
       // Máximo de 4 formularios
       const nuevoFormulario = this.fb.group({
-        nombre2: ['', Validators.required],
-        tipoRepresentante2: ['', Validators.required],
-        nombreAsesor2: ['', Validators.required],
-        fechaRadicado2: ['', Validators.required],
+        nombre2: [datos.nombreRepresentante || '', Validators.required],
+        tipoRepresentante2: [datos.idTipoPersona || '', Validators.required],
+        nombreAsesor2: [datos.nombreAsesor || '', Validators.required],
+        fechaRadicado2: [datos.fechaFinalInforme || '', Validators.required]
       });
 
       this.formulariosDinamicos2.push(nuevoFormulario);

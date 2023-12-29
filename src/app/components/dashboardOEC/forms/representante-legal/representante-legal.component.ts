@@ -32,6 +32,7 @@ export class RepresentanteLegalComponent implements OnInit {
   cityList2: Cities[] = [];
   deptoList2: Cities[] = [];
   idRepresentante = 0;
+  tipoRepSelect =  {id:0, name:''};
 
   tipoRepresentante = [
     {
@@ -58,6 +59,7 @@ export class RepresentanteLegalComponent implements OnInit {
   tipoRespresentanteSelect = 0;
   @Input()
   tipoSolicitud!: number;
+  origen: any;
 
   constructor(
     private solicitudesSrv: SolicitudesService,
@@ -66,6 +68,7 @@ export class RepresentanteLegalComponent implements OnInit {
     private store: Store,
     private dataService: DataService,
     private snackbarService: SnackbarService,
+    private routeActive: ActivatedRoute
   ) {
     this.formRepresentanteLegal = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(6)]],
@@ -96,6 +99,13 @@ export class RepresentanteLegalComponent implements OnInit {
     this.solicitudesSrv.setFormValidity(false);
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
     this.getUserData();
+    this.routeActive.paramMap.subscribe((params) => {
+      this.origen= params.get('origen');
+      if (this.origen == 'verSolicitud') {
+        this.formRepresentanteLegal.disable();
+      }
+    });
+    this.getDataSolicitud();
   }
 
   getUserData() {
@@ -114,6 +124,47 @@ export class RepresentanteLegalComponent implements OnInit {
       this.isAuthenticated?.result?.nombres +
       ' ' +
       this.isAuthenticated?.result?.apellidos;
+  }
+
+
+  getDataSolicitud() {
+    let isSol = parseInt(this.idSolicitud);
+    //console.log(isSol,this.tipoSolicitud);
+    this.solicitudesSrv
+      .getRepresentante(isSol, this.tipoSolicitud)
+      .subscribe((data: any) => {
+        if (data !== undefined) {
+          //console.log(data);
+          this.getCities(data.result.idDepartamentoExpedicion);
+          this.formRepresentanteLegal.patchValue({
+            name: data.result.nombreCompleto,
+            tipoRepresentante: data.result.idTipoRepresentante,
+            identificationNumber: data.result.numeroDocumento,
+            deptoExpidition: data.result.idDepartamentoExpedicion,
+            cidadExpidition: data.result.idMunicipioExpedicion,
+            deptoResidencia: data.result.idDepartamentoExpedicion,
+            cidadResidencia: data.result.idMunicipioExpedicion,
+            email1: data.result?.email[0],
+            email2: data.result?.email[1],
+            email3: data.result?.email[2],
+            email4: data.result?.email[3]
+          })
+          this.tipoRepSelect = {id: 1, name: 'Principal Titular', } ;
+
+        } 
+      });
+
+      this.solicitudesSrv
+      .getDocRepresentante(isSol, this.tipoSolicitud)
+      .subscribe((data: any) => {
+        if (data !== undefined) {
+          this.docTitular =data.result?.documentoTitular.name
+          this.docSuplente =data.result?.documentoSuplente.name
+          this.certificadoNombramiento =data.result?.documentoNombremiento.name
+        } 
+      });
+
+      
   }
 
   onSubmit() {}
@@ -178,6 +229,11 @@ export class RepresentanteLegalComponent implements OnInit {
 
   formChange(event: any) {
     if (event === 'siguiente') {
+      if (this.origen == 'verSolicitud') {
+        this.contador ++
+        this.solicitudesSrv.setbtnFInalPaso1(true);
+          this.solicitudesSrv.setFormValidity(true);
+      }
       if (this.contador === 0 && this.formRepresentanteLegal.valid) {
         this.registerPaso1();
       }

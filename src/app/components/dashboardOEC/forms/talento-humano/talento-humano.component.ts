@@ -10,6 +10,7 @@ import { Action } from '../../../../core/const/action';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { Store } from '@ngxs/store';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-talento-humano',
@@ -32,8 +33,8 @@ export class TalentoHumanoComponent implements OnInit {
 
   header: headerTable[] = [
     { name: 'Nombres', descripcion: 'nombre' },
-    { name: 'Cargo autorizado', descripcion: 'cargo' },
-    { name: 'Fecha autorización', descripcion: 'fecha' }
+    { name: 'Cargo autorizado', descripcion: 'cargoAutorizado' },
+    { name: 'Fecha autorización', descripcion: 'fechaAutorizacion' }
   ];
 
   data: any[] = [];
@@ -64,6 +65,7 @@ export class TalentoHumanoComponent implements OnInit {
     private store: Store,
     private solicitudesSrv: SolicitudesService,
     private snackbarService: SnackbarService,
+    private routeActive: ActivatedRoute
   ) {
     this.formTalentoHumano = this.fb.group({
       nombre: ['', [  Validators.required,  Validators.minLength(6), Validators.maxLength(50) ]],
@@ -73,9 +75,31 @@ export class TalentoHumanoComponent implements OnInit {
     this.getUserData();
   }
 
+  origen:any;
   ngOnInit(): void {
-
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
+    this.getDataSolicitud();
+    this.routeActive.paramMap.subscribe((params) => {
+      this.origen= params.get('origen');
+      if (this.origen == 'verSolicitud') {
+        this.solicitudesSrv.setbtnFInalPaso1(true);
+        this.solicitudesSrv.setFormValidity(true);
+      }
+    });
+  }
+
+  getDataSolicitud() {
+    let isSol = parseInt(this.idSolicitud);
+    console.log(isSol);
+    this.solicitudesSrv
+      .ObtenerPersonal(isSol, this.tipoSolicitud)
+      .subscribe((data: any) => {
+        if (data !== undefined) {
+          this.data = data.result;
+        } else {
+
+        }
+      });
   }
 
   handleAction(actionElement: any) {
@@ -83,14 +107,14 @@ export class TalentoHumanoComponent implements OnInit {
      this.elementSelect= actionElement.element;
     if (Action.read === actionElement.action) {
       this.name = 'Talento Humano';
-      this.descr = 'Nombre: ' + actionElement.element.nombre + 'Cargo: ' +  actionElement.element.cargo + 'Fecha autorización: ' + actionElement.element.fechaSinformato;
+      this.descr = 'Nombre: ' + actionElement.element.nombre + 'Cargo: ' +  actionElement.element.cargoAutorizado + 'Fecha autorización: ' + actionElement.element.fechaSinformato;
       this.openDialogCustom(this.name, this.descr);
       this.actividad=='ver';
     }  else if (Action.update === actionElement.action) {
       const fechaSeleccionada = new Date(actionElement.element.fechaConFormato);
       this.formTalentoHumano.patchValue({
         nombre: actionElement.element.nombre,
-        cargo: actionElement.element.nombre,
+        cargo: actionElement.element.cargoAutorizado,
         fechaAutorizacion: fechaSeleccionada
       });
       this.actividad='editar';
@@ -150,7 +174,7 @@ export class TalentoHumanoComponent implements OnInit {
 
       const info = {
         nombre: this.formTalentoHumano.value.nombre,
-        cargo: this.formTalentoHumano.value.cargo,
+        cargoAutorizado: this.formTalentoHumano.value.cargo,
         fecha: showFecha,
         fechaConFormato : fechaFormateada,
         fechaSinformato: this.formTalentoHumano.value.fechaAutorizacion,
@@ -220,7 +244,7 @@ export class TalentoHumanoComponent implements OnInit {
       return {
         idPersonal: 0,
         idSolicitud:  this.idSolicitud,
-        cargoAutorizado: element.cargo,
+        cargoAutorizado: element.cargoAutorizado  ,
         fechaAutorizacion: element.fechaConFormato,
         nombre: element.nombre,
         usuarioCreacion: this.rolUser + '-' + this.nameUser,

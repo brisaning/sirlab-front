@@ -244,8 +244,50 @@ export class SolicitudesService {
     );
   }
 
-  getIdentificacionOrganismoSolicitud(id: number, tipo:number) {
-    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAutorizacion/ObtenerSolicitudPaso1?IdSolicitud=${id}&IdtipoSolicitud=${tipo}`).pipe(
+  getIdentificacionOrganismoSolicitud(paso:number, id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAutorizacion/ObtenerSolicitudPaso${paso}?IdSolicitud=${id}&IdtipoSolicitud=${tipo}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  getRepresentante( id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ObtenerRepresentante?IdSolicitud=${id}&IdTipoSolicitud=${tipo}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  getDocRepresentante( id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ObtenerDocumentosRepresentante?IdSolicitud=${id}&IdTipoSolicitud=${tipo}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  private apiUrlAdmin = environment.urlBaseAdmin;
+
+  GetMatrizLaboratorio( id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrlAdmin}Parametros/GetMatrizLaboratorioSolicitud?IdSolicitud=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  getConflictoInteres(paso:number, id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ObtenerConflictoInteres?IdSolicitudAcreditacion=${id}&IdTipoSolicitud=${tipo}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  ObtenerPersonal( id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ObtenerPersonal?IdSolicitud=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
       })
@@ -254,6 +296,14 @@ export class SolicitudesService {
 
   getAllSolicitudesAcreditacion() {
     return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/GetAllSolicitudAcreditaciones`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  getEnvioSolicitud( id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ObtenerEnvioSolicitud?IdSolicitud=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
       })

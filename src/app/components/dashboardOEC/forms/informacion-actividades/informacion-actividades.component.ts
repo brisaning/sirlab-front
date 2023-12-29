@@ -87,6 +87,7 @@ export class InformacionActividadesComponent implements OnInit {
   ];
 
   inclusionAct = '';
+  origen:any;
 
   @Input()
   tipoSolicitud!: number;
@@ -267,6 +268,20 @@ export class InformacionActividadesComponent implements OnInit {
       }
     }
     this.nameUser = this.isAuthenticated?.result?.nombres + ' ' + this.isAuthenticated?.result?.apellidos;
+  }
+
+  getDataSolicitud() {
+    let isSol = parseInt(this.idSolicitud);
+    console.log(isSol);
+    this.solicitudesSrv
+      .getIdentificacionOrganismoSolicitud(4, isSol, 1)
+      .subscribe((data: any) => {
+        if (data !== undefined) {
+
+        } else {
+
+        }
+      });
   }
 
   arrPersonal: any = [];

@@ -105,6 +105,20 @@ export class AlcanceComponent implements OnInit {
 
   }
 
+  getDataSolicitud() {
+    let isSol = parseInt(this.idSolicitud);
+    this.solicitudesSrv
+      .GetMatrizLaboratorio(isSol, 1)
+      .subscribe((data: any) => {
+        if (data !== undefined) {
+          console.log(data);
+          this.yourData = data.result;
+        } else {
+
+        }
+      });
+  }
+
   onSearch() {
     //console.log( this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>

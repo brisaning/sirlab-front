@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { environment } from 'src/app/environment/environment';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
@@ -43,7 +43,8 @@ export class FirmayEnvioComponent implements OnInit {
     private solicitudesSrv: SolicitudesService,
     private store: Store,
     private fb: FormBuilder,
-    private dialogService: DialogService
+    private dialogService: DialogService,
+    private routeActive: ActivatedRoute
   ) {
     this.responsableForm = this.fb.group({
       responsable: ['', [Validators.required]],
@@ -52,10 +53,20 @@ export class FirmayEnvioComponent implements OnInit {
     this.getUserData();
   }
 
+  origen: any;
   ngOnInit(): void {
     this.solicitudesSrv.setbtnFInalPaso1(false);
     this.solicitudesSrv.setFormValidity(false);
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
+    this.routeActive.paramMap.subscribe((params) => {
+      this.origen= params.get('origen');
+      if (this.origen == 'verSolicitud') {
+        this.responsableForm.disable();
+        this.solicitudesSrv.setbtnFInalPaso1(true);
+        this.solicitudesSrv.setFormValidity(true);
+      }
+    });
+    this.getDataSolicitud();
   }
 
   getUserData() {
@@ -74,6 +85,25 @@ export class FirmayEnvioComponent implements OnInit {
       this.isAuthenticated?.result?.nombres +
       ' ' +
       this.isAuthenticated?.result?.apellidos;
+  }
+
+  getDataSolicitud() {
+    let isSol = parseInt(this.idSolicitud);
+    console.log(isSol);
+    this.solicitudesSrv
+      .getEnvioSolicitud(isSol, this.tipoSolicitud)
+      .subscribe((data: any) => {
+        if (data !== undefined) {
+          console.log(data);
+          this.responsableForm.patchValue({
+            responsable: data.result.responsable,
+            cargo: data.result.cargo
+          });
+          this.documentoSolicituAcreditacion = data.result.documento
+        } else {
+
+        }
+      });
   }
 
   descargarPDF() {

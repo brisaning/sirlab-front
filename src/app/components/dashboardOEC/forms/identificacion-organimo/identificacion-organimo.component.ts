@@ -30,7 +30,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     throw new Error('Method not implemented.');
   }
   @Input()
-  idSolicitud!: string;
+  idSolicitud: string ='0';
 
   contador = 0;
 
@@ -170,13 +170,13 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
     this.agregarNuevoFormulario2();
   }
-
+  origen: any;
   ngOnInit(): void {
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
     this.tipoSolicitud = this.solicitudesSrv.getTipoSolicitud();
     this.routeActive.paramMap.subscribe((params) => {
-      const origen= params.get('origen');
-      if (origen == 'verSolicitud') {
+      this.origen= params.get('origen');
+      if (this.origen == 'verSolicitud') {
         this.formIdentificacionOrganismo1.disable();
         this.formIdentificacionOrganismo2[0].disable();
       }
@@ -196,13 +196,11 @@ export class IdentificacionOrganimoComponent implements OnInit {
   idCiudadSelect = 0;
   getDataSolicitud() {
     let isSol = parseInt(this.idSolicitud);
-    console.log(isSol);
     this.solicitudesSrv
-      .getIdentificacionOrganismoSolicitud(isSol, 1)
+      .getIdentificacionOrganismoSolicitud(1, isSol, this.tipoSolicitud)
       .subscribe((data: any) => {
         if (data !== undefined) {
           if (data.isSuccess) {
-            console.log(data);
             this.idDepetoSelect = data.result.departamento;
             this.idCiudadSelect = data.result.ciudad;
             this.getCities(data.result.departamento);
@@ -230,10 +228,41 @@ export class IdentificacionOrganimoComponent implements OnInit {
           //console.error('La solicitud no fue exitosa');
         }
       });
+
+
+      this.solicitudesSrv
+      .getIdentificacionOrganismoSolicitud(2, isSol, this.tipoSolicitud)
+      .subscribe((data: any) =>{
+        const labs: any[] = data.result.sedes;
+        if (labs.length>0) {
+          for (let i = 0; i < labs.length; i++) {
+            const data = labs[i];
+            if (i>0) {
+              this.agregarNuevoFormulario2(data);
+            } else {
+              this.formIdentificacionOrganismo2[0].patchValue({
+                ciudad: data.ciudad,
+                depto: data.departamento,
+                direGn: data.direccion,
+                telefono1: data.telefono,
+                email1: data.email,
+              });
+            }
+          }
+        }
+      });
+
+      this.solicitudesSrv
+      .getIdentificacionOrganismoSolicitud(3, isSol, this.tipoSolicitud)
+      .subscribe((data: any) =>{
+        this.rutFile = data.result.rut.name;
+        this.camaraComercioFile = data.result.camaraComercio.name;
+        this.certificadoMatriculaFile = data.result.matriculaMercantil.name;
+        console.log(data);
+      });
   }
 
   getcitySelect() {
-    console.log( this.cityList, this.idCiudadSelect);
     this.formIdentificacionOrganismo1.patchValue({
       ciudad: this.idCiudadSelect,
     });
@@ -257,7 +286,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
   }
 
   changeAct(element:any){
-    this.solicitudesSrv.setCurrentStep(element.value);
+    console.log(element.value);
+    this.solicitudesSrv.setTipotipoOrganismo(element.value);
   }
 
   getDepto() {
@@ -303,7 +333,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
   onSubmit() {}
 
-  agregarNuevoFormulario2() {
+  agregarNuevoFormulario2(datos:any = '') {
     if (this.formIdentificacionOrganismo2.length < 4) {
       // Máximo de 4 formularios
       const nuevoFormulario = this.fb.group({
@@ -315,8 +345,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
             Validators.maxLength(50),
           ],
         ],
-        ciudad: ['', [Validators.required]],
-        depto: ['', [Validators.required]],
+        ciudad: [datos.ciudad || '', [Validators.required]],
+        depto: [datos.departamento || '', [Validators.required]],
         campo1: ['', this.commonValidators],
         campo2: ['', this.commonValidators],
         campo3: ['', this.commonValidators],
@@ -325,8 +355,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
         campo6: ['', Validators.nullValidator],
         campo7: ['', Validators.nullValidator],
         campo8: ['', Validators.nullValidator],
-        direGn: ['', Validators.nullValidator],
-        telefono1: [
+        direGn: [datos.direccion || '', Validators.nullValidator],
+        telefono1: [datos.telefono || 
           '',
           [
             Validators.required,
@@ -347,7 +377,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         ],
         ext2: ['', this.extValidators],
         ext3: ['', this.extValidators],
-        email1: ['', this.emailValidators],
+        email1: [datos.email || '', this.emailValidators],
         email2: ['', Validators.nullValidator],
         email3: ['', Validators.nullValidator],
         email4: ['', Validators.nullValidator],
@@ -368,7 +398,10 @@ export class IdentificacionOrganimoComponent implements OnInit {
     if (event === 'siguiente') {
       switch (this.contador) {
         case 0:
-          console.log('1', this.formIdentificacionOrganismo1);
+          
+          if (this.origen == 'verSolicitud') {
+            this.contador++
+          }
           if (this.formIdentificacionOrganismo1.valid) {
             this.registerpaso1();
             break;
@@ -376,12 +409,16 @@ export class IdentificacionOrganimoComponent implements OnInit {
           break;
 
         case 1:
-          //console.log(this.formIdentificacionOrganismo2);
-          this.armarDataForm2();
-          /*  if (!this.formIdentificacionOrganismo2[1].valid) {
-            this.contador++;
-            break;
-          } */
+          
+          if (this.origen == 'verSolicitud') {
+            this.contador++
+            this.solicitudesSrv.setbtnFInalPaso1(true);
+            this.solicitudesSrv.setFormValidity(true);
+          } else {
+            this.armarDataForm2();
+          }
+          
+          
           break;
 
         case 2:
@@ -400,10 +437,6 @@ export class IdentificacionOrganimoComponent implements OnInit {
       const data = 'step1_complete';
       this.dataService.setSharedData(data);
     }
-  }
-
-  eje(obj: any) {
-    console.log('aaa', obj);
   }
 
   agregarTelefono() {
@@ -552,7 +585,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     const fechaFormateada = fechaActual.toISOString();
     let data = {
       paso1: {
-        idSolicitud: 0,
+        idSolicitud: this.idSolicitud,
         tipoSolicitud: this.tipoSolicitud.toString(),
         razonsocial: this.formIdentificacionOrganismo1.value.razonSocial,
         nit: this.formIdentificacionOrganismo1.value.nit,
@@ -589,7 +622,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     this.solicitudesSrv
       .InsertIdentificacionOrganismoSolicitud(data)
       .subscribe((data: any) => {
-        console.log(data);
+       // console.log(data);
         if (data.isSuccess) {
           this.snackbarService.open('La solicitud ha sido creada exitosamente, puede continuar diligenciando el registro. ', 'Correcto', 'success');
           this.idSolicitud = data.result.idSolicitudAutorizacion;
@@ -621,7 +654,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       this.solicitudesSrv
       .InsertIdentificacionOrganismoSolicitud(data)
       .subscribe((data: any) => {
-        console.log(data);
+        //console.log(data);
         if (data.isSuccess) {
           this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           this.contador++;
@@ -662,12 +695,12 @@ export class IdentificacionOrganimoComponent implements OnInit {
           usuarioCreacion:  this.rolUser + '-' + this.nameUser,
         },
       };
-      console.log('dadadadatatata', data);
+      //console.log('dadadadatatata', data);
 
       this.solicitudesSrv
         .InsertIdentificacionOrganismoSolicitud(data)
         .subscribe((data: any) => {
-          console.log(data);
+         // console.log(data);
           if (data.isSuccess) {
             this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
             this.solicitudesSrv.setbtnFInalPaso1(true);

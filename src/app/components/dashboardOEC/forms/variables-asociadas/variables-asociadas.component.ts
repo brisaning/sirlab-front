@@ -121,7 +121,7 @@ export class VariablesAsociadasComponent {
   soporte_acdemico = '';
   soporte_experiencia = '';
   soporte_curso = '';
-
+  origen: any;
   constructor(
     private fb: FormBuilder,
     private cdr: ChangeDetectorRef,
@@ -237,7 +237,7 @@ export class VariablesAsociadasComponent {
     let isSol = parseInt(this.idSolicitud);
     console.log(isSol);
     this.solicitudesSrv
-      .getIdentificacionOrganismoSolicitud(isSol, 1)
+      .getIdentificacionOrganismoSolicitud(4, isSol, 1)
       .subscribe((data: any) => {
         if (data !== undefined) {
 
