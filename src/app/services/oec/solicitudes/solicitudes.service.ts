@@ -252,6 +252,24 @@ export class SolicitudesService {
     );
   }
 
+  getRepresentante( id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ObtenerRepresentante?IdSolicitud=${id}&IdTipoSolicitud=${tipo}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  private apiUrlAdmin = environment.urlBaseAdmin;
+
+  GetMatrizLaboratorio( id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrlAdmin}SolicitudAcreditacion/GetMatrizLaboratorioSolicitud?IdSolicitud=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
   getConflictoInteres(paso:number, id: number, tipo:number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ObtenerConflictoInteres?IdSolicitudAcreditacion=${id}&IdTipoSolicitud=${tipo}`).pipe(
       map((dataResult) => {
