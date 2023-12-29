@@ -86,7 +86,7 @@ export class MatricesInscripciondeVariablesComponent {
   ngOnInit() {
     this.solicitudesService.setFormValidity(false);
     this.getParameters();
-
+    this.getDataSolicitud();
     this.idSolicitud = this.solicitudesService.getIdSolicitud().toString();
   }
 
@@ -94,7 +94,7 @@ export class MatricesInscripciondeVariablesComponent {
     this.parametersService
       .getAllParametros()
       .subscribe((response: ApiResponseAcreditacion) => {
-        console.log(response.result.items[0]);
+       // console.log(response.result.items[0]);
         if (response.result.items) {
           this.parameters = response.result.items.map((element) => {
             return {
@@ -126,12 +126,12 @@ export class MatricesInscripciondeVariablesComponent {
 
   getDataSolicitud() {
     let isSol = parseInt(this.idSolicitud);
-    console.log(isSol);
     this.solicitudesService
-      .getIdentificacionOrganismoSolicitud(4, isSol, 1)
+      .GetMatrizLaboratorio(isSol, 1)
       .subscribe((data: any) => {
         if (data !== undefined) {
-
+          console.log(data);
+          this.elementsSolicitud = data.result;
         } else {
 
         }

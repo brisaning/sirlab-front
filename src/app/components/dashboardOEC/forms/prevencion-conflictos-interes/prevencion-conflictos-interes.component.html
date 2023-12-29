@@ -17,7 +17,7 @@
             <div class="col-6">
                 <div appearance="outline">
                     <label></label>
-                    <select class="form-select" [(ngModel)]="servcioConsultoriaSelect" (change)="onChangePregunta()">
+                    <select class="form-select" [(ngModel)]="servcioConsultoriaSelect" (change)="onChangePregunta()" [disabled]="origen == 'verSolicitud'">
                         <option *ngFor="let pregunta of selectOption" [ngValue]="pregunta">{{pregunta.name}}</option>
                     </select>
                 </div>
@@ -90,7 +90,7 @@
             <div class="col-6">
                 <div appearance="outline">
                     <label></label>
-                    <select class="form-select" [(ngModel)]="auditoriaInternaSelect" (change)="onChangePregunta()">
+                    <select class="form-select" [(ngModel)]="auditoriaInternaSelect" (change)="onChangePregunta()" [disabled]="origen == 'verSolicitud'">
                         <option *ngFor="let pregunta of selectOption" [ngValue]="pregunta">{{pregunta.name}}</option>
                     </select>
                 </div>

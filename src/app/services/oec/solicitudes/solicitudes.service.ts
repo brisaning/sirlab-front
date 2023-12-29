@@ -260,10 +260,18 @@ export class SolicitudesService {
     );
   }
 
+  getDocRepresentante( id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ObtenerDocumentosRepresentante?IdSolicitud=${id}&IdTipoSolicitud=${tipo}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
   private apiUrlAdmin = environment.urlBaseAdmin;
 
   GetMatrizLaboratorio( id: number, tipo:number) {
-    return this.http.get<ApiResponse>(`${this.apiUrlAdmin}SolicitudAcreditacion/GetMatrizLaboratorioSolicitud?IdSolicitud=${id}`).pipe(
+    return this.http.get<ApiResponse>(`${this.apiUrlAdmin}Parametros/GetMatrizLaboratorioSolicitud?IdSolicitud=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
       })
@@ -272,6 +280,14 @@ export class SolicitudesService {
 
   getConflictoInteres(paso:number, id: number, tipo:number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ObtenerConflictoInteres?IdSolicitudAcreditacion=${id}&IdTipoSolicitud=${tipo}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  ObtenerPersonal( id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ObtenerPersonal?IdSolicitud=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
       })

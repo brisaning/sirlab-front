@@ -5,7 +5,7 @@ import {
   Validators,
   FormControl,
 } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
@@ -69,6 +69,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     private fb: FormBuilder,
     private solicitudesSrv: SolicitudesService,
     private snackbarService: SnackbarService,
+    private routeActive: ActivatedRoute
   ) {
     this.conflictosForm = this.fb.group({
       idSolicitud: ['', [Validators.required]],
@@ -77,6 +78,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     });
   }
 
+  origen :any;
   ngOnInit(): void {
     this.agregarNuevoFormulario();
     this.agregarNuevoFormulario2();
@@ -91,6 +93,13 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     this.getDataSolicitud();
 
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
+    this.routeActive.paramMap.subscribe((params) => {
+      this.origen= params.get('origen');
+      if (this.origen == 'verSolicitud') {
+        this.solicitudesSrv.setbtnFInalPaso1(true);
+        this.solicitudesSrv.setFormValidity(true);
+      }
+    });
   }
 
   getUserData() {

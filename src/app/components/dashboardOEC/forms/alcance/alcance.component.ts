@@ -107,12 +107,12 @@ export class AlcanceComponent implements OnInit {
 
   getDataSolicitud() {
     let isSol = parseInt(this.idSolicitud);
-    console.log(isSol);
     this.solicitudesSrv
-      .getIdentificacionOrganismoSolicitud(4, isSol, 1)
+      .GetMatrizLaboratorio(isSol, 1)
       .subscribe((data: any) => {
         if (data !== undefined) {
-
+          console.log(data);
+          this.yourData = data.result;
         } else {
 
         }
