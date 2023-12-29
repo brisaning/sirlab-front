@@ -244,8 +244,16 @@ export class SolicitudesService {
     );
   }
 
-  getIdentificacionOrganismoSolicitud(id: number, tipo:number) {
-    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAutorizacion/ObtenerSolicitudPaso1?IdSolicitud=${id}&IdtipoSolicitud=${tipo}`).pipe(
+  getIdentificacionOrganismoSolicitud(paso:number, id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAutorizacion/ObtenerSolicitudPaso${paso}?IdSolicitud=${id}&IdtipoSolicitud=${tipo}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  getConflictoInteres(paso:number, id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ObtenerConflictoInteres?IdSolicitudAcreditacion=${id}&IdTipoSolicitud=${tipo}`).pipe(
       map((dataResult) => {
         return dataResult;
       })

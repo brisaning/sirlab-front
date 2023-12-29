@@ -63,7 +63,7 @@ Menu Usuario
         <mat-icon>settings</mat-icon><span>Administrar</span>
     </button>
 
-    <button mat-menu-item *ngIf="isOec">
+    <button mat-menu-item *ngIf="isOec" routerLink="/dashboardOEC/miorganizacion">
         <mat-icon>business</mat-icon><span>Mi organización</span>
     </button>
     <button mat-menu-item routerLink="/dashboard" *ngIf="isDasboard">

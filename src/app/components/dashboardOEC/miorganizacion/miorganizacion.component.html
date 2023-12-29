@@ -1,0 +1,50 @@
+<div class="content">
+    <div class="row" style="background-color: #EEF8FF;">
+        <div class="col title" style="display: table; height: 96px;">
+            <h1>Mi organización</h1>
+            <!--   <button mat-button color="primary" class="btncolorGreenSirlab"><mat-icon>save</mat-icon>GUARDAR
+                BORRADOR</button> -->
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-2">
+            <!-- <span class="ico" *ngIf="currentStep==1">1</span><span class="ico" *ngIf="currentStep==1" style="background-color: green !important;">✔</span>     -->
+            <ul class="list-group">
+                <li *ngFor="let tab of tabs; let i = index" [class.list-group-item]="true" [class.active]="tab.id === currentStep" [ngClass]="{'disabled': i >= stepFinish}">
+                    <a (click)="changeTab(tab.id)" routerLinkActive="active-link">
+                        <span class="ico">{{ tab.id }}</span> {{ tab.label }}
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+        <div class="col-10">
+            <div class="main">
+
+                <div class="row">
+                    <ng-container *ngIf="currentStep === 1">
+                        <app-identificacion-organimo [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-identificacion-organimo>
+                    </ng-container>
+                    <ng-container *ngIf="currentStep === 2">
+                        <app-representante-legal [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-representante-legal>
+                    </ng-container>
+                </div>
+                <div class="row m-3" *ngIf="btnFInalPaso1Valid">
+                    <div class="col-4">
+
+                    </div>
+                    <div class="col-4" *ngIf="currentStep !== 3">
+                        <button mat-stroked-button color="primary" class="btnCancel" (click)="atras()"> {{textoBtnAtras}} </button>
+                    </div>
+                    <div class="col-4" *ngIf="currentStep < 2 ">
+                        <button mat-stroked-button color="primary" class="btnSgt" (click)="siguiente()"> {{textBtnSiguiente}} </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+</div>

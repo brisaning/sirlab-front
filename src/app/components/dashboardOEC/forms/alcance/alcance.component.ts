@@ -105,6 +105,20 @@ export class AlcanceComponent implements OnInit {
 
   }
 
+  getDataSolicitud() {
+    let isSol = parseInt(this.idSolicitud);
+    console.log(isSol);
+    this.solicitudesSrv
+      .getIdentificacionOrganismoSolicitud(4, isSol, 1)
+      .subscribe((data: any) => {
+        if (data !== undefined) {
+
+        } else {
+
+        }
+      });
+  }
+
   onSearch() {
     //console.log( this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>

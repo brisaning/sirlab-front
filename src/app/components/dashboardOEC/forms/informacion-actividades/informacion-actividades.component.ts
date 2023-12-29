@@ -269,6 +269,20 @@ export class InformacionActividadesComponent implements OnInit {
     this.nameUser = this.isAuthenticated?.result?.nombres + ' ' + this.isAuthenticated?.result?.apellidos;
   }
 
+  getDataSolicitud() {
+    let isSol = parseInt(this.idSolicitud);
+    console.log(isSol);
+    this.solicitudesSrv
+      .getIdentificacionOrganismoSolicitud(4, isSol, 1)
+      .subscribe((data: any) => {
+        if (data !== undefined) {
+
+        } else {
+
+        }
+      });
+  }
+
   arrPersonal: any = [];
   createArrPersonalData() {
     this.arrPersonal = this.data.map((element) => {

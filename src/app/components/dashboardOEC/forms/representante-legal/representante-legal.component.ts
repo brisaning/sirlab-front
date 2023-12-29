@@ -116,6 +116,20 @@ export class RepresentanteLegalComponent implements OnInit {
       this.isAuthenticated?.result?.apellidos;
   }
 
+  getDataSolicitud() {
+    let isSol = parseInt(this.idSolicitud);
+    console.log(isSol);
+    this.solicitudesSrv
+      .getIdentificacionOrganismoSolicitud(4, isSol, 1)
+      .subscribe((data: any) => {
+        if (data !== undefined) {
+
+        } else {
+
+        }
+      });
+  }
+
   onSubmit() {}
 
   agregarEmail() {

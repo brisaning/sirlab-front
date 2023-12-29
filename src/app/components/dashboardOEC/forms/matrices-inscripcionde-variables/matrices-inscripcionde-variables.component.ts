@@ -124,6 +124,20 @@ export class MatricesInscripciondeVariablesComponent {
       });
   }
 
+  getDataSolicitud() {
+    let isSol = parseInt(this.idSolicitud);
+    console.log(isSol);
+    this.solicitudesService
+      .getIdentificacionOrganismoSolicitud(4, isSol, 1)
+      .subscribe((data: any) => {
+        if (data !== undefined) {
+
+        } else {
+
+        }
+      });
+  }
+
   selectedOptionTipoSolicitud: string = '';
   showFondo: boolean = true;
   showCotizador: boolean = false;

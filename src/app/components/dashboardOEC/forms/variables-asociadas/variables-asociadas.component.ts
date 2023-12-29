@@ -237,7 +237,7 @@ export class VariablesAsociadasComponent {
     let isSol = parseInt(this.idSolicitud);
     console.log(isSol);
     this.solicitudesSrv
-      .getIdentificacionOrganismoSolicitud(isSol, 1)
+      .getIdentificacionOrganismoSolicitud(4, isSol, 1)
       .subscribe((data: any) => {
         if (data !== undefined) {
 

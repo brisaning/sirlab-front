@@ -76,6 +76,20 @@ export class FirmayEnvioComponent implements OnInit {
       this.isAuthenticated?.result?.apellidos;
   }
 
+  getDataSolicitud() {
+    let isSol = parseInt(this.idSolicitud);
+    console.log(isSol);
+    this.solicitudesSrv
+      .getIdentificacionOrganismoSolicitud(4, isSol, 1)
+      .subscribe((data: any) => {
+        if (data !== undefined) {
+
+        } else {
+
+        }
+      });
+  }
+
   descargarPDF() {
     let id = parseInt(this.idSolicitud);
     this.solicitudesSrv.getDescargaArchivo(15).subscribe((data: any) => {

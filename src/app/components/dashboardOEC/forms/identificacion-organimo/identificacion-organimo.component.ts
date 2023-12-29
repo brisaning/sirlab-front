@@ -30,7 +30,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     throw new Error('Method not implemented.');
   }
   @Input()
-  idSolicitud!: string;
+  idSolicitud: string ='0';
 
   contador = 0;
 
@@ -173,6 +173,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
   ngOnInit(): void {
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
+    console.log( this.idSolicitud );
     this.tipoSolicitud = this.solicitudesSrv.getTipoSolicitud();
     this.routeActive.paramMap.subscribe((params) => {
       const origen= params.get('origen');
@@ -198,7 +199,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     let isSol = parseInt(this.idSolicitud);
     console.log(isSol);
     this.solicitudesSrv
-      .getIdentificacionOrganismoSolicitud(isSol, 1)
+      .getIdentificacionOrganismoSolicitud(1, isSol, this.tipoSolicitud)
       .subscribe((data: any) => {
         if (data !== undefined) {
           if (data.isSuccess) {
@@ -230,10 +231,21 @@ export class IdentificacionOrganimoComponent implements OnInit {
           //console.error('La solicitud no fue exitosa');
         }
       });
+
+      this.solicitudesSrv
+      .getIdentificacionOrganismoSolicitud(2, isSol, this.tipoSolicitud)
+      .subscribe((data: any) =>{
+
+      });
+
+      this.solicitudesSrv
+      .getIdentificacionOrganismoSolicitud(3, isSol, this.tipoSolicitud)
+      .subscribe((data: any) =>{
+
+      });
   }
 
   getcitySelect() {
-    console.log( this.cityList, this.idCiudadSelect);
     this.formIdentificacionOrganismo1.patchValue({
       ciudad: this.idCiudadSelect,
     });
@@ -257,7 +269,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
   }
 
   changeAct(element:any){
-    this.solicitudesSrv.setCurrentStep(element.value);
+    console.log(element.value);
+    this.solicitudesSrv.setTipotipoOrganismo(element.value);
   }
 
   getDepto() {
@@ -552,7 +565,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     const fechaFormateada = fechaActual.toISOString();
     let data = {
       paso1: {
-        idSolicitud: 0,
+        idSolicitud: this.idSolicitud,
         tipoSolicitud: this.tipoSolicitud.toString(),
         razonsocial: this.formIdentificacionOrganismo1.value.razonSocial,
         nit: this.formIdentificacionOrganismo1.value.nit,
@@ -589,7 +602,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     this.solicitudesSrv
       .InsertIdentificacionOrganismoSolicitud(data)
       .subscribe((data: any) => {
-        console.log(data);
+       // console.log(data);
         if (data.isSuccess) {
           this.snackbarService.open('La solicitud ha sido creada exitosamente, puede continuar diligenciando el registro. ', 'Correcto', 'success');
           this.idSolicitud = data.result.idSolicitudAutorizacion;
@@ -621,7 +634,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       this.solicitudesSrv
       .InsertIdentificacionOrganismoSolicitud(data)
       .subscribe((data: any) => {
-        console.log(data);
+        //console.log(data);
         if (data.isSuccess) {
           this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           this.contador++;
@@ -662,12 +675,12 @@ export class IdentificacionOrganimoComponent implements OnInit {
           usuarioCreacion:  this.rolUser + '-' + this.nameUser,
         },
       };
-      console.log('dadadadatatata', data);
+      //console.log('dadadadatatata', data);
 
       this.solicitudesSrv
         .InsertIdentificacionOrganismoSolicitud(data)
         .subscribe((data: any) => {
-          console.log(data);
+         // console.log(data);
           if (data.isSuccess) {
             this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
             this.solicitudesSrv.setbtnFInalPaso1(true);
