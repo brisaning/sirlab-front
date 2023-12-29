@@ -121,7 +121,7 @@ export class VariablesAsociadasComponent {
   soporte_acdemico = '';
   soporte_experiencia = '';
   soporte_curso = '';
-
+  origen: any;
   constructor(
     private fb: FormBuilder,
     private cdr: ChangeDetectorRef,

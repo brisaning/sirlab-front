@@ -12,6 +12,7 @@ import { Action } from 'src/app/core/const/action';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
+import { ActivatedRoute } from '@angular/router';
 
 const ELEMENT_DATA: ParametroAcreditacion[] = [];
 const ELEMENT_DATA_SOLICITUD: Detalle[] = [];
@@ -70,7 +71,7 @@ export class MatricesInscripciondeVariablesComponent {
   verMetodo: string = '';
   interTrabajo: string = '';
   isLoading: boolean = false;
-
+  origen: any;
   @Input()
   tipoSolicitud!: number;
 
@@ -79,15 +80,23 @@ export class MatricesInscripciondeVariablesComponent {
     private snackbarService: SnackbarService,
     private dialogService: DialogService,
     private dataService: DataService,
-    private solicitudesService: SolicitudesService
+    private solicitudesSrv: SolicitudesService,
+    private routeActive: ActivatedRoute
   ) {
   }
 
   ngOnInit() {
-    this.solicitudesService.setFormValidity(false);
+    this.solicitudesSrv.setFormValidity(false);
     this.getParameters();
     this.getDataSolicitud();
-    this.idSolicitud = this.solicitudesService.getIdSolicitud().toString();
+    this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
+    this.routeActive.paramMap.subscribe((params) => {
+      this.origen= params.get('origen');
+      if (this.origen == 'verSolicitud') {
+        this.solicitudesSrv.setbtnFInalPaso1(true);
+        this.solicitudesSrv.setFormValidity(true);
+      }
+    });
   }
 
   getParameters() {
@@ -126,7 +135,7 @@ export class MatricesInscripciondeVariablesComponent {
 
   getDataSolicitud() {
     let isSol = parseInt(this.idSolicitud);
-    this.solicitudesService
+    this.solicitudesSrv
       .GetMatrizLaboratorio(isSol, 1)
       .subscribe((data: any) => {
         if (data !== undefined) {
@@ -237,7 +246,7 @@ export class MatricesInscripciondeVariablesComponent {
       detalle: this.elementsSolicitud,
     }
 
-    this.solicitudesService
+    this.solicitudesSrv
     .InsertMatriz(datos)
     .subscribe((data: any) => {
       console.log(data);
@@ -246,7 +255,7 @@ export class MatricesInscripciondeVariablesComponent {
        // this.solicitudesSrv.setbtnFInalPaso1(true);
        // this.solicitudesSrv.setFormValidity(true);
 
-    this.solicitudesService.setFormValidity(true);
+    this.solicitudesSrv.setFormValidity(true);
       } else {
         this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
       }

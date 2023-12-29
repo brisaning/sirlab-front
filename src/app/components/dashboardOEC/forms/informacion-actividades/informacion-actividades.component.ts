@@ -87,6 +87,7 @@ export class InformacionActividadesComponent implements OnInit {
   ];
 
   inclusionAct = '';
+  origen:any;
 
   @Input()
   tipoSolicitud!: number;
