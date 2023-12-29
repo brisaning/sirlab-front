@@ -10,6 +10,7 @@ import { Action } from '../../../../core/const/action';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { Store } from '@ngxs/store';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-talento-humano',
@@ -64,6 +65,7 @@ export class TalentoHumanoComponent implements OnInit {
     private store: Store,
     private solicitudesSrv: SolicitudesService,
     private snackbarService: SnackbarService,
+    private routeActive: ActivatedRoute
   ) {
     this.formTalentoHumano = this.fb.group({
       nombre: ['', [  Validators.required,  Validators.minLength(6), Validators.maxLength(50) ]],
@@ -73,9 +75,17 @@ export class TalentoHumanoComponent implements OnInit {
     this.getUserData();
   }
 
+  origen:any;
   ngOnInit(): void {
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
     this.getDataSolicitud();
+    this.routeActive.paramMap.subscribe((params) => {
+      this.origen= params.get('origen');
+      if (this.origen == 'verSolicitud') {
+        this.solicitudesSrv.setbtnFInalPaso1(true);
+        this.solicitudesSrv.setFormValidity(true);
+      }
+    });
   }
 
   getDataSolicitud() {
