@@ -53,12 +53,12 @@ Menu Usuario
     <mat-icon>keyboard_arrow_down</mat-icon>
 </button>
 <mat-menu #userAccountMenu [overlapTrigger]="false" yPosition="below">
-    <!-- <button mat-menu-item routerLink="#">
-    <mat-icon>person</mat-icon><span>My Account</span>
-</button>
-    <button mat-menu-item routerLink="#"> this.isDasboard
-    <mat-icon>settings</mat-icon><span>Settings</span>
-</button> -->
+    <button mat-menu-item routerLink="/miperfil">
+        <mat-icon>person</mat-icon><span>Mi perfil</span>
+    </button>
+     <!--<button mat-menu-item routerLink="#"> this.isDasboard
+        <mat-icon>settings</mat-icon><span>Settings</span>
+    </button> -->
     <button mat-menu-item routerLink="/admin" *ngIf="isAdmin">
         <mat-icon>settings</mat-icon><span>Administrar</span>
     </button>

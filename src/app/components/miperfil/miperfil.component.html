@@ -1,0 +1,60 @@
+<div>
+    <div class="alineadoIzquierda">
+        <a routerLink="/"> <img style="margin-top: 20px;" src="../../../assets/img/logo_sirlab.webp" alt="" id="logoMain"> </a>
+    </div>
+    <div class="alineadoDerecha">
+        <span class="toolbar-item-spacer"></span>
+        <app-menu-user></app-menu-user>
+    </div>
+    <mat-toolbar color="primary" id="barMenu">
+        <mat-toolbar-row>
+            <span class="menu-spacer"></span>
+            <div fxShow="true" fxHide.lt-md class="custom-flex-container">
+                
+            </div>
+        </mat-toolbar-row>
+    </mat-toolbar>
+</div>
+<div class="m-5 content d-flex align-items-center justify-content-center">
+    <div class="row">
+      <div class="col">
+        <div class="card h-100 text-center">
+          <img src="https://mdbcdn.b-cdn.net/img/new/standard/city/044.webp" class="m-3 imgCard mx-auto" alt="Skyscrapers" />
+          <div class="card-body">
+            <h5 class="card-title">Nombre completo usuario</h5>
+            <h3><mat-icon>person</mat-icon> Información general </h3>
+            <p class="card-text">
+                Nombres: 
+            </p>
+            <p class="card-text">
+                Apellidos: 
+            </p>
+            <p class="card-text">
+                Tipo documento: 
+            </p>
+            <p class="card-text">
+                Identificación:: 
+            </p>
+            <p class="card-text">
+                Lugar de expedición:
+            </p>  
+            <p class="card-text">
+                Correo: 
+            </p> 
+          </div>
+          <div class="card-footer">
+            <!-- <small class="text-muted">Last updated 3 mins ago</small> -->
+           
+                <div class="buttonFullStyle">
+                    <a mat-button>Cambiar contraseña</a>
+                </div>
+          
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+
+<app-footer></app-footer>
