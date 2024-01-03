@@ -83,11 +83,7 @@ export class LoginComponent implements AfterViewInit {
                 const OECObjects = rols.filter(
                   (rol: { descripcion: string | string[] }) =>
                     rol.descripcion.includes('OEC')
-                );
-
-                console.log('adminObjects', data.result.rols);
-                console.log('adminObjects', adminObjects);
-                console.log('OECObjects', OECObjects);
+                );  
 
                 if (adminObjects.length > 0) {
                   this.route.navigate(['/', 'admin']);

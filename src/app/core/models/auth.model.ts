@@ -28,6 +28,8 @@ export interface reponseAuth {
     validado: number;
     activo: number;
     desActivo: string;
+    numeroDocumento: number,
+    correoElectronico: string;
     rols: string,
     accesos: [],
     oec: {

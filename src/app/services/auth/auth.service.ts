@@ -77,7 +77,6 @@ export class AuthService {
   // Método para cerrar sesión y desautenticar al usuario
   logout(): void {
     let resetAuth: AuthStateModel = {
-
         token: "",
         nombres: "",
         apellidos: "",
@@ -88,6 +87,8 @@ export class AuthService {
         activo: 0,
         desActivo: "",
         rols: "",
+        numeroDocumento:0,
+        correoElectronico:"",
         accesos: [],
         oec: {
           idOrganizacion: 0,

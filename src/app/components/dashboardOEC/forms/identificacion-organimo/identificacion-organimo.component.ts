@@ -13,11 +13,12 @@ import {
   FormArray,
 } from '@angular/forms';
 import { Router } from '@angular/router';
-import { Item, Cities } from 'src/app/core/models/general.model';
+import { Item, Cities, Actividades } from 'src/app/core/models/general.model';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { authsState } from 'src/app/state/auth/auth.state';
 import { Store } from '@ngxs/store';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
+import { ParametersService } from 'src/app/services/parameters/parameters.service';
 
 @Component({
   selector: 'app-identificacion-organimo',
@@ -74,6 +75,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
   ]
 
   tipoOrganiList:tipoOrganiListResult[] = [];
+  typeActividad: Actividades[] = [];
 
   commonValidators = [
     Validators.required,
@@ -111,6 +113,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     private fb: FormBuilder,
     private snackbarService: SnackbarService,
     private dataService: DataService,
+    private parametersService: ParametersService,
     private routeActive: ActivatedRoute
   ) {
     this.formIdentificacionOrganismo1 = this.fb.group({
@@ -186,10 +189,11 @@ export class IdentificacionOrganimoComponent implements OnInit {
       this.formIdentificacionOrganismo1.addControl('actividad1', this.fb.control('', Validators.required));
       this.formIdentificacionOrganismo1.addControl('actividad2', this.fb.control('', Validators.required));
       this.formIdentificacionOrganismo1.addControl('actividad3', this.fb.control('', Validators.required));
+      this.getAllActividad();
+      this.getOrganismoTipo();
     }
     this.getDepto();
     this.getUserData();
-    this.getOrganismoTipo();
   }
 
   idDepetoSelect = 0;
@@ -329,6 +333,17 @@ export class IdentificacionOrganimoComponent implements OnInit {
       this.isAuthenticated?.result?.nombres +
       ' ' +
       this.isAuthenticated?.result?.apellidos;
+  }
+
+  getAllActividad() {
+    this.parametersService.getAllActividad().subscribe((data) => {
+      if (data) {
+        this.typeActividad = data;
+      } else {
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
+      }
+    });
+
   }
 
   onSubmit() {}

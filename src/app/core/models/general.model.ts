@@ -88,6 +88,7 @@ export interface headerTable {
 export interface actionTable {
   icon: string;
   id: number;
+  msg?: string;
 }
 
 export interface cargeFile {
@@ -103,4 +104,11 @@ interface Contacto {
   contacto: string;
   nombres: string;
   telefonos: string;
+}
+
+export interface notificaciones {
+  tipoNotificacion: string;
+  titulo: string;
+  descripcion: string;
+  ago: string;
 }
