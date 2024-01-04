@@ -51,8 +51,8 @@ export class ConsultasComponent {
   data: showtabletRoles[] = [];
   dataStatic: showtabletRoles[] = [];
   actions: actionTable[] = [
-    { icon: 'visibility', id: 4 },
-    { icon: 'edit', id: 2  }
+    { icon: 'visibility', id: 4, msg: 'Ver'},
+    { icon: 'edit', id: 2, msg: 'Editar' }
   ];
 
   constructor(

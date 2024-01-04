@@ -30,7 +30,7 @@ export class ParametersTarifasComponent {
 
   dataStatic: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2 }
+    { icon: 'edit', id: 2, msg: 'Editar'}
   ];
   isLoading: boolean = false;
   description = '';

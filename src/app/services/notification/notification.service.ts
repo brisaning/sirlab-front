@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { map } from 'rxjs';
-import { notificaciones } from 'src/app/core/models/general.model';
+import { Observable, map } from 'rxjs';
+import { Notification, NotificationResponse } from 'src/app/core/models/general.model';
 import { Message } from 'src/app/core/models/general.model';
 import { environment } from 'src/app/environment/environment';
 
@@ -32,12 +32,12 @@ export class NotificationService {
     this.messages = [];
   }
 
-  getNotoficaciones(idOrg:number){
+  getNotifications(idOrg: number): Observable<NotificationResponse> {
     return this.http
-      .get<notificaciones>(`${this.apiUrl}Notificacion/GetNotificacion?IdOrganizacion${idOrg}`)
+      .get<NotificationResponse>(`${this.apiUrl}Notificacion/GetNotificacion?IdOrganizacion=${idOrg}`)
       .pipe(
-        map((dataResult: any) => {
-          return dataResult.result;
+        map((dataResult: NotificationResponse) => {
+          return dataResult;
         })
       );
   }

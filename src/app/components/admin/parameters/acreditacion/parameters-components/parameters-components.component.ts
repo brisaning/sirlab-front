@@ -35,8 +35,8 @@ export class ParametersComponentsComponent {
   yourData: any[] = [];
   dataStatic: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2 },
-    { icon: 'add_circle', id: 1 },
+    { icon: 'edit', id: 2, msg: 'Editar'},
+    { icon: 'add_circle', id: 1, msg: 'nuevo párametro' },
   ];
   isLoading: boolean = false;
   description = '';

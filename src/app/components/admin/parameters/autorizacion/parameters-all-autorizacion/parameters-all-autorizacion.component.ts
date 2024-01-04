@@ -55,7 +55,7 @@ export class ParametersAllAutorizacionComponent {
 
   dataStatic: any[] = [];
   yourActions: any[] = [
-    { icon: 'delete', id: 3 },
+    { icon: 'delete', id: 3, msg: 'Eliminar' },
     { icon: 'lock', id: 5 },
   ];
   isLoading: boolean = false;

@@ -64,8 +64,8 @@ export class MatricesInscripciondeVariablesComponent {
   elementsSolicitud: any = [];
   elementSolicitud!: any;
   selectedLocation = '';
-  actions: actionTable[] = [{ icon: 'add_circle', id: 1 }];
-  actionsAdd: actionTable[] = [{ icon: 'delete', id: 3 }];
+  actions: actionTable[] = [{ icon: 'add_circle', id: 1, msg:'Añadir' }];
+  actionsAdd: actionTable[] = [{ icon: 'delete', id: 3, msg: 'Eliminar' }];
   name: string = '';
   descr: string = '';
   verMetodo: string = '';

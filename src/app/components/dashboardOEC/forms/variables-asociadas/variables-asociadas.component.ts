@@ -71,16 +71,16 @@ export class VariablesAsociadasComponent {
 
   actions: actionTable[] =
   [
-    { icon: 'visibility', id: 4 },
-    { icon: 'edit', id: 2 },
-    { icon: 'delete', id: 3 },
+    { icon: 'visibility', id: 4, msg: 'Ver'},
+    { icon: 'edit', id: 2, msg: 'Editar'},
+    { icon: 'delete', id: 3, msg: 'Eliminar' },
   ];
 
   actions2: actionTable[] =
   [
-    { icon: 'visibility', id: 4 },
-    { icon: 'edit', id: 2 },
-    { icon: 'delete', id: 3 },
+    { icon: 'visibility', id: 4, msg: 'Ver'},
+    { icon: 'edit', id: 2, msg: 'Editar'},
+    { icon: 'delete', id: 3, msg: 'Eliminar' },
   ];
 
   name: string = '';

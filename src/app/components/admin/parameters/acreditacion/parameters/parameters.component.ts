@@ -26,8 +26,8 @@ export class ParametersComponent {
   yourData = ELEMENT_DATA;
   dataStatic = ELEMENT_DATA;
   yourActions: any[] = [
-    { icon: 'add_circle', id: 1 },
-    { icon: 'settings', id: 2 },
+    { icon: 'add_circle', id: 1, msg: 'nuevo párametro' },
+    { icon: 'settings', id: 2, msg: 'Configuración de párametros' },
   ];
   yourFilters: any[] = [{ label: 'Buscar parametro', name: 'name' }];
   searchTerm = '';

@@ -106,7 +106,15 @@ interface Contacto {
   telefonos: string;
 }
 
-export interface notificaciones {
+export interface NotificationResponse {
+  isSuccess: boolean;
+  messages: string;
+  result: {
+    notificaciones: Notification[];
+  };
+}
+
+export interface Notification {
   tipoNotificacion: string;
   titulo: string;
   descripcion: string;
