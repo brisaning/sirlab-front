@@ -11,6 +11,7 @@ import { reponseAuth as AuthStateModel, reponseAuth, requestChangePassword, resp
 import { responsePreRegister } from '../../core/models/auth.model';
 
 import { ResponseTypeDocument } from 'src/app/core/models/general.model';
+import { responseHttp } from 'src/app/core/models/admin.model';
 
 @Injectable({
   providedIn: 'root',
@@ -53,7 +54,7 @@ export class AuthService {
       map((result) => {
         console.log(result);
         if (result.isSuccess || result.messages == 'El usuario no esta activo') {
-          this.store.dispatch(new LoginAction(result)); 
+          this.saveStorageUser(result); 
           this.resetInactivityTimer();
         }
         return result;
@@ -64,6 +65,10 @@ export class AuthService {
         throw error; // Lanza el error en lugar de retornar 'false'
       })
     );
+  }
+
+  saveStorageUser(data:AuthStateModel){
+    this.store.dispatch(new LoginAction(data)); 
   }
 
   observeInactivityTimer() {
@@ -129,6 +134,21 @@ export class AuthService {
             console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
             return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
           }
+        }),
+        catchError((error) => {
+          console.error(error); // Manejo de errores en la solicitud HTTP
+          return of(undefined); // Otra forma de devolver undefined en caso de error
+        })
+      );
+  }
+
+  getInfoPerfil(id:number) {
+    return this.http
+      .get<responseHttp>(`${this.apiUrl}Usuarios/GetUserById/${id}`)
+      .pipe(
+        map((result) => {
+            return result.result;
+          
         }),
         catchError((error) => {
           console.error(error); // Manejo de errores en la solicitud HTTP

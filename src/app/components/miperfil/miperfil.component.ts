@@ -30,6 +30,7 @@ export class MiperfilComponent implements OnInit {
 
   typeDocumentList: Item[] = [];
   locateexpiditionList: Cities[] = [];
+  ciudadExpedicion = '';
 
   viewPass = false;
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
@@ -74,18 +75,30 @@ export class MiperfilComponent implements OnInit {
           ],
         ],
         locateexpidition: ['', Validators.required],
-        email: ['', [Validators.required, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)]],
+        email: ['', [Validators.required]],
       });
   
       this.updatePasswordForm = this.fb.group({
-        email: ['', [Validators.required, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)]],
+        email: ['', [Validators.required]],
       });
+  }
+
+  ngOnInit(): void {
+    this.getData();
+  }
+
+  getData(){
+    const isAuthenticated = this.store.selectSnapshot(authsState);
+    this.dataUser = isAuthenticated.result
+    this.getTypeDocuments();
+    this.getCities();
+    this.getInfoPerfil();
   }
 
   getTypeDocuments() {
     this.authSvc.getTypeDocument().subscribe((data) => {
       if (data !== undefined) {
-        //console.log(data);
+        console.log(data);
         this.typeDocumentList = data;
       } 
     });
@@ -96,10 +109,23 @@ export class MiperfilComponent implements OnInit {
       if (data !== undefined) {
         //console.log(data);
         this.locateexpiditionList = data;
+        
+        const ciudadExpedicion:any = this.locateexpiditionList.find(ciudad => ciudad.idCiudad === this.dataUser.idCiudad);
+        this.ciudadExpedicion = ciudadExpedicion.nombre;
       } else {
       }
     });
   }
+
+  getInfoPerfil() {
+    this.authSvc.getInfoPerfil(this.dataUser.idUser).subscribe((data: any) => {
+      if (data !== undefined) {
+        console.log('dataaa', data);
+        this.dataUser = data;
+      }
+    });
+  }
+  
 
   noNumbersValidator(): ValidatorFn {
     return (control: AbstractControl): { [key: string]: any } | null => {
@@ -108,18 +134,14 @@ export class MiperfilComponent implements OnInit {
     };
   }
 
-  ngOnInit(): void {
-    const isAuthenticated = this.store.selectSnapshot(authsState);
-    this.dataUser = isAuthenticated.result
-  }
 
   openModalEdit(){
     this.userForm.patchValue({
-      name: this.dataUser.nombres,
-      lastname: this.dataUser.apellidos,
-      typeDocument: 1,
+      name: this.dataUser.nombres.trimEnd(),
+      lastname: this.dataUser.apellidos.trimEnd(),
+      typeDocument: this.dataUser.idTipoDocumento,
       numdDocumento: this.dataUser.numeroDocumento,
-      locateexpidition: this.dataUser.activo,
+      locateexpidition: this.dataUser.idCiudad,
       email: this.dataUser.correoElectronico,
       id: this.dataUser.idUser
     })
@@ -163,8 +185,11 @@ export class MiperfilComponent implements OnInit {
       isSuccess: true,
       contraseña: 'x',
     };
-    this.authSvc.register(objRequestRegister).subscribe((data: any) => {
+    console.log(objRequestRegister);
+    this.authSvc.editUser(objRequestRegister).subscribe((data: any) => {
       if (data['isSuccess']) {
+        //this.authSvc.saveStorageUser(data.result);
+        this.getData();
         this.snackbarService.open(data.messages, 'Correcto', 'success');
       } else {
         this.snackbarService.open('Ha ocurrido un error, por favor intenta más tarde', 'Error', 'error');

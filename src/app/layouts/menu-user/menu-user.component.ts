@@ -72,8 +72,6 @@ export class MenuUserComponent implements OnInit{
   ngOnInit() {
     this.notificationService.getNotifications(this.idOec).subscribe(
       (data: NotificationResponse) => {
-        console.log(data);
-  
         if (data.isSuccess) {
           // Aquí puedes acceder a las notificaciones a través de data.result.notificaciones
           const notifications = data.result.notificaciones;
@@ -81,11 +79,11 @@ export class MenuUserComponent implements OnInit{
           this.notifiAlerts = notifications.filter(notification => notification.tipoNotificacion === 'Alerta');
           this.notifiSolict = notifications.filter(notification => notification.tipoNotificacion === 'Solicitud');
         } else {
-          console.error('Error fetching notifications:', data.messages);
+          //console.error('Error fetching notifications:', data.messages);
         }
       },
       (error) => {
-        console.error('Error fetching notifications:', error);
+        //console.error('Error fetching notifications:', error);
       }
     );
   }
@@ -115,7 +113,7 @@ export class MenuUserComponent implements OnInit{
     if (show) {
       event.stopPropagation();
     }
-    console.log(show);
+    //console.log(show);
   }
 
   RouterAdmin() {

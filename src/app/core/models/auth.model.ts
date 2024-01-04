@@ -30,6 +30,9 @@ export interface reponseAuth {
     desActivo: string;
     numeroDocumento: number,
     correoElectronico: string;
+    idCiudad?: number;
+    idOrganizacion?: number;
+    idTipoDocumento?: number;
     rols: string,
     accesos: [],
     oec: {
