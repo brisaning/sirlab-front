@@ -57,14 +57,14 @@ export class ParametersMetodosAutorizacionComponent {
     private store: Store
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(6), this.noSpecialCharsValidator()]],
+      descripcion: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(50), this.noSpecialCharsValidator()]],
       id: ['', [Validators.nullValidator]]
     });
   }
 
   noSpecialCharsValidator() {
     return (control: { value: string; }) => {
-      const regex = /^[a-zA-ZñÑáéíóúÁÉÍÓÚüÜ\s]+$/;;
+      const regex = /^[a-zA-Z\s]+$/;
       const isValid = regex.test(control.value);
 
       return isValid ? null : { invalidChars: true };

@@ -63,14 +63,14 @@ export class ParametersTechnicalComponent {
     private snackbarService: SnackbarService,
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(6), this.noSpecialCharsValidator()]],
+      descripcion: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50), this.noSpecialCharsValidator()]],
       id: ['', [Validators.nullValidator]],
     });
   }
 
   noSpecialCharsValidator() {
     return (control: { value: string; }) => {
-      const regex = /^[a-z]+$/;
+      const regex = /^[a-zA-Z\s]+$/;
       const isValid = regex.test(control.value);
 
       return isValid ? null : { invalidChars: true };
@@ -98,6 +98,7 @@ export class ParametersTechnicalComponent {
       this.idParametroVariable = idParametroVariable ? idParametroVariable : '';
     });
     this.getAllMatriz();
+    this.getUserData();
   }
 
   getAllMatriz() {
@@ -182,21 +183,21 @@ export class ParametersTechnicalComponent {
 
     if (this.parametersForm.valid) {
       if (this.action == 'Crear') {
-        this.parametersService.InsertTecnica(data).subscribe((data) => {
-          if (data) {
-            this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
+        this.parametersService.InsertTecnica(data).subscribe((data: any) => {
+          if (data.isSuccess) {
+            this.snackbarService.open(data.messages, 'Correcto', 'success');
             this.getAllMatriz();
           } else {
-            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
+            this.snackbarService.open(data.messages, 'Error', 'error');
           }
         });
       } else if (this.action == 'Editar') {
-        this.parametersService.EditTecnica(data).subscribe((data) => {
+        this.parametersService.EditTecnica(data).subscribe((data: any) => {
           if (data) {;
-            this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
+            this.snackbarService.open(data.messages, 'Correcto', 'success');
             this.getAllMatriz();
           } else {
-            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
+            this.snackbarService.open(data.messages, 'Error', 'error');
           }
         });
       }

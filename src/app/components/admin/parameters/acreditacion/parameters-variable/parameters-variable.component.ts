@@ -62,7 +62,7 @@ export class ParametersVariableComponent {
     private snackbarService: SnackbarService,
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(4), this.noSpecialCharsValidator()]],
+      descripcion: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50), this.noSpecialCharsValidator()]],
       id: ['', [Validators.nullValidator]],
     });
     this.getUserData();
@@ -70,7 +70,7 @@ export class ParametersVariableComponent {
 
   noSpecialCharsValidator() {
     return (control: { value: string; }) => {
-      const regex = /^[a-zA]+$/;
+      const regex = /^[a-zA-Z\s]+$/;
       const isValid = regex.test(control.value);
 
       return isValid ? null : { invalidChars: true };
@@ -175,7 +175,7 @@ export class ParametersVariableComponent {
       usuarioModificacion: this.rolUser + '-' + this.nameUser,
       fechaModificacion: new Date(),
     };
-
+console.log(this.action );
     if (this.parametersForm.valid) {
       if (this.action == 'Crear') {
         this.parametersService.InsertVariable(data).subscribe((data) => {

@@ -522,9 +522,9 @@ export class ParametersService {
   InsertTecnica(data:any){
     return this.http.post<responseRegister>(`${this.apiUrl}Tecnica/InsertTecnica`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
-        if (response.isSuccess) {
+        if (response) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+        return response; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -542,7 +542,7 @@ export class ParametersService {
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+        return response; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
