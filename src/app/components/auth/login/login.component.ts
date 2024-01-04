@@ -3,18 +3,21 @@ import {
   AfterViewInit,
   ViewChild,
   ChangeDetectorRef,
+  OnInit,
 } from '@angular/core';
 import { AuthService } from '../../../services/auth/auth.service';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SnackbarComponent } from 'src/app/shared/snackbar/snackbar.component';
 
+import { CookieService } from 'ngx-cookie-service';
+
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
 })
-export class LoginComponent implements AfterViewInit {
+export class LoginComponent implements OnInit {
   message!: string;
   action!: string;
   panelClass!: string;
@@ -32,7 +35,8 @@ export class LoginComponent implements AfterViewInit {
     private authSvc: AuthService,
     private route: Router,
     private fb: FormBuilder,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private cookieService: CookieService
   ) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)]],
@@ -44,7 +48,15 @@ export class LoginComponent implements AfterViewInit {
     this.panelClass = '';
   }
 
-  ngAfterViewInit() {}
+  ngOnInit(): void {
+    const storedToken = this.cookieService.get('S1r_');
+    console.log('storedToken', storedToken);
+    if (storedToken) {
+      console.log('Token almacenado:', storedToken);
+    } else {
+      console.log('No se encontró la cookie');
+    }
+  }
 
   showMsg(message: string, action: string, panelClass: string) {
     this.message = message;
@@ -68,7 +80,17 @@ export class LoginComponent implements AfterViewInit {
           next: (data:any) => {
             this.isLoading = false;
             if (data.messages=="Proceso realizado exitosamente.") {
-              //this.route.navigate(['/', 'dashboardOEC']);
+              
+              if (this.loginForm.value.rememberMe) {
+                
+                const token = 'P4sw0rd*123';
+
+                const now = new Date();
+                now.setHours(now.getDay() + 7);
+                const secureFlag = true;
+                this.cookieService.set('S1r_', token, now, '/', '/', secureFlag);
+                
+              }
 
               let rols = data.result.rols;
 

@@ -38,14 +38,15 @@ export class RegisterComponent {
     private snackbarService: SnackbarService,
   ) {
     this.registerForm = this.fb.group({
-      name: ['', [Validators.required, Validators.minLength(6)]],
-      lastname: ['', [Validators.required, Validators.minLength(6)]],
+      name:  ['', [Validators.required, Validators.minLength(4),  Validators.maxLength(50), this.noSpecialCharsValidator()]],
+      lastname:  ['', [Validators.required, Validators.minLength(4),  Validators.maxLength(50), this.noSpecialCharsValidator()]],
       typeDocument: ['', Validators.required],
       numdDocumento: [
         '',
         [
           Validators.required,
           Validators.minLength(6),
+          Validators.maxLength(10),
           Validators.pattern('^[0-9]*$'),
         ],
       ],
@@ -57,7 +58,14 @@ export class RegisterComponent {
     this.getParamEmail();
   }
 
+  noSpecialCharsValidator() {
+    return (control: { value: string; }) => {
+      const regex = /^[a-zA-Z\s]+$/;
+      const isValid = regex.test(control.value);
 
+      return isValid ? null : { invalidChars: true };
+    };
+  }
 
   getParamEmail(){
     this.ActiveRouter.queryParams.subscribe(params => {
