@@ -31,6 +31,7 @@ export class MiperfilComponent implements OnInit {
   typeDocumentList: Item[] = [];
   locateexpiditionList: Cities[] = [];
   ciudadExpedicion = '';
+  menuUserTipo='';
 
   viewPass = false;
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
@@ -89,6 +90,27 @@ export class MiperfilComponent implements OnInit {
 
   getData(){
     const isAuthenticated = this.store.selectSnapshot(authsState);
+    let rols = isAuthenticated.result.rols;
+    const adminObjects = rols.filter(
+      (rol: { descripcion: string | string[] }) =>
+        rol.descripcion.includes('Administrador')
+    );
+
+    const OECObjects = rols.filter(
+      (rol: { descripcion: string | string[] }) =>
+        rol.descripcion.includes('OEC')
+    );  
+
+    if (adminObjects.length > 0) {
+      this.menuUserTipo = 'Admin';
+    }
+    if (OECObjects.length > 0) {
+      this.menuUserTipo = 'OEC';
+    }
+    if (adminObjects.length == 0 && OECObjects.length == 0) {
+      this.menuUserTipo = 'GestionDoc';
+    }
+
     this.dataUser = isAuthenticated.result
     this.getTypeDocuments();
     this.getCities();

@@ -1,4 +1,5 @@
-<div>
+<app-header *ngIf="menuUserTipo === 'OEC'"></app-header>
+<div *ngIf="menuUserTipo !== 'OEC'">
     <div class="alineadoIzquierda">
         <a routerLink="/"> <img style="margin-top: 20px;" src="../../../assets/img/logo_sirlab.webp" alt="" id="logoMain"> </a>
     </div>
