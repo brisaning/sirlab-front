@@ -41,7 +41,7 @@ export class PreregisterComponent {
           this.snackbarService.open('Puede proceder a crear tu usuario', 'Info', 'info');
           this.route.navigate(['/auth/register'], { queryParams: { email: this.preregisterForm.value.email.toLowerCase() } });
         } else {
-          this.snackbarService.open('Ha ocurrido un error, por favor intenta más tarde', 'Error', 'error');
+          this.snackbarService.open(data.messages, 'Error', 'error');
         }
       });
 
