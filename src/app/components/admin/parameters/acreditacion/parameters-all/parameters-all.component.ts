@@ -222,6 +222,8 @@ export class ParametersAllComponent {
     } else if (Action.delete === actionElement.action) {
       this.openDialogWithTemplate(this.eliminarTemplate, '400px', '400px');
     } else if (Action.lock === actionElement.action) {
+      console.log(actionElement);
+      this.action = 'Activar';
       this.openDialogWithTemplate(this.activateTemplate, '250px', '400px');
     }
   }

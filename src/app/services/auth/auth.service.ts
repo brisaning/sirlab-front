@@ -29,7 +29,7 @@ export class AuthService {
   router: any;
   // private isAuthenticated: boolean = false;
 
-  private inactivityTimer$ = timer(600000); 
+  private inactivityTimer$ = timer(1200000); 
 
 
   constructor(
@@ -42,7 +42,7 @@ export class AuthService {
 
   resetInactivityTimer() {
     this.inactivityTimer$ = this.inactivityTimer$.pipe(
-      switchMap(() => timer(600000))
+      switchMap(() => timer(1200000))
     );
   }
 

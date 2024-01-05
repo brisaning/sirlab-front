@@ -47,7 +47,7 @@ export class RegisterComponent {
           Validators.required,
           Validators.minLength(6),
           Validators.maxLength(10),
-          Validators.pattern('^[0-9]*$'),
+          Validators.pattern(/^[0-9]+$/)
         ],
       ],
       locateexpidition: ['', Validators.required],
