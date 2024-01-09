@@ -5,20 +5,31 @@
             <h2 class="title content-Form">Consultar solicitud</h2>
         </div>
     </div>
+    <div class="row">
+        <div class="col-8">
+            <mat-form-field appearance="outline">
+                <mat-label>Buscar</mat-label>
+                <mat-icon matPrefix>search</mat-icon>
+                <!-- Icono al inicio -->
+                <input matInput type="text" placeholder="Buscar" [(ngModel)]="searchTerm" (input)="onSearch()" />
+                <button mat-button *ngIf="searchTerm" matSuffix (click)="clearSearch()">
+                <mat-icon>clear</mat-icon>
+              </button>
+            </mat-form-field>
+        </div>
+        
+        <div class="col-4">
+            <mat-form-field appearance="outline">
+                <mat-label>Tipo de soliitud</mat-label>
+                <mat-select formControlName="typeDocument" (valueChange)="filterTipeSolicitud($event)">
+                    <mat-option *ngFor="let TypeDoc of tipeSolicitudList" [value]="TypeDoc">{{TypeDoc}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        
+    </div>
 
 
-
-    <p>
-        <mat-form-field appearance="outline">
-            <mat-label>Buscar</mat-label>
-            <mat-icon matPrefix>search</mat-icon>
-            <!-- Icono al inicio -->
-            <input matInput type="text" placeholder="Buscar" [(ngModel)]="searchTerm" (input)="onSearch()" />
-            <button mat-button *ngIf="searchTerm" matSuffix (click)="clearSearch()">
-            <mat-icon>clear</mat-icon>
-          </button>
-        </mat-form-field>
-    </p>
 
     <div class="row">
         <app-tablet [data]="data" [headers]="header" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>

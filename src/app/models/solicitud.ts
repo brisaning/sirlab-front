@@ -41,6 +41,8 @@ export interface Solicitud {
     usuario: string;
     usuariosReenviar: string;
     veces: number;
+    nameOrganizacion: string;
+    estado: string;
 }
 
 export interface Documentos {

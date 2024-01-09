@@ -302,6 +302,14 @@ export class SolicitudesService {
     );
   }
 
+  getAllSolicitudes() {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/GetAllSolicitudes`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
   getEnvioSolicitud( id: number, tipo:number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ObtenerEnvioSolicitud?IdSolicitud=${id}`).pipe(
       map((dataResult) => {

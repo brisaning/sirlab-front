@@ -16,6 +16,7 @@ import { headerTable, actionTable, OrigenAutorizacionAcreditacion } from 'src/ap
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
+import { Solicitud } from 'src/app/models/solicitud';
 
 @Component({
   selector: 'app-consultas',
@@ -26,6 +27,8 @@ export class ConsultasComponent {
 
   searchTerm = '';
 
+  tipeSolicitudList = ['Acreditación', 'Autorización']
+
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
 
@@ -35,21 +38,20 @@ export class ConsultasComponent {
   origenSolicitud : OrigenAutorizacionAcreditacion  = {opcn: 'verSolicitud',};;
 
   header: headerTable[] = [//  idOrganizacion
-    { name: ' No.', descripcion: 'index' },
+    { name: 'No.', descripcion: 'index' },
     { name: 'Feha envio', descripcion: 'fechaCreacion' },
-    { name: 'Estado', descripcion: 'idEstadoSolicitud' } ,
-    { name: 'Organización', descripcion: 'idOrganizacion' }/*,
-    { name: 'Tipo tramite', descripcion: 'descripcion' },
-    { name: 'Tipo solicitud', descripcion: 'descripcion' },
-    { name: 'Estado', descripcion: 'descripcion' },
-    { name: 'Fecha límite', descripcion: 'descripcion' } */
+    { name: 'id solicitud', descripcion: 'idSolicitudAcreditacion' } ,
+    { name: 'Estado', descripcion: 'estado' },
+    { name: 'Organización', descripcion: 'nameOrganizacion' },
+    { name: 'Nit', descripcion: 'nit' },
+    { name: 'Tipo solicitud', descripcion: 'tipoSolicitud' }
   ];
 
   name: string = '';
   descr: string = '';
 
-  data: showtabletRoles[] = [];
-  dataStatic: showtabletRoles[] = [];
+  data: Solicitud[] = [];
+  dataStatic: Solicitud[] = [];
   actions: actionTable[] = [
     { icon: 'visibility', id: 4, msg: 'Ver'},
     { icon: 'edit', id: 2, msg: 'Editar' }
@@ -63,16 +65,18 @@ export class ConsultasComponent {
   ) {}
 
   ngOnInit() {
-    this.solicitudesSrv.getAllSolicitudesAcreditacion().subscribe((data: any) => {
+    this.solicitudesSrv.getAllSolicitudes().subscribe((data: any) => {
       console.log(data);
       if (data.result) {
-        this.data = data.result.map((element: any, index: number) => {
+        this.data = data.result.solicitud.map((element: any, index: number) => {
           return {
+            index: index + 1,
             fechaCreacion: element.fechaCreacion,
-            idEstadoSolicitud: element.idEstadoSolicitud,
-            idOrganizacion: element.idOrganizacion,
-            idSolicitudAcreditacion: element.idSolicitudAcreditacion,
-            index: index + 1 
+            idSolicitudAcreditacion: element.idSolicitud,
+            estado: element.estado,
+            nameOrganizacion: element.nombreOrganizacion,
+            nit: element.nit,
+            tipoSolicitud: element.tipoSolicitud
            };
         });
         console.log(this.data);
@@ -85,15 +89,27 @@ export class ConsultasComponent {
 
   onSearch() {
     this.data = this.dataStatic.filter((item) =>
-      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+      item.nameOrganizacion.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+      item.estado.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+      item.tipoSolicitud.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
     this.cdr.detectChanges();
     this.tableComp.cargeData();
   }
+
+  filterTipeSolicitud(tipo:any) {
+    console.log(tipo);
+    this.data = this.dataStatic.filter((item) =>
+      item.tipoSolicitud.toLowerCase().includes(tipo.toLowerCase())
+    );
+    this.cdr.detectChanges();
+    this.tableComp.cargeData();
+  }
+
   clearSearch() {
     this.searchTerm = '';
     this.data = this.dataStatic.filter((item) =>
-      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+      item.nameOrganizacion.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
   }
 
@@ -109,7 +125,9 @@ export class ConsultasComponent {
       };
     }
     let id = actionElement.element.idSolicitudAcreditacion;
-    this.route.navigate(['/dashboardOEC/acreditacion/'+ this.origenSolicitud.opcn + '/'+id]);
+    let tipo = actionElement.element.tipoSolicitud;
+    tipo =  tipo=='Acreditación' ? 'acreditacion' : 'autorizacion';
+    this.route.navigate(['/dashboardOEC/'+tipo+'/'+ this.origenSolicitud.opcn + '/'+id]);
   }
 
   openDialogCustom(name: string, descr: string) {
