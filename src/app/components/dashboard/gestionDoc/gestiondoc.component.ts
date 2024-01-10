@@ -333,6 +333,11 @@ export class GestiondocComponent {
       if (this.retirarDias === true) {
         this.diasAdicionales = -this.diasAdicionales;
       }
+      const date = new Date(this.diasAdicFecRad);
+      const month = date.getMonth();
+      const year = date.getFullYear();
+      const day = date.getDay();
+      const fechaDaysAdic = new Date(year, month, day);
       const datos = {
         nroSolicitud: this.nroSolicitud,
         fechaEnvio: this.fechaEnvio,
@@ -369,7 +374,7 @@ export class GestiondocComponent {
         diasAdicObs: this.diasAdicObs,
         diasAdicOec: this.diasAdicOec,
         diasAdicRad: this.diasAdicRad,
-        diasAdicFecRad: this.diasAdicFecRad.toISOString(),
+        diasAdicFecRad: fechaDaysAdic,
         idPlantilla: this.idPlantilla,
         isSucess: true,
         messages: this.messages,
@@ -448,6 +453,16 @@ export class GestiondocComponent {
 
   sumDias() {
     this.diasAdicionales = this.diasAdicTomas + this.diasAdicActa + this.diasAdicOec;
+  }
+
+  deleteDays() {
+    this.showDiasAdicTotal = false;
+    this.diasAdicionales = 0;
+    this.diasAdicTomas = 0;
+    this.diasAdicActa = 0;
+    this.diasAdicOec = 0;
+    this.diasAdicObs = null;
+    this.diasAdicFecRad = null;
   }
 
   addDiasAdicTotal() {
