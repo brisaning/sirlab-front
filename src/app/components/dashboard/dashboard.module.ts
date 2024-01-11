@@ -10,10 +10,11 @@ import { LayoutsModule } from 'src/app/layouts/layouts.module';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { MatIconModule } from '@angular/material/icon';
 import { ReactiveFormsModule } from '@angular/forms';
-import {MatRadioModule} from '@angular/material/radio';
+import { MatRadioModule } from '@angular/material/radio';
+import { AgendaComponent } from './agenda/agenda.component';
 
 @NgModule({
-  declarations: [DashboardComponent, GestiondocComponent],
+  declarations: [DashboardComponent, GestiondocComponent, AgendaComponent],
   imports: [
     CommonModule,
     FormsModule,
