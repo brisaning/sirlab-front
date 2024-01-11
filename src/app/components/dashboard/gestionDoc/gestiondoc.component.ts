@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { authsState } from 'src/app/state/auth/auth.state';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
+import { FileInputComponent } from 'src/app/shared/file-input/file-input.component';
 import { Documentos, Solicitud } from 'src/app/models/solicitud';
 import { headerTable, actionTable } from 'src/app/core/models/general.model';
 import { Action } from 'src/app/core/const/action';
@@ -87,6 +88,9 @@ export class GestiondocComponent {
 
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
+
+  @ViewChild(FileInputComponent)
+  fileInputComp!: FileInputComponent;
 
   @ViewChild('modal', { static: true })
   modalTemplate!: TemplateRef<any>;
@@ -322,6 +326,9 @@ export class GestiondocComponent {
         event.element.hecho = 1;
         this.documentosdeOECTable.splice(indiceAReemplazar, 1, event.element);
       }
+    }
+    if (Action.upload == event.action) {
+      this.openModalLoadFiles();
     }
   }
 
