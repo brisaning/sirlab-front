@@ -304,6 +304,14 @@ export class SolicitudesService {
     );
   }
 
+  getActividadEquipos(id: number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAutorizacion/ObtenerActividadEquipos?IdSolicitud=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
   private apiUrlAdmin = environment.urlBaseAdmin;
 
   GetMatrizLaboratorio( id: number, tipo:number) {

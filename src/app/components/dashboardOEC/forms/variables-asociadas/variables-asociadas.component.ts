@@ -235,9 +235,8 @@ export class VariablesAsociadasComponent {
 
   getDataSolicitud() {
     let isSol = parseInt(this.idSolicitud);
-    console.log(isSol);
     this.solicitudesSrv
-      .getIdentificacionOrganismoSolicitud(4, isSol, 1)
+      .getActividadEquipos(isSol)
       .subscribe((data: any) => {
         if (data !== undefined) {
 
@@ -447,6 +446,7 @@ export class VariablesAsociadasComponent {
           } else {
             this.snackbarService.open('Ha ocurrido u error, por favor intenta más tarde', 'Error', 'error');
           }
+          this.closeDialog();
         });
 
     }
