@@ -47,7 +47,7 @@
                             <div class="col-6">
                                 <mat-form-field appearance="outline">
                                     <mat-label>Tipo de representante</mat-label>
-                                    <mat-select formControlName="tipoRepresentante">
+                                    <mat-select disableOptionCentering formControlName="tipoRepresentante">
                                         <mat-option *ngFor="let TypeDoc of tipoRepresentante" [value]="TypeDoc.id">{{TypeDoc.name}}</mat-option>
                                     </mat-select>
                                     <mat-error *ngIf="formulariosDinamicos[i].get('tipoRepresentante')?.hasError('required')">Campo requerido</mat-error>
@@ -122,7 +122,7 @@
                                     <div class="col-6">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Tipo de representante</mat-label>
-                                            <mat-select formControlName="tipoRepresentante2" (blur)="changeForm()">
+                                            <mat-select disableOptionCentering formControlName="tipoRepresentante2" (blur)="changeForm()">
                                                 <mat-option *ngFor="let TypeDoc of tipoRepresentante" [value]="TypeDoc.id">{{TypeDoc.name}}</mat-option>
                                             </mat-select>
                                             <mat-error *ngIf="formulariosDinamicos2[i].get('tipoRepresentante2')?.hasError('required')">Campo requerido</mat-error>

@@ -38,7 +38,7 @@
                     <p>
                         <mat-form-field appearance="outline">
                             <mat-label>Tipo de identificación</mat-label>
-                            <mat-select formControlName="typeDocument">
+                            <mat-select disableOptionCentering formControlName="typeDocument">
                                 <mat-option *ngFor="let TypeDoc of typeDocumentList" [value]="TypeDoc.id">{{TypeDoc.descripcion}}</mat-option>
                             </mat-select>
                             <mat-error *ngIf="registerForm.get('typeDocument')?.hasError('required')">Campo requerido</mat-error>
@@ -59,7 +59,7 @@
                     <p>
                         <mat-form-field appearance="outline">
                             <mat-label>Lugar de expedición</mat-label>
-                            <mat-select formControlName="locateexpidition">
+                            <mat-select disableOptionCentering formControlName="locateexpidition">
                                 <mat-option *ngFor="let cities of locateexpiditionList" [value]="cities.idCiudad">{{cities.nombre}}</mat-option>
                             </mat-select>
                             <mat-error *ngIf="registerForm.get('locateexpidition')?.hasError('required')">Campo requerido</mat-error>

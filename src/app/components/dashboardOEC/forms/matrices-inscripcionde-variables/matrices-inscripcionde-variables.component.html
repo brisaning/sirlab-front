@@ -76,7 +76,7 @@
     <div mat-dialog-content>
         <mat-form-field appearance="outline">
             <mat-label>Tipo de solicitud</mat-label>
-            <mat-select placeholder="Tipo de solicitud" [(ngModel)]="selectedOptionTipoSolicitud">
+            <mat-select disableOptionCentering placeholder="Tipo de solicitud" [(ngModel)]="selectedOptionTipoSolicitud">
                 <mat-option *ngFor="let option of options_tipo_solicitud" [value]="option.value" [disabled]="option.value == disable">{{ option.label }}
                 </mat-option>
             </mat-select>

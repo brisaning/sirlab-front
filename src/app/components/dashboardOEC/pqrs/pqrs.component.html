@@ -21,7 +21,7 @@
                 <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Tipo de PQRS</mat-label>
-                        <mat-select formControlName="type">
+                        <mat-select disableOptionCentering formControlName="type">
                             <mat-option *ngFor="let type of typeQueja" [value]="type.id">{{type.descripcion}}</mat-option>
                         </mat-select>
                         <mat-error *ngIf="pqrsForm.get('type')?.hasError('required')">Campo requerido</mat-error>

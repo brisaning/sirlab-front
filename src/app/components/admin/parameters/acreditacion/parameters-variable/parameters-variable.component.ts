@@ -190,7 +190,6 @@ export class ParametersVariableComponent {
       factor: this.parametersForm.value.factor,
       variableAgrupada: this.parametersForm.value.variableAgrupada
     };
-console.log(this.action );
     if (this.parametersForm.valid) {
       if (this.action == 'Crear') {
         this.parametersService.InsertVariable(data).subscribe((data) => {

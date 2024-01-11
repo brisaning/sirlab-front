@@ -30,7 +30,7 @@
                 <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Tipo de representante</mat-label>
-                        <mat-select formControlName="tipoRepresentante" [(ngModel)]="tipoRepSelect">
+                        <mat-select disableOptionCentering formControlName="tipoRepresentante" [(ngModel)]="tipoRepSelect">
                             <mat-option *ngFor="let TypeDoc of tipoRepresentante" [value]="TypeDoc.id">{{TypeDoc.name}}</mat-option>
                         </mat-select>
                         <mat-error *ngIf="formRepresentanteLegal.get('tipoRepresentante')?.hasError('required')">Campo requerido</mat-error>
@@ -52,7 +52,7 @@
                 <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Departamento</mat-label>
-                        <mat-select formControlName="deptoExpidition" (selectionChange)="getCities($event)">
+                        <mat-select disableOptionCentering formControlName="deptoExpidition" (selectionChange)="getCities($event)">
                             <mat-option *ngFor="let depto of deptoList" [value]="depto.idDepartamento">{{depto.nombre}}</mat-option>
                         </mat-select>
                     </mat-form-field>
@@ -60,7 +60,7 @@
                 <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Ciudad / municipio</mat-label>
-                        <mat-select formControlName="cidadExpidition">
+                        <mat-select disableOptionCentering formControlName="cidadExpidition">
                             <mat-option *ngFor="let cities of cityList" [value]="cities.idCiudad">{{cities.nombre}}</mat-option>
                         </mat-select>
                     </mat-form-field>
@@ -72,7 +72,7 @@
                 <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Departamento</mat-label>
-                        <mat-select formControlName="deptoResidencia" (selectionChange)="getCities2($event)">
+                        <mat-select disableOptionCentering formControlName="deptoResidencia" (selectionChange)="getCities2($event)">
                             <mat-option *ngFor="let depto of deptoList2" [value]="depto.idDepartamento">{{depto.nombre}}</mat-option>
                         </mat-select>
                     </mat-form-field>
@@ -80,7 +80,7 @@
                 <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Ciudad / municipio</mat-label>
-                        <mat-select formControlName="cidadResidencia">
+                        <mat-select disableOptionCentering formControlName="cidadResidencia">
                             <mat-option *ngFor="let cities of cityList2" [value]="cities.idCiudad">{{cities.nombre}}</mat-option>
                         </mat-select>
                     </mat-form-field>
