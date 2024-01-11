@@ -50,6 +50,7 @@ export class GestiondocComponent {
   datoOEC = 0;
   solicitud = 0;
   diasAdic = 0;
+  showDiasAdicTotal = false;
   documentos = 0;
   orfeo = 0;
   documentosdeOEC = 0;
@@ -67,6 +68,13 @@ export class GestiondocComponent {
   estadosNuevos = null;
   prorroga = 0;
   diasAplazamiento = 0;
+  diasAdicionales = 0;
+  diasAdicTomas = 0;
+  diasAdicActa = 0;
+  diasAdicObs = null;
+  diasAdicOec = 0;
+  diasAdicRad = null;
+  diasAdicFecRad!: any;
   idestadoNuevo = 0;
   idusuarioNuevo = 0;
   messageGeneral!: string;
@@ -91,6 +99,9 @@ export class GestiondocComponent {
 
   @ViewChild('modalFile', { static: true })
   modalFileTemplate!: TemplateRef<any>;
+
+  @ViewChild('modalDiasAdic', { static: true })
+  modalDiasAdicTemplate!: TemplateRef<any>;
 
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
@@ -148,6 +159,11 @@ export class GestiondocComponent {
 
   searchTerm = '';
   descripcionTipoSolicitud = '';
+  msn1DiasAdic = '';
+  msn2DiasAdic = '';
+  msn3DiasAdic = '';
+  msn4DiasAdic = '';
+  retirarDias = false;
 
   constructor(
     private dialogService: DialogService,
@@ -268,6 +284,12 @@ export class GestiondocComponent {
           this.options_estados_nuevos = response.result.estadosNuevos;
           this.options_usuarios_reenviar = response.result.usuariosReenviar;
           this.agendaTable = response.result.agenda;
+          this.diasAdicTomas = response.result.diasAdicTomas;
+          this.diasAdicActa = response.result.diasAdicActa;
+          this.diasAdicObs = response.result.diasAdicObs;
+          this.diasAdicOec = response.result.diasAdicOec;
+          this.diasAdicRad = response.result.diasAdicRad;
+          this.diasAdicFecRad = response.result.diasAdicFecRad;
         }
       });
   }
@@ -308,7 +330,14 @@ export class GestiondocComponent {
     if (this.idestadoNuevo === 0 || this.idusuarioNuevo === 0) {
       this.showMsg("Debes seleccionar un Estado y Enviar a", 'info', 'info');
     } else {
-
+      if (this.retirarDias === true) {
+        this.diasAdicionales = -this.diasAdicionales;
+      }
+      const date = new Date(this.diasAdicFecRad);
+      const month = date.getMonth();
+      const year = date.getFullYear();
+      const day = date.getDay();
+      const fechaDaysAdic = new Date(year, month, day);
       const datos = {
         nroSolicitud: this.nroSolicitud,
         fechaEnvio: this.fechaEnvio,
@@ -339,6 +368,13 @@ export class GestiondocComponent {
         idConfiguraFlujo: this.idConfiguraFlujo,
         cantidadParametros: this.cantidadParametros,
         diasEvaluacion: this.diasEvaluacion,
+        diasAdicionales: this.diasAdicionales,
+        diasAdicTomas: this.diasAdicTomas,
+        diasAdicActa: this.diasAdicActa,
+        diasAdicObs: this.diasAdicObs,
+        diasAdicOec: this.diasAdicOec,
+        diasAdicRad: this.diasAdicRad,
+        diasAdicFecRad: fechaDaysAdic,
         idPlantilla: this.idPlantilla,
         isSucess: true,
         messages: this.messages,
@@ -395,6 +431,42 @@ export class GestiondocComponent {
 
   openModalLoadFiles() {
     this.openDialogWithTemplate(this.modalFileTemplate, '424px', '504px');
+  }
+
+  openModalDiasAdic(op: number) {
+    if (op == 0) {
+      this.msn1DiasAdic = 'adicionar';
+      this.msn2DiasAdic = 'la adición';
+      this.msn3DiasAdic = 'deben agregarse a';
+      this.msn4DiasAdic = 'ADICIÓN NECESARIA';
+      this.retirarDias = false;
+    }
+    if (op == 1) {
+      this.msn1DiasAdic = 'retirar';
+      this.msn2DiasAdic = 'el retiro';
+      this.msn3DiasAdic = 'se retiran de';
+      this.msn4DiasAdic = 'RETIRO NECESARIO';
+      this.retirarDias = true;
+    }
+    this.openDialogWithTemplate(this.modalDiasAdicTemplate, '704px', '664px');
+  }
+
+  sumDias() {
+    this.diasAdicionales = this.diasAdicTomas + this.diasAdicActa + this.diasAdicOec;
+  }
+
+  deleteDays() {
+    this.showDiasAdicTotal = false;
+    this.diasAdicionales = 0;
+    this.diasAdicTomas = 0;
+    this.diasAdicActa = 0;
+    this.diasAdicOec = 0;
+    this.diasAdicObs = null;
+    this.diasAdicFecRad = null;
+  }
+
+  addDiasAdicTotal() {
+    this.showDiasAdicTotal = true;
   }
 
   openModalAddRadicado(e: any) {

@@ -15,10 +15,18 @@
   font-size: 16pt;
 }
 
+.subtitle1 {
+  font-family: "Roboto";
+  font-weight: 700;
+  font-size: 14pt;
+  line-height: 20px;
+}
+
 .subtitle2 {
   font-family: "Roboto";
   font-weight: 400;
   font-size: 14pt;
+  line-height: 20px;
 }
 
 .content {
@@ -102,6 +110,30 @@ mat-form-field+mat-form-field {
   color: #0062A9;
 }
 
+#btnTimeTotal {
+  font-family: "Roboto";
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 18.75px;
+  width: 360px;
+  height: 44px;
+  border-radius: 3%;
+  background-color: #0062A9;
+  color: white;
+}
+
+#btnElimDias {
+  font-family: "Roboto";
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+  width: 144px;
+  height: 44px;
+  border-radius: 3%;
+  border: 1px solid red;
+  color: red;
+}
+
 #divBtnEnviar {
   text-align: right;
 }
@@ -174,14 +206,24 @@ mat-form-field+mat-form-field {
   line-height: 19.2px;
 }
 
+.label-modal-adic {
+  height: 32px;
+  font-family: 'Roboto';
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 32px;
+}
+
 .modalContent {
   display: flex;
   flex-direction: column;
 }
 
 .modalFormField {
-  width: 100%; /* Asegura que los campos de formulario ocupen todo el ancho disponible */
-  margin-bottom: 10px; /* Añade un espacio entre los campos de formulario */
+  width: 100%;
+  /* Asegura que los campos de formulario ocupen todo el ancho disponible */
+  margin-bottom: 10px;
+  /* Añade un espacio entre los campos de formulario */
 }
 
 .modalActions {
@@ -190,7 +232,7 @@ mat-form-field+mat-form-field {
 }
 
 .cancelButton {
-  margin-right: auto;  
+  margin-right: auto;
   /* Mueve el botón "Cancelar" a la izquierda */
   width: 120px;
   height: 48px;
@@ -202,7 +244,7 @@ mat-form-field+mat-form-field {
 }
 
 .addButton {
-  margin-left: auto;  
+  margin-left: auto;
   /* Mueve el botón "Agregar" a la derecha */
   width: 120px;
   height: 48px;
