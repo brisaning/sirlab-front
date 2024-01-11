@@ -32,7 +32,9 @@ export class UpdatepasswordComponent {
   idUser = 0;
   coincidirPassword = true;
 
-  viewPass = false;
+  viewPass1 = false;
+  viewPass2 = false;
+  viewPass3 = false;
 
   constructor(
     private authSvc: AuthService,
@@ -82,8 +84,21 @@ export class UpdatepasswordComponent {
     }
   }
 
-  changeViewPassword(){
-    this.viewPass = this.viewPass? false: true;
+  changeViewPassword(itemSelect:number){
+    switch (itemSelect) {
+      case 1:
+        this.viewPass1 = this.viewPass1? false: true;
+        break;
+
+      case 2:
+        this.viewPass2 = this.viewPass2? false: true;
+        break;
+    
+      case 3:
+        this.viewPass3 = this.viewPass3? false: true;
+        break;
+    }
+    
   }
 
 

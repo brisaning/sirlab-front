@@ -777,6 +777,11 @@ body {
         height: 100%;
     }
 
+    .mat-mdc-tab-group {
+        
+        height: calc(100vh - 200px);
+    }
+
     // body {
     //     margin: 0;
     //     font-family: Roboto, "Helvetica Neue", sans-serif;

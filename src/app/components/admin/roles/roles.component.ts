@@ -65,9 +65,9 @@ export class RolesComponent implements OnInit {
   dataModules: showtabletRoles[] = [];
   dataStatic: showtabletRoles[] = [];
   actions: actionTable[] = [
-    { icon: 'visibility', id: 4 },
-    { icon: 'edit', id: 2 },
-    { icon: 'delete', id: 3 },
+    { icon: 'visibility', id: 4, msg: 'Ver'},
+    { icon: 'edit', id: 2, msg: 'Editar'},
+    { icon: 'delete', id: 3, msg: 'Eliminar' },
   ];
 
   rolSelect: responseRolesResult = {
@@ -232,7 +232,7 @@ export class RolesComponent implements OnInit {
         actionElement.element.id_modulo
       );
       this.actions2 = [
-        { icon: 'edit', id: 2 },
+        { icon: 'edit', id: 2, msg: 'Editar'},
         { icon: 'lock-outline', id: 5 },
       ];
       /*

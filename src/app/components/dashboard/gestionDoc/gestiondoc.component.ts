@@ -135,7 +135,7 @@ export class GestiondocComponent {
   ];
 
   actions: actionTable[] = [{ icon: 'check_box_outline_blank', id: 8 }];
-  actions2: actionTable[] = [{ icon: 'edit', id: 2 }, { icon: 'delete', id: 3 }];
+  actions2: actionTable[] = [{ icon: 'edit', id: 2, msg: 'Editar'}, { icon: 'delete', id: 3, msg: 'Eliminar' }];
   actionsOEC: actionTable[] = [{ icon: 'visibility', id: 10 }, { icon: 'download', id: 11 }];
   actionsProcesoSolicitud: actionTable[] = [{ icon: 'visibility', id: 10 }, { icon: 'download', id: 11 }, { icon: 'publish', id: 12 }];
   actionsOrfeo: actionTable[] = [{ icon: 'calendar_today', id: 2 }];

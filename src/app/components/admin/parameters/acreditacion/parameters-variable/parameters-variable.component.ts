@@ -33,10 +33,21 @@ export class ParametersVariableComponent {
   yourHeaders: any[] = [{ name: 'VARIABLE ', descripcion: 'descripcion' }];
   yourData: any[] = [];
 
+  selectOption = [
+    {
+      id: 1,
+      name: 'Si',
+    },
+    {
+      id: 2,
+      name: 'No',
+    },
+  ];
+
   dataStatic: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2 },
-    { icon: 'add_circle', id: 1 },
+    { icon: 'edit', id: 2, msg: 'Editar'},
+    { icon: 'add_circle', id: 1, msg: 'nuevo párametro' },
   ];
   isLoading: boolean = false;
   description = '';
@@ -62,15 +73,17 @@ export class ParametersVariableComponent {
     private snackbarService: SnackbarService,
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(4), this.noSpecialCharsValidator()]],
+      descripcion: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
       id: ['', [Validators.nullValidator]],
+      factor: ['', [Validators.required,  Validators.minLength(4), Validators.maxLength(50)]],
+      variableAgrupada: ['', [Validators.required]]
     });
     this.getUserData();
   }
 
   noSpecialCharsValidator() {
     return (control: { value: string; }) => {
-      const regex = /^[a-zA]+$/;
+      const regex = /^[a-zA-Z\s]+$/;
       const isValid = regex.test(control.value);
 
       return isValid ? null : { invalidChars: true };
@@ -144,7 +157,7 @@ export class ParametersVariableComponent {
     });
     this.action = 'Crear';
 
-    this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
+    this.openDialogWithTemplate(this.editTemplate, '450px', '400px');
   }
 
   onSearch() {
@@ -174,8 +187,10 @@ export class ParametersVariableComponent {
       usuarioCreacion: this.rolUser + '-' + this.nameUser,
       usuarioModificacion: this.rolUser + '-' + this.nameUser,
       fechaModificacion: new Date(),
+      factor: this.parametersForm.value.factor,
+      variableAgrupada: this.parametersForm.value.variableAgrupada
     };
-
+console.log(this.action );
     if (this.parametersForm.valid) {
       if (this.action == 'Crear') {
         this.parametersService.InsertVariable(data).subscribe((data) => {

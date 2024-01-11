@@ -50,7 +50,7 @@ export class ModulesComponent implements OnInit {
 
   data: showtabletRoles[] = [];
   dataStatic: showtabletRoles[] = [];
-  actions: actionTable[] = [{ icon: 'visibility', id: 3 }];
+  actions: actionTable[] = [{ icon: 'visibility', id: 3, msg:'Ver' }];
 
   constructor(
     private modSvc: ModulesService,

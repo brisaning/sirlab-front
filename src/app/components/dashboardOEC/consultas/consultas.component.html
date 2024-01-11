@@ -5,23 +5,44 @@
             <h2 class="title content-Form">Consultar solicitud</h2>
         </div>
     </div>
+    <div class="row">
+        <div class="col-8">
+            <mat-form-field appearance="outline">
+                <mat-label>Buscar</mat-label>
+                <mat-icon matPrefix>search</mat-icon>
+                <!-- Icono al inicio -->
+                <input matInput type="text" placeholder="Buscar" [(ngModel)]="searchTerm" (input)="onSearch()" />
+                <button mat-button *ngIf="searchTerm" matSuffix (click)="clearSearch()">
+                <mat-icon>clear</mat-icon>
+              </button>
+            </mat-form-field>
+        </div>
+        
+        <div class="col-4">
+            <mat-form-field appearance="outline">
+                <mat-label>Tipo de solicitud</mat-label>
+                <mat-select formControlName="typeDocument" (valueChange)="filterTipeSolicitud($event)">
+                    <mat-option *ngFor="let TypeDoc of tipeSolicitudList" [value]="TypeDoc">{{TypeDoc}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        
+    </div>
 
 
-
-    <p>
-        <mat-form-field appearance="outline">
-            <mat-label>Buscar</mat-label>
-            <mat-icon matPrefix>search</mat-icon>
-            <!-- Icono al inicio -->
-            <input matInput type="text" placeholder="Buscar" [(ngModel)]="searchTerm" (input)="onSearch()" />
-            <button mat-button *ngIf="searchTerm" matSuffix (click)="clearSearch()">
-            <mat-icon>clear</mat-icon>
-          </button>
-        </mat-form-field>
-    </p>
 
     <div class="row">
+        <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
         <app-tablet [data]="data" [headers]="header" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>
     </div>
 
 </div>
+
+<ng-template #delete>
+    <h1 mat-dialog-title> Eliminar Solicitud de {{SolicitudSelect?.tipoSolicitud}} No. {{SolicitudSelect?.idSolicitudAcreditacion}} </h1>
+    <div mat-dialog-content> ¿Está seguro que desea eliminar esta solicitud? </div>
+    <div mat-dialog-actions>
+        <button mat-button (click)="deleteSolicitud()">Aceptar</button>
+        <button mat-button mat-dialog-close>Cerrar</button>
+    </div>
+</ng-template>

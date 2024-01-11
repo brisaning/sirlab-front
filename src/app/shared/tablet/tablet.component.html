@@ -14,10 +14,10 @@
                 ACCIONES
             </th>
             <td mat-cell *matCellDef="let element">
-                <button mat-icon-button *ngFor="let action of actions" (click)="performAction(action, element)"
+                <span *ngFor="let action of actions" mat-raised-button [matTooltip]="action.msg"><button mat-icon-button (click)="performAction(action, element)"
                     style="color:#0062A9">
                     <mat-icon>{{ action.icon }}</mat-icon>
-                </button>
+                </button></span>
             </td>
         </ng-container>
 
