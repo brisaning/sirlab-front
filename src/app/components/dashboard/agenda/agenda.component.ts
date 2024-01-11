@@ -8,6 +8,14 @@ import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/d
 import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
 import { SnackbarComponent } from 'src/app/shared/snackbar/snackbar.component';
 import { responseDate } from 'src/app/core/models/admin.model';
+import { CalendarComponent } from 'src/app/shared/calendar/calendar.component';
+
+export interface Tile {
+  color: string;
+  cols: number;
+  rows: number;
+  text: string;
+}
 
 @Component({
   selector: 'app-agenda',
@@ -15,24 +23,16 @@ import { responseDate } from 'src/app/core/models/admin.model';
   styleUrls: ['./agenda.component.scss'],
 })
 export class AgendaComponent {
+  selected!: Date | null;
+
+  @ViewChild(CalendarComponent)
+  calendarComp!: CalendarComponent;
 
   @ViewChild(SnackbarComponent)
   snackbar!: SnackbarComponent;
 
   @ViewChild('modal', { static: true })
   modalTemplate!: TemplateRef<any>;
-
-  @ViewChild('modalAgenda', { static: true })
-  modalAgendaTemplate!: TemplateRef<any>;
-
-  @ViewChild('modalObs', { static: true })
-  modalObsTemplate!: TemplateRef<any>;
-
-  @ViewChild('modalFile', { static: true })
-  modalFileTemplate!: TemplateRef<any>;
-
-  @ViewChild('modalDiasAdic', { static: true })
-  modalDiasAdicTemplate!: TemplateRef<any>;
 
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
@@ -46,10 +46,6 @@ export class AgendaComponent {
   }
 
   ngOnInit() {
-  }
-  
-  openModalObs() {
-    this.openDialogWithTemplate(this.modalObsTemplate, '401px', '504px');
   }
 
   openDialogWithTemplate(

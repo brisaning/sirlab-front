@@ -33,6 +33,8 @@ import { VerCotizadorComponent } from './components/notRollAsigg/ver-cotizador/v
 import { dashboardOecModule } from "./components/dashboardOEC/dashboardOec.module";
 import { SnackbarService } from './shared/snackbar/snackbar.service';
 import { InactivityTimerInterceptor } from './core/interceptors/authtentications';
+import { CalendarModule, DateAdapter } from 'angular-calendar';
+import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 
 @NgModule({
     declarations: [
@@ -71,7 +73,8 @@ import { InactivityTimerInterceptor } from './core/interceptors/authtentications
             disabled: environment.production
         }),
         RouterModule.forRoot([]),
-        dashboardOecModule
+        dashboardOecModule,
+        CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory })
     ]
 })
 export class AppModule { }
