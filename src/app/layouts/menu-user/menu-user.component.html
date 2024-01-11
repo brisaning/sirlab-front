@@ -80,6 +80,9 @@ Menu Usuario
     <button mat-menu-item *ngIf="isOec" routerLink="/dashboardOEC/miorganizacion">
         <mat-icon>business</mat-icon><span>Mi organización</span>
     </button>
+    <button mat-menu-item routerLink="/dashboardOEC" *ngIf="isOec">
+        <mat-icon>dashboard</mat-icon><span>Dashboard OEC</span>
+    </button>
     <button mat-menu-item routerLink="/dashboard" *ngIf="isDasboard">
         <mat-icon>picture_as_pdf</mat-icon><span>Gestión documental</span>
     </button>

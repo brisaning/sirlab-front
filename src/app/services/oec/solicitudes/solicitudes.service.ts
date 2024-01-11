@@ -127,8 +127,44 @@ export class SolicitudesService {
     );
   }
 
+  DeleteSolicitud(data: any) {
+    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/EliminarSolicitudd`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+          return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+
   getSolicitudById(id: number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ExisteAcreditacion?IdSolicitudAcreditacion=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  getSolicitudAcreditacionById(id: number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ExisteAcreditacion?IdSolicitudAcreditacion=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  getSolicitudAutorizacionById(id: number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAutorizacion/ExisteAutorizacion?IdSolicitudAcreditacion=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
       })
@@ -302,8 +338,8 @@ export class SolicitudesService {
     );
   }
 
-  getAllSolicitudes() {
-    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/GetAllSolicitudes`).pipe(
+  getAllSolicitudes(id:string) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/GetAllSolicitudes?idOrganizacion=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
       })

@@ -17,7 +17,7 @@ export class AcreditacionComponent {
   textoBtnAtras = 'ATRÁS';
   textBtnSiguiente = 'SIGUIENTE';
   tipoSolicitud = 1;
-  stepFinish = 7;
+  stepFinish = 1;
 
   //pasos:  identificacionOrgnismo - representanteLegal -PrevencioConflicto - seleccionMatrice - alcance - TalentoHumano - firmayEnvio
 
@@ -41,6 +41,8 @@ export class AcreditacionComponent {
             if (this.idSolicitud !== '0') {
               this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
               this.getSolicitudById();
+            } else {
+              this.solicitudesSrv.setCurrentStep(1);
             }
           });
 
@@ -62,17 +64,24 @@ export class AcreditacionComponent {
   getSolicitudById(){
    if (this.idSolicitud && this.idSolicitud!== '0' ) {
     let idSol = parseInt(this.idSolicitud);
-    this.solicitudesSrv.getSolicitudById(idSol).subscribe((solicitud : any)=> {
+    this.solicitudesSrv.getSolicitudAcreditacionById(idSol).subscribe((solicitud : any)=> {
+      console.log(solicitud);
       if (solicitud.result.existe){
         this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
-        this.currentStep = solicitud.result.paso;
+        let paso = this.eliminarDecimalesYConvertirAString(solicitud.result.paso)
+        this.currentStep = paso;
         this.solicitudesSrv.setCurrentStep(this.currentStep);
+        this.stepFinish = paso;
       } else {
         this.snackbarService.open('No se encuentra la solicitus', 'Error', 'error');
       }
     });
    }
 
+  }
+
+  eliminarDecimalesYConvertirAString(numero: number): number {
+    return Math.floor(numero);
   }
 
   changeTab(idTab:number){

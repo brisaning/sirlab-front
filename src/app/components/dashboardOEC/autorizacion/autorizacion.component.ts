@@ -77,7 +77,8 @@ export class AutorizacionComponent {
       console.log('entro', solicitud);
       if (solicitud.result.existe){
         this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
-        this.currentStep = solicitud.result.paso;
+        let paso = this.eliminarDecimalesYConvertirAString(solicitud.result.paso)
+        this.currentStep = paso;
         this.solicitudesSrv.setCurrentStep(this.currentStep);
       } else {
         this.snackbarService.open('Ha ocurrido un error la solcitud no existe', 'Error', 'error');
@@ -85,6 +86,10 @@ export class AutorizacionComponent {
     });
    }
 
+  }
+
+  eliminarDecimalesYConvertirAString(numero: number): number {
+    return Math.floor(numero);
   }
 
   changeTab(idTab:number){

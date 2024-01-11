@@ -17,6 +17,11 @@ import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { Solicitud } from 'src/app/models/solicitud';
+import { Store } from '@ngxs/store';
+import { authsState } from 'src/app/state/auth/auth.state';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
+import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
+import { MatDialogRef } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-consultas',
@@ -25,9 +30,13 @@ import { Solicitud } from 'src/app/models/solicitud';
 })
 export class ConsultasComponent {
 
+  @ViewChild('delete', { static: true })
+  deleteTemplate!: TemplateRef<any>;
+
   searchTerm = '';
 
-  tipeSolicitudList = ['Acreditación', 'Autorización']
+  tipeSolicitudList = ['Acreditación', 'Autorización'];
+  private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
@@ -36,6 +45,11 @@ export class ConsultasComponent {
   infoTemplate!: TemplateRef<any>;
 
   origenSolicitud : OrigenAutorizacionAcreditacion  = {opcn: 'verSolicitud',};;
+  isAuthenticated = this.store.selectSnapshot(authsState);
+
+  orgId= '';
+
+  //Estados de la solicitud: 
 
   header: headerTable[] = [//  idOrganizacion
     { name: 'No.', descripcion: 'index' },
@@ -49,12 +63,15 @@ export class ConsultasComponent {
 
   name: string = '';
   descr: string = '';
+  isLoading: boolean = false;
 
   data: Solicitud[] = [];
   dataStatic: Solicitud[] = [];
+  SolicitudSelect : Solicitud | undefined;
   actions: actionTable[] = [
-    { icon: 'visibility', id: 4, msg: 'Ver'},
-    { icon: 'edit', id: 2, msg: 'Editar' }
+    { icon: 'visibility', id: 4, msg: 'Consultar'},
+    { icon: 'edit', id: 2, msg: 'Retomar solicitud' },
+    { icon: 'delete', id: 3, msg: 'Eliminar' }
   ];
 
   constructor(
@@ -62,23 +79,30 @@ export class ConsultasComponent {
     private cdr: ChangeDetectorRef,
     private dialogService: DialogService,
     private route: Router,
+    private snackbarService: SnackbarService,
+    private store: Store
   ) {}
 
   ngOnInit() {
-    this.solicitudesSrv.getAllSolicitudes().subscribe((data: any) => {
+    this.isLoading = false;
+    
+    this.orgId = this.isAuthenticated.result.oec?.idOrganizacion;
+    this.solicitudesSrv.getAllSolicitudes(this.orgId).subscribe((data: any) => {
       console.log(data);
       if (data.result) {
         this.data = data.result.solicitud.map((element: any, index: number) => {
           return {
             index: index + 1,
-            fechaCreacion: element.fechaCreacion,
+            fechaCreacion: this.formatFecha(element.fechaCreacion),
             idSolicitudAcreditacion: element.idSolicitud,
             estado: element.estado,
             nameOrganizacion: element.nombreOrganizacion,
             nit: element.nit,
-            tipoSolicitud: element.tipoSolicitud
+            tipoSolicitud: element.tipoSolicitud,
+            permiteCambios: element.permiteCambios
            };
         });
+        this.isLoading = true;
         console.log(this.data);
         this.dataStatic = this.data;
         this.cdr.detectChanges();
@@ -87,10 +111,25 @@ export class ConsultasComponent {
     });
   }
 
+  formatFecha(fechaSeleccionada: string){
+    const fechaObjeto = new Date(fechaSeleccionada);
+    const year = fechaObjeto.getFullYear();
+    const month = fechaObjeto.getMonth() + 1;
+    const day = fechaObjeto.getDate();
+    const formattedMonth = month < 10 ? `0${month}` : month;
+    const formattedDay = day < 10 ? `0${day}` : day;
+    const fechaFormateada = `${year}-${formattedMonth}-${formattedDay}`;
+
+   return (fechaFormateada);
+
+  }
+
   onSearch() {
     this.data = this.dataStatic.filter((item) =>
       item.nameOrganizacion.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
       item.estado.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+      item.nit.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+      item.idSolicitudAcreditacion.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
       item.tipoSolicitud.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
     this.cdr.detectChanges();
@@ -114,20 +153,28 @@ export class ConsultasComponent {
   }
 
   handleAction(actionElement: any) {
+    this.SolicitudSelect = actionElement.element;
+    let id = actionElement.element.idSolicitudAcreditacion;
+    let tipo = actionElement.element.tipoSolicitud;
+    tipo =  tipo=='Acreditación' ? 'acreditacion' : 'autorizacion';
 
     if (Action.read === actionElement.action) {
       this.origenSolicitud = {
         opcn:'verSolicitud',
       };
+      this.route.navigate(['/dashboardOEC/'+tipo+'/'+ this.origenSolicitud.opcn + '/'+id]);
     } else if (Action.update === actionElement.action) {
       this.origenSolicitud = {
         opcn:'editarSolicitud',
       };
+      if (actionElement.element.permiteCambios) {
+        this.route.navigate(['/dashboardOEC/'+tipo+'/'+ this.origenSolicitud.opcn + '/'+id]);
+      } else  {
+        this.snackbarService.open('La solicitud ha sido enviada y no puede ser editada.', 'Error', 'error');
+      }
+    } else if (Action.delete === actionElement.action) {
+      this.openDialogWithTemplate(this.deleteTemplate, '250px', '400px');
     }
-    let id = actionElement.element.idSolicitudAcreditacion;
-    let tipo = actionElement.element.tipoSolicitud;
-    tipo =  tipo=='Acreditación' ? 'acreditacion' : 'autorizacion';
-    this.route.navigate(['/dashboardOEC/'+tipo+'/'+ this.origenSolicitud.opcn + '/'+id]);
   }
 
   openDialogCustom(name: string, descr: string) {
@@ -142,5 +189,39 @@ export class ConsultasComponent {
       });
   }
 
+  openDialogWithTemplate(
+    templateSelect: TemplateRef<any>,
+    height = '600px',
+    width = '600px'
+  ) {
+    this.matDialogRef = this.dialogService.openDialogTemplate(
+      { template: templateSelect },
+      height,
+      width
+    );
+
+    this.matDialogRef.afterClosed().subscribe((res) => {
+      //  console.log(res);
+    });
+  }
+
+  closeDialog() {
+    this.dialogService.closeDialog(this.matDialogRef);
+  }
+
+  deleteSolicitud(){
+    let dataSol = {
+      "idSolicitud": this.SolicitudSelect?.idSolicitudAcreditacion,
+      "tipoSolicitud": this.SolicitudSelect?.tipoSolicitud == 'Acreditación' ? 1: 2
+    }
+    this.solicitudesSrv.DeleteSolicitud(dataSol).subscribe(data =>{
+      if (data) {
+        this.snackbarService.open('La solicitud ha sido eliminada correctamente.', 'Correcto', 'success');
+      } else {
+        this.snackbarService.open('Ha ocurrido un error por favor intenta mas tarde', 'Error', 'error');
+      }
+      this.closeDialog();
+    })
+  }
 
 }

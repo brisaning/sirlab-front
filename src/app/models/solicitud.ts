@@ -43,6 +43,8 @@ export interface Solicitud {
     veces: number;
     nameOrganizacion: string;
     estado: string;
+    nit: string;
+    idSolicitudAcreditacion: string;
 }
 
 export interface Documentos {
