@@ -25,6 +25,11 @@ export const mainMenu = [
     icon: "home"
   },
   {
+    title: "Gestión documental",
+    path: "/dashboard",
+    icon: "home"
+  },
+  {
     title: "Quejas",
     path: "/Quejas",
     icon: "home"

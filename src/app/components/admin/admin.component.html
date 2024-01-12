@@ -36,19 +36,6 @@
 
 <mat-sidenav-container class="sidenav-container">
     <mat-sidenav #sidenav mode="side" opened="true" class="sidenav">
-        <!-- submenu
-        <mat-expansion-panel>
-            <mat-expansion-panel-header>
-                <mat-panel-title>
-                    Title
-                </mat-panel-title>
-                <mat-panel-description>
-                    Summary of the content
-                </mat-panel-description>
-            </mat-expansion-panel-header>
-            Primary content of the panel
-        </mat-expansion-panel> -->
-        <!-- Contenido del menú lateral -->
         <mat-nav-list *ngFor="let item of menuSelect; let i=index">
             <a mat-list-item [routerLink]="item.path" routerLinkActive="active-link">
                 <mat-icon> {{item.icon}} </mat-icon> {{item.title}} </a>

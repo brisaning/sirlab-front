@@ -33,7 +33,7 @@ export class PermissionsComponent {
   data: showtabletRoles[] = [];
   dataStatic: showtabletRoles[] = [];
   actions: actionTable[] = [
-    { icon: 'visibility', id: 4 }
+    { icon: 'visibility', id: 4, msg: 'Ver' }
   ];
 
   name: string = '';

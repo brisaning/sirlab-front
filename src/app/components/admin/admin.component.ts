@@ -35,8 +35,12 @@ export class AdminComponent {
         title: "Parámetros",
         path: "parametros",
         icon: "vertical_split"
+      },
+      {
+        title: "Gestión documental",
+        path: "/dashboard",
+        icon: "vertical_split"
       }
-
     ],
     'dashboard': [
       {

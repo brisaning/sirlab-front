@@ -41,6 +41,10 @@ export interface Solicitud {
     usuario: string;
     usuariosReenviar: string;
     veces: number;
+    nameOrganizacion: string;
+    estado: string;
+    nit: string;
+    idSolicitudAcreditacion: string;
 }
 
 export interface Documentos {

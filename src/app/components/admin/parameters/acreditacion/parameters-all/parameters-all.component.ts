@@ -55,7 +55,7 @@ export class ParametersAllComponent {
 
   dataStatic: any[] = [];
   yourActions: any[] = [
-    { icon: 'delete', id: 3 },
+    { icon: 'delete', id: 3, msg: 'Eliminar' },
     { icon: 'lock', id: 5 },
   ];
   isLoading: boolean = false;
@@ -222,6 +222,8 @@ export class ParametersAllComponent {
     } else if (Action.delete === actionElement.action) {
       this.openDialogWithTemplate(this.eliminarTemplate, '400px', '400px');
     } else if (Action.lock === actionElement.action) {
+      console.log(actionElement);
+      this.action = 'Activar';
       this.openDialogWithTemplate(this.activateTemplate, '250px', '400px');
     }
   }

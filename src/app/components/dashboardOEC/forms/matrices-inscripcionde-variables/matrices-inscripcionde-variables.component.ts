@@ -57,6 +57,7 @@ export class MatricesInscripciondeVariablesComponent {
     { name: 'MÉTODO', descripcion: 'metodo' },
     { name: 'VERSIÓN MÉTODO', descripcion: 'versionMetodo' },
     { name: 'INTERVALO DE TRABAJO', descripcion: 'intervaloTrabajo' },
+    { name: 'TIPO SOLICITUD', descripcion: 'tipoSolicitud' }
   ];
 
   parameters = ELEMENT_DATA;
@@ -64,8 +65,8 @@ export class MatricesInscripciondeVariablesComponent {
   elementsSolicitud: any = [];
   elementSolicitud!: any;
   selectedLocation = '';
-  actions: actionTable[] = [{ icon: 'add_circle', id: 1 }];
-  actionsAdd: actionTable[] = [{ icon: 'delete', id: 3 }];
+  actions: actionTable[] = [{ icon: 'add_circle', id: 1, msg:'Añadir' }];
+  actionsAdd: actionTable[] = [{ icon: 'delete', id: 3, msg: 'Eliminar' }];
   name: string = '';
   descr: string = '';
   verMetodo: string = '';
@@ -125,7 +126,8 @@ export class MatricesInscripciondeVariablesComponent {
               tipoLugar: this.selectedLocation,
               idTipoSolicitud: this.tipoSolicitud,
               intervaloTrabajo: element.intervaloTrabajo,
-              versionMetodo: element.versionMetodo
+              versionMetodo: element.versionMetodo,
+              tipoSolicitud: this.tipoSolicitud == 1 ? 'Acreditación' : 'Autorización'
             };
           });
           this.isLoading = true;

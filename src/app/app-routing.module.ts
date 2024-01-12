@@ -7,6 +7,7 @@ import { OuthGuard } from './utils/guard/outhGuard/outh.guard';
 import { OecGuard } from './utils/guard/authGuard copy/oec.guard.spec';
 import { UpdatepasswordComponent } from './components/updatepassword/updatepassword.component';
 import { VerCotizadorComponent } from './components/notRollAsigg/ver-cotizador/ver-cotizador.component';
+import { MiperfilComponent } from './components/miperfil/miperfil.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'auth', pathMatch: 'full' },
@@ -48,6 +49,10 @@ const routes: Routes = [
   {
     path: 'cotizador',
     component: VerCotizadorComponent,
+  },
+  {
+    path: 'miperfil',
+    component: MiperfilComponent,
   },
   {
     path: '**',

@@ -101,9 +101,9 @@ export class UsersComponent {
   dataRoles: showtabletRoles[] = [];
   dataStatic: showTableUsers[] = [];
   actions: actionTable[] = [
-    { icon: 'edit', id: 2 },
-    { icon: 'verified_user', id: 7 },
-    { icon: 'lock', id: 5 },
+    { icon: 'edit', id: 2, msg: 'Editar'},
+    { icon: 'verified_user', id: 7, msg: 'Asignar rol' },
+    { icon: 'lock', id: 5, msg: 'Activar/Desactivar' },
   ];
 
   viewPass = false;

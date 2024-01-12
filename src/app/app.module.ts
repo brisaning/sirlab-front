@@ -33,6 +33,7 @@ import { VerCotizadorComponent } from './components/notRollAsigg/ver-cotizador/v
 import { dashboardOecModule } from "./components/dashboardOEC/dashboardOec.module";
 import { SnackbarService } from './shared/snackbar/snackbar.service';
 import { InactivityTimerInterceptor } from './core/interceptors/authtentications';
+import { MiperfilComponent } from './components/miperfil/miperfil.component';
 
 @NgModule({
     declarations: [
@@ -40,7 +41,8 @@ import { InactivityTimerInterceptor } from './core/interceptors/authtentications
         RoleDirective,
         UpdatepasswordComponent,
         AddressFormatPipe,
-        VerCotizadorComponent
+        VerCotizadorComponent,
+        MiperfilComponent
     ],
     providers: [
         { provide: LocationStrategy, useClass: HashLocationStrategy },
