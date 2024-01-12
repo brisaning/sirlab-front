@@ -22,7 +22,7 @@
                     <mat-error *ngIf="formIdentificacionOrganismo1.get('razonSocial')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="formIdentificacionOrganismo1.get('razonSocial')?.hasError('minlength')">El campo debe tener al menos 4 caracteres</mat-error>
                     <mat-error *ngIf="formIdentificacionOrganismo1.get('razonSocial')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
-
+                    <mat-error *ngIf="formIdentificacionOrganismo1.get('razonSocial')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                 </mat-form-field>
             </div>
             <div class="col-6">
@@ -110,6 +110,7 @@
                     <mat-select disableOptionCentering formControlName="campo1">
                         <mat-option *ngFor="let comp of componentDireccion" [value]="comp.comp">{{comp.comp}}</mat-option>
                     </mat-select>
+                    
                 </mat-form-field>
             </div>
             <div class="col-3">
@@ -118,6 +119,8 @@
                     <input matInput type="text" placeholder="Campo" formControlName="campo2" (blur)="changeForm()">
                     <mat-error *ngIf="formIdentificacionOrganismo1.get('campo2')?.hasError('required')">Campo requerido
                     </mat-error>
+                    <mat-error *ngIf="formIdentificacionOrganismo1.get('campo2')?.hasError('minlength')">El campo debe mínimo 1 caracteres</mat-error>
+                    <mat-error *ngIf="formIdentificacionOrganismo1.get('campo2')?.hasError('maxlength')">El campo debe máximo 10 caracteres</mat-error>
                 </mat-form-field>
             </div>
             <div class="col-3">
@@ -126,6 +129,8 @@
                     <input matInput type="text" placeholder="Campo" formControlName="campo3" (blur)="changeForm()">
                     <mat-error *ngIf="formIdentificacionOrganismo1.get('campo3')?.hasError('required')">Campo requerido
                     </mat-error>
+                    <mat-error *ngIf="formIdentificacionOrganismo1.get('campo3')?.hasError('minlength')">El campo debe tener mínimo 1 caracteres</mat-error>
+                    <mat-error *ngIf="formIdentificacionOrganismo1.get('campo3')?.hasError('maxlength')">El campo debe tener 10 caracteres</mat-error>
                 </mat-form-field>
             </div>
             <div class="col-3">
@@ -134,6 +139,8 @@
                     <input matInput type="text" placeholder="Campo" formControlName="campo4" (blur)="changeForm()">
                     <mat-error *ngIf="formIdentificacionOrganismo1.get('campo4')?.hasError('required')">Campo requerido
                     </mat-error>
+                    <mat-error *ngIf="formIdentificacionOrganismo1.get('campo4')?.hasError('minlength')">El campo debe tener mínimo 1 caracteres</mat-error>
+                    <mat-error *ngIf="formIdentificacionOrganismo1.get('campo2')?.hasError('maxlength')">El campo debe tener máximo 10 caracteres</mat-error>
                 </mat-form-field>
             </div>
         </div>
@@ -147,21 +154,34 @@
                 </mat-form-field>
             </div>
             <div class="col-3">
-                <mat-form-field appearance="outline">
-                    <mat-label>Campo 2</mat-label>
-                    <input matInput type="text" placeholder="campo" formControlName="campo6" (blur)="changeForm()">
-                </mat-form-field>
+                <div class="row">
+                    <div class="col-2">
+                        <label class="mt-3">No. </label>
+                    </div>
+                    <div class="col-10">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Campo 2</mat-label>
+                            <input matInput type="text" placeholder="campo" formControlName="campo6" (blur)="changeForm()">
+                            <mat-error *ngIf="formIdentificacionOrganismo1.get('campo6')?.hasError('minlength')">El campo debe tener mínimo 1 caracteres</mat-error>
+                            <mat-error *ngIf="formIdentificacionOrganismo1.get('campo6')?.hasError('maxlength')">El campo debe tener máximo 10 caracteres</mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
             </div>
             <div class="col-3">
                 <mat-form-field appearance="outline">
                     <mat-label>Campo 3</mat-label>
                     <input matInput type="text" placeholder="campo" formControlName="campo7" (blur)="changeForm()">
+                    <mat-error *ngIf="formIdentificacionOrganismo1.get('campo7')?.hasError('minlength')">El campo debe tener mínimo 1 caracteres</mat-error>
+                    <mat-error *ngIf="formIdentificacionOrganismo1.get('campo7')?.hasError('maxlength')">El campo debe tener máximo 10 caracteres</mat-error>
                 </mat-form-field>
             </div>
             <div class="col-3">
                 <mat-form-field appearance="outline">
                     <mat-label>Campo 4</mat-label>
                     <input matInput type="text" placeholder="campo" formControlName="campo8" (blur)="changeForm()">
+                    <mat-error *ngIf="formIdentificacionOrganismo1.get('campo8')?.hasError('minlength')">El campo debe tener mínimo 1 caracteres</mat-error>
+                    <mat-error *ngIf="formIdentificacionOrganismo1.get('campo8')?.hasError('maxlength')">El campo debe tener máximo 10 caracteres</mat-error>
                 </mat-form-field>
             </div>
         </div>
@@ -212,8 +232,8 @@
                 </div>
             </div>
             <div class="col-4">
-                <!--  <button mat-stroked-button color="primary" class="btnAgregar" (click)="agregarTelefono()">AGREGAR OTRO TELÉFONO +</button>
-            --></div>
+                <button mat-stroked-button color="primary" class="btnAgregar" (click)="agregarTelefono()">AGREGAR OTRO TELÉFONO +</button>
+            </div>
         </div>
 
         <div class="row">
@@ -242,13 +262,13 @@
                 </div>
             </div>
             <div class="col-4">
-                <!--  <button mat-stroked-button color="primary" (click)="agregarEmail()">AGREGAR OTRO CORREO ELECTRÓNICO +</button>
-            --></div>
+                <button mat-stroked-button color="primary" (click)="agregarEmail()">AGREGAR OTRO CORREO ELECTRÓNICO +</button>
+            </div>
         </div>
 
         <div class="row">
             <div class="col-6">
-                <button mat-stroked-button color="primary" class="btnCancel" (click)="clickSiguienteAtras('cancelar')">ATRÁS</button>
+                <button mat-stroked-button color="primary" class="btnCancel" routerLink="/dashboardOEC/">Cancelar</button>
             </div>
             <div class="col-6">
                 <button mat-raised-button color="primary" class="btnSgt" (click)="clickSiguienteAtras('siguiente')">SIGUIENTE ></button>
@@ -357,15 +377,22 @@
                 <h4>Vía secundaria</h4>
                 <div class="col-3">
                     <mat-form-field appearance="outline">
-                        <mat-label>No.</mat-label>
+                        <mat-label>Campo 1</mat-label>
                         <input matInput type="text" placeholder="No." formControlName="campo5" (blur)="changeForm(i)">
                     </mat-form-field>
                 </div>
                 <div class="col-3">
-                    <mat-form-field appearance="outline">
-                        <mat-label>Campo 2</mat-label>
-                        <input matInput type="text" placeholder="campo" formControlName="campo6" (blur)="changeForm(i)">
-                    </mat-form-field>
+                    <div class="row">
+                        <div class="col-2">
+                            <label class="mt-3">No. </label>
+                        </div>
+                        <div class="col-10">
+                            <mat-form-field appearance="outline">
+                                <mat-label>Campo 2</mat-label>
+                                <input matInput type="text" placeholder="campo" formControlName="campo6" (blur)="changeForm(i)">
+                            </mat-form-field>
+                        </div>
+                    </div>
                 </div>
                 <div class="col-3">
                     <mat-form-field appearance="outline">

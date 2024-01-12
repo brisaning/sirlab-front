@@ -78,7 +78,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
   commonValidators = [
     Validators.required,
     Validators.minLength(1),
-    Validators.maxLength(100),
+    Validators.maxLength(10),
   ];
 
   numericValidators = [
@@ -86,7 +86,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     Validators.pattern('^[0-9]*$'),
   ];
 
-  emailValidators = [...this.commonValidators, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)];
+  emailValidators = [Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)];
 
   phoneValidators = [
     ...this.commonValidators,
@@ -124,7 +124,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         [
           Validators.required,
           Validators.minLength(4),
-          Validators.maxLength(80),
+          Validators.maxLength(80)
         ],
       ],
       nit: [
@@ -174,6 +174,15 @@ export class IdentificacionOrganimoComponent implements OnInit {
     });
 
     this.agregarNuevoFormulario2();
+  }
+
+  noSpecialCharsValidator() {
+    return (control: { value: string; }) => {
+      const regex = /^[a-zA-Z\s]+$/;
+      const isValid = regex.test(control.value);
+
+      return isValid ? null : { invalidChars: true };
+    };
   }
 
   ngOnInit(): void {
@@ -427,6 +436,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
           if (this.formIdentificacionOrganismo1.valid) {
             this.registerpaso1(origen);
             break;
+          } else {
+            this.snackbarService.open('Por favor válida que el formulario esté correctamente diligenciado.', 'Error', 'error');
           }
           break;
 
@@ -617,10 +628,10 @@ export class IdentificacionOrganimoComponent implements OnInit {
         direccionParte2: this.formIdentificacionOrganismo1.value.campo2.trim(),
         direccionParte3: this.formIdentificacionOrganismo1.value.campo3.trim(),
         direccionParte4: this.formIdentificacionOrganismo1.value.campo4.trim(),
-        direccionParte5: this.formIdentificacionOrganismo1.value.campo5.trim(),
-        direccionParte6: this.formIdentificacionOrganismo1.value.campo6.trim(),
-        direccionParte7: this.formIdentificacionOrganismo1.value.campo7.trim(),
-        direccionParte8: this.formIdentificacionOrganismo1.value.campo8,
+        direccionParte5: this.formIdentificacionOrganismo1.value.campo5?.trim(),
+        direccionParte6: this.formIdentificacionOrganismo1.value.campo6?.trim(),
+        direccionParte7: this.formIdentificacionOrganismo1.value.campo7?.trim(),
+        direccionParte8: this.formIdentificacionOrganismo1.value.campo8?.trim(),
         direccion: this.formIdentificacionOrganismo1.value.direGn,
         departamento: this.formIdentificacionOrganismo1.value.depto,
         ciudad: this.formIdentificacionOrganismo1.value.ciudad,

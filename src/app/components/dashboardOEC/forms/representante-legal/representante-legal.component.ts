@@ -93,6 +93,15 @@ export class RepresentanteLegalComponent implements OnInit {
     });
   }
 
+  noSpecialCharsValidator() {
+    return (control: { value: string; }) => {
+      const regex = /^[a-zA-Z\s]+$/;
+      const isValid = regex.test(control.value);
+
+      return isValid ? null : { invalidChars: true };
+    };
+  }
+
   ngOnInit() {
     this.getDepto();
     this.solicitudesSrv.setbtnFInalPaso1(false);

@@ -20,6 +20,7 @@
                         <mat-label>Nombre completo</mat-label>
                         <input matInput type="text" placeholder="Nombre completo" formControlName="name">
                         <mat-error *ngIf="formRepresentanteLegal.get('name')?.hasError('required')">Campo requerido</mat-error>
+                        <mat-error *ngIf="formRepresentanteLegal.get('name')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                     </mat-form-field>
                 </div>
 

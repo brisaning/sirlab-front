@@ -37,6 +37,7 @@ export class FirmayEnvioComponent implements OnInit {
   contador = 0;
   generoPdf = false;
   textoBtnRetroceder = 'ATRÁS';
+  idUsuario=0;
 
   constructor(
     private snackbarService: SnackbarService,
@@ -85,6 +86,7 @@ export class FirmayEnvioComponent implements OnInit {
       this.isAuthenticated?.result?.nombres +
       ' ' +
       this.isAuthenticated?.result?.apellidos;
+      this.idUsuario = this.isAuthenticated?.result?.idUser;
   }
 
   getDataSolicitud() {
@@ -150,6 +152,7 @@ export class FirmayEnvioComponent implements OnInit {
           responsable: this.responsableForm.value.responsable,
           cargo: this.responsableForm.value.cargo,
           base64: this.documentoSolicituAcreditacion,
+          idUsuario: this.idUsuario
         }
 
         this.solicitudesSrv
