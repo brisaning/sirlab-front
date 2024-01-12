@@ -9,6 +9,8 @@ import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.ser
 import { SnackbarComponent } from 'src/app/shared/snackbar/snackbar.component';
 import { responseDate } from 'src/app/core/models/admin.model';
 import { CalendarComponent } from 'src/app/shared/calendar/calendar.component';
+import { CalendarOptions } from '@fullcalendar/core'; // useful for typechecking
+import dayGridPlugin from '@fullcalendar/daygrid';
 
 export interface Tile {
   color: string;
@@ -24,6 +26,15 @@ export interface Tile {
 })
 export class AgendaComponent {
   selected!: Date | null;
+
+  calendarOptions: CalendarOptions = {
+    plugins: [dayGridPlugin],
+    initialView: 'dayGridMonth',
+    weekends: false,
+    events: [
+      { title: 'Meeting', start: new Date() }
+    ]
+  };
 
   @ViewChild(CalendarComponent)
   calendarComp!: CalendarComponent;

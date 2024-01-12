@@ -11,11 +11,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatRadioModule } from '@angular/material/radio';
 import { AgendaComponent } from './agenda/agenda.component';
-import { CalendarModule, DateAdapter } from 'angular-calendar';
-import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatCardModule } from '@angular/material/card';
 import { MatNativeDateModule } from '@angular/material/core';
+import { FullCalendarModule } from '@fullcalendar/angular';
 
 @NgModule({
   declarations: [DashboardComponent, GestiondocComponent, AgendaComponent],
@@ -29,7 +28,10 @@ import { MatNativeDateModule } from '@angular/material/core';
     MatIconModule,
     ReactiveFormsModule,
     MatRadioModule,
-    MatCardModule, MatDatepickerModule, MatNativeDateModule
+    MatCardModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    FullCalendarModule
   ],
 })
 export class DashboardModule { }
