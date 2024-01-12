@@ -79,10 +79,11 @@
                         <mat-checkbox color="primary" formControlName="authorizemessages">
                             Autorizo el envio de comunicaciones resultantes del proceso sean enviados al correo registrado.
                         </mat-checkbox>
+                        <mat-error *ngIf="registerForm.get('authorizemessages')?.hasError('required')">Campo requerido</mat-error>
                     </p>
 
                     <p>
-                        <mat-checkbox color="primary" formControlName="termsandconditions">
+                        <mat-checkbox color="primary" formControlName="termsandconditions" checked="true">
                             Aceptar 
                             <a class="check-terms" 
                                 href="https://seguimiento.agoraparticipa.org/docs/PDF_TEXT-CA4Bn.pdf" 
@@ -90,6 +91,7 @@
                                 términos y condiciones.
                             </a>
                         </mat-checkbox>
+                        <mat-error *ngIf="registerForm.get('termsandconditions')?.hasError('required')">Campo requerido</mat-error>
                     </p>
 
                     <button mat-stroked-button class="btncolorGreenSirlab" type="submit">Registrarse</button>

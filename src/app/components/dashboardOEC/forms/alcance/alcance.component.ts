@@ -71,6 +71,11 @@ export class AlcanceComponent implements OnInit {
     this.solicitudesSrv.setbtnFInalPaso1(false);
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
     this.getAllMatriz();
+    this.solicitudesSrv.getStepFinish().subscribe(step => {
+      if (step < 5) {
+        this.solicitudesSrv.setStepFinish(5);
+      }
+    });
   }
 
   getAllMatriz() {

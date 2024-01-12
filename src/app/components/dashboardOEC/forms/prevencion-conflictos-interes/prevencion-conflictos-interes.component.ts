@@ -61,7 +61,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
 
   isAuthenticated = this.store.selectSnapshot(authsState);
   rolUser = '';
-  nameUser = '';
+  IdUsuario = '';
   idOrganizacion= 0;
 
   constructor(
@@ -100,25 +100,15 @@ export class PrevencionConflictosInteresComponent implements OnInit {
         this.solicitudesSrv.setFormValidity(true);
       }
     });
+    this.solicitudesSrv.getStepFinish().subscribe(step => {
+      if (step < 3) {
+        this.solicitudesSrv.setStepFinish(3);
+      }
+    });
   }
 
   getUserData() {
-    this.idOrganizacion = this.isAuthenticated.result?.oec?.idOrganizacion
-    let rols = this.isAuthenticated.result?.rols;
-    if (rols) {
-      const adminObjects = rols.filter(
-        (rol: { descripcion: string | string[] }) =>
-          rol.descripcion.includes('Administrador')
-      );
-
-      if (adminObjects.length > 0) {
-        this.rolUser = 'Administrador';
-      }
-    }
-    this.nameUser =
-      this.isAuthenticated?.result?.nombres +
-      ' ' +
-      this.isAuthenticated?.result?.apellidos;
+    this.IdUsuario = this.isAuthenticated?.result?.idUser;
   }
 
   getDataSolicitud() {
@@ -269,7 +259,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
             nombreRepresentante: element.value.nombre,
             nombreAsesor: element.value.nombreAsesor,
             fechaFinalInforme: element.value.fechaRadicado,
-            usuarioCreacion: this.rolUser + '-' + this.nameUser,
+            usuarioCreacion: this.IdUsuario.toString(),
           }
         } else {
           valid =  false;
@@ -290,7 +280,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
             nombreRepresentante: element.value.nombre2,
             nombreAsesor: element.value.nombreAsesor2,
             fechaFinalInforme: element.value.fechaRadicado2,
-            usuarioCreacion: this.rolUser + '-' + this.nameUser,
+            usuarioCreacion: this.IdUsuario.toString(),
           }
         } else {
           valid =  false;

@@ -55,7 +55,7 @@ export class RepresentanteLegalComponent implements OnInit {
 
   isAuthenticated = this.store.selectSnapshot(authsState);
   rolUser = '';
-  nameUser = '';
+  IdUsuario = '';
   tipoRespresentanteSelect = 0;
   @Input()
   tipoSolicitud!: number;
@@ -71,7 +71,7 @@ export class RepresentanteLegalComponent implements OnInit {
     private routeActive: ActivatedRoute
   ) {
     this.formRepresentanteLegal = this.fb.group({
-      name: ['', [Validators.required, Validators.minLength(6)]],
+      name: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(50)]],
       tipoRepresentante: ['', [Validators.required, Validators.minLength(6)]],
       identificationNumber: [
         '',
@@ -115,24 +115,15 @@ export class RepresentanteLegalComponent implements OnInit {
       }
     });
     this.getDataSolicitud();
+    this.solicitudesSrv.getStepFinish().subscribe(step => {
+      if (step < 2) {
+        this.solicitudesSrv.setStepFinish(2);
+      }
+    });
   }
 
   getUserData() {
-    let rols = this.isAuthenticated.result?.rols;
-    if (rols) {
-      const adminObjects = rols.filter(
-        (rol: { descripcion: string | string[] }) =>
-          rol.descripcion.includes('Administrador')
-      );
-
-      if (adminObjects.length > 0) {
-        this.rolUser = 'Administrador';
-      }
-    }
-    this.nameUser =
-      this.isAuthenticated?.result?.nombres +
-      ' ' +
-      this.isAuthenticated?.result?.apellidos;
+    this.IdUsuario = this.isAuthenticated?.result?.idUser;
   }
 
 
@@ -288,9 +279,9 @@ export class RepresentanteLegalComponent implements OnInit {
         idMunicipioRecidencia:
           this.formRepresentanteLegal.value.cidadExpidition,
         fechaCreacion: fechaFormateada,
-        usuarioCreacion: this.rolUser + '-' + this.nameUser,
+        usuarioCreacion: this.IdUsuario.toString(),
         fechaModificacion: fechaFormateada,
-        usuarioModificacion: this.rolUser + '-' + this.nameUser,
+        usuarioModificacion: this.IdUsuario.toString(),
       },
       representanteDocumentacion: null
     };
@@ -316,7 +307,7 @@ export class RepresentanteLegalComponent implements OnInit {
       representante: null,
       representanteDocumentacion: {
         idRepresentante: 0,
-        usuarioCreacion: this.rolUser + '-' + this.nameUser,
+        usuarioCreacion: this.IdUsuario.toString(),
         documentoTitular: {
           name: 'titular',
           base64: this.docTitular,

@@ -59,6 +59,9 @@ export class AcreditacionComponent {
     this.solicitudesSrv.getCurrentStep().subscribe(step => {
       this.currentStep = step;
     });
+    this.solicitudesSrv.getStepFinish().subscribe(step => {
+      this.stepFinish = step;
+    })
   }
 
   getSolicitudById(){
@@ -71,7 +74,7 @@ export class AcreditacionComponent {
         let paso = this.eliminarDecimalesYConvertirAString(solicitud.result.paso)
         this.currentStep = paso;
         this.solicitudesSrv.setCurrentStep(this.currentStep);
-        this.stepFinish = paso;
+        this.solicitudesSrv.setStepFinish(paso);
       } else {
         this.snackbarService.open('No se encuentra la solicitus', 'Error', 'error');
       }

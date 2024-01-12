@@ -68,25 +68,15 @@ export class FirmayEnvioComponent implements OnInit {
       }
     });
     this.getDataSolicitud();
+    this.solicitudesSrv.getStepFinish().subscribe(step => {
+      if (step < 7) {
+        this.solicitudesSrv.setStepFinish(7);
+      }
+    });
   }
 
   getUserData() {
-    let rols = this.isAuthenticated.result?.rols;
-    if (rols) {
-      const adminObjects = rols.filter(
-        (rol: { descripcion: string | string[] }) =>
-          rol.descripcion.includes('Administrador')
-      );
-
-      if (adminObjects.length > 0) {
-        this.rolUser = 'Administrador';
-      }
-    }
-    this.nameUser =
-      this.isAuthenticated?.result?.nombres +
-      ' ' +
-      this.isAuthenticated?.result?.apellidos;
-      this.idUsuario = this.isAuthenticated?.result?.idUser;
+    this.nameUser = this.isAuthenticated?.result?.idUser;
   }
 
   getDataSolicitud() {

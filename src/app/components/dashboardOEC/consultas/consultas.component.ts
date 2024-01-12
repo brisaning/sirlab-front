@@ -47,7 +47,7 @@ export class ConsultasComponent {
   origenSolicitud : OrigenAutorizacionAcreditacion  = {opcn: 'verSolicitud',};;
   isAuthenticated = this.store.selectSnapshot(authsState);
 
-  orgId= '';
+  IdUsuario= '';
 
   //Estados de la solicitud: 
 
@@ -84,10 +84,14 @@ export class ConsultasComponent {
   ) {}
 
   ngOnInit() {
+    this.cargardata();
+  }
+
+  cargardata(){
     this.isLoading = false;
     
-    this.orgId = this.isAuthenticated.result.oec?.idOrganizacion;
-    this.solicitudesSrv.getAllSolicitudes(this.orgId).subscribe((data: any) => {
+    this.IdUsuario = this.isAuthenticated.result.idUser;
+    this.solicitudesSrv.getAllSolicitudes(this.IdUsuario).subscribe((data: any) => {
       console.log(data);
       if (data.result) {
         this.data = data.result.solicitud.map((element: any, index: number) => {
@@ -129,7 +133,7 @@ export class ConsultasComponent {
       item.nameOrganizacion.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
       item.estado.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
       item.nit.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-      item.idSolicitudAcreditacion.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+      item.idSolicitudAcreditacion.toString().includes(this.searchTerm.toLowerCase()) ||
       item.tipoSolicitud.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
     this.cdr.detectChanges();
@@ -137,7 +141,6 @@ export class ConsultasComponent {
   }
 
   filterTipeSolicitud(tipo:any) {
-    console.log(tipo);
     this.data = this.dataStatic.filter((item) =>
       item.tipoSolicitud.toLowerCase().includes(tipo.toLowerCase())
     );
@@ -217,6 +220,7 @@ export class ConsultasComponent {
     this.solicitudesSrv.DeleteSolicitud(dataSol).subscribe(data =>{
       if (data) {
         this.snackbarService.open('La solicitud ha sido eliminada correctamente.', 'Correcto', 'success');
+        this.cargardata();
       } else {
         this.snackbarService.open('Ha ocurrido un error por favor intenta mas tarde', 'Error', 'error');
       }

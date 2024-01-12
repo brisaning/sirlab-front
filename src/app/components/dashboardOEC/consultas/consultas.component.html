@@ -21,7 +21,7 @@
         <div class="col-4">
             <mat-form-field appearance="outline">
                 <mat-label>Tipo de solicitud</mat-label>
-                <mat-select disableOptionCentering formControlName="typeDocument" (valueChange)="filterTipeSolicitud($event)">
+                <mat-select disableOptionCentering (valueChange)="filterTipeSolicitud($event)">
                     <mat-option *ngFor="let TypeDoc of tipeSolicitudList" [value]="TypeDoc">{{TypeDoc}}</mat-option>
                 </mat-select>
             </mat-form-field>

@@ -39,7 +39,6 @@ export class ParametersActividadesAutorizacionComponent {
   dataStatic: any[] = [];
   yourActions: any[] = [
     { icon: 'edit', id: 2, msg: 'Editar'},
-    { icon: 'add_circle', id: 1, msg: 'nuevo párametro' },
   ];
 
   dataStatic2: any[] = [];
@@ -59,7 +58,8 @@ export class ParametersActividadesAutorizacionComponent {
   action = '';
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
   idParametroMatriz='';
-idComponente='';
+  idComponente='';
+  titleActividad ='';
 
   constructor(
     private parametersService: ParametersService,
@@ -101,6 +101,7 @@ idComponente='';
       const idComponente = params.get('idParametroComponente');
       this.idComponente = idComponente?idComponente:'';
       this.getAllActividad(idParametroMatriz, idComponente);
+      this.getAllClaseEquipo(idParametroMatriz, idComponente);
     });
   }
 
@@ -134,8 +135,8 @@ idComponente='';
     });
   }
 
-  getAllActividad2(idMatriz:string|null, idComponente:string|null) {
-    this.parametersService.getActividadPorMatrizComponente(parseInt(this.idParametro),idMatriz, idComponente).subscribe((data) => {
+  getAllClaseEquipo(idMatriz:string|null, idComponente:string|null) {
+    this.parametersService.getClaseEquipoPorMatrizComponente(parseInt(this.idParametro),idMatriz, idComponente).subscribe((data) => {
       if (data) {
         this.yourData2 = data;
         this.dataStatic2 = data;
@@ -176,6 +177,7 @@ idComponente='';
       idMatriz: this.idParametroMatriz,
       idComponent: this.idComponente,
       idActividad: this.parametersForm.value.id,
+      idClaseEquipo: this.parametersForm.value.id,
       descripcion: this.parametersForm.value.descripcion,
       acreditacionAutorizacion: parseInt(this.idParametro),
       fechaCreacion: new Date(),
@@ -184,8 +186,9 @@ idComponente='';
       fechaModificacion: new Date(),
     };
 
+
     if (this.parametersForm.valid) {
-      if (this.action == 'Crear') {
+      if (this.action == 'Crear' && this.titleActividad == 'ACTIVIDAD') {
         this.parametersService.InsertActividad(data).subscribe((data) => {
           if (data) {
             console.log(data);
@@ -195,8 +198,29 @@ idComponente='';
             this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
         });
-      } else if (this.action == 'Editar') {
+      } else if (this.action == 'Editar'  && this.titleActividad == 'ACTIVIDAD') {
         this.parametersService.EditActividad(data).subscribe((data) => {
+          if (data) {
+            this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
+             this.getAllActividad(this.idParametroMatriz, this.idComponente);
+          } else {
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
+          }
+        });
+      }
+
+      if (this.action == 'Crear' && this.titleActividad=='CLASE DE EQUIPO') {
+        this.parametersService.InsertClaseEquipo(data).subscribe((data) => {
+          if (data) {
+            console.log(data);
+            this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
+             this.getAllActividad(this.idParametroMatriz, this.idComponente);
+          } else {
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
+          }
+        });
+      } else if (this.action == 'Editar' && this.titleActividad=='CLASE DE EQUIPO') {
+        this.parametersService.EditClaseEquipo(data).subscribe((data) => {
           if (data) {
             this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
              this.getAllActividad(this.idParametroMatriz, this.idComponente);
@@ -211,17 +235,8 @@ idComponente='';
     }
   }
 
-  createActivity() {
-    this.parametersForm.patchValue({
-      descripcion: '',
-      id:0
-    });
-    this.action = 'Crear';
-
-    this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
-  }
-
-  createActivity2() {
+  createActivity(origen:string) {
+    this.titleActividad = origen;
     this.parametersForm.patchValue({
       descripcion: '',
       id:0
@@ -248,7 +263,17 @@ idComponente='';
   }
 
   handleAction(actionElement: any) {
-    console.log(actionElement);
+    if (Action.update === actionElement.action) {
+      this.action = 'Editar';
+      this.parametersForm.patchValue({
+        descripcion: actionElement.element.descripcion,
+        id:actionElement.element.idActividad
+      });
+      this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
+    }
+  }
+
+  handleAction2(actionElement: any) {
     if (Action.create === actionElement.action) {
       this.router.navigate([
         `/admin/parametros-tipofuentemovil/${this.idParametro}/${this.idParametroMatriz}/${this.idComponente}/${actionElement.element.idActividad}`,
@@ -262,4 +287,5 @@ idComponente='';
       this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
     }
   }
+
 }
