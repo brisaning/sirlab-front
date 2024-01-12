@@ -419,13 +419,13 @@
   <label mat-dialog-title class="label-modal">&nbsp; Cargar Documento</label>
   <div mat-dialog-content>
     <label for="btnCargarDoc">Soporte Documental</label><br>
-    <app-file-input></app-file-input>
+    <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, '')"></app-file-input>
   </div>
   <div mat-dialog-actions>
     <button mat-stroked-button color="primary" mat-dialog-close>
       CANCELAR
     </button>
-    <button mat-raised-button color="primary" mat-dialog-close>
+    <button mat-raised-button color="primary" mat-dialog-close (click)="addFileProcesoSolicitud()">
       AGREGAR
     </button>
   </div>

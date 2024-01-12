@@ -328,7 +328,11 @@ export class GestiondocComponent {
       }
     }
     if (Action.upload == event.action) {
-      this.openModalLoadFiles();
+      if (event.element.yagrabado == 1) {
+        console.log('item no editable');
+      }
+      this.elementDoc = event.element;
+      this.openDialogWithTemplate(this.modalFileTemplate, '424px', '504px');
     }
   }
 
@@ -340,11 +344,7 @@ export class GestiondocComponent {
       if (this.retirarDias === true) {
         this.diasAdicionales = -this.diasAdicionales;
       }
-      const date = new Date(this.diasAdicFecRad);
-      const month = date.getMonth();
-      const year = date.getFullYear();
-      const day = date.getDay();
-      const fechaDaysAdic = new Date(year, month, day);
+      const fechaDaysAdicFormat = this.diasAdicFecRad.toISOString;
       const datos = {
         nroSolicitud: this.nroSolicitud,
         fechaEnvio: this.fechaEnvio,
@@ -381,7 +381,7 @@ export class GestiondocComponent {
         diasAdicObs: this.diasAdicObs,
         diasAdicOec: this.diasAdicOec,
         diasAdicRad: this.diasAdicRad,
-        diasAdicFecRad: fechaDaysAdic,
+        diasAdicFecRad: fechaDaysAdicFormat,
         idPlantilla: this.idPlantilla,
         isSucess: true,
         messages: this.messages,
@@ -400,7 +400,7 @@ export class GestiondocComponent {
       this.docManagementService.grabaWorkFlow(datos).subscribe(
         (respuesta: any) => {
           console.log('Solicitud POST exitosa', respuesta);
-          location.reload();
+          //location.reload();
         },
         (error) => {
           console.error('Error en la solicitud POST', error);
@@ -436,10 +436,6 @@ export class GestiondocComponent {
     this.openDialogWithTemplate(this.modalAgendaTemplate, '1040px', '970px');
   }
 
-  openModalLoadFiles() {
-    this.openDialogWithTemplate(this.modalFileTemplate, '424px', '504px');
-  }
-
   openModalDiasAdic(op: number) {
     if (op == 0) {
       this.msn1DiasAdic = 'adicionar';
@@ -455,7 +451,7 @@ export class GestiondocComponent {
       this.msn4DiasAdic = 'RETIRO NECESARIO';
       this.retirarDias = true;
     }
-    this.openDialogWithTemplate(this.modalDiasAdicTemplate, '704px', '664px');
+    this.openDialogWithTemplate(this.modalDiasAdicTemplate, '804px', '764px');
   }
 
   sumDias() {
@@ -511,5 +507,21 @@ export class GestiondocComponent {
       this.documentosdeOrfeoTable.splice(indiceAReemplazar, 1, this.elementDoc);
       this.elementDoc = null;
     }
+  }
+
+  handleFileChange(base64File: string, namefile = '') {
+    let indiceAReemplazar = this.documentosdeProcesoSolicitudTable.indexOf(this.elementDoc);
+
+    if (indiceAReemplazar !== -1) {
+      this.elementDoc.docBase64 = base64File;
+      this.elementDoc.hecho = 1;
+      this.documentosdeProcesoSolicitudTable.splice(indiceAReemplazar, 1, this.elementDoc);
+      this.elementDoc = null;
+    }
+  }
+
+  addFileProcesoSolicitud() {
+    console.log(this.documentosdeProcesoSolicitudTable);
+    this.showMsg("Adjunto modificado exitosamente", 'info', 'info');
   }
 }
