@@ -34,7 +34,8 @@
           </div>
         </div>
         <div style="width: 80%; margin-left: 1%; margin-top: 1%;">
-          <full-calendar [options]="calendarOptions"><ng-template #eventContent let-arg>
+          <full-calendar [options]="calendarOptions" (initialized)="handleCalendarInit($event)"><ng-template
+              #eventContent let-arg>
               <b>{{arg.timeText}}</b>
               <i>{{arg.event.title}}</i>
             </ng-template></full-calendar>

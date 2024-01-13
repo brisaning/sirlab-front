@@ -11,13 +11,11 @@ import { responseDate } from 'src/app/core/models/admin.model';
 import { CalendarComponent } from 'src/app/shared/calendar/calendar.component';
 import { CalendarOptions } from '@fullcalendar/core'; // useful for typechecking
 import dayGridPlugin from '@fullcalendar/daygrid';
+import interactionPlugin from '@fullcalendar/interaction';
+import timeGridPlugin from '@fullcalendar/timegrid';
 
-export interface Tile {
-  color: string;
-  cols: number;
-  rows: number;
-  text: string;
-}
+// Importa el idioma español
+import esLocale from '@fullcalendar/core/locales/es';
 
 @Component({
   selector: 'app-agenda',
@@ -26,14 +24,14 @@ export interface Tile {
 })
 export class AgendaComponent {
   selected!: Date | null;
-
   calendarOptions: CalendarOptions = {
-    plugins: [dayGridPlugin],
+    plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
     initialView: 'dayGridMonth',
-    weekends: false,
+    weekends: true,
     events: [
       { title: 'Meeting', start: new Date() }
-    ]
+    ],
+    locale: esLocale
   };
 
   @ViewChild(CalendarComponent)
@@ -47,6 +45,8 @@ export class AgendaComponent {
 
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
+  calendarApi: any;
+
   constructor(
     private dialogService: DialogService,
     private store: Store,
@@ -56,8 +56,11 @@ export class AgendaComponent {
   ) {
   }
 
-  ngOnInit() {
+  handleCalendarInit(calendar: any) {
+    this.calendarApi = calendar;
   }
+
+  ngOnInit(): void {}
 
   openDialogWithTemplate(
     templateSelect: TemplateRef<any>,
