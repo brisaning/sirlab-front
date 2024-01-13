@@ -33,16 +33,7 @@ export class ParametersVariableComponent {
   yourHeaders: any[] = [{ name: 'VARIABLE ', descripcion: 'descripcion' }];
   yourData: any[] = [];
 
-  selectOption = [
-    {
-      id: 1,
-      name: 'Si',
-    },
-    {
-      id: 2,
-      name: 'No',
-    },
-  ];
+  selectOption = ['Si', 'No'];
 
   dataStatic: any[] = [];
   yourActions: any[] = [
@@ -75,7 +66,7 @@ export class ParametersVariableComponent {
     this.parametersForm = this.fb.group({
       descripcion: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
       id: ['', [Validators.nullValidator]],
-      factor: ['', [Validators.required,  Validators.minLength(4), Validators.maxLength(50)]],
+      factor: ['', [Validators.required, Validators.pattern(/^(-)?\d+\.\d{2}$/)]],
       variableAgrupada: ['', [Validators.required]]
     });
     this.getUserData();
@@ -151,10 +142,7 @@ export class ParametersVariableComponent {
   }
 
   createVariable() {
-    this.parametersForm.patchValue({
-      descripcion: '',
-      id: 0,
-    });
+    this.parametersForm.reset();
     this.action = 'Crear';
 
     this.openDialogWithTemplate(this.editTemplate, '450px', '400px');
@@ -190,7 +178,6 @@ export class ParametersVariableComponent {
       factor: this.parametersForm.value.factor,
       variableAgrupada: this.parametersForm.value.variableAgrupada
     };
-console.log(this.action );
     if (this.parametersForm.valid) {
       if (this.action == 'Crear') {
         this.parametersService.InsertVariable(data).subscribe((data) => {
@@ -245,7 +232,7 @@ console.log(this.action );
         descripcion: actionElement.element.descripcion,
         id: actionElement.element.idVariable,
       });
-      this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
+      this.openDialogWithTemplate(this.editTemplate, '450px', '400px');
     }
   }
 }

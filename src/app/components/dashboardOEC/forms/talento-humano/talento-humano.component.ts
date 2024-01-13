@@ -49,7 +49,7 @@ export class TalentoHumanoComponent implements OnInit {
   descr: string = '';
   isAuthenticated = this.store.selectSnapshot(authsState);
   rolUser= '';
-  nameUser = '';
+  IdUsuario = '';
   actividad = '';
   elementSelect:any = {};
   formTalentoHumano: FormGroup;
@@ -84,6 +84,11 @@ export class TalentoHumanoComponent implements OnInit {
       if (this.origen == 'verSolicitud') {
         this.solicitudesSrv.setbtnFInalPaso1(true);
         this.solicitudesSrv.setFormValidity(true);
+      }
+    });
+    this.solicitudesSrv.getStepFinish().subscribe(step => {
+      if (step < 6) {
+        this.solicitudesSrv.setStepFinish(6);
       }
     });
   }
@@ -223,19 +228,7 @@ export class TalentoHumanoComponent implements OnInit {
   }
 
   getUserData(){
-
-    let rols = this.isAuthenticated.result?.rols;
-    if (rols) {
-      const adminObjects = rols.filter(
-        (rol: { descripcion: string | string[] }) =>
-          rol.descripcion.includes('Administrador')
-      );
-
-      if (adminObjects.length > 0) {
-        this.rolUser = 'Administrador';
-      }
-    }
-    this.nameUser = this.isAuthenticated?.result?.nombres + ' ' + this.isAuthenticated?.result?.apellidos;
+    this.IdUsuario = this.isAuthenticated?.result?.idUser;
   }
 
   arrPersonal: any = [];
@@ -247,8 +240,8 @@ export class TalentoHumanoComponent implements OnInit {
         cargoAutorizado: element.cargoAutorizado  ,
         fechaAutorizacion: element.fechaConFormato,
         nombre: element.nombre,
-        usuarioCreacion: this.rolUser + '-' + this.nameUser,
-        usuarioModificacion:this.rolUser + '-' + this.nameUser,
+        usuarioCreacion: this.IdUsuario.toString(),
+        usuarioModificacion: this.IdUsuario.toString(),
         isSuccess: true,
         message: "string"
       };
@@ -262,8 +255,8 @@ export class TalentoHumanoComponent implements OnInit {
     if (this.data.length>0) {
       let data = {
         personal: this.arrPersonal,
-        "usuarioCreacion":  this.rolUser + '-' + this.nameUser,
-        "usuarioModificacion":  this.rolUser + '-' + this.nameUser
+        "usuarioCreacion": this.IdUsuario.toString(),
+        "usuarioModificacion": this.IdUsuario.toString()
       }
       this.solicitudesSrv
         .InsertTalentoHumanoSolicitud(data)

@@ -39,7 +39,7 @@ export class AdminComponent {
       {
         title: "Gestión documental",
         path: "/dashboard",
-        icon: "vertical_split"
+        icon: "folder"
       }
     ],
     'dashboard': [

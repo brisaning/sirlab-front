@@ -4,7 +4,7 @@
             <h2 class="title content-Form">Parámetros Actividades</h2>
         </div>
         <div class="col">
-            <button mat-button color="primary" class="btn-primary" (click)="createActivity()">
+            <button mat-button color="primary" class="btn-primary" (click)="createActivity('ACTIVIDAD')">
       <mat-icon matPrefix>add</mat-icon>
       <span>NUEVA ACTIVIDAD</span>
     </button>
@@ -45,9 +45,9 @@
             <h2 class="title content-Form">Clases de Equipo</h2>
         </div>
         <div class="col">
-            <button mat-button color="primary" class="btn-primary" (click)="createActivity2()">
+            <button mat-button color="primary" class="btn-primary" (click)="createActivity('CLASE DE EQUIPO')">
     <mat-icon matPrefix>add</mat-icon>
-    <span>NUEVA ACTIVIDAD</span>
+    <span>NUEVA CLASE DE EQUIPO</span>
   </button>
         </div>
     </div>
@@ -70,16 +70,16 @@
     </div>
 
     <div class="row">
-        <app-tablet [data]="yourData2" [headers]="yourHeaders2" [actions]="yourActions2" (actionClicked)="handleAction($event)" *ngIf="isLoading"></app-tablet>
+        <app-tablet [data]="yourData2" [headers]="yourHeaders2" [actions]="yourActions2" (actionClicked)="handleAction2($event)" *ngIf="isLoading"></app-tablet>
     </div>
 </div>
 
 <ng-template #template2>
-    <h1 mat-dialog-title>Nueva Actividad</h1>
+    <h1 mat-dialog-title>NUEVA {{titleActividad}}</h1>
     <div mat-dialog-content>
         <form [formGroup]="parametersForm">
             <mat-form-field>
-                <input matInput placeholder="Nombre nueva actividad" formControlName="descripcion" />
+                <input matInput [placeholder]="titleActividad" formControlName="descripcion" />
                 <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('required')">Campo requerido</mat-error>
                 <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
                 <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>

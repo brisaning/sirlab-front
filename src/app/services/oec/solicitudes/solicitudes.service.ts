@@ -31,6 +31,7 @@ export class SolicitudesService {
   };
 
   private idSolicitud = 0;
+  private stepFinish = new BehaviorSubject<number>(1)
   private tipoSolicitud =1; // 1 acreditación 2 autorización
   private currentStep = new BehaviorSubject<number>(1)
   private formValidSubject = new Subject<boolean>();
@@ -47,6 +48,16 @@ export class SolicitudesService {
 
   setIdSolicitud(id: number) {
     this.idSolicitud = id;
+  }
+
+
+  setStepFinish(step: number) {
+    this.stepFinish.next(step);
+  }
+
+  
+  getStepFinish() {
+    return this.stepFinish.asObservable();
   }
 
   getTipoSolicitud() {
@@ -128,8 +139,9 @@ export class SolicitudesService {
   }
 
   DeleteSolicitud(data: any) {
-    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/EliminarSolicitudd`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/EliminarSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
+        console.log(response);
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
           return response.result; // Devuelve la respuesta exitosa
@@ -347,7 +359,7 @@ export class SolicitudesService {
   }
 
   getAllSolicitudes(id:string) {
-    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/GetAllSolicitudes?idOrganizacion=${id}`).pipe(
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/GetAllSolicitudes?IdUsuario=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
       })

@@ -13,3 +13,8 @@ mat-list-item {
 .SoliList {
     background-color: #d7dff0;
 }
+
+.cdk-overlay-pane {
+    position: absolute !important;
+    top: -160px !important;
+}

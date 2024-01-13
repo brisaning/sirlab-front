@@ -53,7 +53,7 @@ export class InformacionActividadesComponent implements OnInit {
   descr: string = '';
   isAuthenticated = this.store.selectSnapshot(authsState);
   rolUser= '';
-  nameUser = '';
+  IdUsuario = '';
   actividad = '';
   elementSelect:any = {};
   formActividadPersonal: FormGroup;
@@ -255,19 +255,7 @@ export class InformacionActividadesComponent implements OnInit {
   }
 
   getUserData(){
-
-    let rols = this.isAuthenticated.result?.rols;
-    if (rols) {
-      const adminObjects = rols.filter(
-        (rol: { descripcion: string | string[] }) =>
-          rol.descripcion.includes('Administrador')
-      );
-
-      if (adminObjects.length > 0) {
-        this.rolUser = 'Administrador';
-      }
-    }
-    this.nameUser = this.isAuthenticated?.result?.nombres + ' ' + this.isAuthenticated?.result?.apellidos;
+    this.IdUsuario = this.isAuthenticated?.result?.idUser;
   }
 
   getDataSolicitud() {
@@ -293,8 +281,8 @@ export class InformacionActividadesComponent implements OnInit {
         cargoAutorizado: element.cargo,
         fechaAutorizacion: element.fechaConFormato,
         nombre: element.nombre,
-        usuarioCreacion: this.rolUser + '-' + this.nameUser,
-        usuarioModificacion:this.rolUser + '-' + this.nameUser,
+        usuarioCreacion: this.IdUsuario.toString(),
+        usuarioModificacion: this.IdUsuario.toString(),
         isSuccess: true,
         message: "string"
       };
@@ -308,8 +296,8 @@ export class InformacionActividadesComponent implements OnInit {
     if (this.data.length>0) {
       let data = {
         personal: this.arrPersonal,
-        "usuarioCreacion":  this.rolUser + '-' + this.nameUser,
-        "usuarioModificacion":  this.rolUser + '-' + this.nameUser
+        "usuarioCreacion": this.IdUsuario.toString(),
+        "usuarioModificacion": this.IdUsuario
       }
       this.solicitudesSrv
         .InsertTalentoHumanoSolicitud(data)

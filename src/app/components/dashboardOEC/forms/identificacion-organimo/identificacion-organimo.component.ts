@@ -49,7 +49,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
   isAuthenticated = this.store.selectSnapshot(authsState);
   rolUser = '';
-  nameUser = '';
+  IdUsuario = '';
 
   componentDireccion = [
     {
@@ -78,7 +78,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
   commonValidators = [
     Validators.required,
     Validators.minLength(1),
-    Validators.maxLength(100),
+    Validators.maxLength(50),
   ];
 
   numericValidators = [
@@ -86,7 +86,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     Validators.pattern('^[0-9]*$'),
   ];
 
-  emailValidators = [...this.commonValidators, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)];
+  emailValidators = [Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)];
 
   phoneValidators = [
     ...this.commonValidators,
@@ -116,6 +116,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     private snackbarService: SnackbarService,
     private dataService: DataService,
     private parametersService: ParametersService,
+    private route: Router,
     private routeActive: ActivatedRoute
   ) {
     this.formIdentificacionOrganismo1 = this.fb.group({
@@ -124,7 +125,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         [
           Validators.required,
           Validators.minLength(4),
-          Validators.maxLength(80),
+          Validators.maxLength(80)
         ],
       ],
       nit: [
@@ -174,6 +175,15 @@ export class IdentificacionOrganimoComponent implements OnInit {
     });
 
     this.agregarNuevoFormulario2();
+  }
+
+  noSpecialCharsValidator() {
+    return (control: { value: string; }) => {
+      const regex = /^[a-zA-Z\s]+$/;
+      const isValid = regex.test(control.value);
+
+      return isValid ? null : { invalidChars: true };
+    };
   }
 
   ngOnInit(): void {
@@ -311,6 +321,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         } else {
           this.formIdentificacionOrganismo1.reset();
           this.formIdentificacionOrganismo2[0].reset();
+          this.solicitudesSrv.setStepFinish(1);
         }
       } else {}
     });
@@ -325,21 +336,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
   }
 
   getUserData() {
-    let rols = this.isAuthenticated.result?.rols;
-    if (rols) {
-      const adminObjects = rols.filter(
-        (rol: { descripcion: string | string[] }) =>
-          rol.descripcion.includes('Administrador')
-      );
-
-      if (adminObjects.length > 0) {
-        this.rolUser = 'Administrador';
-      }
-    }
-    this.nameUser =
-      this.isAuthenticated?.result?.nombres +
-      ' ' +
-      this.isAuthenticated?.result?.apellidos;
+    this.IdUsuario = this.isAuthenticated?.result?.idUser;
   }
 
   getAllActividad() {
@@ -427,6 +424,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
           if (this.formIdentificacionOrganismo1.valid) {
             this.registerpaso1(origen);
             break;
+          } else {
+            this.snackbarService.open('Por favor válida que el formulario esté correctamente diligenciado.', 'Error', 'error');
           }
           break;
 
@@ -591,7 +590,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         telefono: element.value.telefono1,
         email: element.value.email1,
         date: fechaFormateada,
-        usuarioCreacion: this.rolUser + '-' + this.nameUser,
+        usuarioCreacion: this.IdUsuario.toString(),
       };
     });
     if (this.formIdentificacionOrganismo2[0].valid) {
@@ -607,7 +606,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
   registerpaso1(origen:string) {
     const fechaActual = new Date();
     const fechaFormateada = fechaActual.toISOString();
-    let data = {
+    let dataEnv = {
       paso1: {
         idSolicitud: this.idSolicitud,
         tipoSolicitud: this.tipoSolicitud.toString(),
@@ -617,10 +616,10 @@ export class IdentificacionOrganimoComponent implements OnInit {
         direccionParte2: this.formIdentificacionOrganismo1.value.campo2.trim(),
         direccionParte3: this.formIdentificacionOrganismo1.value.campo3.trim(),
         direccionParte4: this.formIdentificacionOrganismo1.value.campo4.trim(),
-        direccionParte5: this.formIdentificacionOrganismo1.value.campo5.trim(),
-        direccionParte6: this.formIdentificacionOrganismo1.value.campo6.trim(),
-        direccionParte7: this.formIdentificacionOrganismo1.value.campo7.trim(),
-        direccionParte8: this.formIdentificacionOrganismo1.value.campo8,
+        direccionParte5: this.formIdentificacionOrganismo1.value.campo5?.trim(),
+        direccionParte6: this.formIdentificacionOrganismo1.value.campo6?.trim(),
+        direccionParte7: this.formIdentificacionOrganismo1.value.campo7?.trim(),
+        direccionParte8: this.formIdentificacionOrganismo1.value.campo8?.trim(),
         direccion: this.formIdentificacionOrganismo1.value.direGn,
         departamento: this.formIdentificacionOrganismo1.value.depto,
         ciudad: this.formIdentificacionOrganismo1.value.ciudad,
@@ -645,14 +644,14 @@ export class IdentificacionOrganimoComponent implements OnInit {
         paso: 1,
         pasoDescipcion: 'ificacionOrganismo',
         updateDate: fechaFormateada,
-        usuarioCreacion:  this.rolUser + '-' + this.nameUser,
+        usuarioCreacion:  this.IdUsuario.toString(),
       },
       paso2: null,
       paso3: null,
     };
 
     this.solicitudesSrv
-      .InsertIdentificacionOrganismoSolicitud(data)
+      .InsertIdentificacionOrganismoSolicitud(dataEnv)
       .subscribe((data: any) => {
        // console.log(data);
         if (data.isSuccess) {
@@ -661,6 +660,11 @@ export class IdentificacionOrganimoComponent implements OnInit {
           this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
           if (origen == 'botonesInferiores') {
           this.contador++;
+          
+          if (dataEnv.paso1.idSolicitud == '0') {
+            let tipo = dataEnv.paso1.tipoSolicitud= "1" ? 'acreditacion' : 'autorizacion';
+            this.route.navigate([`/dashboardOEC/${tipo}/editarSolicitud/${this.idSolicitud }`]);
+          }
           }
         } else {
           this.snackbarService.open(data.messages, 'Error', 'error');
@@ -690,7 +694,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       .subscribe((data: any) => {
         //console.log(data);
         if (data.isSuccess) {
-          this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
+          this.snackbarService.open('Proceso realizado exitosamente', 'Correcto', 'success');
           this.contador++;
         } else {
           this.snackbarService.open(data.messages, 'Error', 'error');
@@ -726,7 +730,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
           date: fechaFormateada,
           paso: 3,
           pasoDescipcion: 'identificacionOrganismo',
-          usuarioCreacion:  this.rolUser + '-' + this.nameUser,
+          usuarioCreacion: this.IdUsuario.toString(),
         },
       };
       //console.log('dadadadatatata', data);

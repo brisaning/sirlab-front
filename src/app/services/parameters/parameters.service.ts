@@ -105,7 +105,26 @@ export class ParametersService {
       );
   }
 
-
+  getClaseEquipoPorMatrizComponente(idParametro: number, idMatriz: any, idComponente: any) {
+    return this.http
+      .get<any>(
+        `${this.apiUrl}Actividad/GetMatrizClaseEquipoPorMatrizComponente?acreditacionAutorizacion=${idParametro}&IdMatriz=${idMatriz}&IdComponente=${idComponente}`
+      )
+      .pipe(
+        map((result) => {
+          if (result.isSuccess) {
+            return result.result;
+          } else {
+            console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+            return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+          }
+        }),
+        catchError((error) => {
+          console.error(error); // Manejo de errores en la solicitud HTTP
+          return of(undefined); // Otra forma de devolver undefined en caso de error
+        })
+      );
+  }
 
   GetParametrosAllDetallado() {
     return this.http
@@ -429,8 +448,44 @@ export class ParametersService {
     );
   }
 
+  InsertClaseEquipo(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}ClaseEquipo/InsertClaseEquipo`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
   EditActividad(data:any){
     return this.http.put<responseRegister>(`${this.apiUrl}Actividad/EditActividad`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  EditClaseEquipo(data:any){
+    return this.http.put<responseRegister>(`${this.apiUrl}ClaseEquipo/EditClaseEquipo`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);

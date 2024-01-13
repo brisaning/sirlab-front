@@ -37,6 +37,7 @@ export class FirmayEnvioComponent implements OnInit {
   contador = 0;
   generoPdf = false;
   textoBtnRetroceder = 'ATRÁS';
+  idUsuario=0;
 
   constructor(
     private snackbarService: SnackbarService,
@@ -67,24 +68,15 @@ export class FirmayEnvioComponent implements OnInit {
       }
     });
     this.getDataSolicitud();
+    this.solicitudesSrv.getStepFinish().subscribe(step => {
+      if (step < 7) {
+        this.solicitudesSrv.setStepFinish(7);
+      }
+    });
   }
 
   getUserData() {
-    let rols = this.isAuthenticated.result?.rols;
-    if (rols) {
-      const adminObjects = rols.filter(
-        (rol: { descripcion: string | string[] }) =>
-          rol.descripcion.includes('Administrador')
-      );
-
-      if (adminObjects.length > 0) {
-        this.rolUser = 'Administrador';
-      }
-    }
-    this.nameUser =
-      this.isAuthenticated?.result?.nombres +
-      ' ' +
-      this.isAuthenticated?.result?.apellidos;
+    this.nameUser = this.isAuthenticated?.result?.idUser;
   }
 
   getDataSolicitud() {
@@ -150,6 +142,7 @@ export class FirmayEnvioComponent implements OnInit {
           responsable: this.responsableForm.value.responsable,
           cargo: this.responsableForm.value.cargo,
           base64: this.documentoSolicituAcreditacion,
+          idUsuario: this.idUsuario
         }
 
         this.solicitudesSrv

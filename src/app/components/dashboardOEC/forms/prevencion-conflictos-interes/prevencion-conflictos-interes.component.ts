@@ -61,7 +61,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
 
   isAuthenticated = this.store.selectSnapshot(authsState);
   rolUser = '';
-  nameUser = '';
+  IdUsuario = '';
   idOrganizacion= 0;
 
   constructor(
@@ -100,25 +100,15 @@ export class PrevencionConflictosInteresComponent implements OnInit {
         this.solicitudesSrv.setFormValidity(true);
       }
     });
+    this.solicitudesSrv.getStepFinish().subscribe(step => {
+      if (step < 3) {
+        this.solicitudesSrv.setStepFinish(3);
+      }
+    });
   }
 
   getUserData() {
-    this.idOrganizacion = this.isAuthenticated.result?.oec?.idOrganizacion
-    let rols = this.isAuthenticated.result?.rols;
-    if (rols) {
-      const adminObjects = rols.filter(
-        (rol: { descripcion: string | string[] }) =>
-          rol.descripcion.includes('Administrador')
-      );
-
-      if (adminObjects.length > 0) {
-        this.rolUser = 'Administrador';
-      }
-    }
-    this.nameUser =
-      this.isAuthenticated?.result?.nombres +
-      ' ' +
-      this.isAuthenticated?.result?.apellidos;
+    this.IdUsuario = this.isAuthenticated?.result?.idUser;
   }
 
   getDataSolicitud() {
@@ -130,6 +120,9 @@ export class PrevencionConflictosInteresComponent implements OnInit {
         if (data !== undefined) {
           console.log(data);
           this.organizarData(data);
+          
+          this.solicitudesSrv.setFormValidity(true);
+          this.solicitudesSrv.setbtnFInalPaso1(true);
         } else {
 
         }
@@ -192,13 +185,20 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     if (this.formulariosDinamicos.length < 4) {
       // Máximo de 4 formularios
       const nuevoFormulario = this.fb.group({
-        nombre: [datos.nombreRepresentante || '', Validators.required],
+        nombre: [
+          datos.nombreRepresentante || '',
+          [Validators.required, Validators.minLength(6), Validators.maxLength(50)]
+        ],
         tipoRepresentante: [datos.idTipoPersona || '', Validators.required],
-        nombreAsesor: [datos.nombreAsesor || '', Validators.required],
+        nombreAsesor: [
+          datos.nombreAsesor || '',
+          [Validators.required, Validators.minLength(6), Validators.maxLength(50)]
+        ],
         fechaRadicado: [datos.fechaFinalInforme || '', Validators.required]
       });
 
       this.formulariosDinamicos.push(nuevoFormulario);
+      console.log('form', this.formulariosDinamicos);
     } else {
       this.snackbarService.open('Solo se permite agregar máximo 4 formularios', 'Error', 'error');
     }
@@ -208,13 +208,20 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     if (this.formulariosDinamicos2.length < 4) {
       // Máximo de 4 formularios
       const nuevoFormulario = this.fb.group({
-        nombre2: [datos.nombreRepresentante || '', Validators.required],
+        nombre2: [
+          datos.nombreRepresentante || '',
+          [Validators.required, Validators.minLength(6), Validators.maxLength(50)]
+        ],
         tipoRepresentante2: [datos.idTipoPersona || '', Validators.required],
-        nombreAsesor2: [datos.nombreAsesor || '', Validators.required],
+        nombreAsesor2: [
+          datos.nombreAsesor || '',
+          [Validators.required, Validators.minLength(6), Validators.maxLength(50)]
+        ],
         fechaRadicado2: [datos.fechaFinalInforme || '', Validators.required]
       });
 
       this.formulariosDinamicos2.push(nuevoFormulario);
+      console.log('form', this.formulariosDinamicos2);
     } else {
       this.snackbarService.open('Solo se permite agregar máximo 4 formularios', 'Error', 'error');
     }
@@ -269,7 +276,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
             nombreRepresentante: element.value.nombre,
             nombreAsesor: element.value.nombreAsesor,
             fechaFinalInforme: element.value.fechaRadicado,
-            usuarioCreacion: this.rolUser + '-' + this.nameUser,
+            usuarioCreacion: this.IdUsuario.toString(),
           }
         } else {
           valid =  false;
@@ -290,7 +297,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
             nombreRepresentante: element.value.nombre2,
             nombreAsesor: element.value.nombreAsesor2,
             fechaFinalInforme: element.value.fechaRadicado2,
-            usuarioCreacion: this.rolUser + '-' + this.nameUser,
+            usuarioCreacion: this.IdUsuario.toString(),
           }
         } else {
           valid =  false;

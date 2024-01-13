@@ -56,7 +56,7 @@ export class ParametersAllComponent {
   dataStatic: any[] = [];
   yourActions: any[] = [
     { icon: 'delete', id: 3, msg: 'Eliminar' },
-    { icon: 'lock', id: 5 },
+    { icon: 'lock', id: 5, msg: 'Activar o desactivar'  },
   ];
   isLoading: boolean = false;
   description = '';
