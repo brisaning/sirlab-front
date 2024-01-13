@@ -216,6 +216,7 @@ export class MiperfilComponent implements OnInit {
       } else {
         this.snackbarService.open('Ha ocurrido un error, por favor intenta más tarde', 'Error', 'error');
       }
+      this.closeDialog();
     });
   }
 
@@ -229,6 +230,7 @@ export class MiperfilComponent implements OnInit {
           } else  {
             this.snackbarService.open('Ha ocurrido un error, por favor intenta más tarde', 'Error', 'error');
           }
+          this.closeDialog();
         }
         )
     }
@@ -238,4 +240,7 @@ export class MiperfilComponent implements OnInit {
     this.viewPass = this.viewPass? false: true;
   }
   
+  closeDialog() {
+    this.dialogService.closeDialog(this.matDialogRef);
+  }
 }

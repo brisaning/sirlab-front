@@ -72,7 +72,7 @@ export class RepresentanteLegalComponent implements OnInit {
   ) {
     this.formRepresentanteLegal = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(50)]],
-      tipoRepresentante: ['', [Validators.required, Validators.minLength(6)]],
+      tipoRepresentante: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(10)]],
       identificationNumber: [
         '',
         [
