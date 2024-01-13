@@ -11,6 +11,24 @@ import { SharedModule } from 'src/app/shared/shared.module';
 import { MatIconModule } from '@angular/material/icon';
 import { ReactiveFormsModule } from '@angular/forms';
 import {MatRadioModule} from '@angular/material/radio';
+import { MatMomentDateModule, MomentDateAdapter } from '@angular/material-moment-adapter';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
+import * as _moment from 'moment';
+
+const moment = _moment;
+
+// Configura el formato de fecha deseado
+export const MY_FORMATS = {
+  parse: {
+    dateInput: 'DD-MM-YYYY',
+  },
+  display: {
+    dateInput: 'DD-MM-YYYY',
+    monthYearLabel: 'MMM YYYY',
+    dateA11yLabel: 'DD-MM-YYYY',
+    monthYearA11yLabel: 'MMMM YYYY',
+  },
+};
 
 @NgModule({
   declarations: [DashboardComponent, GestiondocComponent],
@@ -23,7 +41,18 @@ import {MatRadioModule} from '@angular/material/radio';
     SharedModule,
     MatIconModule,
     ReactiveFormsModule,
-    MatRadioModule
+    MatRadioModule,
+    MatMomentDateModule
+  ],
+  providers: [
+    // Configura los proveedores para el formato de fecha
+    { provide: MAT_DATE_LOCALE, useValue: 'es-ES' }, // Puedes ajustar el locale según tus necesidades
+    {
+      provide: DateAdapter,
+      useClass: MomentDateAdapter,
+      deps: [MAT_DATE_LOCALE],
+    },
+    { provide: MAT_DATE_FORMATS, useValue: MY_FORMATS },
   ],
 })
 export class DashboardModule { }
