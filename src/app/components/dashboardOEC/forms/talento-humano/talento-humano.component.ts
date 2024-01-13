@@ -241,7 +241,7 @@ export class TalentoHumanoComponent implements OnInit {
         fechaAutorizacion: element.fechaConFormato,
         nombre: element.nombre,
         usuarioCreacion: this.IdUsuario.toString(),
-        usuarioModificacion: this.IdUsuario,
+        usuarioModificacion: this.IdUsuario.toString(),
         isSuccess: true,
         message: "string"
       };

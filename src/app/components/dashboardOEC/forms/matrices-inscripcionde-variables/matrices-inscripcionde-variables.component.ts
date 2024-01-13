@@ -156,6 +156,7 @@ export class MatricesInscripciondeVariablesComponent {
           console.log(data);
           this.elementsSolicitud = data.result;
           this.solicitudesSrv.setFormValidity(true);
+          this.solicitudesSrv.setbtnFInalPaso1(true);
         }
       });
   }
@@ -265,7 +266,8 @@ export class MatricesInscripciondeVariablesComponent {
         console.log(data);
         if (data.isSuccess) {
           this.snackbarService.open('Datos guardados correctamente', 'Correcto', 'success');
-
+          
+          this.solicitudesSrv.setbtnFInalPaso1(true);
           this.solicitudesSrv.setFormValidity(true);
         } else {
           this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
