@@ -62,6 +62,10 @@ export class AgendaComponent {
 
   ngOnInit(): void {}
 
+  openModal() {
+    this.openDialogWithTemplate(this.modalTemplate, '662px', '565px');
+  }
+
   openDialogWithTemplate(
     templateSelect: TemplateRef<any>,
     height = '424px',
