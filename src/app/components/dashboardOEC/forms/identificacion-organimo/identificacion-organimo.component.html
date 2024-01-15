@@ -303,9 +303,9 @@
                     <mat-form-field appearance="outline">
                         <mat-label>Laboratorio</mat-label>
                         <input matInput type="text" placeholder="Nombre" formControlName="lab">
-                        <mat-error *ngIf="formIdentificacionOrganismo2[i].get('lab')?.hasError('required')">Campo requerido</mat-error>
-                        <mat-error *ngIf="formIdentificacionOrganismo2[i].get('lab')?.hasError('minlength')">El campo debe tener al menos 4 caracteres</mat-error>
-                        <mat-error *ngIf="formIdentificacionOrganismo2[i].get('lab')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+                        <mat-error *ngIf="formulario.get('lab')?.hasError('required')">Campo requerido</mat-error>
+                        <mat-error *ngIf="formulario.get('lab')?.hasError('minlength')">El campo debe tener al menos 4 caracteres</mat-error>
+                        <mat-error *ngIf="formulario.get('lab')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
 
                     </mat-form-field>
                 </div>
@@ -343,7 +343,7 @@
                         <mat-select disableOptionCentering formControlName="campo1">
                             <mat-option *ngFor="let comp of componentDireccion" [value]="comp.comp">{{comp.comp}}</mat-option>
                         </mat-select>
-                        <mat-error *ngIf="formIdentificacionOrganismo2[i].get('campo1')?.hasError('required')">Campo requerido
+                        <mat-error *ngIf="formulario.get('campo1')?.hasError('required')">Campo requerido
                         </mat-error>
                     </mat-form-field>
                 </div>
@@ -351,7 +351,7 @@
                     <mat-form-field appearance="outline">
                         <mat-label>Campo 2</mat-label>
                         <input matInput type="text" placeholder="Campo" formControlName="campo2" (blur)="changeForm(i)">
-                        <mat-error *ngIf="formIdentificacionOrganismo2[i].get('campo2')?.hasError('required')">Campo requerido
+                        <mat-error *ngIf="formulario.get('campo2')?.hasError('required')">Campo requerido
                         </mat-error>
                     </mat-form-field>
                 </div>
@@ -359,7 +359,7 @@
                     <mat-form-field appearance="outline">
                         <mat-label>Campo 3</mat-label>
                         <input matInput type="text" placeholder="Campo" formControlName="campo3" (blur)="changeForm(i)">
-                        <mat-error *ngIf="formIdentificacionOrganismo2[i].get('campo3')?.hasError('required')">Campo requerido
+                        <mat-error *ngIf="formulario.get('campo3')?.hasError('required')">Campo requerido
                         </mat-error>
                     </mat-form-field>
                 </div>
@@ -367,7 +367,7 @@
                     <mat-form-field appearance="outline">
                         <mat-label>Campo 4</mat-label>
                         <input matInput type="text" placeholder="Campo" formControlName="campo4" (blur)="changeForm(i)">
-                        <mat-error *ngIf="formIdentificacionOrganismo2[i].get('campo4')?.hasError('required')">Campo requerido
+                        <mat-error *ngIf="formulario.get('campo4')?.hasError('required')">Campo requerido
                         </mat-error>
                     </mat-form-field>
                 </div>
@@ -429,21 +429,21 @@
             <div class="row">
                 <div class="col-8">
                     <div class="row" *ngFor="let j of contadorTelefonoForm1">
-                        <div class="col-8" *ngIf="formIdentificacionOrganismo2[i].get('telefono' + j)">
+                        <div class="col-8" *ngIf="formulario.get('telefono' + j)">
                             <mat-form-field appearance="outline">
                                 <mat-label>Número teléfonico {{ i }}</mat-label>
                                 <input matInput type="text" placeholder="Tel" formControlName="telefono{{ j }}" />
-                                <mat-error *ngIf="formIdentificacionOrganismo2[i].get('telefono' + j)?.hasError('required')">Campo requerido</mat-error>
-                                <mat-error *ngIf="formIdentificacionOrganismo2[i].get('telefono' + i)?.hasError('minlength')">El campo debe tener 7 caracteres</mat-error>
-                                <mat-error *ngIf="formIdentificacionOrganismo2[i].get('telefono' + i)?.hasError('maxlength')">El campo debe tener 10 caracteres</mat-error>
-                                <mat-error *ngIf="formIdentificacionOrganismo2[i].get('telefono' + i)?.hasError('pattern')">Debe contener solo números</mat-error>
+                                <mat-error *ngIf="formulario.get('telefono' + j)?.hasError('required')">Campo requerido</mat-error>
+                                <mat-error *ngIf="formulario.get('telefono' + i)?.hasError('minlength')">El campo debe tener 7 caracteres</mat-error>
+                                <mat-error *ngIf="formulario.get('telefono' + i)?.hasError('maxlength')">El campo debe tener 10 caracteres</mat-error>
+                                <mat-error *ngIf="formulario.get('telefono' + i)?.hasError('pattern')">Debe contener solo números</mat-error>
                             </mat-form-field>
                         </div>
                         <div class="col-4">
                             <mat-form-field appearance="outline">
                                 <mat-label>Extensión</mat-label>
                                 <input matInput type="text" placeholder="Ext" formControlName="ext{{ j }}" />
-                                <mat-error *ngIf="formIdentificacionOrganismo2[i].get('ext' +j)?.hasError('required')">Campo requerido</mat-error>
+                                <mat-error *ngIf="formulario.get('ext' +j)?.hasError('required')">Campo requerido</mat-error>
                             </mat-form-field>
                             <span class="spanDeleteicon" *ngIf="j>1">
                     <mat-icon class="deleteIcon" (click)="eliminarTelefono(j)">delete</mat-icon>
@@ -465,13 +465,13 @@
                 </div>
                 <div class="col-8">
                     <div class="row" *ngFor="let j of contadorEMailForm1">
-                        <div class="col-11" *ngIf="formIdentificacionOrganismo2[i].get('email' + j)">
+                        <div class="col-11" *ngIf="formulario.get('email' + j)">
                             <mat-form-field appearance="outline">
                                 <mat-label>Correo electrónico {{ j }}</mat-label>
                                 <input matInput type="text" placeholder="Correo electrónico" formControlName="email{{ j }}" />
-                                <mat-error *ngIf="formIdentificacionOrganismo2[i].get('email' + j)?.hasError('required')">Campo requerido</mat-error>
-                                <mat-error *ngIf="formIdentificacionOrganismo2[i].get('email' + j)?.hasError('email')">Correo electrónico no válido</mat-error>
-                                <mat-error *ngIf="formIdentificacionOrganismo2[i].get('email')?.hasError('pattern')">Debe contener un dominio valido</mat-error>
+                                <mat-error *ngIf="formulario.get('email' + j)?.hasError('required')">Campo requerido</mat-error>
+                                <mat-error *ngIf="formulario.get('email' + j)?.hasError('email')">Correo electrónico no válido</mat-error>
+                                <mat-error *ngIf="formulario.get('email')?.hasError('pattern')">Debe contener un dominio valido</mat-error>
                             </mat-form-field>
                         </div>
                         <div class="col-1" *ngIf="i > 0">
