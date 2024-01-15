@@ -13,6 +13,8 @@ import {MatRadioModule} from '@angular/material/radio';
 import { MatMomentDateModule, MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import * as _moment from 'moment';
+import { AgendaComponent } from './agenda/agenda.component';
+import { FullCalendarModule } from '@fullcalendar/angular';
 
 const moment = _moment;
 
@@ -30,7 +32,7 @@ export const MY_FORMATS = {
 };
 
 @NgModule({
-  declarations: [DashboardComponent, GestiondocComponent],
+  declarations: [DashboardComponent, GestiondocComponent, AgendaComponent],
   imports: [
     CommonModule,
     FormsModule,
@@ -41,7 +43,8 @@ export const MY_FORMATS = {
     MatIconModule,
     ReactiveFormsModule,
     MatRadioModule,
-    MatMomentDateModule
+    MatMomentDateModule,
+    FullCalendarModule
   ],
   providers: [
     // Configura los proveedores para el formato de fecha

@@ -9,6 +9,9 @@ import { DialogCustomWithTemplateComponent } from './dialogCustom/dialog-custom-
 import { FiltersComponent } from './filters/filters.component';
 import { FormsModule } from '@angular/forms';
 import { FileInputComponent } from './file-input/file-input.component';
+import { CalendarComponent } from './calendar/calendar.component';
+import { CalendarModule, DateAdapter } from 'angular-calendar';
+import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 
 @NgModule({
   declarations: [
@@ -18,10 +21,13 @@ import { FileInputComponent } from './file-input/file-input.component';
     DialogCustomComponent,
     DialogCustomWithTemplateComponent,
     FiltersComponent,
-    FileInputComponent
+    FileInputComponent,
+    CalendarComponent
   ],
-  imports: [CommonModule, MaterialModule,
-    FormsModule],
-  exports: [TabletComponent, SnackbarComponent, LoadingComponent, FiltersComponent, FileInputComponent],
+  imports: [CommonModule, MaterialModule, FormsModule, CalendarModule.forRoot({
+    provide: DateAdapter,
+    useFactory: adapterFactory,
+  })],
+  exports: [TabletComponent, SnackbarComponent, LoadingComponent, FiltersComponent, FileInputComponent, CalendarComponent],
 })
 export class SharedModule { }
