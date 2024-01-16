@@ -36,8 +36,13 @@
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Buscar</mat-label>
-            <mat-icon matSuffix>search</mat-icon>
-            <input matInput placeholder="Buscar..." [(ngModel)]="searchTerm" (input)="onSearch()" />
+            <input matInput placeholder="Buscar..." [(ngModel)]="searchTerm" (input)="onSearch()">
+            <button matSuffix mat-icon-button aria-label="Clear">
+              <mat-icon>search</mat-icon>
+            </button>
+            <button matSuffix mat-icon-button aria-label="Clear" (click)="searchTerm=''" *ngIf="searchTerm">
+              <mat-icon>close</mat-icon>
+            </button>
           </mat-form-field>
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1">
@@ -419,7 +424,8 @@
   <label mat-dialog-title class="label-modal">&nbsp; Cargar Documento</label>
   <div mat-dialog-content>
     <label for="btnCargarDoc">Soporte Documental</label><br>
-    <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, '')"></app-file-input>
+    <app-file-input [acceptedFileType]="'application/pdf'"
+      (fileChanged)="handleFileChange($event, '')"></app-file-input>
   </div>
   <div mat-dialog-actions>
     <button mat-stroked-button color="primary" mat-dialog-close>
