@@ -36,11 +36,11 @@
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Buscar</mat-label>
-            <input matInput placeholder="Buscar..." [(ngModel)]="searchTerm" (input)="onSearch()">
+            <input matInput placeholder="Buscar..." [(ngModel)]="searchTerm" (input)="onSearch(0)">
             <button matSuffix mat-icon-button aria-label="Clear">
               <mat-icon>search</mat-icon>
             </button>
-            <button matSuffix mat-icon-button aria-label="Clear" (click)="searchTerm=''" *ngIf="searchTerm">
+            <button matSuffix mat-icon-button aria-label="Clear" (click)="resetSearch(0)" *ngIf="searchTerm">
               <mat-icon>close</mat-icon>
             </button>
           </mat-form-field>
@@ -145,8 +145,13 @@
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Buscar</mat-label>
-            <mat-icon matSuffix>search</mat-icon>
-            <input matInput placeholder="Buscar..." />
+            <input matInput placeholder="Buscar..." [(ngModel)]="searchTerm" (input)="onSearch(1)">
+            <button matSuffix mat-icon-button aria-label="Clear">
+              <mat-icon>search</mat-icon>
+            </button>
+            <button matSuffix mat-icon-button aria-label="Clear" (click)="resetSearch(1)" *ngIf="searchTerm">
+              <mat-icon>close</mat-icon>
+            </button>
           </mat-form-field>
         </mat-grid-tile>
         <!--<mat-grid-tile colspan="1" rowspan="1">
@@ -347,19 +352,7 @@
     <app-tablet *ngIf="orfeo == 1" [data]="documentosdeOrfeoTable" [headers]="headersOrfeo" [actions]="actionsOrfeo"
       (actionClicked)="openModalAddRadicado($event)"></app-tablet>
     <hr color="gray" width="100%" size="2" align="left" />
-    <br>
-    <div class="form2" *ngIf="documentos == 1">
-      <mat-grid-list cols="6" rowHeight="83px">
-        <mat-grid-tile colspan="2" rowspan="1">
-          <mat-form-field appearance="outline">
-            <mat-label>Hay hallazgos?</mat-label>
-            <mat-select>
-              <mat-option value="suboption3">Si</mat-option>
-            </mat-select>
-          </mat-form-field>
-        </mat-grid-tile>
-      </mat-grid-list>
-    </div>
+    <br>    
     <div class="padre" *ngIf="documentos == 1">
       <div class="icon">
         <mat-icon style="color: #0062A9">folder_open</mat-icon>
