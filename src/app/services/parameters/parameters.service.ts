@@ -63,6 +63,40 @@ export class ParametersService {
     );
   }
 
+  GetAllTarifas() {
+    return this.http.get<any>(`${this.apiUrl}Parametros/GetAllTarifas`).pipe(
+      map((result) => {
+        if (result.isSuccess) {
+          return result.result;
+        } else {
+          console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+          return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+        }
+      }),
+      catchError((error) => {
+        console.error(error); // Manejo de errores en la solicitud HTTP
+        return of(undefined); // Otra forma de devolver undefined en caso de error
+      })
+    );
+  }
+
+  GeAllparametrosDias() {
+    return this.http.get<any>(`${this.apiUrl}Parametros/GeAllparametrosDias`).pipe(
+      map((result) => {
+        if (result.isSuccess) {
+          return result.result;
+        } else {
+          console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+          return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+        }
+      }),
+      catchError((error) => {
+        console.error(error); // Manejo de errores en la solicitud HTTP
+        return of(undefined); // Otra forma de devolver undefined en caso de error
+      })
+    );
+  }
+
   getComponentesPorMatriz(idParametro:number, idMatriz: any) {
     return this.http
       .get<any>(
@@ -630,6 +664,24 @@ export class ParametersService {
 
   EditMetodo(data:any){
     return this.http.put<responseRegister>(`${this.apiUrl}Metodo/EditMetodo`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+        return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  EditTarifa(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}Parametros/EditTarifaById`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);

@@ -11,6 +11,7 @@ const ELEMENT_DATA: any[] = [
   { id: 4, name: 'Alertas' },
   { id: 5, name: 'Comunicados' },
   { id: 6, name: 'Tarifas' },
+  { id: 7, name: 'Parámetros por días'}
 ];
 
 @Component({
@@ -81,6 +82,10 @@ export class ParametersComponent {
         } else if (actionElement.element.id === 6 ) {
           this.router.navigate([
             `/admin/parametros-tarifas/`,
+          ]);
+        } else if (actionElement.element.id === 7 ) {
+          this.router.navigate([
+            `/admin/parametros-por-dias/`,
           ]);
         }
 

@@ -1,7 +1,7 @@
 <div class="content">
     <div class="row">
         <div class="col">
-            <h2 class="title content-Form">Parámetros Matrices</h2>
+            <h2 class="title content-Form">Administración de tarifas</h2>
         </div>
 
     </div>
@@ -20,28 +20,31 @@
     </p>
 
     <div class="row">
-        <div class="col">
-            <h2 class="title content-Form">Administración Tarifas</h2>
-        </div>
-        <div class="col"></div>
-    </div>
-
-    <div class="row">
         <app-tablet [data]="yourData" [headers]="yourHeaders" [actions]="yourActions" (actionClicked)="handleAction($event)" *ngIf="isLoading"></app-tablet>
     </div>
 </div>
 
 <ng-template #template2>
-    <h1 mat-dialog-title> Matriz</h1>
+    <h1 mat-dialog-title>$ Tarifa</h1>
+    <h3>Proporcióname el nombre y el valor de la tarifa que deseas aplicar. Ten en cuenta que cualquier cambio en el valor de la tarifa afectará de inmediato el resultado en nuestro simulador de cotización. Además, esta variación se reflejará directamente en la cotización final dentro de las solicitudes de acreditación y autorización.</h3>
     <div mat-dialog-content>
         <form [formGroup]="parametersForm">
-            <mat-form-field>
-                <input matInput placeholder="Nombre nueva matriz" formControlName="descripcion" />
-                <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('required')">Campo requerido</mat-error>
-                <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
-                <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
-            </mat-form-field>
-            <input type="hidden" formControlName="id" />
+           <p> <mat-form-field>
+                <input matInput placeholder="Nombre tarifa" formControlName="concepto" />
+                <mat-error *ngIf="parametersForm.get('concepto')?.hasError('required')">Campo requerido</mat-error>
+                <mat-error *ngIf="parametersForm.get('concepto')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                <mat-error *ngIf="parametersForm.get('concepto')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+            </mat-form-field></p>
+            <p>
+                <mat-form-field>
+                    <input matInput placeholder="Nombre tarifa" formControlName="valorDia" />
+                    <mat-error *ngIf="parametersForm.get('valorDia')?.hasError('required')">Campo requerido</mat-error>
+                    <mat-error *ngIf="parametersForm.get('valorDia')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                    <mat-error *ngIf="parametersForm.get('valorDia')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+                </mat-form-field>  
+            </p>
+            <input type="hidden" formControlName="idtarifas" />
+            <input type="hidden" formControlName="idConceptostarifas" />
         </form>
     </div>
     <div mat-dialog-actions>

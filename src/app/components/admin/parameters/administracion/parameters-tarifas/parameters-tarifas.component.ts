@@ -25,7 +25,7 @@ export class ParametersTarifasComponent {
   @ViewChild('template2', { static: true })
   editTemplate!: TemplateRef<any>;
 
-  yourHeaders: any[] = [{ name: 'MATRIZ', descripcion: 'descripcion' }];
+  yourHeaders: any[] = [{ name: 'Concepto', descripcion: 'concepto' }];
   yourData: any[] = [];
 
   dataStatic: any[] = [];
@@ -52,8 +52,10 @@ export class ParametersTarifasComponent {
     private snackbarService: SnackbarService,
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50), this.noSpecialCharsValidator()]],
-      id: ['', [Validators.nullValidator]]
+      concepto: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
+      idtarifas: ['', [Validators.nullValidator]],
+      idConceptostarifas: ['', [Validators.nullValidator]],
+      valorDia: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(10)]],
     });
     this.getUserData();
   }
@@ -95,7 +97,7 @@ export class ParametersTarifasComponent {
   }
 
   getAllMatriz() {
-    this.parametersService.getAllArrays(parseInt(this.idParametro)).subscribe((data) => {
+    this.parametersService.GetAllTarifas().subscribe((data) => {
       if (data) {
         this.yourData = data;
         this.dataStatic = data;
@@ -108,9 +110,9 @@ export class ParametersTarifasComponent {
 
   onSearch() {
     this.yourData = this.dataStatic.filter((item: any) =>
-      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+      item.concepto.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
-    console.log(this.yourData);
+    console.log(this.yourData); 
     this.tableComp.cargeData();
   }
 
@@ -123,13 +125,16 @@ export class ParametersTarifasComponent {
 
   onSave() {
     const data={
-      "idMatriz": this.parametersForm.value.id,
-      "descripcion": this.parametersForm.value.descripcion,
-      "acreditacionAutorizacion": parseInt(this.idParametro),
-      "fechaCreacion": new Date(),
-      "usuarioCreacion": this.rolUser + '-' + this.nameUser,
-      "usuarioModificacion": this.rolUser,
-      "fechaModificacion": new Date(),
+      idtarifas : this.parametersForm.value.idtarifas,
+      idConceptostarifas : this.parametersForm.value.idConceptostarifas,
+      concepto : this.parametersForm.value.concepto,
+      valorDia : this.parametersForm.value.valorDia,
+      fechaCreacion: new Date(),
+      usuarioCreacion: this.rolUser + '-' + this.nameUser,
+      usuarioModificacion: this.rolUser,
+      fechaModificacion: new Date(),
+      message: "string",
+      issucess: true
     }
 
     if (this.parametersForm.valid) {
@@ -146,7 +151,7 @@ export class ParametersTarifasComponent {
             }
           );
       } else if (this.action == "Editar") {
-        this.parametersService.editMatriz(data).subscribe(
+        this.parametersService.EditTarifa(data).subscribe(
           data=>{
             if (data) {
               this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
@@ -164,7 +169,7 @@ export class ParametersTarifasComponent {
 
   }
 
-  createMatriz(){
+  createTarifa(){
     this.parametersForm.reset();
     this.parametersForm.patchValue({
       id:  0
@@ -198,10 +203,12 @@ export class ParametersTarifasComponent {
     } else if (Action.update === actionElement.action) {
       this.action = 'Editar';
       this.parametersForm.patchValue({
-        descripcion: actionElement.element.descripcion,
-        id:  actionElement.element.idMatriz
+        concepto: actionElement.element.concepto,
+        idtarifas:  actionElement.element.idtarifas,
+        idConceptostarifas: actionElement.element.idConceptostarifas,
+        valorDia:  actionElement.element.valorDia,
       });
-      this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
+      this.openDialogWithTemplate(this.editTemplate, '550px', '600px');
   }
 }
 }
