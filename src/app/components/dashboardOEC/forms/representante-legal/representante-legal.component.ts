@@ -2,8 +2,6 @@ import { Component, Input, OnInit } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
-  FormGroupDirective,
-  NonNullableFormBuilder,
   Validators,
 } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -32,7 +30,7 @@ export class RepresentanteLegalComponent implements OnInit {
   cityList2: Cities[] = [];
   deptoList2: Cities[] = [];
   idRepresentante = 0;
-  tipoRepSelect =  {id:0, name:''};
+  tipoRepSelect = { id: 0, name: '' };
 
   tipoRepresentante = [
     {
@@ -90,7 +88,7 @@ export class RepresentanteLegalComponent implements OnInit {
       email2: ['', Validators.nullValidator],
       email3: ['', Validators.nullValidator],
       email4: ['', Validators.nullValidator],
-      autorizoEmail : [true, [Validators.requiredTrue]]
+      autorizoEmail: [true, [Validators.requiredTrue]]
     });
   }
 
@@ -109,7 +107,7 @@ export class RepresentanteLegalComponent implements OnInit {
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
     this.getUserData();
     this.routeActive.paramMap.subscribe((params) => {
-      this.origen= params.get('origen');
+      this.origen = params.get('origen');
       if (this.origen == 'verSolicitud') {
         this.formRepresentanteLegal.disable();
       }
@@ -125,7 +123,6 @@ export class RepresentanteLegalComponent implements OnInit {
   getUserData() {
     this.IdUsuario = this.isAuthenticated?.result?.idUser;
   }
-
 
   getDataSolicitud() {
     let isSol = parseInt(this.idSolicitud);
@@ -149,25 +146,22 @@ export class RepresentanteLegalComponent implements OnInit {
             email3: data.result?.email[2],
             email4: data.result?.email[3]
           })
-          this.tipoRepSelect = {id: 1, name: 'Principal Titular', } ;
-
-        } 
+          this.tipoRepSelect = { id: 1, name: 'Principal Titular', };
+        }
       });
 
-      this.solicitudesSrv
+    this.solicitudesSrv
       .getDocRepresentante(isSol, this.tipoSolicitud)
       .subscribe((data: any) => {
         if (data !== undefined) {
-          this.docTitular =data.result?.documentoTitular.name
-          this.docSuplente =data.result?.documentoSuplente.name
-          this.certificadoNombramiento =data.result?.documentoNombremiento.name
-        } 
+          this.docTitular = data.result?.documentoTitular.name
+          this.docSuplente = data.result?.documentoSuplente.name
+          this.certificadoNombramiento = data.result?.documentoNombremiento.name
+        }
       });
-
-      
   }
 
-  onSubmit() {}
+  onSubmit() { }
 
   agregarEmail() {
     if (this.contadorEMailForm1.length < 4) {
@@ -230,14 +224,17 @@ export class RepresentanteLegalComponent implements OnInit {
   formChange(event: any) {
     if (event === 'siguiente') {
       if (this.origen == 'verSolicitud') {
-        this.contador ++
+        this.contador++
         this.solicitudesSrv.setbtnFInalPaso1(true);
-          this.solicitudesSrv.setFormValidity(true);
+        this.solicitudesSrv.setFormValidity(true);
       }
       if (this.contador === 0 && this.formRepresentanteLegal.valid) {
         this.registerPaso1();
+      } else if (this.contador === 0 && !this.formRepresentanteLegal.valid) {
+        this.snackbarService.open('Pr favor valida la información del formulario', 'Error', 'error');
       }
       if (this.contador === 1) {
+        this.registerPaso2();
       }
     }
     if (event === 'atras') {
@@ -257,15 +254,15 @@ export class RepresentanteLegalComponent implements OnInit {
 
   registerPaso1() {
     console.log('paSO 1');
-   /*  this.tipoRespresentanteSelect =
-      this.formRepresentanteLegal.value.idRepresentante; */
+    /*  this.tipoRespresentanteSelect =
+       this.formRepresentanteLegal.value.idRepresentante; */
     const fechaActual = new Date();
     const fechaFormateada = fechaActual.toISOString();
     let data = {
       idSolicitud: this.idSolicitud,
       IdTipoSolicitud: this.tipoSolicitud,
       representante: {
-        idRepresentante: 0,
+        idRepresentante: this.formRepresentanteLegal.value.tipoRepresentante,
         nombreCompleto: this.formRepresentanteLegal.value.name,
         idTipoRepresentante:
           this.formRepresentanteLegal.value.idTipoRepresentante,
@@ -303,7 +300,7 @@ export class RepresentanteLegalComponent implements OnInit {
     const fechaFormateada = fechaActual.toISOString();
     let data = {
       idSolicitud: this.idSolicitud,
-      IdTipoSolicitud:  this.tipoSolicitud,
+      IdTipoSolicitud: this.tipoSolicitud,
       representante: null,
       representanteDocumentacion: {
         idRepresentante: 0,

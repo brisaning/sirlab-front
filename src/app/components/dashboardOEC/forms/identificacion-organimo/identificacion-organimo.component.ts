@@ -459,8 +459,9 @@ export class IdentificacionOrganimoComponent implements OnInit {
             if (!this.formIdentificacionOrganismo2[0].valid) {
               this.snackbarService.open('No se guardarán los cambios de formularios no diligenciados correctamente.', 'Advertencia', 'warning');
               this.contador++
+            } else {
+              this.armarDataForm2();
             }
-            this.armarDataForm2();
           }
 
 
