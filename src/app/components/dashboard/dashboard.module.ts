@@ -15,6 +15,7 @@ import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/materia
 import * as _moment from 'moment';
 import { AgendaComponent } from './agenda/agenda.component';
 import { FullCalendarModule } from '@fullcalendar/angular';
+import { AdmGrupoAcreditacionComponent } from './adm-grupo-acreditacion/adm-grupo-acreditacion.component';
 
 const moment = _moment;
 
@@ -32,7 +33,7 @@ export const MY_FORMATS = {
 };
 
 @NgModule({
-  declarations: [DashboardComponent, GestiondocComponent, AgendaComponent],
+  declarations: [DashboardComponent, GestiondocComponent, AgendaComponent, AdmGrupoAcreditacionComponent],
   imports: [
     CommonModule,
     FormsModule,

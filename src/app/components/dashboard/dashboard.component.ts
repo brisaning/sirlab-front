@@ -62,6 +62,11 @@ export class DashboardComponent {
         title: 'Agenda',
         path: '/dashboard/agenda',
         icon: 'calendar_month',
+      },
+      {
+        title: 'Adm. grupo de acreditación',
+        path: '/dashboard/adm-grupo-acreditacion',
+        icon: 'badge',
       }
     ],
   };
