@@ -15,8 +15,10 @@ export class MiorganizacionComponent implements OnInit {
   btnFInalPaso1Valid = false;
   textoBtnAtras = 'ATRÁS';
   textBtnSiguiente = 'SIGUIENTE';
-  tipoSolicitud = 1;
+  tipoSolicitud = 3;
   stepFinish = 4;
+
+  paginaInit=true;
 
   //pasos:  identificacionOrgnismo - representanteLegal -PrevencioConflicto - seleccionMatrice - alcance - TalentoHumano - firmayEnvio
 
@@ -29,16 +31,10 @@ export class MiorganizacionComponent implements OnInit {
     private solicitudesSrv: SolicitudesService,
     private snackbarService: SnackbarService,
     private routeActive: ActivatedRoute,) {
-         this.routeActive.paramMap.subscribe((params) => {
-            const idsol= params.get('idSolicitud')
-            this.idSolicitud = idsol?idsol:'';
-            if (this.idSolicitud !== '0') {
-              this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
-              this.getSolicitudById();
-            }
-          });
+     
+          this.solicitudesSrv.setIdSolicitud(0);
 
-          this.solicitudesSrv.setTipoSolicitud(1);
+          this.solicitudesSrv.setTipoSolicitud(3);
   }
 
   ngOnInit() {
@@ -53,20 +49,7 @@ export class MiorganizacionComponent implements OnInit {
     });
   }
 
-  getSolicitudById(){
-   if (this.idSolicitud && this.idSolicitud!== '0' ) {
-    let idSol = parseInt(this.idSolicitud);
-    this.solicitudesSrv.getSolicitudById(idSol).subscribe((solicitud : any)=> {
-      console.log('entro', solicitud);
-      if (solicitud.result.existe){
-        this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
-        this.currentStep = solicitud.result.paso;
-        this.solicitudesSrv.setCurrentStep(this.currentStep);
-      } else {
-        this.snackbarService.open('No se encuentra la solicitus', 'Error', 'error');
-      }
-    });
-   }
+  getInfoOrganizacion(){
 
   }
 

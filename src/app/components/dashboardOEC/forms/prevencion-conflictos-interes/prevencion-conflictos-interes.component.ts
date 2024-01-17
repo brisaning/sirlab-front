@@ -78,6 +78,15 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     });
   }
 
+  noSpecialCharsValidator() {
+    return (control: { value: string; }) => {
+      const regex = /^[a-zA-Z\s]+$/;
+      const isValid = regex.test(control.value);
+
+      return isValid ? null : { invalidChars: true };
+    };
+  }
+
   origen :any;
   ngOnInit(): void {
     this.agregarNuevoFormulario();
@@ -187,12 +196,12 @@ export class PrevencionConflictosInteresComponent implements OnInit {
       const nuevoFormulario = this.fb.group({
         nombre: [
           datos.nombreRepresentante || '',
-          [Validators.required, Validators.minLength(6), Validators.maxLength(50)]
+          [Validators.required, Validators.minLength(6), Validators.maxLength(50), this.noSpecialCharsValidator()]
         ],
         tipoRepresentante: [datos.idTipoPersona || '', Validators.required],
         nombreAsesor: [
           datos.nombreAsesor || '',
-          [Validators.required, Validators.minLength(6), Validators.maxLength(50)]
+          [Validators.required, Validators.minLength(6), Validators.maxLength(50), this.noSpecialCharsValidator()]
         ],
         fechaRadicado: [datos.fechaFinalInforme || '', Validators.required]
       });
@@ -210,12 +219,12 @@ export class PrevencionConflictosInteresComponent implements OnInit {
       const nuevoFormulario = this.fb.group({
         nombre2: [
           datos.nombreRepresentante || '',
-          [Validators.required, Validators.minLength(6), Validators.maxLength(50)]
+          [Validators.required, Validators.minLength(6), Validators.maxLength(50), this.noSpecialCharsValidator()]
         ],
         tipoRepresentante2: [datos.idTipoPersona || '', Validators.required],
         nombreAsesor2: [
           datos.nombreAsesor || '',
-          [Validators.required, Validators.minLength(6), Validators.maxLength(50)]
+          [Validators.required, Validators.minLength(6), Validators.maxLength(50), this.noSpecialCharsValidator()]
         ],
         fechaRadicado2: [datos.fechaFinalInforme || '', Validators.required]
       });

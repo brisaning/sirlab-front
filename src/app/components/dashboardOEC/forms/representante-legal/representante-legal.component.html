@@ -22,6 +22,7 @@
                         <mat-error *ngIf="formRepresentanteLegal.get('name')?.hasError('required')">Campo requerido</mat-error>
                         <mat-error *ngIf="formRepresentanteLegal.get('name')?.hasError('minlength')">Debe tener mínimo 6 caracteres</mat-error>
                         <mat-error *ngIf="formRepresentanteLegal.get('name')?.hasError('maxlength')">Debe tener máximo 50 caracteres</mat-error>
+                        <mat-error *ngIf="formRepresentanteLegal.get('name')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                     </mat-form-field>
                 </div>
 
@@ -96,7 +97,8 @@
             <div class="row">
                 <h5>Correo electrónico</h5>
                 <p>
-                    <mat-checkbox color='primary' checked="checked">Autorizo las comunicaciones restantes del proceso sean enviados al (los) siguiente(s) correo(s):</mat-checkbox>
+                    <mat-checkbox color='primary' checked="checked" formControlName="autorizoEmail">Autorizo las comunicaciones restantes del proceso sean enviados al (los) siguiente(s) correo(s):</mat-checkbox>
+                    <mat-error *ngIf="formRepresentanteLegal.get('autorizoEmail')?.hasError('required')">Campo requerido</mat-error>    
                 </p>
                 <div class="col-8">
                     <div class="row" *ngFor="let i of contadorEMailForm1">

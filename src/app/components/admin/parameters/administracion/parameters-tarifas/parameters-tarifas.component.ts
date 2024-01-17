@@ -25,7 +25,10 @@ export class ParametersTarifasComponent {
   @ViewChild('template2', { static: true })
   editTemplate!: TemplateRef<any>;
 
-  yourHeaders: any[] = [{ name: 'Concepto', descripcion: 'concepto' }];
+  yourHeaders: any[] = [
+    { name: 'Concepto', descripcion: 'concepto' },
+    { name: 'Valor día', descripcion: 'valorDia' }
+  ];
   yourData: any[] = [];
 
   dataStatic: any[] = [];

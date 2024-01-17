@@ -71,7 +71,7 @@ export class ParametersActividadesAutorizacionComponent {
     private snackbarService: SnackbarService,
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(50), this.noSpecialCharsValidator()]],
+      descripcion: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(50)]],
       id:['', [Validators.nullValidator]]
     });
 
@@ -236,7 +236,7 @@ export class ParametersActividadesAutorizacionComponent {
   }
 
   createActivity(origen:string) {
-    this.titleActividad = origen;
+    this.titleActividad = 'CREAR ' + origen;
     this.parametersForm.patchValue({
       descripcion: '',
       id:0

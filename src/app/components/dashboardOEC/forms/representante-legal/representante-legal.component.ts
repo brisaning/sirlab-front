@@ -71,7 +71,7 @@ export class RepresentanteLegalComponent implements OnInit {
     private routeActive: ActivatedRoute
   ) {
     this.formRepresentanteLegal = this.fb.group({
-      name: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(50)]],
+      name: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(50), this.noSpecialCharsValidator()]],
       tipoRepresentante: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(10)]],
       identificationNumber: [
         '',
@@ -90,6 +90,7 @@ export class RepresentanteLegalComponent implements OnInit {
       email2: ['', Validators.nullValidator],
       email3: ['', Validators.nullValidator],
       email4: ['', Validators.nullValidator],
+      autorizoEmail : [true, [Validators.requiredTrue]]
     });
   }
 
@@ -97,7 +98,6 @@ export class RepresentanteLegalComponent implements OnInit {
     return (control: { value: string; }) => {
       const regex = /^[a-zA-Z\s]+$/;
       const isValid = regex.test(control.value);
-
       return isValid ? null : { invalidChars: true };
     };
   }

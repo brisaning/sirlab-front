@@ -48,10 +48,19 @@ export class FirmayEnvioComponent implements OnInit {
     private routeActive: ActivatedRoute
   ) {
     this.responsableForm = this.fb.group({
-      responsable: ['', [Validators.required]],
-      cargo: ['', [Validators.required, Validators.minLength(6)]],
+      responsable: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(30), this.noSpecialCharsValidator() ]],
+      cargo: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(30), this.noSpecialCharsValidator() ]],
     });
     this.getUserData();
+  }
+
+  noSpecialCharsValidator() {
+    return (control: { value: string; }) => {
+      const regex = /^[a-zA-Z\s]+$/;
+      const isValid = regex.test(control.value);
+
+      return isValid ? null : { invalidChars: true };
+    };
   }
 
   origen: any;

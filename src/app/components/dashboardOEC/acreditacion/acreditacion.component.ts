@@ -42,7 +42,7 @@ export class AcreditacionComponent {
               this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
               this.getSolicitudById();
             } else {
-              this.solicitudesSrv.setCurrentStep(1);
+              this.solicitudesSrv.setCurrentStep(3);
             }
           });
 

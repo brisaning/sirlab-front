@@ -151,6 +151,7 @@
                 <mat-form-field appearance="outline">
                     <mat-label>Campo 1</mat-label>
                     <input matInput type="text" placeholder="Campo" formControlName="campo5" (blur)="changeForm()">
+                    <mat-error *ngIf="formIdentificacionOrganismo1.get('campo5')?.hasError('maxlength')">El campo debe tener máximo 30 caracteres</mat-error>
                 </mat-form-field>
             </div>
             <div class="col-3">
@@ -162,8 +163,7 @@
                         <mat-form-field appearance="outline">
                             <mat-label>Campo 2</mat-label>
                             <input matInput type="text" placeholder="campo" formControlName="campo6" (blur)="changeForm()">
-                            <mat-error *ngIf="formIdentificacionOrganismo1.get('campo6')?.hasError('minlength')">El campo debe tener mínimo 1 caracteres</mat-error>
-                            <mat-error *ngIf="formIdentificacionOrganismo1.get('campo6')?.hasError('maxlength')">El campo debe tener máximo 10 caracteres</mat-error>
+                            <mat-error *ngIf="formIdentificacionOrganismo1.get('campo6')?.hasError('maxlength')">El campo debe tener máximo 30 caracteres</mat-error>
                         </mat-form-field>
                     </div>
                 </div>
@@ -173,7 +173,7 @@
                     <mat-label>Campo 3</mat-label>
                     <input matInput type="text" placeholder="campo" formControlName="campo7" (blur)="changeForm()">
                     <mat-error *ngIf="formIdentificacionOrganismo1.get('campo7')?.hasError('minlength')">El campo debe tener mínimo 1 caracteres</mat-error>
-                    <mat-error *ngIf="formIdentificacionOrganismo1.get('campo7')?.hasError('maxlength')">El campo debe tener máximo 10 caracteres</mat-error>
+                    <mat-error *ngIf="formIdentificacionOrganismo1.get('campo7')?.hasError('maxlength')">El campo debe tener máximo 30 caracteres</mat-error>
                 </mat-form-field>
             </div>
             <div class="col-3">
@@ -181,7 +181,7 @@
                     <mat-label>Campo 4</mat-label>
                     <input matInput type="text" placeholder="campo" formControlName="campo8" (blur)="changeForm()">
                     <mat-error *ngIf="formIdentificacionOrganismo1.get('campo8')?.hasError('minlength')">El campo debe tener mínimo 1 caracteres</mat-error>
-                    <mat-error *ngIf="formIdentificacionOrganismo1.get('campo8')?.hasError('maxlength')">El campo debe tener máximo 10 caracteres</mat-error>
+                    <mat-error *ngIf="formIdentificacionOrganismo1.get('campo8')?.hasError('maxlength')">El campo debe tener máximo 30 caracteres</mat-error>
                 </mat-form-field>
             </div>
         </div>
@@ -240,7 +240,8 @@
             <div class="col-12">
                 <h4>Correo electrónico</h4>
                 <p>
-                    <mat-checkbox color='primary' checked="checked">Autorizo las comunicaciones restantes del proceso sean enviados al (los) siguiente(s) correo(s):</mat-checkbox>
+                    <mat-checkbox color='primary' checked="checked" formControlName="autorizoEmail">Autorizo las comunicaciones restantes del proceso sean enviados al (los) siguiente(s) correo(s):</mat-checkbox>
+                    <mat-error *ngIf="formIdentificacionOrganismo1.get('autorizoEmail')?.hasError('required')">Campo requerido</mat-error>
                 </p>
             </div>
             <div class="col-8">
@@ -251,7 +252,7 @@
                             <input matInput type="text" placeholder="Correo electrónico" formControlName="email{{ i }}" />
                             <mat-error *ngIf="formIdentificacionOrganismo1.get('email' + i)?.hasError('required')">Campo requerido</mat-error>
                             <mat-error *ngIf="formIdentificacionOrganismo1.get('email' + i)?.hasError('email')">Correo electrónico no válido</mat-error>
-                            <mat-error *ngIf="formIdentificacionOrganismo1.get('email')?.hasError('pattern')">Debe contener un dominio valido</mat-error>
+                            <mat-error *ngIf="formIdentificacionOrganismo1.get('email' + i)?.hasError('pattern')">Debe contener un dominio valido</mat-error>
                         </mat-form-field>
                     </div>
                     <div class="col-1" *ngIf="i > 0">
@@ -464,7 +465,8 @@
                 <div class="col-12">
                     <h4>Correo electrónico</h4>
                     <p>
-                        <mat-checkbox color='primary' checked="checked">Autorizo las comunicaciones restantes del proceso sean enviados al (los) siguiente(s) correo(s):</mat-checkbox>
+                        <mat-checkbox color='primary' checked="checked" formControlName="autorizoEmail">Autorizo las comunicaciones restantes del proceso sean enviados al (los) siguiente(s) correo(s):</mat-checkbox>
+                        <mat-error *ngIf="formIdentificacionOrganismo1.get('autorizoEmail')?.hasError('required')">Campo requerido</mat-error>
                     </p>
                 </div>
                 <div class="col-8">

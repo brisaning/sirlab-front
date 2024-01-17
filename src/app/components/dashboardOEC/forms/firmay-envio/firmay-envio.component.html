@@ -34,6 +34,9 @@
                                     <mat-label>Nombre del responsable</mat-label>
                                     <input matInput type="text" formControlName="responsable" placeholder="Nombre Apellido">
                                     <mat-error *ngIf="responsableForm.get('responsable')?.hasError('required')">Campo requerido</mat-error>
+                                    <mat-error *ngIf="responsableForm.get('responsable')?.hasError('minlength')">La contraseña debe tener al menos 6 caracteres</mat-error>
+                                    <mat-error *ngIf="responsableForm.get('responsable')?.hasError('maxlength')">La contraseña debe tener máximo 30 caracteres</mat-error>
+                                    <mat-error *ngIf="responsableForm.get('responsable')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
 
                                 </mat-form-field>
                             </div>
@@ -43,6 +46,8 @@
                                     <input matInput type="text" formControlName="cargo" placeholder="Cargo 1">
                                     <mat-error *ngIf="responsableForm.get('cargo')?.hasError('required')">Campo requerido</mat-error>
                                     <mat-error *ngIf="responsableForm.get('cargo')?.hasError('minlength')">La contraseña debe tener al menos 6 caracteres</mat-error>
+                                    <mat-error *ngIf="responsableForm.get('cargo')?.hasError('maxlength')">La contraseña debe tener máximo 30 caracteres</mat-error>
+                                    <mat-error *ngIf="responsableForm.get('cargo')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                                 </mat-form-field>
                             </div>
                         </div>

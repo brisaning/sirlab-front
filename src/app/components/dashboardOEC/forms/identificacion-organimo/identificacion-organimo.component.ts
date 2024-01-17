@@ -160,11 +160,11 @@ export class IdentificacionOrganimoComponent implements OnInit {
       campo2: ['', this.commonValidators],
       campo3: ['', this.commonValidators],
       campo4: ['', this.commonValidators],
-      campo5: ['', Validators.nullValidator],
-      campo6: ['', Validators.nullValidator],
-      campo7: ['', Validators.nullValidator],
-      campo8: ['', Validators.nullValidator],
-      direGn: ['', Validators.nullValidator],
+      campo5: ['', Validators.maxLength(30)],
+      campo6: ['', Validators.maxLength(30)],
+      campo7: ['', Validators.maxLength(30)],
+      campo8: ['', Validators.maxLength(30)],
+      direGn: ['', Validators.required],
       telefono1: [
         '',
         [
@@ -190,6 +190,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       email2: ['', Validators.nullValidator],
       email3: ['', Validators.nullValidator],
       email4: ['', Validators.nullValidator],
+      autorizoEmail : [true, [Validators.requiredTrue]]
     });
   }
 
@@ -419,6 +420,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         email2: ['', Validators.nullValidator],
         email3: ['', Validators.nullValidator],
         email4: ['', Validators.nullValidator],
+        autorizoEmail : [true, [Validators.requiredTrue]]
       });
 
       this.formIdentificacionOrganismo2.push(nuevoFormulario);
@@ -454,6 +456,10 @@ export class IdentificacionOrganimoComponent implements OnInit {
             this.solicitudesSrv.setbtnFInalPaso1(true);
             this.solicitudesSrv.setFormValidity(true);
           } else {
+            if (!this.formIdentificacionOrganismo2[0].valid) {
+              this.snackbarService.open('No se guardarán los cambios de formularios no diligenciados correctamente.', 'Advertencia', 'warning');
+              this.contador++
+            }
             this.armarDataForm2();
           }
 

@@ -44,6 +44,7 @@
                                     <mat-error *ngIf="formulario.get('nombre')?.hasError('required')">Campo requerido</mat-error>
                                     <mat-error *ngIf="formulario.get('nombre')?.hasError('minlength')">Debe tener mínimo 6 caracteres</mat-error>
                                     <mat-error *ngIf="formulario.get('nombre')?.hasError('maxlength')">Debe tener máximo 50 caracteres</mat-error>
+                                    <mat-error *ngIf="formulario.get('nombre')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                                 </mat-form-field>
                             </div>
                             <div class="col-6">
@@ -64,6 +65,7 @@
                                     <mat-error *ngIf="formulario.get('nombreAsesor')?.hasError('required')">Campo requerido</mat-error>
                                     <mat-error *ngIf="formulario.get('nombreAsesor')?.hasError('minlength')">Debe tener mínimo 6 caracteres</mat-error>
                                     <mat-error *ngIf="formulario.get('nombreAsesor')?.hasError('maxlength')">Debe tener máximo 50 caracteres</mat-error>
+                                    <mat-error *ngIf="formulario.get('nombreAsesor')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                                 </mat-form-field>
                             </div>
 
@@ -123,6 +125,7 @@
                                             <mat-error *ngIf="formulario2.get('nombre2')?.hasError('required')">Campo requerido</mat-error>
                                             <mat-error *ngIf="formulario2.get('nombre2')?.hasError('minlength')">Debe tener mínimo 6 caracteres</mat-error>
                                             <mat-error *ngIf="formulario2.get('nombre2')?.hasError('maxlength')">Debe tener máximo 50 caracteres</mat-error>
+                                            <mat-error *ngIf="formulario2.get('nombre2')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                                         </mat-form-field>
                                     </div>
                                     <div class="col-6">
@@ -143,6 +146,7 @@
                                             <mat-error *ngIf="formulario2.get('nombreAsesor2')?.hasError('required')">Campo requerido</mat-error>
                                             <mat-error *ngIf="formulario2.get('nombreAsesor2')?.hasError('minlength')">Debe tener mínimo 6 caracteres</mat-error>
                                             <mat-error *ngIf="formulario2.get('nombreAsesor2')?.hasError('maxlength')">Debe tener máximo 50 caracteres</mat-error>
+                                            <mat-error *ngIf="formulario2.get('nombreAsesor2')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                                         </mat-form-field>
                                     </div>
 
