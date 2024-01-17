@@ -58,6 +58,11 @@ export class DashboardComponent {
         path: '/dashboard/gestion-documental',
         icon: 'folder_open',
       },
+      {
+        title: 'Agenda',
+        path: '/dashboard/agenda',
+        icon: 'calendar_month',
+      }
     ],
   };
 

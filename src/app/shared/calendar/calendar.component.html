@@ -1,0 +1,13 @@
+<!-- calendario.component.html -->
+<div class="cal-container">
+    <div class="cal-header">
+        <button mat-icon-button (click)="viewDate = viewDate">
+            <mat-icon>keyboard_arrow_left</mat-icon>
+        </button>
+        <h2>{{ viewDate | date:'MMMM yyyy' }}</h2>
+        <button mat-icon-button (click)="viewDate = viewDate">
+            <mat-icon>keyboard_arrow_right</mat-icon>
+        </button>
+    </div>
+    <app-calendar></app-calendar>
+</div>

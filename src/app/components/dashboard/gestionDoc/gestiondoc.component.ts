@@ -150,6 +150,7 @@ export class GestiondocComponent {
 
   solicitudTable = ELEMENT_DATA;
   documentosdeOECTable = ELEMENT_DATA_DOCS;
+  documentosdeOECTableStatic = ELEMENT_DATA_DOCS;
   documentosdeOrfeoTable = ELEMENT_DATA_DOCS;
   documentosdeProcesoSolicitudTable = ELEMENT_DATA_DOCS;
   agendaTable: any[] = [];
@@ -185,14 +186,33 @@ export class GestiondocComponent {
     this.getAllTipoSolicitudes();
   }
 
-  onSearch() {
-    this.solicitudTable = this.dataStatic.filter(
-      (item: any) =>
-        item.nroSolicitud.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-        item.tipoSolicitud.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-        item.estadoSolicitud.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-        item.nombreOrganizacion.toLowerCase().includes(this.searchTerm.toLowerCase())
-    );
+  onSearch(type: number) {
+    if (type == 0) {
+      this.solicitudTable = this.dataStatic.filter(
+        (item: any) =>
+          item.nroSolicitud.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+          item.tipoSolicitud.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+          item.estadoSolicitud.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+          item.nombreOrganizacion.toLowerCase().includes(this.searchTerm.toLowerCase())
+      );
+    }
+    if (type == 1) {
+      this.documentosdeOECTable = this.documentosdeOECTableStatic.filter(
+        (item: any) =>
+          item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+          item.tipoDocumento.toLowerCase().includes(this.searchTerm.toLowerCase())
+      );
+    }
+  }
+
+  resetSearch(type: number) {
+    this.searchTerm = '';
+    if (type == 0) {
+      this.solicitudTable = this.dataStatic;
+    }
+    if (type == 1) {
+      this.documentosdeOECTable = this.documentosdeOECTableStatic;
+    }
   }
 
   onSearchSelect() {
@@ -280,6 +300,7 @@ export class GestiondocComponent {
           this.actividad = response.result.actividad;
           this.documentosdeOEC = response.result.documentosdeOEC;
           this.documentosdeOECTable = response.result.documentosOEC;
+          this.documentosdeOECTableStatic = response.result.documentosOEC;
           this.documentosdeOrfeoTable = response.result.documentosOrfeo;
           this.documentosdeProcesoSolicitudTable = response.result.documentosInternos;
           this.cantidadParametros = response.result.cantidadParametros;
