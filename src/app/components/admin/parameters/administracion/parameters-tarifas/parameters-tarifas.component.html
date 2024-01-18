@@ -37,7 +37,7 @@
             </mat-form-field></p>
             <p>
                 <mat-form-field>
-                    <input matInput placeholder="Nombre tarifa" formControlName="valorDia" />
+                    <input matInput placeholder="Tarifa" formControlName="valorDia" />
                     <mat-error *ngIf="parametersForm.get('valorDia')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="parametersForm.get('valorDia')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
                     <mat-error *ngIf="parametersForm.get('valorDia')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>

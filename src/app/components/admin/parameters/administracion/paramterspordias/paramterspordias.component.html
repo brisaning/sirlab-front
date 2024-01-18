@@ -30,28 +30,28 @@
     <div mat-dialog-content>
         <form [formGroup]="parametersForm">
            <p> <mat-form-field>
-                <input matInput placeholder="Desde" formControlName="desde" />
+                <input matInput type="number" placeholder="Desde" formControlName="desde" />
                 <mat-error *ngIf="parametersForm.get('desde')?.hasError('required')">Campo requerido</mat-error>
                 <mat-error *ngIf="parametersForm.get('desde')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
                 <mat-error *ngIf="parametersForm.get('desde')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
             </mat-form-field></p>
             <p>
                 <mat-form-field>
-                    <input matInput placeholder="Hasta" formControlName="hasta" />
+                    <input matInput type="number" placeholder="Hasta" formControlName="hasta" />
                     <mat-error *ngIf="parametersForm.get('hasta')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="parametersForm.get('hasta')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
                     <mat-error *ngIf="parametersForm.get('hasta')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
                 </mat-form-field>  
             </p>
             <p> <mat-form-field>
-                <input matInput placeholder="Días de visita" formControlName="diasVisita" />
+                <input matInput type="number" placeholder="Días de visita" formControlName="diasVisita" />
                 <mat-error *ngIf="parametersForm.get('diasVisita')?.hasError('required')">Campo requerido</mat-error>
                 <mat-error *ngIf="parametersForm.get('diasVisita')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
                 <mat-error *ngIf="parametersForm.get('diasVisita')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
             </mat-form-field></p>
             <p>
                 <mat-form-field>
-                    <input matInput placeholder="Días evaluación" formControlName="diasEvaluacion" />
+                    <input matInput type="number" placeholder="Días evaluación" formControlName="diasEvaluacion" />
                     <mat-error *ngIf="parametersForm.get('diasEvaluacion')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="parametersForm.get('diasEvaluacion')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
                     <mat-error *ngIf="parametersForm.get('diasEvaluacion')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
@@ -59,7 +59,7 @@
             </p>
             <p>
                 <mat-form-field>
-                    <input matInput placeholder="Factor" formControlName="factor" />
+                    <input matInput type="number" placeholder="Factor" formControlName="factor" />
                     <mat-error *ngIf="parametersForm.get('factor')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="parametersForm.get('factor')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
                     <mat-error *ngIf="parametersForm.get('factor')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>

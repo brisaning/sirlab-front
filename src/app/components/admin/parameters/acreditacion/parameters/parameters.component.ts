@@ -64,11 +64,12 @@ export class ParametersComponent {
             `/admin/parametros-matrices/${IdParametro}`,
           ]);
         }
-        if (actionElement.element.id === 6 ) {
+        if (actionElement.element.id === 6 || actionElement.element.id === 7 ) {
           this.snackbarService.open('No hay parámetros para añadir', 'Error', 'Error');
           break;
         }
         break;
+        
       case Action.update :
         if (actionElement.element.id === 2) {
           this.router.navigate([

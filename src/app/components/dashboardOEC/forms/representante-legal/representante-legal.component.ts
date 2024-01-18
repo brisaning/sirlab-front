@@ -132,15 +132,17 @@ export class RepresentanteLegalComponent implements OnInit {
       .subscribe((data: any) => {
         if (data !== undefined) {
           //console.log(data);
-          this.getCities(data.result.idDepartamentoExpedicion);
+          this.getCities(data.result.idDepartamentoExpedicion, '2', data.result.idMunicipioExpedicion);
+          
+          this.getCities2(data.result.idDepartamentoExpedicion, '2', data.result.idMunicipioExpedicion);
+          this.formRepresentanteLegal.patchValue({
+            deptoResidencia: data.result.idDepartamentoExpedicion,
+            cidadResidencia: data.result.idMunicipioExpedicion,
+          });
           this.formRepresentanteLegal.patchValue({
             name: data.result.nombreCompleto,
             tipoRepresentante: data.result.idTipoRepresentante,
             identificationNumber: data.result.numeroDocumento,
-            deptoExpidition: data.result.idDepartamentoExpedicion,
-            cidadExpidition: data.result.idMunicipioExpedicion,
-            deptoResidencia: data.result.idDepartamentoExpedicion,
-            cidadResidencia: data.result.idMunicipioExpedicion,
             email1: data.result?.email[0],
             email2: data.result?.email[1],
             email3: data.result?.email[2],
@@ -183,28 +185,49 @@ export class RepresentanteLegalComponent implements OnInit {
     );
   }
 
-  getCities(element: any) {
-    console.log(element);
-    this.gnralSrv.getCiudadByDeptoId(element.value).subscribe((data) => {
-      if (data !== undefined) {
-        //console.log(data);
-        this.cityList = data;
-      } else {
-        // Manejar el caso de respuesta no exitosa aquí
-        //console.error('La solicitud no fue exitosa');
-      }
+  async getCities(element: any, origen='1', ciudad='0') {
+    console.log(element, ciudad);
+    let IdDpep = origen=='1' ? element.value : element;
+    return new Promise<void>((resolve, reject) => {
+      this.gnralSrv.getCiudadByDeptoId(IdDpep).subscribe((data) => {
+        if (data !== undefined) {
+          //console.log(data);
+          this.cityList = data;
+          if (origen=='2') {
+            this.formRepresentanteLegal.patchValue({
+              deptoExpidition: element,
+              cidadExpidition: ciudad,
+            });
+          }
+          resolve();
+        } else {
+          reject("La solicitud no fue exitosa");
+        }
+      });
+
     });
   }
 
-  getCities2(element: any) {
-    console.log(element);
-    this.gnralSrv.getCiudadByDeptoId(element.value).subscribe((data) => {
-      if (data !== undefined) {
-        this.cityList2 = data;
-      } else {
-        // Manejar el caso de respuesta no exitosa aquí
-        //console.error('La solicitud no fue exitosa');
-      }
+  getCities2(element: any, origen='1', ciudad='0') {
+    console.log(element, ciudad);
+    let IdDpep = origen=='1' ? element.value : element;
+    return new Promise<void>((resolve, reject) => {
+      this.gnralSrv.getCiudadByDeptoId(IdDpep).subscribe((data) => {
+        if (data !== undefined) {
+          //console.log(data);
+          this.cityList2 = data;
+          if (origen=='2') {
+            this.formRepresentanteLegal.patchValue({
+              deptoResidencia: element,
+              cidadResidencia: ciudad,
+            });
+          }
+          resolve();
+        } else {
+          reject("La solicitud no fue exitosa");
+        }
+      });
+
     });
   }
 

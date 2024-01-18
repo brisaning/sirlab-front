@@ -27,7 +27,7 @@ export class ParametersTarifasComponent {
 
   yourHeaders: any[] = [
     { name: 'Concepto', descripcion: 'concepto' },
-    { name: 'Valor día', descripcion: 'valorDia' }
+    { name: 'Valor día', descripcion: 'valorDiaFormat' }
   ];
   yourData: any[] = [];
 
@@ -71,6 +71,7 @@ export class ParametersTarifasComponent {
       return isValid ? null : { invalidChars: true };
     };
   }
+  
 
   ngOnInit() {
     this.idParametro = this.routeActive.snapshot.params['idParametro'];
@@ -81,6 +82,13 @@ export class ParametersTarifasComponent {
       this.description = 'Autorización';
     }
     this.getAllMatriz();
+  }
+
+  valor='';
+
+  transformAmount(value: any) {
+    console.log(value);
+    this.valor = value;
   }
 
   getUserData(){
@@ -102,13 +110,34 @@ export class ParametersTarifasComponent {
   getAllMatriz() {
     this.parametersService.GetAllTarifas().subscribe((data) => {
       if (data) {
-        this.yourData = data;
-        this.dataStatic = data;
+
+        this.yourData = data.map((element:any) => {
+          return { 
+            idtarifas: element.idtarifas, 
+            idConceptostarifas: element.idConceptostarifas ,
+            concepto: element.concepto,
+            valorDia:element.valorDia,
+            valorDiaFormat: '$' + this.formatMoney(element.valorDia) 
+          };
+        });
+
+        this.dataStatic = this.yourData;
         this.isLoading = true;
       } else {
         this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
       }
     });
+  }
+
+  formatMoney(monto : number){
+    const formatoMoneda = new Intl.NumberFormat('es-ES', {
+      style: 'currency',
+      currency: 'COP' 
+    });
+    
+    const montoFormateado = formatoMoneda.format(monto);
+    
+    return (montoFormateado); 
   }
 
   onSearch() {

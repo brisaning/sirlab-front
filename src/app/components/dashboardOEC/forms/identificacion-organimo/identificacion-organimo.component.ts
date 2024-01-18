@@ -31,7 +31,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
   @Input()
   idSolicitud: string = '0';
 
-  contador = 0;
+  contador = 1;
 
   formIdentificacionOrganismo1: FormGroup;
   formIdentificacionOrganismo2: FormGroup[] = [];
@@ -112,8 +112,6 @@ export class IdentificacionOrganimoComponent implements OnInit {
   @Input()
   tipoSolicitud!: number;
 
-  idDepetoSelect = 0;
-  idCiudadSelect = 0;
   origen: any;
 
   
@@ -233,9 +231,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       .subscribe(async (data: any) => {
         if (data !== undefined) {
           if (data.isSuccess) {
-            this.idDepetoSelect = data.result.departamento;
-            this.idCiudadSelect = data.result.ciudad;
-            await this.getCities(data.result.departamento, 0);
+            await this.getCities(data.result.departamento, 0, data.result.ciudad, 'consul' );
             this.formIdentificacionOrganismo1.patchValue({
               razonSocial: data.result.razonsocial.trim(),
               nit: data.result.nit.trim(),
@@ -267,7 +263,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         }
       });
 
-
+console.log('this.formIdentificacionOrganismo2.length', this.formIdentificacionOrganismo2.length);
     this.solicitudesSrv
       .getIdentificacionOrganismoSolicitud(2, isSol, this.tipoSolicitud)
       .subscribe((data: any) => {
@@ -275,19 +271,21 @@ export class IdentificacionOrganimoComponent implements OnInit {
         if (labs.length > 0) {
           for (let i = 0; i < labs.length; i++) {
             const data = labs[i];
-              this.agregarNuevoFormulario2(data);
+            if (i<3) {
+              this.agregarNuevoFormulario2(data, i+1);
+            }
           }
-        } else {
-          this.agregarNuevoFormulario2(this.dataInitForm2);
+        } else if (labs.length == 0 && this.formIdentificacionOrganismo2.length==0) {
+          this.agregarNuevoFormulario2(this.dataInitForm2, 5);
         }
       });
 
     this.solicitudesSrv
       .getIdentificacionOrganismoSolicitud(3, isSol, this.tipoSolicitud)
       .subscribe((data: any) => {
-        this.rutFile = data.result.rut.name;
-        this.camaraComercioFile = data.result.camaraComercio.name;
-        this.certificadoMatriculaFile = data.result.matriculaMercantil.name;
+        this.rutFile = data.result.rut?.name;
+        this.camaraComercioFile = data.result.camaraComercio?.name;
+        this.certificadoMatriculaFile = data.result.matriculaMercantil?.name;
       });
   }
 
@@ -297,30 +295,43 @@ export class IdentificacionOrganimoComponent implements OnInit {
     }
   }
 
-  getcitySelect(idCity:number) {
-    this.formIdentificacionOrganismo1.patchValue({
-      ciudad: idCity,
-    });
-  }
+  getcitySelect(idCity: number, list: number) {
+    if (list == 0) {
+        this.formIdentificacionOrganismo1.patchValue({
+            ciudad: idCity,
+        });
+    } else if (list == 1) {
+        let posic = list - 1;
+        console.log('LIssssssssTTTT', list, idCity, posic);
+        this.formIdentificacionOrganismo2[posic].patchValue({
+            ciudad: idCity,
+        });
+    }
+}
 
-  async getCities(element: any, list: number) {
-    let id = element.value ? element.value : this.idDepetoSelect;
+async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
+    let id = ori == 'consul' ? element : element.value;
+    console.log('id=> ', id);
     return new Promise<void>((resolve, reject) => {
-      this.gnralSrv.getCiudadByDeptoId(id).subscribe((data) => {
+        this.gnralSrv.getCiudadByDeptoId(id).subscribe((data) => {
+            if (data !== undefined) {
+                // Asegúrate de que cityLists tiene el tamaño suficiente
+                while (this.cityLists.length <= list) {
+                    this.cityLists.push([]);
+                }
 
-        if (data !== undefined) {
-
-          this.cityLists[list] = data;
-          if (this.idDepetoSelect !== 0) {
-            this.getcitySelect(this.idCiudadSelect);
-          }
-          resolve();
-        } else {
-          reject("La solicitud no fue exitosa");
-        }
-      });
+                this.cityLists[list] = data;
+                if (id !== 0) {
+                    this.getcitySelect(ciudadSelect, list);
+                }
+                resolve();
+            } else {
+                reject("La solicitud no fue exitosa");
+            }
+        });
     });
-  }
+}
+
 
   changeAct(element: any) {
     this.solicitudesSrv.setTipotipoOrganismo(element.value);
@@ -366,15 +377,10 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
   onSubmit() { }
 
-  async agregarNuevoFormulario2(datos: any = '') {
+  async agregarNuevoFormulario2(datos: any = '', posci:number) {
     if (this.formIdentificacionOrganismo2.length < 4) {
       // Máximo de 4 formularios
-      if (datos.ciudad) {
-        this.idDepetoSelect = datos.departamento;
-        this.idCiudadSelect = datos.ciudad;
-      }
-      
-      await this.getCities(datos.departamento, 1);
+      console.log(datos.departamento, posci, datos.ciudad);
       const nuevoFormulario = this.fb.group({
         lab: [
           datos.laboratorio || '',
@@ -424,6 +430,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
       });
 
       this.formIdentificacionOrganismo2.push(nuevoFormulario);
+      
+      await this.getCities(datos.departamento, posci, datos.ciudad, 'consul');
     } else {
       this.snackbarService.open('Solo puede agregar máximo 4 formularios', 'Info', 'info');
     }
@@ -450,7 +458,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
           break;
 
         case 1:
-          console.log(this.origen );
+          console.log(this.formIdentificacionOrganismo2 );
           if (this.origen == 'verSolicitud') {
             this.contador++
             this.solicitudesSrv.setbtnFInalPaso1(true);
@@ -607,23 +615,37 @@ export class IdentificacionOrganimoComponent implements OnInit {
     console.log(this.formIdentificacionOrganismo2);
     const fechaActual = new Date();
     const fechaFormateada = fechaActual.toISOString();
-    this.sedesArr = this.formIdentificacionOrganismo2.map((element) => {
-      return {
-        laboratorio: element.value.lab,
-        direccion: element.value.direGn,
-        departamento: element.value.depto,
-        ciudad: element.value.ciudad,
-        telefono: element.value.telefono1,
-        email: element.value.email1,
-        date: fechaFormateada,
-        usuarioCreacion: this.IdUsuario.toString(),
-      };
+    this.sedesArr = this.formIdentificacionOrganismo2.map((element:any) => {
+  
+        return {
+          laboratorio: element.value.lab,
+          direccion: element.value.direGn,
+          departamento: element.value.depto,
+          ciudad: element.value.ciudad,
+          telefono: element.value.telefono1,
+          email: element.value.email1,
+          date: fechaFormateada,
+          usuarioCreacion: this.IdUsuario.toString(),
+          direccionParte1: element.value.campo1,
+          direccionParte2: element.value.campo2,
+          direccionParte3: element.value.campo3,
+          direccionParte4: element.value.campo4,
+          direccionParte5: element.value.campo5,
+          direccionParte6: element.value.campo6,
+          direccionParte7: element.value.campo7,
+          direccionParte8: element.value.campo8
+        };
+     
+      
     });
+    console.log(this.sedesArr);
       this.registerpaso2();
 
   }
 
-
+/*  } else {
+        this.snackbarService.open('Uno ó más formularios no está(n) diligenciado(s) correctamente y no será(n) guardado(s).','Advertencia','warning');
+      } */
 
   registerpaso1(origen: string) {
     const fechaActual = new Date();

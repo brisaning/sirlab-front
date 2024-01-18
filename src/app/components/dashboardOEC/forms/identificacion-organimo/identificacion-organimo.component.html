@@ -1,6 +1,6 @@
 <div class="row headerForm">
     <div class="col-8">
-        <h1> Representante legal/ suplente o apoderado</h1>
+        <h1> Identificación organismo de evaluación de la conformidad</h1>
     </div>
     <div class="col-1">
         <h3>{{contador + 1}} de 3</h3>
@@ -494,7 +494,7 @@
 
             <div class="row" *ngIf="origen != 'verSolicitud'">
                 <div class="col-12 buttonFullStyle">
-                    <a mat-button (click)="agregarNuevoFormulario2(dataInitForm2)">Agregar Nuevo</a>
+                    <a mat-button (click)="agregarNuevoFormulario2(dataInitForm2, i+1)">Agregar Nuevo</a>
                     <span class="textoSecundario">máximo 4 veces</span>
                 </div>
             </div>

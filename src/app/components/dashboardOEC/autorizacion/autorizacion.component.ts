@@ -42,6 +42,9 @@ export class AutorizacionComponent {
             if (this.idSolicitud !== '0') {
               this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
               this.getSolicitudById();
+            } else {
+              this.solicitudesSrv.setCurrentStep(1);
+              this.solicitudesSrv.setStepFinish(1);
             }
           });
 

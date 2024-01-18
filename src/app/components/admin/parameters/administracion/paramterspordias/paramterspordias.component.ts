@@ -161,7 +161,7 @@ export class ParamterspordiasComponent {
             }
           );
       } else if (this.action == "Editar") {
-        this.parametersService.EditTarifa(data).subscribe(
+        this.parametersService.EditParametrosDias(data).subscribe(
           data=>{
             if (data) {
               this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
@@ -213,10 +213,12 @@ export class ParamterspordiasComponent {
     } else if (Action.update === actionElement.action) {
       this.action = 'Editar';
       this.parametersForm.patchValue({
-        concepto: actionElement.element.concepto,
-        idtarifas:  actionElement.element.idtarifas,
-        idConceptostarifas: actionElement.element.idConceptostarifas,
-        valorDia:  actionElement.element.valorDia,
+        idParametrosDias: actionElement.element.idParametrosDias,
+        desde:  actionElement.element.desde,
+        hasta: actionElement.element.hasta,
+        diasVisita:  actionElement.element.diasVisita,
+        diasEvaluacion: actionElement.element.diasEvaluacion,
+        factor:  actionElement.element.factor
       });
       this.openDialogWithTemplate(this.editTemplate, '550px', '600px');
   }
