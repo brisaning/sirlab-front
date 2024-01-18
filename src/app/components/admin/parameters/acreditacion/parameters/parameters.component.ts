@@ -58,14 +58,20 @@ export class ParametersComponent {
     switch (actionElement.action) {
       case Action.create :
 
-        if (actionElement.element.id === 2 || actionElement.element.id === 3) {
+        if (actionElement.element.id === 2 
+          || actionElement.element.id === 3 
+          ) {
           IdParametro = actionElement.element.id === 2? 1 : 2;
           this.router.navigate([
             `/admin/parametros-matrices/${IdParametro}`,
           ]);
         }
-        if (actionElement.element.id === 6 || actionElement.element.id === 7 ) {
-          this.snackbarService.open('No hay parámetros para añadir', 'Error', 'Error');
+        if (actionElement.element.id === 6 
+          || actionElement.element.id === 7
+          || actionElement.element.id === 1
+          || actionElement.element.id === 4
+          || actionElement.element.id === 5 ) {
+          this.snackbarService.open('No hay parámetros para añadir', 'Info', 'info');
           break;
         }
         break;
@@ -88,6 +94,11 @@ export class ParametersComponent {
           this.router.navigate([
             `/admin/parametros-por-dias/`,
           ]);
+        } else if(actionElement.element.id === 1
+                || actionElement.element.id === 4
+                || actionElement.element.id === 5 )
+        {
+          this.snackbarService.open('No hay parámetros para configurar', 'Info', 'info');
         }
 
       break;

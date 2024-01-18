@@ -263,7 +263,6 @@ export class IdentificacionOrganimoComponent implements OnInit {
         }
       });
 
-console.log('this.formIdentificacionOrganismo2.length', this.formIdentificacionOrganismo2.length);
     this.solicitudesSrv
       .getIdentificacionOrganismoSolicitud(2, isSol, this.tipoSolicitud)
       .subscribe((data: any) => {
@@ -271,7 +270,7 @@ console.log('this.formIdentificacionOrganismo2.length', this.formIdentificacionO
         if (labs.length > 0) {
           for (let i = 0; i < labs.length; i++) {
             const data = labs[i];
-            if (i<3) {
+            if (i<4) {
               this.agregarNuevoFormulario2(data, i+1);
             }
           }
@@ -302,7 +301,6 @@ console.log('this.formIdentificacionOrganismo2.length', this.formIdentificacionO
         });
     } else if (list == 1) {
         let posic = list - 1;
-        console.log('LIssssssssTTTT', list, idCity, posic);
         this.formIdentificacionOrganismo2[posic].patchValue({
             ciudad: idCity,
         });
@@ -311,7 +309,6 @@ console.log('this.formIdentificacionOrganismo2.length', this.formIdentificacionO
 
 async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
     let id = ori == 'consul' ? element : element.value;
-    console.log('id=> ', id);
     return new Promise<void>((resolve, reject) => {
         this.gnralSrv.getCiudadByDeptoId(id).subscribe((data) => {
             if (data !== undefined) {
@@ -380,7 +377,6 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
   async agregarNuevoFormulario2(datos: any = '', posci:number) {
     if (this.formIdentificacionOrganismo2.length < 4) {
       // Máximo de 4 formularios
-      console.log(datos.departamento, posci, datos.ciudad);
       const nuevoFormulario = this.fb.group({
         lab: [
           datos.laboratorio || '',
@@ -458,7 +454,6 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
           break;
 
         case 1:
-          console.log(this.formIdentificacionOrganismo2 );
           if (this.origen == 'verSolicitud') {
             this.contador++
             this.solicitudesSrv.setbtnFInalPaso1(true);
@@ -612,7 +607,6 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
 
   sedesArr: any = [];
   armarDataForm2() {
-    console.log(this.formIdentificacionOrganismo2);
     const fechaActual = new Date();
     const fechaFormateada = fechaActual.toISOString();
     this.sedesArr = this.formIdentificacionOrganismo2.map((element:any) => {
@@ -638,7 +632,6 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
      
       
     });
-    console.log(this.sedesArr);
       this.registerpaso2();
 
   }
@@ -730,12 +723,10 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
       },
       paso3: null,
     };
-    console.log('dadadadatatata', data);
 
     this.solicitudesSrv
       .InsertIdentificacionOrganismoSolicitud(data)
       .subscribe((data: any) => {
-        //console.log(data);
         if (data.isSuccess) {
           this.snackbarService.open('Proceso realizado exitosamente', 'Correcto', 'success');
           this.contador++;
@@ -746,6 +737,11 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
 
   }
 
+
+  ultimoPaso(){
+    this.registerPaso3();
+  }
+  
   registerPaso3() {
     if (this.rutFile && this.camaraComercioFile) {
       const fechaActual = new Date();
@@ -776,16 +772,13 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
           usuarioCreacion: this.IdUsuario.toString(),
         },
       };
-      //console.log('dadadadatatata', data);
 
       this.solicitudesSrv
         .InsertIdentificacionOrganismoSolicitud(data)
         .subscribe((data: any) => {
-          // console.log(data);
           if (data.isSuccess) {
             this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
-            this.solicitudesSrv.setbtnFInalPaso1(true);
-            this.solicitudesSrv.setFormValidity(true);
+            this.solicitudesSrv.setCurrentStep(2);
           } else {
             this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
