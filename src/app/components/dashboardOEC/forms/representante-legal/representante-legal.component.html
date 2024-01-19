@@ -33,10 +33,10 @@
                 <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Tipo de representante</mat-label>
-                        <mat-select disableOptionCentering formControlName="tipoRepresentante" [(ngModel)]="tipoRepSelect">
+                        <mat-select disableOptionCentering formControlName="idTipoRepresentante">
                             <mat-option *ngFor="let TypeDoc of tipoRepresentante" [value]="TypeDoc.id">{{TypeDoc.name}}</mat-option>
                         </mat-select>
-                        <mat-error *ngIf="formRepresentanteLegal.get('tipoRepresentante')?.hasError('required')">Campo requerido</mat-error>
+                        <mat-error *ngIf="formRepresentanteLegal.get('idTipoRepresentante')?.hasError('required')">Campo requerido</mat-error>
                     </mat-form-field>
                 </div>
                 <div class="col-6">
@@ -63,7 +63,7 @@
                 <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Ciudad / municipio</mat-label>
-                        <mat-select disableOptionCentering formControlName="cidadExpidition">
+                        <mat-select disableOptionCentering formControlName="ciudadExpidition">
                             <mat-option *ngFor="let cities of cityList" [value]="cities.idCiudad">{{cities.nombre}}</mat-option>
                         </mat-select>
                     </mat-form-field>
@@ -83,7 +83,7 @@
                 <div class="col-6">
                     <mat-form-field appearance="outline">
                         <mat-label>Ciudad / municipio</mat-label>
-                        <mat-select disableOptionCentering formControlName="cidadResidencia">
+                        <mat-select disableOptionCentering formControlName="ciudadResidencia">
                             <mat-option *ngFor="let cities of cityList2" [value]="cities.idCiudad">{{cities.nombre}}</mat-option>
                         </mat-select>
                     </mat-form-field>
@@ -183,10 +183,16 @@
             </form>
         </div>
     </div>
-    <div class="row mt-5">
-        <div class="col-12 buttonFullStyle">
-            <a mat-button (click)="registerPaso2()">GUARDAR</a>
-            <span class="textoSecundario"></span>
+    <div class="row">
+        <div class="col-12">
+            <div class="row">
+                <div class="col-6">
+                    <button mat-stroked-button color="primary" class="btnCancel" (click)="atras()">ATRÁS</button>
+                </div>
+                <div class="col-6">
+                    <button mat-raised-button color="primary" class="btnSgt" (click)="siguiente()">SIGUIENTE ></button>
+                </div>
+            </div>
         </div>
     </div>
 

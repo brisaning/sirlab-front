@@ -31,7 +31,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
   @Input()
   idSolicitud: string = '0';
 
-  contador = 1;
+  contador = 0;
 
   formIdentificacionOrganismo1: FormGroup;
   formIdentificacionOrganismo2: FormGroup[] = [];
@@ -802,5 +802,13 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
       this.solicitudesSrv.setFormValidity(true);
       this.solicitudesSrv.setbtnFInalPaso1(true);
     } */
+  }
+
+  atras(){
+    this.contador=1;
+  }
+
+  siguiente(){
+    this.solicitudesSrv.setCurrentStep(3);
   }
 }

@@ -108,8 +108,8 @@ export class MatricesInscripciondeVariablesComponent {
     this.routeActive.paramMap.subscribe((params) => {
       this.origen = params.get('origen');
       if (this.origen == 'verSolicitud') {
-        this.solicitudesSrv.setbtnFInalPaso1(true);
-        this.solicitudesSrv.setFormValidity(true);
+        this.solicitudesSrv.setbtnFInalPaso1(false);
+        this.solicitudesSrv.setFormValidity(false);
       }
     });
     this.solicitudesSrv.getStepFinish().subscribe(step => {
@@ -118,6 +118,8 @@ export class MatricesInscripciondeVariablesComponent {
       }
     });
     this.IdUsuario = this.isAuthenticated?.result?.idUser;
+    this.solicitudesSrv.setFormValidity(false);
+      this.solicitudesSrv.setbtnFInalPaso1(false);
   }
 
   getParameters() {
@@ -163,8 +165,6 @@ export class MatricesInscripciondeVariablesComponent {
         if (data !== undefined) {
           console.log(data);
           this.elementsSolicitud = data.result;
-          this.solicitudesSrv.setFormValidity(true);
-          this.solicitudesSrv.setbtnFInalPaso1(true);
         }
       });
   }
@@ -274,9 +274,7 @@ export class MatricesInscripciondeVariablesComponent {
         console.log(data);
         if (data.isSuccess) {
           this.snackbarService.open('Datos guardados correctamente', 'Correcto', 'success');
-          
-          this.solicitudesSrv.setbtnFInalPaso1(true);
-          this.solicitudesSrv.setFormValidity(true);
+          this.solicitudesSrv.setCurrentStep(5);
         } else {
           this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
         }
@@ -286,5 +284,10 @@ export class MatricesInscripciondeVariablesComponent {
   guardar() {
     this.InsertMatriz();
   }
+
+  atras(){
+    this.solicitudesSrv.setCurrentStep(3);
+  }
+
 
 }

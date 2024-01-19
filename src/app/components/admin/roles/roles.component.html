@@ -28,6 +28,7 @@
 
 
     <ng-template #edit>
+        <p>Por favor, ingrese el nombre que desee asignar a este nuevo rol. Asimismo, proporcione una descripción concisa y comprensible que detalle las responsabilidades y funciones asociadas a este rol.</p>
         <form [formGroup]="roleForm">
             <h2> {{action}} Rol {{title}} </h2>
             <p>
@@ -46,7 +47,7 @@
                     <textarea matInput cdkTextareaAutosize matInput type="text" placeholder="name" formControlName="descripcion"></textarea>
                     <mat-error *ngIf="roleForm.get('descripcion')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="roleForm.get('descripcion')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
-                    <mat-error *ngIf="roleForm.get('descripcion')?.hasError('maxlength')">El campo debe tener máximo 250 caracteres</mat-error>
+                    <mat-error *ngIf="roleForm.get('descripcion')?.hasError('maxlength')">El campo debe tener máximo 500 caracteres</mat-error>
                 </mat-form-field>
 
                 <input type="hidden" formControlName="name">
@@ -57,7 +58,7 @@
             </div>
 
             <div class="dviAddAccessos" *ngIf="addAccessos">
-                <button mat-stroked-button (click)="abrirDialoAddAccesso()">ASIGNAR ACCESO</button>
+                <button class="mb-3" mat-stroked-button (click)="abrirDialoAddAccesso()">ASIGNAR ACCESO</button>
 
                 <section class="setion-list">
                     <app-tablet [data]="dataAllRolesSeguridad" [headers]="headerAllRolesSeguridad" [actions]="actions2" (actionClicked)="handleAction2($event)"></app-tablet>
@@ -111,20 +112,20 @@
     <ng-template #asignarAccesso>
 
         <div *ngIf="action=='asignarPermiso'">
-
-            <h2>Módulo</h2>
+            <h1>Agregar acceso</h1>
+            <h3>Módulo</h3>
 
             <p>Seleccione los módulos a los cuales tendrá acceso el nuero rol junto con sus permisos correspondientes.</p>
 
-
-            <div appearance="outline">
-                <label>Tipo de Modulo</label>
+            
+            <label>Tipo de Modulo</label>
+            <br>
+            <div class="mt-3" appearance="outline">
                 <select class="form-select" [(ngModel)]="moduloSelect"> <br>
                         <option *ngFor="let module of dataModules" [ngValue]="module">{{module.descripcion}}</option>
                     </select>
             </div>
-
-
+            <br>
         </div>
 
         <p>A continuación, seleccione los permisos que se asignarán a este nuevo rol. Dependiendo del sistema o plataforma que esté utilizando, los permisos pueden variar
