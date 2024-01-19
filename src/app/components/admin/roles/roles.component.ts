@@ -140,7 +140,7 @@ export class RolesComponent implements OnInit {
   ) {
     this.roleForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
-      descripcion: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(250)]],
+      descripcion: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(500)]],
       id: ['', [Validators.required]],
     });
   }
@@ -372,9 +372,9 @@ export class RolesComponent implements OnInit {
               this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
 
             }
+            this.closeDialog();
             this.roleForm.reset();
             this.dataRol();
-            this.closeDialog();
           });
         }
       }
@@ -592,7 +592,7 @@ export class RolesComponent implements OnInit {
         }
       });
 
-    this.openDialogWithTemplate(this.asignarAccessoTemplate, '500px', '400px');
+    this.openDialogWithTemplate(this.asignarAccessoTemplate, '600px', '700px');
   }
 
   changePermissions() {

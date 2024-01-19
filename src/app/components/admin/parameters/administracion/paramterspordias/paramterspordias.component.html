@@ -1,0 +1,75 @@
+<div class="content">
+    <div class="row">
+        <div class="col">
+            <h2 class="title content-Form">Administración de tarifas</h2>
+        </div>
+
+    </div>
+
+    <p>
+        <mat-form-field appearance="outline">
+            <mat-label>Buscar</mat-label>
+            <mat-icon matPrefix>search</mat-icon>
+            <!-- Icono al inicio -->
+            <input matInput type="text" placeholder="Buscar" [(ngModel)]="searchTerm" (input)="onSearch()" />
+            <button mat-button *ngIf="searchTerm" matSuffix (click)="clearSearch()">
+              <mat-icon>clear</mat-icon>
+            </button>
+        </mat-form-field>
+
+    </p>
+
+    <div class="row">
+        <app-tablet [data]="yourData" [headers]="yourHeaders" [actions]="yourActions" (actionClicked)="handleAction($event)" *ngIf="isLoading"></app-tablet>
+    </div>
+</div>
+
+<ng-template #template2>
+    <h1 mat-dialog-title>$ Tarifa</h1>
+    <h3>Proporcióname el nombre y el valor de la tarifa que deseas aplicar. Ten en cuenta que cualquier cambio en el valor de la tarifa afectará de inmediato el resultado en nuestro simulador de cotización. Además, esta variación se reflejará directamente en la cotización final dentro de las solicitudes de acreditación y autorización.</h3>
+    <div mat-dialog-content>
+        <form [formGroup]="parametersForm">
+           <p> <mat-form-field>
+                <input matInput type="number" placeholder="Desde" formControlName="desde" />
+                <mat-error *ngIf="parametersForm.get('desde')?.hasError('required')">Campo requerido</mat-error>
+                <mat-error *ngIf="parametersForm.get('desde')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                <mat-error *ngIf="parametersForm.get('desde')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+            </mat-form-field></p>
+            <p>
+                <mat-form-field>
+                    <input matInput type="number" placeholder="Hasta" formControlName="hasta" />
+                    <mat-error *ngIf="parametersForm.get('hasta')?.hasError('required')">Campo requerido</mat-error>
+                    <mat-error *ngIf="parametersForm.get('hasta')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                    <mat-error *ngIf="parametersForm.get('hasta')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+                </mat-form-field>  
+            </p>
+            <p> <mat-form-field>
+                <input matInput type="number" placeholder="Días de visita" formControlName="diasVisita" />
+                <mat-error *ngIf="parametersForm.get('diasVisita')?.hasError('required')">Campo requerido</mat-error>
+                <mat-error *ngIf="parametersForm.get('diasVisita')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                <mat-error *ngIf="parametersForm.get('diasVisita')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+            </mat-form-field></p>
+            <p>
+                <mat-form-field>
+                    <input matInput type="number" placeholder="Días evaluación" formControlName="diasEvaluacion" />
+                    <mat-error *ngIf="parametersForm.get('diasEvaluacion')?.hasError('required')">Campo requerido</mat-error>
+                    <mat-error *ngIf="parametersForm.get('diasEvaluacion')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                    <mat-error *ngIf="parametersForm.get('diasEvaluacion')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+                </mat-form-field>  
+            </p>
+            <p>
+                <mat-form-field>
+                    <input matInput type="number" placeholder="Factor" formControlName="factor" />
+                    <mat-error *ngIf="parametersForm.get('factor')?.hasError('required')">Campo requerido</mat-error>
+                    <mat-error *ngIf="parametersForm.get('factor')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                    <mat-error *ngIf="parametersForm.get('factor')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+                </mat-form-field>  
+            </p>
+            <input type="hidden" formControlName="idParametrosDias" />
+        </form>
+    </div>
+    <div mat-dialog-actions>
+        <button mat-button (click)="onSave()">Guardar</button>
+        <button mat-button mat-dialog-close>Cancelar</button>
+    </div>
+</ng-template>

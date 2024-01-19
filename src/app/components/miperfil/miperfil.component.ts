@@ -53,7 +53,8 @@ export class MiperfilComponent implements OnInit {
             Validators.required,
             Validators.minLength(3),
             Validators.maxLength(50),
-            this.noNumbersValidator()
+            this.noNumbersValidator(),
+            this.noSpecialCharsValidator()
           ],
         ],
         lastname: [
@@ -62,7 +63,8 @@ export class MiperfilComponent implements OnInit {
             Validators.required,
             Validators.minLength(3),
             Validators.maxLength(50),
-            this.noNumbersValidator()
+            this.noNumbersValidator(),
+            this.noSpecialCharsValidator()
           ],
         ],
         typeDocument: ['', Validators.required],
@@ -82,6 +84,14 @@ export class MiperfilComponent implements OnInit {
       this.updatePasswordForm = this.fb.group({
         email: ['', [Validators.required]],
       });
+  }
+
+  noSpecialCharsValidator() {
+    return (control: { value: string; }) => {
+      const regex = /^[a-zA-Z\s]+$/;
+      const isValid = regex.test(control.value);
+      return isValid ? null : { invalidChars: true };
+    };
   }
 
   ngOnInit(): void {
@@ -216,6 +226,7 @@ export class MiperfilComponent implements OnInit {
       } else {
         this.snackbarService.open('Ha ocurrido un error, por favor intenta más tarde', 'Error', 'error');
       }
+      this.closeDialog();
     });
   }
 
@@ -225,10 +236,12 @@ export class MiperfilComponent implements OnInit {
         (data: any)=>{
           if (data['isSuccess']) {
           this.snackbarService.open(data.messages, 'Correcto', 'success');
+            this.closeDialog();
             this.route.navigate(['/updatePassword'])
           } else  {
             this.snackbarService.open('Ha ocurrido un error, por favor intenta más tarde', 'Error', 'error');
           }
+          this.closeDialog();
         }
         )
     }
@@ -238,4 +251,7 @@ export class MiperfilComponent implements OnInit {
     this.viewPass = this.viewPass? false: true;
   }
   
+  closeDialog() {
+    this.dialogService.closeDialog(this.matDialogRef);
+  }
 }

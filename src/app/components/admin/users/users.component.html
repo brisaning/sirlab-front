@@ -51,7 +51,7 @@
                             <mat-error *ngIf="userForm.get('name')?.hasError('required')">Campo requerido</mat-error>
                             <mat-error *ngIf="userForm.get('name')?.hasError('minlength')">El campo debe tener mínomo 3 caracteres</mat-error>
                             <mat-error *ngIf="userForm.get('name')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
-                            <mat-error *ngIf="userForm.get('name')?.hasError('noNumbers')">El campo no debe contener números. </mat-error>
+                            <mat-error *ngIf="userForm.get('name')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                         </mat-form-field>
                     </p>
                 </div>
@@ -63,7 +63,7 @@
                             <mat-error *ngIf="userForm.get('lastname')?.hasError('required')">Campo requerido</mat-error>
                             <mat-error *ngIf="userForm.get('lastname')?.hasError('minlength')">El campo debe tener mínomo 3 caracteres</mat-error>
                             <mat-error *ngIf="userForm.get('lastname')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
-                            <mat-error *ngIf="userForm.get('lastname')?.hasError('noNumbers')">El campo no debe contener números. </mat-error>
+                            <mat-error *ngIf="userForm.get('lastname')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                         </mat-form-field>
                     </p>
                 </div>
@@ -178,6 +178,8 @@
 
 
         <h2>Asignar Rol {{userSelect.nombres}} {{userSelect.apellidos}} </h2>
+
+        <p>Permite asignar uno o varios roles a los usuarios según su perfil, permitiendo definir claramente sus permisos y responsabilidades en la plataforma. Esto facilita una gestión eficiente de accesos, asegurando que cada usuario tenga las funciones adecuadas de acuerdo con sus necesidades y responsabilidades.</p>
 
         <section class="setion-list">
             <div *ngFor="let permission of dataRoles">

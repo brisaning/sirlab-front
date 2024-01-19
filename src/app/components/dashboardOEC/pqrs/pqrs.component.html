@@ -64,6 +64,7 @@
                         <textarea matInput type="text" formControlName="descripcion" placeholder="Descripción"></textarea>
                         <mat-error *ngIf="pqrsForm.get('descripcion')?.hasError('required')">Campo requerido</mat-error>
                         <mat-error *ngIf="pqrsForm.get('descripcion')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                        <mat-error *ngIf="pqrsForm.get('descripcion')?.hasError('maxlength')">El campo debe tener máximo 200 caracteres</mat-error>
                     </mat-form-field>
                 </div>
             </div>

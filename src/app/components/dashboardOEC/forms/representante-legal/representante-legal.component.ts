@@ -2,8 +2,6 @@ import { Component, Input, OnInit } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
-  FormGroupDirective,
-  NonNullableFormBuilder,
   Validators,
 } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -32,7 +30,6 @@ export class RepresentanteLegalComponent implements OnInit {
   cityList2: Cities[] = [];
   deptoList2: Cities[] = [];
   idRepresentante = 0;
-  tipoRepSelect =  {id:0, name:''};
 
   tipoRepresentante = [
     {
@@ -71,8 +68,8 @@ export class RepresentanteLegalComponent implements OnInit {
     private routeActive: ActivatedRoute
   ) {
     this.formRepresentanteLegal = this.fb.group({
-      name: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(50)]],
-      tipoRepresentante: ['', [Validators.required, Validators.minLength(6)]],
+      name: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(50), this.noSpecialCharsValidator()]],
+      idTipoRepresentante: ['', [Validators.required]],
       identificationNumber: [
         '',
         [
@@ -83,13 +80,14 @@ export class RepresentanteLegalComponent implements OnInit {
         ],
       ],
       deptoExpidition: ['', Validators.required],
-      cidadExpidition: ['', Validators.required],
+      ciudadExpidition: ['', Validators.required],
       deptoResidencia: ['', Validators.required],
-      cidadResidencia: ['', Validators.required],
+      ciudadResidencia: ['', Validators.required],
       email1: ['', [Validators.required, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)]],
       email2: ['', Validators.nullValidator],
       email3: ['', Validators.nullValidator],
       email4: ['', Validators.nullValidator],
+      autorizoEmail: [true, [Validators.requiredTrue]]
     });
   }
 
@@ -97,7 +95,6 @@ export class RepresentanteLegalComponent implements OnInit {
     return (control: { value: string; }) => {
       const regex = /^[a-zA-Z\s]+$/;
       const isValid = regex.test(control.value);
-
       return isValid ? null : { invalidChars: true };
     };
   }
@@ -109,7 +106,7 @@ export class RepresentanteLegalComponent implements OnInit {
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
     this.getUserData();
     this.routeActive.paramMap.subscribe((params) => {
-      this.origen= params.get('origen');
+      this.origen = params.get('origen');
       if (this.origen == 'verSolicitud') {
         this.formRepresentanteLegal.disable();
       }
@@ -126,7 +123,6 @@ export class RepresentanteLegalComponent implements OnInit {
     this.IdUsuario = this.isAuthenticated?.result?.idUser;
   }
 
-
   getDataSolicitud() {
     let isSol = parseInt(this.idSolicitud);
     //console.log(isSol,this.tipoSolicitud);
@@ -134,40 +130,43 @@ export class RepresentanteLegalComponent implements OnInit {
       .getRepresentante(isSol, this.tipoSolicitud)
       .subscribe((data: any) => {
         if (data !== undefined) {
-          //console.log(data);
-          this.getCities(data.result.idDepartamentoExpedicion);
+          console.log(data);
+          this.getCities(data.result.idDepartamentoExpedicion, '2', data.result.idMunicipioExpedicion);
+          
+          this.getCities2(data.result.idDepartamentoResidencia, '2', data.result.idMunicipioResidencia);
+          this.idRepresentante = data.result.idRepresentante;
           this.formRepresentanteLegal.patchValue({
             name: data.result.nombreCompleto,
-            tipoRepresentante: data.result.idTipoRepresentante,
             identificationNumber: data.result.numeroDocumento,
-            deptoExpidition: data.result.idDepartamentoExpedicion,
-            cidadExpidition: data.result.idMunicipioExpedicion,
-            deptoResidencia: data.result.idDepartamentoExpedicion,
-            cidadResidencia: data.result.idMunicipioExpedicion,
-            email1: data.result?.email[0],
-            email2: data.result?.email[1],
-            email3: data.result?.email[2],
-            email4: data.result?.email[3]
+            idTipoRepresentante: data.result.idTipoRepresentante,
+            email1: data.result?.email[0].descripcionEmail,
           })
-          this.tipoRepSelect = {id: 1, name: 'Principal Titular', } ;
 
-        } 
+          const emails = data.result?.email || [];
+
+          for (let i = 1; i < emails.length; i++) {
+            if (emails[i].descripcionEmail !== '') {
+              this.agregarEmail();
+              this.formRepresentanteLegal.patchValue({
+                [`email${i + 1}`]: emails[i].descripcionEmail
+              });
+            }
+          } 
+        }
       });
 
-      this.solicitudesSrv
+    this.solicitudesSrv
       .getDocRepresentante(isSol, this.tipoSolicitud)
       .subscribe((data: any) => {
         if (data !== undefined) {
-          this.docTitular =data.result?.documentoTitular.name
-          this.docSuplente =data.result?.documentoSuplente.name
-          this.certificadoNombramiento =data.result?.documentoNombremiento.name
-        } 
+          this.docTitular = data.result?.documentoTitular.name
+          this.docSuplente = data.result?.documentoSuplente.name
+          this.certificadoNombramiento = data.result?.documentoNombremiento.name
+        }
       });
-
-      
   }
 
-  onSubmit() {}
+  onSubmit() { }
 
   agregarEmail() {
     if (this.contadorEMailForm1.length < 4) {
@@ -189,28 +188,49 @@ export class RepresentanteLegalComponent implements OnInit {
     );
   }
 
-  getCities(element: any) {
-    console.log(element);
-    this.gnralSrv.getCiudadByDeptoId(element.value).subscribe((data) => {
-      if (data !== undefined) {
-        //console.log(data);
-        this.cityList = data;
-      } else {
-        // Manejar el caso de respuesta no exitosa aquí
-        //console.error('La solicitud no fue exitosa');
-      }
+  async getCities(element: any, origen='1', ciudad='0') {
+    console.log(element, ciudad);
+    let IdDpep = origen=='1' ? element.value : element;
+    return new Promise<void>((resolve, reject) => {
+      this.gnralSrv.getCiudadByDeptoId(IdDpep).subscribe((data) => {
+        if (data !== undefined) {
+          //console.log(data);
+          this.cityList = data;
+          if (origen=='2') {
+            this.formRepresentanteLegal.patchValue({
+              deptoExpidition: element,
+              ciudadExpidition: ciudad,
+            });
+          }
+          resolve();
+        } else {
+          reject("La solicitud no fue exitosa");
+        }
+      });
+
     });
   }
 
-  getCities2(element: any) {
-    console.log(element);
-    this.gnralSrv.getCiudadByDeptoId(element.value).subscribe((data) => {
-      if (data !== undefined) {
-        this.cityList2 = data;
-      } else {
-        // Manejar el caso de respuesta no exitosa aquí
-        //console.error('La solicitud no fue exitosa');
-      }
+  getCities2(element: any, origen='1', ciudad='0') {
+    console.log(element, ciudad);
+    let IdDpep = origen=='1' ? element.value : element;
+    return new Promise<void>((resolve, reject) => {
+      this.gnralSrv.getCiudadByDeptoId(IdDpep).subscribe((data) => {
+        if (data !== undefined) {
+          //console.log(data);
+          this.cityList2 = data;
+          if (origen=='2') {
+            this.formRepresentanteLegal.patchValue({
+              deptoResidencia: element,
+              ciudadResidencia: ciudad,
+            });
+          }
+          resolve();
+        } else {
+          reject("La solicitud no fue exitosa");
+        }
+      });
+
     });
   }
 
@@ -230,14 +250,18 @@ export class RepresentanteLegalComponent implements OnInit {
   formChange(event: any) {
     if (event === 'siguiente') {
       if (this.origen == 'verSolicitud') {
-        this.contador ++
+        this.contador++
         this.solicitudesSrv.setbtnFInalPaso1(true);
-          this.solicitudesSrv.setFormValidity(true);
+        this.solicitudesSrv.setFormValidity(true);
       }
       if (this.contador === 0 && this.formRepresentanteLegal.valid) {
         this.registerPaso1();
+      } else if (this.contador === 0 && !this.formRepresentanteLegal.valid) {
+        this.snackbarService.open('Pr favor valida la información del formulario', 'Error', 'error');
       }
       if (this.contador === 1) {
+        this.ultimoPaso=true;
+        this.registerPaso2();
       }
     }
     if (event === 'atras') {
@@ -257,31 +281,25 @@ export class RepresentanteLegalComponent implements OnInit {
 
   registerPaso1() {
     console.log('paSO 1');
-   /*  this.tipoRespresentanteSelect =
-      this.formRepresentanteLegal.value.idRepresentante; */
     const fechaActual = new Date();
     const fechaFormateada = fechaActual.toISOString();
     let data = {
       idSolicitud: this.idSolicitud,
       IdTipoSolicitud: this.tipoSolicitud,
       representante: {
-        idRepresentante: 0,
+        idRepresentante: this.idRepresentante,
         nombreCompleto: this.formRepresentanteLegal.value.name,
-        idTipoRepresentante:
-          this.formRepresentanteLegal.value.idTipoRepresentante,
+        idTipoRepresentante:this.formRepresentanteLegal.value.idTipoRepresentante,
         numeroDocumento: this.formRepresentanteLegal.value.identificationNumber,
-        idDepartamentoExpedicion:
-          this.formRepresentanteLegal.value.deptoExpidition,
-        idMunicipioExpedicion:
-          this.formRepresentanteLegal.value.cidadExpidition,
-        idDepartamentoRecidencia:
-          this.formRepresentanteLegal.value.deptoExpidition,
-        idMunicipioRecidencia:
-          this.formRepresentanteLegal.value.cidadExpidition,
+        idDepartamentoExpedicion: this.formRepresentanteLegal.value.deptoExpidition,
+        idMunicipioExpedicion: this.formRepresentanteLegal.value.ciudadExpidition,
+        idDepartamentoResidencia: this.formRepresentanteLegal.value.deptoResidencia,
+        idMunicipioResidencia: this.formRepresentanteLegal.value.ciudadResidencia,
         fechaCreacion: fechaFormateada,
         usuarioCreacion: this.IdUsuario.toString(),
         fechaModificacion: fechaFormateada,
         usuarioModificacion: this.IdUsuario.toString(),
+        emails:[this.formRepresentanteLegal.value.email1, this.formRepresentanteLegal.value.email2, this.formRepresentanteLegal.value.email3, this.formRepresentanteLegal.value.email4]
       },
       representanteDocumentacion: null
     };
@@ -303,10 +321,10 @@ export class RepresentanteLegalComponent implements OnInit {
     const fechaFormateada = fechaActual.toISOString();
     let data = {
       idSolicitud: this.idSolicitud,
-      IdTipoSolicitud:  this.tipoSolicitud,
+      IdTipoSolicitud: this.tipoSolicitud,
       representante: null,
       representanteDocumentacion: {
-        idRepresentante: 0,
+        idRepresentante: this.idRepresentante,
         usuarioCreacion: this.IdUsuario.toString(),
         documentoTitular: {
           name: 'titular',
@@ -346,10 +364,10 @@ export class RepresentanteLegalComponent implements OnInit {
         console.log(data);
         if (data.isSuccess) {
           this.snackbarService.open('Registro guardado correctamente', 'Correcto', 'success');
-          this.solicitudesSrv.setbtnFInalPaso1(true);
-          this.solicitudesSrv.setFormValidity(true);
+          this.solicitudesSrv.setCurrentStep(3);
         } else {
           this.snackbarService.open('Ha ocurrido un error ' + data.messages, 'Error', 'error');
+          this.ultimoPaso=false;
         }
       });
   }
@@ -376,4 +394,15 @@ export class RepresentanteLegalComponent implements OnInit {
       this.solicitudesSrv.setbtnFInalPaso1(true); */
     }
   }
+
+  atras(){
+    this.contador=0;
+  }
+
+  ultimoPaso=false;
+  siguiente(){
+    this.ultimoPaso = true;
+    this.registerPaso2();
+  }
+
 }

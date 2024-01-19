@@ -19,26 +19,6 @@ export class AlcanceComponent implements OnInit {
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
 
-  /*  "idParametrosAcreditacion": 3,
-            "idMatriz": 4,
-            "matrizDescripcion": "SVCA",
-            "idComponente": 9,
-            "componenteDescripcion": "Calidad del Aire",
-            "idActividad": 15,
-            "actividadDescripcion": "---",
-            "idGrupo": 52,
-            "grupoDescripcion": "Material Particulado Menor a 10 micras",
-            "idVariable": 1183,
-            "variableDescripcion": "Ejercicio",
-            "idTecnica": 60,
-            "tecnicaDescripcion": "Revisión",
-            "idMetodo": 1,
-            "metodoDescripcion": "---",
-            "equivalencia": 0,
-            "idTipoSolicitud": 0,
-            "versionMetodo": "",
-            "intervaloTrabajo": "" */
-
   yourHeaders:headerTable[] = [
     { name: 'MATRIZ', descripcion: 'matrizDescripcion' },
     { name: 'COMPONENTE', descripcion: 'componenteDescripcion' },

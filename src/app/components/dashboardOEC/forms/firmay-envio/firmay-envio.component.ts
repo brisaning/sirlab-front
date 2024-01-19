@@ -44,14 +44,24 @@ export class FirmayEnvioComponent implements OnInit {
     private solicitudesSrv: SolicitudesService,
     private store: Store,
     private fb: FormBuilder,
-    private dialogService: DialogService,
+    private dialogService: DialogService, 
+    private route: Router,
     private routeActive: ActivatedRoute
   ) {
     this.responsableForm = this.fb.group({
-      responsable: ['', [Validators.required]],
-      cargo: ['', [Validators.required, Validators.minLength(6)]],
+      responsable: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(30), this.noSpecialCharsValidator() ]],
+      cargo: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(30), this.noSpecialCharsValidator() ]],
     });
     this.getUserData();
+  }
+
+  noSpecialCharsValidator() {
+    return (control: { value: string; }) => {
+      const regex = /^[a-zA-Z\s]+$/;
+      const isValid = regex.test(control.value);
+
+      return isValid ? null : { invalidChars: true };
+    };
   }
 
   origen: any;
@@ -142,7 +152,7 @@ export class FirmayEnvioComponent implements OnInit {
           responsable: this.responsableForm.value.responsable,
           cargo: this.responsableForm.value.cargo,
           base64: this.documentoSolicituAcreditacion,
-          idUsuario: this.idUsuario
+          idUsuario: this.nameUser
         }
 
         this.solicitudesSrv
@@ -156,6 +166,7 @@ export class FirmayEnvioComponent implements OnInit {
               this.solicitudesSrv.setbtnFInalPaso1(true);
               this.solicitudesSrv.setFormValidity(true);
               this.solicitudesSrv.setCurrentStep(8);
+              this.closeDialog();
             } else {
               this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
             }
@@ -166,6 +177,10 @@ export class FirmayEnvioComponent implements OnInit {
     }
 
 
+  }
+
+  closeDialog() {
+    this.dialogService.closeDialog(this.matDialogRef);
   }
 
   openDialogWithTemplate(
@@ -182,6 +197,11 @@ export class FirmayEnvioComponent implements OnInit {
     this.matDialogRef.afterClosed().subscribe((res) => {
       //  console.log(res);
     });
+  }
+
+  finalizar(){
+    this.solicitudesSrv.setStepFinish(1);
+    this.route.navigate(['/dashboardOEC']);
   }
 
 }

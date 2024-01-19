@@ -145,7 +145,7 @@ export class UsersComponent {
           Validators.required,
           Validators.minLength(3),
           Validators.maxLength(50),
-          this.noNumbersValidator()
+          this.noSpecialCharsValidator()
         ],
       ],
       lastname: [
@@ -154,7 +154,7 @@ export class UsersComponent {
           Validators.required,
           Validators.minLength(3),
           Validators.maxLength(50),
-          this.noNumbersValidator()
+          this.noSpecialCharsValidator()
         ],
       ],
       typeDocument: ['', Validators.required],
@@ -204,6 +204,15 @@ export class UsersComponent {
     this.getAllUser();
     this.getTypeDocuments();
     this.getCities();
+  }
+
+  noSpecialCharsValidator() {
+    return (control: { value: string; }) => {
+      const regex = /^[a-zA-Z\s]+$/;
+      const isValid = regex.test(control.value);
+
+      return isValid ? null : { invalidChars: true };
+    };
   }
 
   getAllUser() {

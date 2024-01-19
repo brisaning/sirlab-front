@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, Input, TemplateRef, ViewChild } from '@angular/core';
-import { FormControl, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { actionTable, headerTable } from 'src/app/core/models/general.model';
 import { Actividades, ApiResponseAcreditacion, Detalle, ParametroAcreditacion } from 'src/app/models/parameters';
 import { DataService } from 'src/app/services/common/data.service';
@@ -34,6 +34,9 @@ export class MatricesInscripciondeVariablesComponent {
 
   @ViewChild('modalCantidad', { static: true })
   modalCantidadTemplate!: TemplateRef<any>;
+
+  
+  inscripcionVariablesForm: FormGroup;
 
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
@@ -71,8 +74,7 @@ export class MatricesInscripciondeVariablesComponent {
   actionsAdd: actionTable[] = [{ icon: 'delete', id: 3, msg: 'Eliminar' }];
   name: string = '';
   descr: string = '';
-  verMetodo: string = '';
-  interTrabajo: string = '';
+
   isLoading: boolean = false;
   origen: any;
   
@@ -86,10 +88,16 @@ export class MatricesInscripciondeVariablesComponent {
     private snackbarService: SnackbarService,
     private dialogService: DialogService,
     private dataService: DataService,
-    private store: Store,
+    private store: Store,   
+    private fb: FormBuilder,
     private solicitudesSrv: SolicitudesService,
     private routeActive: ActivatedRoute
   ) {
+    this.inscripcionVariablesForm = this.fb.group({
+      tipoSolicitud: ['', [Validators.required]],
+      versionMetodo: ['', [Validators.required, Validators.minLength(3),  Validators.maxLength(20)]],
+      interTrabajo: ['', [Validators.required, Validators.minLength(3),  Validators.maxLength(20)]],
+    });
   }
 
   ngOnInit() {
@@ -100,8 +108,8 @@ export class MatricesInscripciondeVariablesComponent {
     this.routeActive.paramMap.subscribe((params) => {
       this.origen = params.get('origen');
       if (this.origen == 'verSolicitud') {
-        this.solicitudesSrv.setbtnFInalPaso1(true);
-        this.solicitudesSrv.setFormValidity(true);
+        this.solicitudesSrv.setbtnFInalPaso1(false);
+        this.solicitudesSrv.setFormValidity(false);
       }
     });
     this.solicitudesSrv.getStepFinish().subscribe(step => {
@@ -110,6 +118,8 @@ export class MatricesInscripciondeVariablesComponent {
       }
     });
     this.IdUsuario = this.isAuthenticated?.result?.idUser;
+    this.solicitudesSrv.setFormValidity(false);
+      this.solicitudesSrv.setbtnFInalPaso1(false);
   }
 
   getParameters() {
@@ -155,8 +165,6 @@ export class MatricesInscripciondeVariablesComponent {
         if (data !== undefined) {
           console.log(data);
           this.elementsSolicitud = data.result;
-          this.solicitudesSrv.setFormValidity(true);
-          this.solicitudesSrv.setbtnFInalPaso1(true);
         }
       });
   }
@@ -217,10 +225,8 @@ export class MatricesInscripciondeVariablesComponent {
   }
 
   addElements() {
-    console.log(this.elementSolicitud);
-    console.log(this.verMetodo);
-    this.elementSolicitud.verMetodo = this.verMetodo;
-    this.elementSolicitud.interTrabajo = this.interTrabajo;
+    this.elementSolicitud.verMetodo = this.inscripcionVariablesForm.value.versionMetodo;
+    this.elementSolicitud.interTrabajo = this.inscripcionVariablesForm.value.interTrabajo;
     this.elementSolicitud.idTipoSolicitud = this.tipoSolicitud;
     this.elementSolicitud.index = this.elementsSolicitud.length + 1;
     this.elementsSolicitud.push(this.elementSolicitud);
@@ -228,6 +234,8 @@ export class MatricesInscripciondeVariablesComponent {
     this.showTableMatrizAdd = true;
     this.elementSolicitud = null;
   }
+  
+  
 
   deleteItem(item: any) {
     console.log(item);
@@ -266,9 +274,7 @@ export class MatricesInscripciondeVariablesComponent {
         console.log(data);
         if (data.isSuccess) {
           this.snackbarService.open('Datos guardados correctamente', 'Correcto', 'success');
-          
-          this.solicitudesSrv.setbtnFInalPaso1(true);
-          this.solicitudesSrv.setFormValidity(true);
+          this.solicitudesSrv.setCurrentStep(5);
         } else {
           this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
         }
@@ -278,5 +284,10 @@ export class MatricesInscripciondeVariablesComponent {
   guardar() {
     this.InsertMatriz();
   }
+
+  atras(){
+    this.solicitudesSrv.setCurrentStep(3);
+  }
+
 
 }

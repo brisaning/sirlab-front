@@ -82,8 +82,6 @@ export class TalentoHumanoComponent implements OnInit {
     this.routeActive.paramMap.subscribe((params) => {
       this.origen= params.get('origen');
       if (this.origen == 'verSolicitud') {
-        this.solicitudesSrv.setbtnFInalPaso1(true);
-        this.solicitudesSrv.setFormValidity(true);
       }
     });
     this.solicitudesSrv.getStepFinish().subscribe(step => {
@@ -91,6 +89,8 @@ export class TalentoHumanoComponent implements OnInit {
         this.solicitudesSrv.setStepFinish(6);
       }
     });
+    this.solicitudesSrv.setbtnFInalPaso1(false);
+    this.solicitudesSrv.setFormValidity(false);
   }
 
   getDataSolicitud() {
@@ -264,8 +264,7 @@ export class TalentoHumanoComponent implements OnInit {
           console.log(data);
           if (data.isSuccess) {
             this.snackbarService.open('Registro guardado correctamente', 'Correcto', 'success');
-            this.solicitudesSrv.setbtnFInalPaso1(true);
-            this.solicitudesSrv.setFormValidity(true);
+            this.solicitudesSrv.setCurrentStep(7);
           } else {
             this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
@@ -276,6 +275,13 @@ export class TalentoHumanoComponent implements OnInit {
 
   }
 
+  atras(){
+    this.solicitudesSrv.setCurrentStep(5);
+  }
+
+  siguiente(){
+    this.GuardarTalentoHumano();
+  }
 
   closeDialog() {
     this.dialogService.closeDialog(this.matDialogRef);

@@ -34,6 +34,9 @@
                                     <mat-label>Nombre del responsable</mat-label>
                                     <input matInput type="text" formControlName="responsable" placeholder="Nombre Apellido">
                                     <mat-error *ngIf="responsableForm.get('responsable')?.hasError('required')">Campo requerido</mat-error>
+                                    <mat-error *ngIf="responsableForm.get('responsable')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                                    <mat-error *ngIf="responsableForm.get('responsable')?.hasError('maxlength')">El campo debe tener máximo 30 caracteres</mat-error>
+                                    <mat-error *ngIf="responsableForm.get('responsable')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
 
                                 </mat-form-field>
                             </div>
@@ -42,7 +45,9 @@
                                     <mat-label>Cargo</mat-label>
                                     <input matInput type="text" formControlName="cargo" placeholder="Cargo 1">
                                     <mat-error *ngIf="responsableForm.get('cargo')?.hasError('required')">Campo requerido</mat-error>
-                                    <mat-error *ngIf="responsableForm.get('cargo')?.hasError('minlength')">La contraseña debe tener al menos 6 caracteres</mat-error>
+                                    <mat-error *ngIf="responsableForm.get('cargo')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                                    <mat-error *ngIf="responsableForm.get('cargo')?.hasError('maxlength')">El campo debe tener máximo 30 caracteres</mat-error>
+                                    <mat-error *ngIf="responsableForm.get('cargo')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                                 </mat-form-field>
                             </div>
                         </div>
@@ -108,7 +113,7 @@
     </div>
     <div class="row m5">
         <div class="col-12 buttonFullStyle">
-            <a mat-button routerLink="/dashboardOEC">Volver a principal</a>
+            <a mat-button (click)="finalizar()">Volver a principal</a>
         </div>
     </div>
 </div>

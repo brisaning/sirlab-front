@@ -298,6 +298,7 @@
                     <mat-error *ngIf="formActividadPersonal1.get('nombres')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="formActividadPersonal1.get('nombres')?.hasError('minlength')">El campo debe tener mínimo 3 caracteres</mat-error>
                     <mat-error *ngIf="formActividadPersonal1.get('nombres')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+                    <mat-error *ngIf="formActividadPersonal1.get('nombres')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                 </mat-form-field>
             </div>
         </div>

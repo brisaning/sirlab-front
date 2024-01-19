@@ -37,22 +37,22 @@ export class PqrsComponent implements OnInit{
     this.pqrsForm = this.fb.group({
       type: ['', [Validators.required]],
       organizacionOec: ['', [Validators.required]],
-      name: ['', [Validators.required, Validators.minLength(6)]],
+      name: ['', [Validators.required, Validators.minLength(4)]],
       email: ['', [Validators.required, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)]],
-      descripcion: ['', [Validators.required, Validators.minLength(6)]],
+      descripcion: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(200)]],
     });
   }
 
   ngOnInit(): void {
    this.getTipoQuejas();
-  // console.log(this.isAuthenticated);
+  console.log(this.isAuthenticated);
    this.pqrsForm.patchValue({
-    email: this.isAuthenticated.result.correoElectronico,
-    name: this.isAuthenticated.result.nombres + ' ' + this.isAuthenticated.result.apellidos,
+    email: this.isAuthenticated.result?.correoElectronico,
+    name: this.isAuthenticated.result?.nombres + ' ' + this.isAuthenticated.result?.apellidos,
     //organizacionOec: this.isAuthenticated.result.oec.idOrganizacion
-    organizacionOec: this.isAuthenticated.result.oec.razonSocial
+    organizacionOec: this.isAuthenticated.result?.oec?.razonSocial
   });
-  this.idOrganizacion= this.isAuthenticated.result.oec.idOrganizacion;
+  this.idOrganizacion= this.isAuthenticated.result?.oec?.idOrganizacion;
 
   }
 

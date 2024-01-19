@@ -13,8 +13,8 @@
             <div fxShow="true" fxHide.lt-md class="custom-flex-container">
                 <!-- The following menu items will be hidden on both SM and XS screen sizes -->
                 <a routerLink="/dashboardOEC" mat-button>Principal</a>
-                <a routerLink="/dashboardOEC/acreditacion/crearSolicitud/0" mat-button>Acreditación</a>
-                <a routerLink="/dashboardOEC/autorizacion/crearSolicitud/0" mat-button>Autorización</a>
+                <a (click)="ruterPage('acreditacion')" mat-button>Acreditación</a>
+                <a (click)="ruterPage('autorizacion')" mat-button>Autorización</a>
                 <a routerLink="/dashboardOEC/consultas" mat-button>Consultar solicitud</a>
                 <a routerLink="/dashboard" mat-button>Gestón documental</a>
                 <a routerLink="/dashboardOEC/pqrs" mat-button>Quejas</a>

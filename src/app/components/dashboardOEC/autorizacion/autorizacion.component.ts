@@ -20,7 +20,7 @@ export class AutorizacionComponent {
   textoBtnAtras = 'Cancelar';
   textBtnSiguiente = 'SIGUIENTE';
   tipoSolicitud = 2;
-  stepFinish = 4;
+  stepFinish = 1;
   //pasos:  identificacionOrgnismo - representanteLegal -PrevencioConflicto - seleccionMatrice - alcance - TalentoHumano - firmayEnvio
 
   tabs: { id: number, label: string, disabled: boolean }[] = [
@@ -42,6 +42,9 @@ export class AutorizacionComponent {
             if (this.idSolicitud !== '0') {
               this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
               this.getSolicitudById();
+            } else {
+              this.solicitudesSrv.setCurrentStep(1);
+              this.solicitudesSrv.setStepFinish(1);
             }
           });
 

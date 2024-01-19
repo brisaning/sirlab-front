@@ -56,7 +56,7 @@ export class ParametersTipofuentemovilComponent {
     private snackbarService: SnackbarService,
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(50), this.noSpecialCharsValidator()]],
+      descripcion: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(50)]],
       id: ['', [Validators.nullValidator]]
     });
     this.getUserData();

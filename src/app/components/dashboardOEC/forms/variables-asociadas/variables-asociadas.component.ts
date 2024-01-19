@@ -150,7 +150,7 @@ export class VariablesAsociadasComponent {
     });
 
     this.formActividadPersonal1 = this.fb.group({
-      nombres: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
+      nombres: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50), this.noSpecialCharsValidator()]],
       numeroIdentificacion: ['', [Validators.required, Validators.minLength(7), Validators.maxLength(10), Validators.pattern('^[0-9]*$'),]],
       marcaEquipo: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
       cargo: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
@@ -163,6 +163,15 @@ export class VariablesAsociadasComponent {
     });
 
     this.getUserData();
+  }
+
+  noSpecialCharsValidator() {
+    return (control: { value: string; }) => {
+      const regex = /^[a-zA-Z\s]+$/;
+      const isValid = regex.test(control.value);
+
+      return isValid ? null : { invalidChars: true };
+    };
   }
 
   ngOnInit(): void {
