@@ -134,9 +134,15 @@ export class FirmayEnvioComponent implements OnInit {
   }
 
   handleFileChange(base64File: string, namefile = '') {
-    if (namefile == 'documentoSolicituAcreditacion') {
-      this.documentoSolicituAcreditacion = base64File;
+    if (base64File =='archivonovalido') {
+      this.snackbarService.open('Selecciona un archivo de formato .pdf', 'Error', 'error');
+      base64File ='';
+    } else {
+      if (namefile == 'documentoSolicituAcreditacion') {
+        this.documentoSolicituAcreditacion = base64File;
+      }
     }
+    
   }
 
   enviar(confirmado: string = "No") {

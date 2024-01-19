@@ -257,6 +257,16 @@ export class IdentificacionOrganimoComponent implements OnInit {
               email3: data.result.emails[2].descripcionEmail.trim(),
               email4: data.result.emails[3].descripcionEmail.trim(),
             });
+
+            if (this.tipoSolicitud == 2) {
+              this.formIdentificacionOrganismo1.patchValue({
+                typoOrganizacion: data.result.tipoOrganizacion,
+                actividad1: data.result.tipoOrganizacion,
+                actividad2: data.result.tipoOrganizacion,
+                actividad3: data.result.tipoOrganizacion
+              });
+            }
+
           }
         } else {
           this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
@@ -456,8 +466,6 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
         case 1:
           if (this.origen == 'verSolicitud') {
             this.contador++
-            this.solicitudesSrv.setbtnFInalPaso1(true);
-            this.solicitudesSrv.setFormValidity(true);
           } else {
             if (!this.formIdentificacionOrganismo2[0].valid) {
               this.snackbarService.open('No se guardarán los cambios de formularios no diligenciados correctamente.', 'Advertencia', 'warning');
@@ -674,8 +682,8 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
         TipoOrganizacion: this.formIdentificacionOrganismo1.value.typoOrganizacion,
         actividades: [
           { descripcionctividad: this.formIdentificacionOrganismo1.value.actividad1 },
-          { descripcionctividad: this.formIdentificacionOrganismo1.value.actividad2 },
-          { descripcionctividad: this.formIdentificacionOrganismo1.value.actividad3 }
+          { descripcionctividad: this.formIdentificacionOrganismo1.value.actividad1 !== this.formIdentificacionOrganismo1.value.actividad2 ? this.formIdentificacionOrganismo1.value.actividad2 :'' },
+          { descripcionctividad: this.formIdentificacionOrganismo1.value.actividad2 !== this.formIdentificacionOrganismo1.value.actividad3 ? this.formIdentificacionOrganismo1.value.actividad3 :'' }
         ],
         date: fechaFormateada,
         paso: 1,
@@ -698,7 +706,7 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
             this.contador++;
 
             if (dataEnv.paso1.idSolicitud == '0') {
-              let tipo = dataEnv.paso1.tipoSolicitud = "1" ? 'acreditacion' : 'autorizacion';
+              let tipo = this.tipoSolicitud == 1 ? 'acreditacion' : 'autorizacion';
               this.route.navigate([`/dashboardOEC/${tipo}/editarSolicitud/${this.idSolicitud}`]);
             }
           }
@@ -789,13 +797,18 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
   }
 
   handleFileChange(base64File: string, namefile = '') {
-    if (namefile == 'rut') {
-      this.rutFile = base64File;
-    } else if (namefile == 'camara') {
-      this.camaraComercioFile = base64File;
-    }
-    if (namefile == 'certificado') {
-      this.certificadoMatriculaFile = base64File;
+    if (base64File =='archivonovalido') {
+      this.snackbarService.open('Selecciona un archivo de formato .pdf', 'Error', 'error');
+      base64File ='';
+    } else {
+      if (namefile == 'rut') {
+        this.rutFile = base64File;
+      } else if (namefile == 'camara') {
+        this.camaraComercioFile = base64File;
+      }
+      if (namefile == 'certificado') {
+        this.certificadoMatriculaFile = base64File;
+      }
     }
     /*
     if (this.rutFile != '' && this.camaraComercioFile != '') {
@@ -809,6 +822,6 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
   }
 
   siguiente(){
-    this.solicitudesSrv.setCurrentStep(3);
+    this.solicitudesSrv.setCurrentStep(2);
   }
 }

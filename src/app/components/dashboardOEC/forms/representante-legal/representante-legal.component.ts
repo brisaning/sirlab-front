@@ -375,23 +375,27 @@ export class RepresentanteLegalComponent implements OnInit {
   handleFileChange(base64File: string, namefile = '') {
     // Manejar el archivo en base64, por ejemplo, enviarlo al servidor
     //console.log('Archivo en base64:', base64File);
+    if (base64File =='archivonovalido') {
+      this.snackbarService.open('Selecciona un archivo de formato .pdf', 'Error', 'error');
+      base64File ='';
+    } else {
+      if (namefile == 'docTitular') {
+        this.docTitular = base64File;
+      } else if (namefile == 'docSuplente') {
+        this.docSuplente = base64File;
+      }
+      if (namefile == 'certificadoNombramiento') {
+        this.certificadoNombramiento = base64File;
+      }
 
-    if (namefile == 'docTitular') {
-      this.docTitular = base64File;
-    } else if (namefile == 'docSuplente') {
-      this.docSuplente = base64File;
-    }
-    if (namefile == 'certificadoNombramiento') {
-      this.certificadoNombramiento = base64File;
-    }
-
-    if (
-      this.docTitular != '' &&
-      this.docSuplente != '' &&
-      this.certificadoNombramiento != ''
-    ) {
-      /*  this.solicitudesSrv.setFormValidity(true);
-      this.solicitudesSrv.setbtnFInalPaso1(true); */
+      if (
+        this.docTitular != '' &&
+        this.docSuplente != '' &&
+        this.certificadoNombramiento != ''
+      ) {
+        /*  this.solicitudesSrv.setFormValidity(true);
+        this.solicitudesSrv.setbtnFInalPaso1(true); */
+      }
     }
   }
 

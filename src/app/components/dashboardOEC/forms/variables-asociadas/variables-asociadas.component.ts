@@ -178,6 +178,8 @@ export class VariablesAsociadasComponent {
     this.getDepto();
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
     this.getAllActividad();
+    this.solicitudesSrv.setbtnFInalPaso1(false);
+    this.solicitudesSrv.setFormValidity(false);
   }
 
   getAllActividad() {
@@ -432,7 +434,6 @@ export class VariablesAsociadasComponent {
 
       this.data.push(data);
       this.tableComp.cargeData();
-      this.formActividadPersonal.reset();
 
       this.solicitudesSrv
         .InsertRegistroActividadEquipos(data)
@@ -443,6 +444,8 @@ export class VariablesAsociadasComponent {
           } else {
             this.snackbarService.open('Ha ocurrido u error, por favor intenta más tarde', 'Error', 'error');
           }
+          
+          this.formActividadPersonal.reset();
           this.closeDialog();
         });
 
@@ -484,8 +487,7 @@ export class VariablesAsociadasComponent {
           console.log(data);
           if (data.isSuccess) {
             this.snackbarService.open('Datos guardados correctamente', 'Correcto', 'success');
-            this.solicitudesSrv.setbtnFInalPaso1(true);
-            this.solicitudesSrv.setFormValidity(true);
+        
           } else {
             this.snackbarService.open('Ha ocurrido un error, por favor intenta más tarde.', 'Error', 'error');
           }
@@ -501,28 +503,33 @@ export class VariablesAsociadasComponent {
   }
 
   handleFileChange(base64File: string, namefile = '') {
-    if (namefile == 'Ficha_tecnica') {
-      this.Ficha_tecnica = base64File;
-      this.formActividadPersonal.patchValue({
-        ficha_tecnica: base64File
-      });
-    } else if (namefile == 'Carta_Proveedor_Software') {
-      this.Carta_Proveedor_Software = base64File;
-      this.formActividadPersonal.patchValue({
-        carta_proveedor: base64File
-      });
-    } else if (namefile == "soporte_acdemico") {
-      this.formActividadPersonal1.patchValue({
-        soporte_acdemico: base64File
-      });
-    } else if (namefile == "soporte_experiencia") {
-      this.formActividadPersonal1.patchValue({
-        soporte_experiencia: base64File
-      });
-    } else if (namefile == "soporte_curso") {
-      this.formActividadPersonal1.patchValue({
-        soporte_curso: base64File
-      });
+    if (base64File =='archivonovalido') {
+      this.snackbarService.open('Selecciona un archivo de formato .pdf', 'Error', 'error');
+      base64File ='';
+    } else {
+      if (namefile == 'Ficha_tecnica') {
+        this.Ficha_tecnica = base64File;
+        this.formActividadPersonal.patchValue({
+          ficha_tecnica: base64File
+        });
+      } else if (namefile == 'Carta_Proveedor_Software') {
+        this.Carta_Proveedor_Software = base64File;
+        this.formActividadPersonal.patchValue({
+          carta_proveedor: base64File
+        });
+      } else if (namefile == "soporte_acdemico") {
+        this.formActividadPersonal1.patchValue({
+          soporte_acdemico: base64File
+        });
+      } else if (namefile == "soporte_experiencia") {
+        this.formActividadPersonal1.patchValue({
+          soporte_experiencia: base64File
+        });
+      } else if (namefile == "soporte_curso") {
+        this.formActividadPersonal1.patchValue({
+          soporte_curso: base64File
+        });
+      }
     }
   }
 

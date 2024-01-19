@@ -76,7 +76,7 @@ export class AutorizacionComponent {
   getSolicitudById(){
    if (this.idSolicitud && this.idSolicitud!== '0' ) {
     let idSol = parseInt(this.idSolicitud);
-    this.solicitudesSrv.getSolicitudById(idSol).subscribe((solicitud : any)=> {
+    this.solicitudesSrv.getSolicitudById_Auto(idSol).subscribe((solicitud : any)=> {
       console.log('entro', solicitud);
       if (solicitud.result.existe){
         this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));

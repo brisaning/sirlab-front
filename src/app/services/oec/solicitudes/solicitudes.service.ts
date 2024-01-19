@@ -167,6 +167,14 @@ export class SolicitudesService {
     );
   }
 
+  getSolicitudById_Auto(id: number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ExisteAutorizacion?IdSolicitudAcreditacion=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
   getSolicitudAcreditacionById(id: number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ExisteAcreditacion?IdSolicitudAcreditacion=${id}`).pipe(
       map((dataResult) => {
