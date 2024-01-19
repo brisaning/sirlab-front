@@ -17,12 +17,6 @@
             </button>
             </mat-form-field>
         </div>
-        <!-- <div class="col-2">
-          <button mat-button color="primary" class="btn-primary" (click)="asginarparametro()">
-            <mat-icon matPrefix>add</mat-icon>
-            <span>ASIGNAR PARÁMETRO</span>
-          </button>
-      </div> -->
     </div>
 
     <div class="row">
@@ -40,6 +34,40 @@
         <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
         <app-tablet [data]="parameters" [headers]="yourHeaders" [actions]="yourActions" (actionClicked)="handleAction($event)" *ngIf="isLoading"></app-tablet>
     </div>
+
+    <br>
+
+    <div class="row">
+        <div class="col-9">
+            <mat-form-field appearance="outline">
+                <mat-label>Buscar</mat-label>
+                <mat-icon matPrefix>search</mat-icon>
+                <!-- Icono al inicio -->
+                <input matInput type="text" placeholder="Buscar" [(ngModel)]="searchTerm" (input)="onSearch()" />
+                <button mat-button *ngIf="searchTerm" matSuffix (click)="clearSearch()">
+              <mat-icon>clear</mat-icon>
+            </button>
+            </mat-form-field>
+        </div>
+    </div>
+
+    <div class="row">
+        <app-filters></app-filters>
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <h2 class="title content-Form">Actividades asociadas al alcance a incluir en la autorización agregadas </h2>
+        </div>
+        <div class="col"></div>
+    </div>
+
+    <div class="row">
+        <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
+        <app-tablet [data]="parameters" [headers]="yourHeaders" [actions]="yourActions" (actionClicked)="handleAction($event)" *ngIf="isLoading"></app-tablet>
+    </div>
+
+
 </div>
 
 <ng-template #template2>

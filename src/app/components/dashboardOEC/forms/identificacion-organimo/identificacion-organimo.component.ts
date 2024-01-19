@@ -679,7 +679,7 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
         ],
         date: fechaFormateada,
         paso: 1,
-        pasoDescipcion: 'ificacionOrganismo',
+        pasoDescipcion: 'identificacionOrganismo',
         updateDate: fechaFormateada,
         usuarioCreacion: this.IdUsuario.toString(),
       },

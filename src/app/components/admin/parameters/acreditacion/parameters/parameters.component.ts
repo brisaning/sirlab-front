@@ -5,11 +5,8 @@ import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 const ELEMENT_DATA: any[] = [
-  { id: 1, name: 'Oficios y plantillas' },
   { id: 2, name: 'Acreditación' },
   { id: 3, name: 'Autorización' },
-  { id: 4, name: 'Alertas' },
-  { id: 5, name: 'Comunicados' },
   { id: 6, name: 'Tarifas' },
   { id: 7, name: 'Parámetros por días'}
 ];

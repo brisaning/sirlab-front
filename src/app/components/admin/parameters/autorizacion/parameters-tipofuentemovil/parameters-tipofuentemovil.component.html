@@ -6,7 +6,7 @@
         <div class="col">
             <button mat-button color="primary" class="btn-primary" (click)="createGrupo()">
     <mat-icon matPrefix>add</mat-icon>
-    <span>NUEVA GRUPO</span>
+    <span>NUEVA TIPO DE FUENTE MOVIL</span>
   </button>
         </div>
     </div>
@@ -37,15 +37,14 @@
 </div>
 
 <ng-template #template2>
-    <h1 mat-dialog-title>Nuevo Grupo</h1>
+    <h1 mat-dialog-title>Nuevo tipo de fuente movil</h1>
     <div mat-dialog-content>
         <form [formGroup]="parametersForm">
             <mat-form-field>
-                <input matInput placeholder="Nombre nuevo grupo" formControlName="descripcion" />
+                <input matInput placeholder="Nombre tipo de fuente movil" formControlName="descripcion" />
                 <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('required')">Campo requerido</mat-error>
                 <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
                 <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
-                <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
             </mat-form-field>
             <input type="hidden" formControlName="id">
         </form>
