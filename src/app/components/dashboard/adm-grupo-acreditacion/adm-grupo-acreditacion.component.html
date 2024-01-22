@@ -1,0 +1,31 @@
+<div class="content">
+    <div class="row">
+        <div class="div-title">
+            <mat-grid-list cols="4" rowHeight="58px">
+                <mat-grid-tile cols="1">
+                    <p class="title">Administrativo grupo de acreditación</p>
+                </mat-grid-tile>
+                <mat-grid-tile cols="1">
+                </mat-grid-tile>
+                <mat-grid-tile cols="1">
+                </mat-grid-tile>
+                <mat-grid-tile cols="1"><button mat-raised-button color="basic" id="btnAdd">Agregar
+                        acreditado<mat-icon>add</mat-icon></button></mat-grid-tile>
+            </mat-grid-list>
+        </div>
+        <div>
+            <mat-form-field appearance="outline" style="width: 100%;">
+                <mat-label>Buscar</mat-label>
+                <input matInput placeholder="Buscar..." [(ngModel)]="searchTerm" (input)="onSearch()">
+                <button matSuffix mat-icon-button aria-label="Clear">
+                    <mat-icon>search</mat-icon>
+                </button>
+                <button matSuffix mat-icon-button aria-label="Clear" (click)="searchTerm=''" *ngIf="searchTerm">
+                    <mat-icon>close</mat-icon>
+                </button>
+            </mat-form-field>
+            <app-tablet [data]="table" [headers]="headers" [actions]="actions"
+                (actionClicked)="handleAction($event)"></app-tablet>
+        </div>
+    </div>
+</div>

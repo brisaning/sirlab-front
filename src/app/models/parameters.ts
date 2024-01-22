@@ -97,6 +97,9 @@ export interface Detalle {
   usuarioModificacion: string
 }
 
-export interface Fecha {
-  fecha: Date
+export interface GrupoAcreditacion {
+  noContrato: number;
+  fechaInicio: string;
+  nombres: string;
+  apellidos: string;
 }
