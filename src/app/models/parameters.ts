@@ -96,3 +96,7 @@ export interface Detalle {
   usuarioCreacion: string;
   usuarioModificacion: string
 }
+
+export interface Fecha {
+  fecha: Date
+}

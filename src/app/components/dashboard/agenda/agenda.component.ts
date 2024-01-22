@@ -13,9 +13,15 @@ import { CalendarOptions } from '@fullcalendar/core'; // useful for typechecking
 import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import timeGridPlugin from '@fullcalendar/timegrid';
+import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
+import { headerTable, actionTable } from 'src/app/core/models/general.model';
+import { Action } from 'src/app/core/const/action';
+import { Fecha } from 'src/app/models/parameters';
 
 // Importa el idioma español
 import esLocale from '@fullcalendar/core/locales/es';
+
+const ELEMENT_DATA: Fecha[] = [];
 
 @Component({
   selector: 'app-agenda',
@@ -34,6 +40,9 @@ export class AgendaComponent {
     locale: esLocale
   };
 
+  @ViewChild(TabletComponent)
+  tableComp!: TabletComponent;
+
   @ViewChild(CalendarComponent)
   calendarComp!: CalendarComponent;
 
@@ -46,6 +55,14 @@ export class AgendaComponent {
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
   calendarApi: any;
+
+  headers: headerTable[] = [
+    { name: 'Fecha', descripcion: 'fecha' }
+  ];
+
+  actions: actionTable[] = [{ icon: 'edit', id: 2, msg: 'Editar' }, { icon: 'delete', id: 3, msg: 'Eliminar' }];
+
+  diasNoAsignTable = ELEMENT_DATA;
 
   constructor(
     private dialogService: DialogService,
@@ -60,7 +77,7 @@ export class AgendaComponent {
     this.calendarApi = calendar;
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void { }
 
   openModal() {
     this.openDialogWithTemplate(this.modalTemplate, '662px', '565px');
@@ -81,4 +98,6 @@ export class AgendaComponent {
       //  console.log(res);
     });
   }
+
+  handleAction(e: any) { }
 }
