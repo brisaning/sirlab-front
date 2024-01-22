@@ -67,11 +67,14 @@ mat-form-field+mat-form-field {
 }
 
 #btnVerSolicitud {
-  font-family: "LibreFranklin-SemiBold";
-  font-size: 12px;
+  text-transform: capitalize !important;
+  font-family: "Roboto";
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
   width: 240px;
   height: 44px;
-  border-radius: 3%;
+  border-radius: 4px;
   border: 1px solid #0062A9;
   color: #0062A9;
   margin-right: 5%;
