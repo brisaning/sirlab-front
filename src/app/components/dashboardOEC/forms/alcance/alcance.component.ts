@@ -120,4 +120,12 @@ export class AlcanceComponent implements OnInit {
     );
   }
 
+  atras(){
+    this.solicitudesSrv.setCurrentStep(4);
+  }
+
+  siguiente(){
+    this.solicitudesSrv.setCurrentStep(6);
+  }
+
 }

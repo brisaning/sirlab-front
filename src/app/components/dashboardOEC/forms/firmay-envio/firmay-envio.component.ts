@@ -210,4 +210,14 @@ export class FirmayEnvioComponent implements OnInit {
     this.route.navigate(['/dashboardOEC']);
   }
 
+  atras(){
+    if (this.tipoSolicitud==1) {
+      this.solicitudesSrv.setCurrentStep(6);
+    } else if (this.tipoSolicitud==2)  {
+      this.solicitudesSrv.setCurrentStep(5);
+    }
+    
+  }
+
+  base64File=''
 }

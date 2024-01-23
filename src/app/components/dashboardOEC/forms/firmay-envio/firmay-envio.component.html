@@ -83,12 +83,19 @@
                         </div>
                     </div>
 
-                    <div class="row">
-                        <div class="col-8"></div>
-                        <div class="col-4">
+                    <div class="row mt-5">
+                        <div class="col-6">
+                            <button mat-stroked-button color="primary" class="btnCancel" (click)="atras()">ATRÁS</button>
+                        </div>
+                        <div class="col-6">
                             <button mat-stroked-button color="primary" class="btnSgt" (click)="enviar('No')"> Finalizar </button>
                         </div>
 
+                    </div>
+
+                    <div *ngIf="1!==1">
+                        <br> <br>
+                        <app-base64-to-file [base64String]="base64File" fileName="archivo.pdf"></app-base64-to-file>
                     </div>
 
                 </div>

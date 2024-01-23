@@ -86,6 +86,19 @@
         <app-tablet [data]="dataPersonal" [headers]="header2" [actions]="actions2" (actionClicked)="handleAction2($event)"></app-tablet>
     </div>
 
+    <div class="row">
+        <div class="col-12">
+            <div class="row">
+                <div class="col-6">
+                    <button mat-stroked-button color="primary" class="btnCancel" (click)="atras()">ATRÁS</button>
+                </div>
+                <div class="col-6">
+                    <button mat-raised-button color="primary" class="btnSgt" (click)="siguiente()">SIGUIENTE ></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>
 
 <ng-template #createActividadPersonal>
@@ -95,11 +108,12 @@
             <div class="col-6">
                 <mat-form-field appearance="outline">
                     <mat-label>Actividad</mat-label>
-                    <mat-select formControlName="actividad">
+                    <mat-select formControlName="actividad" (selectionChange)="changeSelet($event, 'Act')">
                         <mat-option *ngFor="let act of typeActividad" [value]="act.idActividad">{{act.descripcion}}</mat-option>
                     </mat-select>
                     <mat-error *ngIf="formActividadPersonal.get('actividad')?.hasError('required')">Campo requerido</mat-error>
                 </mat-form-field>
+                <input type="hidden" formControlName="actividadName">
             </div>
         </div>
 
@@ -112,11 +126,12 @@
             <div class="col-6">
                 <mat-form-field appearance="outline">
                     <mat-label>Equipo</mat-label>
-                    <mat-select formControlName="equipo" (selectionChange)="getCities($event)">
-                        <mat-option *ngFor="let depto of typeEquipo" [value]="depto.idClaseEquipo">{{depto.descripcion}}</mat-option>
+                    <mat-select formControlName="equipo" (selectionChange)="changeSelet($event, 'Equipo')">
+                        <mat-option *ngFor="let equipo of typeEquipo" [value]="equipo.idClaseEquipo">{{equipo.descripcion}}</mat-option>
                     </mat-select>
                     <mat-error *ngIf="formActividadPersonal.get('equipo')?.hasError('required')">Campo requerido</mat-error>
                 </mat-form-field>
+                <input type="hidden" formControlName="equipoName">
             </div>
         </div>
 
@@ -227,6 +242,8 @@
             </div>
         </div>
 
+        <h3>Soporte documental</h3>
+
         <div class="row mt-3">
             <div class="col-2">
                 <div class="row">
@@ -275,16 +292,42 @@
     </form>
 </ng-template>
 
+<ng-template #viewActividadPersonal>
+
+    <h1>
+        Actividad equipo
+    </h1>
+
+    <mat-list role="list">
+        <mat-list-item role="listitem">actividad    : {{elementSelect.actividad}} </mat-list-item>
+        <mat-list-item role="listitem">equipo    : {{elementSelect.equipo}} </mat-list-item>
+        <mat-list-item role="listitem">marcaEquipo    : {{elementSelect.marcaEquipo}} </mat-list-item>
+        <mat-list-item role="listitem">numeroSerie    : {{elementSelect.numeroSerie}} </mat-list-item>
+        <mat-list-item role="listitem">marcaBanco    : {{elementSelect.marcaBanco}} </mat-list-item>
+        <mat-list-item role="listitem">serieBanco    : {{elementSelect.serieBanco}} </mat-list-item>
+        <mat-list-item role="listitem">softwareAplicacion    : {{elementSelect.softwareAplicacion}} </mat-list-item>
+        <mat-list-item role="listitem">proveedorSoftware    : {{elementSelect.proveedorSoftware}} </mat-list-item>
+        <mat-list-item role="listitem">sede    : {{elementSelect.sede}} </mat-list-item>
+      </mat-list>
+
+    <button mat-stroked-button (click)="closeDialog()" class="ml-3">Cerrar</button>
+</ng-template>
+
 <ng-template #deleteActividadPersonal>
 
     <h1>
-        ¿Está seguro que desea eliminar este talento humano?
+        ¿Está seguro que desea eliminar la marca equipo?
     </h1>
+
+    <mat-list role="list">
+        <mat-list-item role="listitem">actividad    : {{elementSelect.actividad}} </mat-list-item>
+        <mat-list-item role="listitem">equipo    : {{elementSelect.equipo}} </mat-list-item>
+        <mat-list-item role="listitem">marcaEquipo    : {{elementSelect.marcaEquipo}} </mat-list-item>
+      </mat-list>
 
     <button mat-stroked-button (click)="closeDialog()" class="ml-3">Cancelar</button>
     <button mat-stroked-button (click)="eliminarActividadPersonal()">Eliminar</button>
 </ng-template>
-
 
 <ng-template #createActividadPersonal1>
     <form [formGroup]="formActividadPersonal1">
@@ -294,7 +337,7 @@
             <div class="col-12">
                 <mat-form-field appearance="outline">
                     <mat-label>Nombre completo</mat-label>
-                    <input matInput type="text" placeholder="Marca equipo" formControlName="nombres">
+                    <input matInput type="text" placeholder="Nombre completo" formControlName="nombres">
                     <mat-error *ngIf="formActividadPersonal1.get('nombres')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="formActividadPersonal1.get('nombres')?.hasError('minlength')">El campo debe tener mínimo 3 caracteres</mat-error>
                     <mat-error *ngIf="formActividadPersonal1.get('nombres')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
@@ -307,7 +350,7 @@
             <div class="col-6">
                 <mat-form-field appearance="outline">
                     <mat-label>Número de identificación</mat-label>
-                    <input matInput type="text" placeholder="Marca equipo" formControlName="numeroIdentificacion">
+                    <input matInput type="text" placeholder="No. identificación" formControlName="numeroIdentificacion">
                     <mat-error *ngIf="formActividadPersonal1.get('numeroIdentificacion')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="formActividadPersonal1.get('numeroIdentificacion')?.hasError('minlength')">El campo debe tener 7 caracteres</mat-error>
                     <mat-error *ngIf="formActividadPersonal1.get('numeroIdentificacion')?.hasError('maxlength')">El campo debe tener 10 caracteres</mat-error>
@@ -317,7 +360,7 @@
             <div class="col-6">
                 <mat-form-field appearance="outline">
                     <mat-label>Cargo</mat-label>
-                    <input matInput type="text" placeholder="Auxiliar administrativo" formControlName="noSerie" />
+                    <input matInput type="text" placeholder="Auxiliar administrativo" formControlName="cargo" />
                     <mat-error *ngIf="formActividadPersonal1.get('cargo')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="formActividadPersonal1.get('cargo')?.hasError('minlength')">El campo debe tener mínimo 3 caracteres</mat-error>
                     <mat-error *ngIf="formActividadPersonal1.get('cargo')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>

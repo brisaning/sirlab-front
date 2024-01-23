@@ -249,16 +249,16 @@ export class PrevencionConflictosInteresComponent implements OnInit {
   }
 
 
-  enviarPeticion() {
+  enviarPeticion(evento:string) {
     if ( this.servcioConsultoriaSelect.name == 'No' && this.auditoriaInternaSelect.name == 'No') {
-      this.registerData();
+      this.registerData(evento);
     } else if (
       this.servcioConsultoriaSelect.name == 'No' &&  this.formulariosDinamicos2[0].valid &&  this.auditoriaInternaSelect.name == 'Si') {
-        this.registerData();
+        this.registerData(evento);
     } else if (  this.servcioConsultoriaSelect.name == 'Si' && this.formulariosDinamicos[0].valid && this.auditoriaInternaSelect.name == 'No') {
-      this.registerData();
+      this.registerData(evento);
     } else if (  this.servcioConsultoriaSelect.name == 'Si' && this.formulariosDinamicos[0].valid && this.auditoriaInternaSelect.name == 'Si' && this.formulariosDinamicos2[0].valid) {
-      this.registerData();
+      this.registerData(evento);
     } else {
       this.solicitudesSrv.setFormValidity(false);
       this.snackbarService.open('Por favor ingresa los datos del servcio correspondiente.', 'Error', 'error');
@@ -267,7 +267,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
   }
 
 
-  registerData(){
+  registerData(evento:string){
 
     let dataServcioConsultoriaSelect: any = [];
     let valid = false;
@@ -329,15 +329,14 @@ export class PrevencionConflictosInteresComponent implements OnInit {
           console.log(data);
           if (data.isSuccess) {
             this.snackbarService.open(data.messages, 'Correcto', 'success');
-            this.solicitudesSrv.setFormValidity(true);
-            this.solicitudesSrv.setbtnFInalPaso1(true);
+            if (evento == 'siguiente') {
+              this.solicitudesSrv.setCurrentStep(4);
+            }
           } else {
             this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
         });
     }
-
-
   }
 
   onSubmit() {
@@ -348,4 +347,13 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     console.log(this.formulariosDinamicos);
     console.log(this.formulariosDinamicos2);
   }
+
+  atras(){
+    this.solicitudesSrv.setCurrentStep(2);
+  }
+
+  siguiente(){
+    this.solicitudesSrv.setCurrentStep(4);
+  }
+
 }
