@@ -42,6 +42,12 @@ export class MenuUserComponent implements OnInit{
     private notificationService: NotificationService
   ) {
     const isAuthenticated = this.store.selectSnapshot(authsState);
+
+    if (isAuthenticated.result?.oec?.idOrganizacion) {
+      this.idOec = isAuthenticated.result.oec?.idOrganizacion;
+    }
+    
+
     let rols = isAuthenticated.result.rols;
     const adminObjects = rols.filter(
       (rol: { descripcion: string | string[] }) =>

@@ -339,21 +339,25 @@ export class InformacionActividadesComponent implements OnInit {
   handleFileChange(base64File: string, namefile = '') {
     // Manejar el archivo en base64, por ejemplo, enviarlo al servidor
     //console.log('Archivo en base64:', base64File);
-
-    if (namefile == 'soporteAcademico') {
-      this.formActividadPersonal.patchValue({
-        soporte_acdemico: base64File
-      });
-    } else if (namefile == 'soporteExperiencia') {
-      this.formActividadPersonal.patchValue({
-        soporte_experiencia: base64File
-      });
-    }
-    if (namefile == 'soporteCurso') {
-      this.formActividadPersonal.patchValue({
-        soporte_curso: base64File
-      });
-    }
+    if (base64File =='archivonovalido') {
+      this.snackbarService.open('Selecciona un archivo de formato .pdf', 'Error', 'error');
+      base64File ='';
+    } else {
+      if (namefile == 'soporteAcademico') {
+        this.formActividadPersonal.patchValue({
+          soporte_acdemico: base64File
+        });
+      } else if (namefile == 'soporteExperiencia') {
+        this.formActividadPersonal.patchValue({
+          soporte_experiencia: base64File
+        });
+      }
+      if (namefile == 'soporteCurso') {
+        this.formActividadPersonal.patchValue({
+          soporte_curso: base64File
+        });
+      }
+    }  
   }
 
   closeDialog() {

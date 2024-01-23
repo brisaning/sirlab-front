@@ -25,6 +25,7 @@ import { AlcanceComponent } from './forms/alcance/alcance.component';
 import { VariablesAsociadasComponent } from './forms/variables-asociadas/variables-asociadas.component';
 import { InformacionActividadesComponent } from './forms/informacion-actividades/informacion-actividades.component';
 import { MiorganizacionComponent } from './miorganizacion/miorganizacion.component';
+import { ConsultarComponent } from './miorganizacion/consultar/consultar.component';
 
 @NgModule({
   declarations: [
@@ -45,7 +46,8 @@ import { MiorganizacionComponent } from './miorganizacion/miorganizacion.compone
     AlcanceComponent,
     VariablesAsociadasComponent,
     InformacionActividadesComponent,
-    MiorganizacionComponent
+    MiorganizacionComponent,
+    ConsultarComponent
   ],
   imports: [
     CommonModule,

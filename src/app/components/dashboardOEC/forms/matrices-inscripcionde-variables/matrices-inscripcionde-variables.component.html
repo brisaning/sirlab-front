@@ -19,9 +19,12 @@
             información requerida. Si esta es su primera vez realizando la solicitud, el sistema tomará automáticamente
             el tipo de solicitud como "Inicial".
         </div>
-        <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
-        <app-tablet [data]="parameters" [headers]="headers" [actions]="actions"
-            (actionClicked)="showModal($event)"></app-tablet>
+        <div style="max-width: 100%; overflow: auto;">
+            <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
+            <app-tablet [data]="parameters" [headers]="headers" [actions]="actions"
+                (actionClicked)="showModal($event)"></app-tablet>    
+        </div>
+        
 
     </div>
 </div>

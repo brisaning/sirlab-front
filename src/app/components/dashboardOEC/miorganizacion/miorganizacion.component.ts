@@ -1,7 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { Store } from '@ngxs/store';
+import { AuthService } from 'src/app/services/auth/auth.service';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
+import { authsState } from 'src/app/state/auth/auth.state';
 
 @Component({
   selector: 'app-miorganizacion',
@@ -17,8 +20,10 @@ export class MiorganizacionComponent implements OnInit {
   textBtnSiguiente = 'SIGUIENTE';
   tipoSolicitud = 3;
   stepFinish = 4;
+  idOec = 0;
+  paginaSelect='Intro';
 
-  paginaInit=true;
+  dataOrg:any;
 
   //pasos:  identificacionOrgnismo - representanteLegal -PrevencioConflicto - seleccionMatrice - alcance - TalentoHumano - firmayEnvio
 
@@ -30,7 +35,8 @@ export class MiorganizacionComponent implements OnInit {
   constructor(
     private solicitudesSrv: SolicitudesService,
     private snackbarService: SnackbarService,
-    private routeActive: ActivatedRoute,) {
+    private store: Store,
+    private authSvc: AuthService,) {
      
           this.solicitudesSrv.setIdSolicitud(0);
 
@@ -47,10 +53,48 @@ export class MiorganizacionComponent implements OnInit {
     this.solicitudesSrv.getCurrentStep().subscribe(step => {
       this.currentStep = step;
     });
+    this.getDataOrganizacion();
   }
 
-  getInfoOrganizacion(){
+  getDataOrganizacion() {
+    
+    const isAuthenticated = this.store.selectSnapshot(authsState);
+    if (isAuthenticated.result?.oec?.idOrganizacion) {
+      this.idOec = isAuthenticated.result.oec?.idOrganizacion;
+    }
+    
+    this.paso1_1();
+    
+  }
 
+  paso1_1(){
+    this.solicitudesSrv
+      .ObtenerOrganizacionPaso1(this.idOec)
+      .subscribe(async (data: any) => {
+        if (data !== undefined) {
+          if (data.isSuccess) {
+            
+            this.dataOrg = data.result;
+          }
+        } else {
+          this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
+        }
+      });
+  }
+
+  paso1_2(){
+    this.solicitudesSrv
+      .ObtenerOrganizacionPaso2(this.idOec)
+      .subscribe(async (data: any) => {
+        if (data !== undefined) {
+          if (data.isSuccess) {
+            
+
+          }
+        } else {
+          this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
+        }
+      });
   }
 
   changeTab(idTab:number){

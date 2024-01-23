@@ -12,6 +12,7 @@ import { FileInputComponent } from './file-input/file-input.component';
 import { CalendarComponent } from './calendar/calendar.component';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
+import { Base64ToFileComponent } from './base64-to-file/base64-to-file.component';
 
 @NgModule({
   declarations: [
@@ -22,12 +23,26 @@ import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
     DialogCustomWithTemplateComponent,
     FiltersComponent,
     FileInputComponent,
-    CalendarComponent
+    CalendarComponent,
+    Base64ToFileComponent
   ],
-  imports: [CommonModule, MaterialModule, FormsModule, CalendarModule.forRoot({
-    provide: DateAdapter,
-    useFactory: adapterFactory,
-  })],
-  exports: [TabletComponent, SnackbarComponent, LoadingComponent, FiltersComponent, FileInputComponent, CalendarComponent],
+  imports: [
+    CommonModule, 
+    MaterialModule, 
+    FormsModule, 
+    CalendarModule.forRoot({
+      provide: DateAdapter,
+      useFactory: adapterFactory,
+    })
+  ],
+  exports: [
+    TabletComponent, 
+    SnackbarComponent, 
+    LoadingComponent, 
+    FiltersComponent, 
+    FileInputComponent, 
+    CalendarComponent, 
+    Base64ToFileComponent
+  ],
 })
 export class SharedModule { }
