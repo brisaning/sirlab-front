@@ -16,12 +16,10 @@ import timeGridPlugin from '@fullcalendar/timegrid';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { headerTable, actionTable } from 'src/app/core/models/general.model';
 import { Action } from 'src/app/core/const/action';
-import { Fecha } from 'src/app/models/parameters';
+import { MatDatepickerInputEvent } from '@angular/material/datepicker';
 
 // Importa el idioma español
 import esLocale from '@fullcalendar/core/locales/es';
-
-const ELEMENT_DATA: Fecha[] = [];
 
 @Component({
   selector: 'app-agenda',
@@ -39,6 +37,8 @@ export class AgendaComponent {
     ],
     locale: esLocale
   };
+
+  events: string[] = [];
 
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
@@ -62,7 +62,8 @@ export class AgendaComponent {
 
   actions: actionTable[] = [{ icon: 'edit', id: 2, msg: 'Editar' }, { icon: 'delete', id: 3, msg: 'Eliminar' }];
 
-  diasNoAsignTable = ELEMENT_DATA;
+  diasNoAsignTable: string[] = [];
+  fecha = '';
 
   constructor(
     private dialogService: DialogService,
@@ -97,6 +98,11 @@ export class AgendaComponent {
     this.matDialogRef.afterClosed().subscribe((res) => {
       //  console.log(res);
     });
+  }
+
+  addEvent(event: MatDatepickerInputEvent<Date>) {
+    this.diasNoAsignTable.push(`${event.value}`);
+    console.log(this.diasNoAsignTable);
   }
 
   handleAction(e: any) { }

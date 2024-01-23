@@ -9,7 +9,7 @@
         </mat-grid-tile>
         <mat-grid-tile cols="1">
         </mat-grid-tile>
-        <mat-grid-tile cols="1"><button mat-button color="primary" class="btncolorGreenSirlab"
+        <mat-grid-tile cols="1"><button mat-button color="primary" id="btnConfig"
             (click)="openModal()"><mat-icon>event</mat-icon>Configurar días no
             asignables</button></mat-grid-tile>
       </mat-grid-list>
@@ -55,7 +55,7 @@
   <div mat-dialog-content class="modalContent">
     <mat-form-field class="modalFormField" appearance="outline" style="width: 424px;">
       <mat-label>Fecha</mat-label>
-      <input matInput [matDatepicker]="picker" style="width: 100%; height: 56px;">
+      <input matInput [matDatepicker]="picker" style="width: 100%; height: 56px;" (dateInput)="addEvent($event)" (dateChange)="addEvent($event)">
       <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
       <mat-datepicker #picker></mat-datepicker>
     </mat-form-field>

@@ -103,7 +103,3 @@ export interface GrupoAcreditacion {
   nombres: string;
   apellidos: string;
 }
-
-export interface Fecha {
-  fecha: Date
-}
