@@ -16,6 +16,7 @@ import * as _moment from 'moment';
 import { AgendaComponent } from './agenda/agenda.component';
 import { FullCalendarModule } from '@fullcalendar/angular';
 import { AdmGrupoAcreditacionComponent } from './adm-grupo-acreditacion/adm-grupo-acreditacion.component';
+import { CustomDateFormatPipe } from 'src/app/utils/date-format.pipe';
 
 const moment = _moment;
 
@@ -33,7 +34,7 @@ export const MY_FORMATS = {
 };
 
 @NgModule({
-  declarations: [DashboardComponent, GestiondocComponent, AgendaComponent, AdmGrupoAcreditacionComponent],
+  declarations: [DashboardComponent, GestiondocComponent, AgendaComponent, AdmGrupoAcreditacionComponent, CustomDateFormatPipe],
   imports: [
     CommonModule,
     FormsModule,

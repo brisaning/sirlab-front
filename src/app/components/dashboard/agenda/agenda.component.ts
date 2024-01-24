@@ -8,6 +8,7 @@ import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/d
 import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
 import { SnackbarComponent } from 'src/app/shared/snackbar/snackbar.component';
 import { responseDate } from 'src/app/core/models/admin.model';
+import { DocManagementService } from 'src/app/services/docManagement/docManagement.service';
 import { CalendarComponent } from 'src/app/shared/calendar/calendar.component';
 import { CalendarOptions } from '@fullcalendar/core'; // useful for typechecking
 import dayGridPlugin from '@fullcalendar/daygrid';
@@ -38,7 +39,12 @@ export class AgendaComponent {
     locale: esLocale
   };
 
+  idOrganizacion = 0;
+  idExperto = 0;
+
   events: string[] = [];
+  options_oec: any[] = [];
+  options_lider: any[] = [];
 
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
@@ -67,10 +73,7 @@ export class AgendaComponent {
 
   constructor(
     private dialogService: DialogService,
-    private store: Store,
-    private generalHttpService: GeneralhttpService,
-    private router: Router,
-    private cdr: ChangeDetectorRef
+    private docManagementService: DocManagementService,
   ) {
   }
 
@@ -78,7 +81,40 @@ export class AgendaComponent {
     this.calendarApi = calendar;
   }
 
-  ngOnInit(): void { }
+  ngOnInit(): void {
+    this.getOEC();
+    this.getLider();
+  }
+
+  getOEC() {
+    this.docManagementService.getAllOrganizaciones()
+      .subscribe((response: any) => {
+        if (response) {
+          this.options_oec = response.result;
+        }
+      });
+  }
+
+  getLider() {
+    this.docManagementService.getAllLider()
+      .subscribe((response: any) => {
+        if (response) {
+          this.options_lider = response.result;
+        }
+      });
+  }
+
+  getAgenda() {
+    const data = { fecha: this.selected?.toISOString(), oec: this.idOrganizacion, lider: this.idExperto }
+    this.docManagementService.getAgenda(data)
+      .subscribe((response: any) => {
+        console.log('Solicitud POST exitosa', response);
+      },
+        (error) => {
+          console.error('Error en la solicitud POST', error);
+        }
+      );
+  }
 
   openModal() {
     this.openDialogWithTemplate(this.modalTemplate, '662px', '565px');

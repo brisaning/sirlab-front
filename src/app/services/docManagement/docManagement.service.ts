@@ -8,6 +8,7 @@ import { environment } from 'src/app/environment/environment';
 })
 export class DocManagementService {
   private apiUrl = environment.urlFlujoTrabajo;
+  private apiUrlOEC = environment.urlBaseSolicitud;
 
   constructor(private http: HttpClient) { }
 
@@ -64,6 +65,66 @@ export class DocManagementService {
   agendamientoAutomatico(data: any) {
     return this.http
       .post<responseHttp>(`${this.apiUrl}FlujoTrabajo/AgendamientoAutomatico`, data)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
+
+  getAllLider() {
+    return this.http
+      .get<responseHttp>(`${this.apiUrl}FlujoTrabajo/GetAllLider`)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
+
+  getAllOrganizaciones() {
+    return this.http
+      .get<responseHttp>(`${this.apiUrlOEC}Organizacion/GetAllOrganizaciones`)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
+
+  getAgenda(data: any) {
+    return this.http
+      .post<responseHttp>(`${this.apiUrl}FlujoTrabajo/GetAgenda`, data)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
+
+  getNoLaboral() {
+    return this.http
+      .get<responseHttp>(`${this.apiUrl}FlujoTrabajo/GetNoLaboral`)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
+
+  insertNoLaboral(data: any) {
+    return this.http
+      .post<responseHttp>(`${this.apiUrl}FlujoTrabajo/InsertNoLaboral`, data)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
+
+  deleteNoLaboral(data: any) {
+    return this.http
+      .post<responseHttp>(`${this.apiUrl}FlujoTrabajo/DeleteNoLaboral`, data)
       .pipe(
         map((dataResult) => {
           return dataResult;
