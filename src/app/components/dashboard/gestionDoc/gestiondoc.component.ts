@@ -13,7 +13,8 @@ import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/d
 import { DocManagementService } from 'src/app/services/docManagement/docManagement.service';
 import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
 import { SnackbarComponent } from 'src/app/shared/snackbar/snackbar.component';
-import { responseDate } from 'src/app/core/models/admin.model';
+import { responseDate, responseHttp } from 'src/app/core/models/admin.model';
+import { FormControl } from '@angular/forms';
 
 const ELEMENT_DATA: Solicitud[] = [];
 const ELEMENT_DATA_DOCS: Documentos[] = [];
@@ -147,6 +148,8 @@ export class GestiondocComponent {
   options_tipo_solicitud: any[] = [];
   options_estados_nuevos: any[] = [];
   options_usuarios_reenviar: any[] = [];
+  // Definir un FormControl para el mat-select-multiple
+  selectedOptionsUsuarios = new FormControl();
 
   solicitudTable = ELEMENT_DATA;
   documentosdeOECTable = ELEMENT_DATA_DOCS;
@@ -307,7 +310,6 @@ export class GestiondocComponent {
           this.diasEvaluacion = response.result.diasEvaluacion;
           this.prorroga = response.result.prorroga;
           this.options_estados_nuevos = response.result.estadosNuevos;
-          this.options_usuarios_reenviar = response.result.usuariosReenviar;
           this.agendaTable = response.result.agenda;
           this.diasAdicTomas = response.result.diasAdicTomas;
           this.diasAdicActa = response.result.diasAdicActa;
@@ -317,6 +319,12 @@ export class GestiondocComponent {
           this.diasAdicFecRad = response.result.diasAdicFecRad;
         }
       });
+  }
+
+  getUsuariosReenviar() {
+    this.docManagementService.getUsuariosReenviar(this.idActividad, this.idRol, this.idEstado, this.idestadoNuevo).subscribe((response: responseHttp) => {
+      this.options_usuarios_reenviar = response.result;
+    })
   }
 
   // Función para manejar el clic en un checkbox
@@ -359,7 +367,10 @@ export class GestiondocComponent {
 
   // Método para enviar datos al servidor
   grabaWorkFlow() {
-    if (this.idestadoNuevo === 0 || this.idusuarioNuevo === 0) {
+    // Acceder a los valores seleccionados
+    const selectedValues = this.selectedOptionsUsuarios.value;
+    console.log('Valores seleccionados:', selectedValues);
+    if (this.idestadoNuevo === 0) {
       this.showMsg("Debes seleccionar un Estado y Enviar a", 'info', 'info');
     } else {
       if (this.retirarDias === true) {
@@ -407,13 +418,13 @@ export class GestiondocComponent {
         isSucess: true,
         messages: this.messages,
         prorroga: this.prorroga,
-        idusuarioNuevo: this.idusuarioNuevo,
+        idusuarioNuevo: 0,
         idRolNuevo: this.idRolNuevo,
         diasProrroga: this.diasProrroga,
         documentosOEC: this.documentosdeOECTable,
         documentosInternos: this.documentosdeProcesoSolicitudTable,
         documentosOrfeo: this.documentosdeOrfeoTable,
-        usuariosReenviar: this.options_usuarios_reenviar,
+        usuariosReenviar: selectedValues,
         estadosNuevos: this.options_estados_nuevos,
         agenda: this.agendaTable
       };

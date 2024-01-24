@@ -308,7 +308,7 @@
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Estado</mat-label>
-            <mat-select placeholder="Estado" [(ngModel)]="idestadoNuevo" required>
+            <mat-select placeholder="Estado" [(ngModel)]="idestadoNuevo" (ngModelChange)="getUsuariosReenviar()" required>
               <mat-option *ngFor="let option of options_estados_nuevos" [value]="option.idEstadosSolicitud">{{
                 option.descripcion }}</mat-option>
             </mat-select>
@@ -317,8 +317,8 @@
         <mat-grid-tile colspan="1" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Enviar a</mat-label>
-            <mat-select placeholder="Enviar a" [(ngModel)]="idusuarioNuevo" required>
-              <mat-option *ngFor="let option of options_usuarios_reenviar" [value]="option.idUsuario">{{
+            <mat-select [formControl]="selectedOptionsUsuarios" multiple placeholder="Enviar a" required>
+              <mat-option *ngFor="let option of options_usuarios_reenviar" [value]="option">{{
                 option.nombres }} {{option.apellidos}}</mat-option>
             </mat-select>
           </mat-form-field>
