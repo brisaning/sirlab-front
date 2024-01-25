@@ -167,6 +167,30 @@ export class SolicitudesService {
     );
   }
 
+  getSolicitudById_Auto(id: number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ExisteAutorizacion?IdSolicitudAcreditacion=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  ObtenerOrganizacionPaso1(id: number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}Organizacion/ObtenerOrganizacionPaso1?IdOrganizacion=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  ObtenerOrganizacionPaso2(id: number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}Organizacion/ObtenerOrganizacionPaso2?IdOrganizacion=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
   getSolicitudAcreditacionById(id: number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ExisteAcreditacion?IdSolicitudAcreditacion=${id}`).pipe(
       map((dataResult) => {
@@ -525,7 +549,7 @@ export class SolicitudesService {
   }
 
   InsertActividadPersonalSolicitud(data:any){
-    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAcreditacion/InsertPersonal`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAcreditacion/InsertActividadPersonal`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);

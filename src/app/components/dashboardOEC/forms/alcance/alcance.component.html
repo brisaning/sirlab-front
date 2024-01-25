@@ -22,3 +22,33 @@
 <div class="row">
     <app-tablet [data]="yourData" [headers]="yourHeaders" [actions]="yourActions" (actionClicked)="handleAction($event)"></app-tablet>
 </div>
+
+<div class="row" *ngIf="tipoSolicitud==2">
+    <h1>
+        Personal operario y jefe/s Autorizados
+    </h1>
+    <app-tablet [data]="yourData" [headers]="yourHeaders" [actions]="yourActions" (actionClicked)="handleAction($event)"></app-tablet>
+
+</div>
+
+<div class="row" *ngIf="tipoSolicitud==2">
+    <h1>
+        Lista de actividades y personal
+    </h1>
+    <app-tablet [data]="yourData" [headers]="yourHeaders" [actions]="yourActions" (actionClicked)="handleAction($event)"></app-tablet>
+
+</div>
+
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="row">
+            <div class="col-6">
+                <button mat-stroked-button color="primary" class="btnCancel" (click)="atras()">ATRÁS</button>
+            </div>
+            <div class="col-6">
+                <button mat-raised-button color="primary" class="btnSgt" (click)="siguiente()">SIGUIENTE ></button>
+            </div>
+        </div>
+    </div>
+</div>

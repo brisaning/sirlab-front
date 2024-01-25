@@ -134,9 +134,15 @@ export class FirmayEnvioComponent implements OnInit {
   }
 
   handleFileChange(base64File: string, namefile = '') {
-    if (namefile == 'documentoSolicituAcreditacion') {
-      this.documentoSolicituAcreditacion = base64File;
+    if (base64File =='archivonovalido') {
+      this.snackbarService.open('Selecciona un archivo de formato .pdf', 'Error', 'error');
+      base64File ='';
+    } else {
+      if (namefile == 'documentoSolicituAcreditacion') {
+        this.documentoSolicituAcreditacion = base64File;
+      }
     }
+    
   }
 
   enviar(confirmado: string = "No") {
@@ -204,4 +210,14 @@ export class FirmayEnvioComponent implements OnInit {
     this.route.navigate(['/dashboardOEC']);
   }
 
+  atras(){
+    if (this.tipoSolicitud==1) {
+      this.solicitudesSrv.setCurrentStep(6);
+    } else if (this.tipoSolicitud==2)  {
+      this.solicitudesSrv.setCurrentStep(5);
+    }
+    
+  }
+
+  base64File=''
 }

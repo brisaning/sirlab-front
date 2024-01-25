@@ -70,15 +70,7 @@ export class RepresentanteLegalComponent implements OnInit {
     this.formRepresentanteLegal = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(50), this.noSpecialCharsValidator()]],
       idTipoRepresentante: ['', [Validators.required]],
-      identificationNumber: [
-        '',
-        [
-          Validators.required,
-          Validators.minLength(6),
-          Validators.maxLength(10),
-          Validators.pattern('^[0-9]*$'),
-        ],
-      ],
+      identificationNumber: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(10), Validators.pattern('^[0-9]*$'), ]],
       deptoExpidition: ['', Validators.required],
       ciudadExpidition: ['', Validators.required],
       deptoResidencia: ['', Validators.required],
@@ -130,7 +122,6 @@ export class RepresentanteLegalComponent implements OnInit {
       .getRepresentante(isSol, this.tipoSolicitud)
       .subscribe((data: any) => {
         if (data !== undefined) {
-          console.log(data);
           this.getCities(data.result.idDepartamentoExpedicion, '2', data.result.idMunicipioExpedicion);
           
           this.getCities2(data.result.idDepartamentoResidencia, '2', data.result.idMunicipioResidencia);
@@ -159,9 +150,9 @@ export class RepresentanteLegalComponent implements OnInit {
       .getDocRepresentante(isSol, this.tipoSolicitud)
       .subscribe((data: any) => {
         if (data !== undefined) {
-          this.docTitular = data.result?.documentoTitular.name
-          this.docSuplente = data.result?.documentoSuplente.name
-          this.certificadoNombramiento = data.result?.documentoNombremiento.name
+          this.docTitular = data.result?.documentoTitular?.name
+          this.docSuplente = data.result?.documentoSuplente?.name
+          this.certificadoNombramiento = data.result?.documentoNombremiento?.name
         }
       });
   }
@@ -194,13 +185,17 @@ export class RepresentanteLegalComponent implements OnInit {
     return new Promise<void>((resolve, reject) => {
       this.gnralSrv.getCiudadByDeptoId(IdDpep).subscribe((data) => {
         if (data !== undefined) {
-          //console.log(data);
           this.cityList = data;
           if (origen=='2') {
             this.formRepresentanteLegal.patchValue({
               deptoExpidition: element,
               ciudadExpidition: ciudad,
             });
+          } else {
+            console.log(data);
+            this.formRepresentanteLegal.patchValue({
+              ciudadExpidition: this.cityList[0].idCiudad,
+            }); 
           }
           resolve();
         } else {
@@ -224,6 +219,11 @@ export class RepresentanteLegalComponent implements OnInit {
               deptoResidencia: element,
               ciudadResidencia: ciudad,
             });
+          }else {
+            console.log(data);
+            this.formRepresentanteLegal.patchValue({
+              ciudadResidencia: this.cityList2[0].idCiudad,
+            }); 
           }
           resolve();
         } else {
@@ -248,12 +248,9 @@ export class RepresentanteLegalComponent implements OnInit {
   }
 
   formChange(event: any) {
+    console.log(this.formRepresentanteLegal);
     if (event === 'siguiente') {
-      if (this.origen == 'verSolicitud') {
-        this.contador++
-        this.solicitudesSrv.setbtnFInalPaso1(true);
-        this.solicitudesSrv.setFormValidity(true);
-      }
+    
       if (this.contador === 0 && this.formRepresentanteLegal.valid) {
         this.registerPaso1();
       } else if (this.contador === 0 && !this.formRepresentanteLegal.valid) {
@@ -303,6 +300,9 @@ export class RepresentanteLegalComponent implements OnInit {
       },
       representanteDocumentacion: null
     };
+
+
+
     this.solicitudesSrv
       .InsertRepresentanteLegalSolicitud(data)
       .subscribe((data: any) => {
@@ -375,23 +375,27 @@ export class RepresentanteLegalComponent implements OnInit {
   handleFileChange(base64File: string, namefile = '') {
     // Manejar el archivo en base64, por ejemplo, enviarlo al servidor
     //console.log('Archivo en base64:', base64File);
+    if (base64File =='archivonovalido') {
+      this.snackbarService.open('Selecciona un archivo de formato .pdf', 'Error', 'error');
+      base64File ='';
+    } else {
+      if (namefile == 'docTitular') {
+        this.docTitular = base64File;
+      } else if (namefile == 'docSuplente') {
+        this.docSuplente = base64File;
+      }
+      if (namefile == 'certificadoNombramiento') {
+        this.certificadoNombramiento = base64File;
+      }
 
-    if (namefile == 'docTitular') {
-      this.docTitular = base64File;
-    } else if (namefile == 'docSuplente') {
-      this.docSuplente = base64File;
-    }
-    if (namefile == 'certificadoNombramiento') {
-      this.certificadoNombramiento = base64File;
-    }
-
-    if (
-      this.docTitular != '' &&
-      this.docSuplente != '' &&
-      this.certificadoNombramiento != ''
-    ) {
-      /*  this.solicitudesSrv.setFormValidity(true);
-      this.solicitudesSrv.setbtnFInalPaso1(true); */
+      if (
+        this.docTitular != '' &&
+        this.docSuplente != '' &&
+        this.certificadoNombramiento != ''
+      ) {
+        /*  this.solicitudesSrv.setFormValidity(true);
+        this.solicitudesSrv.setbtnFInalPaso1(true); */
+      }
     }
   }
 

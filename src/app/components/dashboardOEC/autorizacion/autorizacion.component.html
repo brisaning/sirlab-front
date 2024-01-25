@@ -38,14 +38,11 @@
                     <ng-container *ngIf="currentStep === 5">
                         <app-alcance [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-alcance>
                     </ng-container>
-                    <ng-container *ngIf="currentStep === 6">
-                        <app-talento-humano [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-talento-humano>
-                    </ng-container>
                     <ng-container *ngIf="currentStep === 6 ||currentStep === 7 ">
                         <app-firmay-envio [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-firmay-envio>
                     </ng-container>
                 </div>
-                <div class="row m-3" *ngIf="btnFInalPaso1Valid">
+              <!--   <div class="row m-3" *ngIf="btnFInalPaso1Valid">
                     <div class="col-4">
 
                     </div>
@@ -55,7 +52,7 @@
                     <div class="col-4" *ngIf="currentStep < 6 ">
                         <button mat-stroked-button color="primary" class="btnSgt" (click)="siguiente()"> {{textBtnSiguiente}} </button>
                     </div>
-                </div>
+                </div> -->
 
             </div>
         </div>

@@ -1,12 +1,15 @@
 <div class="row" style="background-color: #EEF8FF;">
     <div class="col title" style="display: table; height: 96px;">
         <h1>Mi organización</h1>
-        <!--   <button mat-button color="primary" class="btncolorGreenSirlab"><mat-icon>save</mat-icon>GUARDAR
-            BORRADOR</button> -->
+        <button mat-button color="primary" class="btncolorGreenSirlab"
+            (click)="paginaSelect = paginaSelect == 'Consultar' ? 'Editar' : 'Consultar' ">
+            <mat-icon>{{paginaSelect == 'Consultar' ? 'edit' : 'visibility'}} </mat-icon> 
+                {{paginaSelect == 'Consultar' ? 'Actualizar datos de mi organización' : 'Consultar'}}  
+        </button> 
     </div>
 </div>
 
-<div class="content" *ngIf="paginaInit">
+<div class="content" *ngIf="paginaSelect == 'Intro'">
     <div class="d-flex align-items-center justify-content-center vh-100">
         <div style="max-width: 450px"  class="text-center mx-auto">
           <!-- Imagen -->
@@ -17,7 +20,7 @@
                 Comencemos registrando su información.</p>
             
             <p class="mt-3">
-                <button mat-button color="primary" (click)="paginaInit=false">Comenzar</button>
+                <button mat-button color="primary" (click)="paginaSelect='Consultar'">Comenzar</button>
             </p>
         </div>
       </div>
@@ -25,7 +28,7 @@
 </div>
 
 
-<div class="content" *ngIf="!paginaInit">
+<div class="content" *ngIf="paginaSelect == 'Editar'">
     
     <div class="row">
         <div class="col-2">
@@ -65,4 +68,8 @@
             </div>
         </div>
     </div>
+</div>
+
+<div *ngIf="paginaSelect == 'Consultar'">
+    <app-consultar [data]="dataOrg"></app-consultar>
 </div>
