@@ -431,8 +431,12 @@ export class GestiondocComponent {
 
       this.docManagementService.grabaWorkFlow(datos).subscribe(
         (respuesta: any) => {
-          console.log('Solicitud POST exitosa', respuesta);
-          //location.reload();
+          if (respuesta.messages = 'Proceso realizado éxitosamente.') {
+            this.showMsg(respuesta.messages, 'info', 'info');
+            location.reload();
+          } else {
+            this.showMsg(respuesta.messages, 'info', 'info');
+          }
         },
         (error) => {
           console.error('Error en la solicitud POST', error);
