@@ -131,4 +131,14 @@ export class DocManagementService {
         })
       );
   }
+
+  getUsuariosReenviar(IdActividad: number, IdRol: number, Idestado: number, IdestadoNuevo: number) {
+    return this.http
+      .get<responseHttp>(`${this.apiUrl}FlujoTrabajo/GetUsuariosReenviar/${IdActividad}/${IdRol}/${Idestado}/${IdestadoNuevo}`)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
 }
