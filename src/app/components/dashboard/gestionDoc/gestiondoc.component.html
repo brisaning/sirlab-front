@@ -18,8 +18,8 @@
           </button>
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1">
-          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="openModalObs()"
-            [disabled]="datoOEC == 0">
+          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="openModalVerDatosOec()"
+            [disabled]="datoOEC == 1">
             Ver datos OEC
           </button>
         </mat-grid-tile>
@@ -373,7 +373,7 @@
 <ng-template #modalVerDatosOec>
   <label mat-dialog-title class="label-modal">&nbsp; Datos OEC</label>
   <div mat-dialog-content>
-    <app-consultar></app-consultar>
+    <app-consultar [data]="dataOrg"></app-consultar>
   </div>
   <div mat-dialog-actions>
     <button mat-stroked-button color="primary" mat-dialog-close>

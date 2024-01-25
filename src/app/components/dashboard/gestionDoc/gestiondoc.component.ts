@@ -13,9 +13,11 @@ import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { DocManagementService } from 'src/app/services/docManagement/docManagement.service';
 import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 import { SnackbarComponent } from 'src/app/shared/snackbar/snackbar.component';
 import { responseDate, responseHttp } from 'src/app/core/models/admin.model';
 import { FormControl } from '@angular/forms';
+import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 
 const ELEMENT_DATA: Solicitud[] = [];
 const ELEMENT_DATA_DOCS: Documentos[] = [];
@@ -27,6 +29,7 @@ const ELEMENT_DATA_DOCS: Documentos[] = [];
 })
 export class GestiondocComponent {
   AuthUserState = this.store.selectSnapshot(authsState);
+  dataOrg: any[] = [];
   idUser = 0;
   nroSolicitud = null;
   fechaEnvio = "";
@@ -184,7 +187,9 @@ export class GestiondocComponent {
     private dialogService: DialogService,
     private store: Store,
     private docManagementService: DocManagementService,
+    private solicitudesSrv: SolicitudesService,
     private generalHttpService: GeneralhttpService,
+    private snackbarService: SnackbarService,
     private router: Router,
     private cdr: ChangeDetectorRef
   ) {
@@ -272,6 +277,20 @@ export class GestiondocComponent {
       .subscribe((response: any) => {
         if (response) {
           this.options_tipo_solicitud = response;
+        }
+      });
+  }
+
+  paso1_1() {
+    this.solicitudesSrv
+      .ObtenerOrganizacionPaso1(12)
+      .subscribe(async (data: any) => {
+        if (data !== undefined) {
+          if (data.isSuccess) {
+            this.dataOrg = data.result;
+          }
+        } else {
+          this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
         }
       });
   }
@@ -472,7 +491,8 @@ export class GestiondocComponent {
   }
 
   openModalVerDatosOec() {
-    this.openDialogWithTemplate(this.modalDatosOecTemplate, '401px', '504px');
+    this.paso1_1();
+    this.openDialogWithTemplate(this.modalDatosOecTemplate, '980px', '1020px');
   }
 
   openModalObs() {
