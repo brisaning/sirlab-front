@@ -62,7 +62,8 @@ import { ConsultarComponent } from './miorganizacion/consultar/consultar.compone
   ],
   exports: [
     SimulatorComponent,
-    MiorganizacionComponent
+    MiorganizacionComponent,
+    ConsultarComponent
   ]
 })
-export class dashboardOecModule {}
+export class dashboardOecModule { }

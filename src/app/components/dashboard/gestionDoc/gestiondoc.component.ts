@@ -2,6 +2,7 @@ import { Component, ViewChild, TemplateRef, ChangeDetectorRef } from '@angular/c
 import { Router } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { authsState } from 'src/app/state/auth/auth.state';
+import { ConsultarComponent } from 'src/app/components/dashboardOEC/miorganizacion/consultar/consultar.component';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { FileInputComponent } from 'src/app/shared/file-input/file-input.component';
 import { Documentos, Solicitud } from 'src/app/models/solicitud';
@@ -87,6 +88,9 @@ export class GestiondocComponent {
   @ViewChild(SnackbarComponent)
   snackbar!: SnackbarComponent;
 
+  @ViewChild(ConsultarComponent)
+  consultarComp!: ConsultarComponent;
+
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
 
@@ -95,6 +99,9 @@ export class GestiondocComponent {
 
   @ViewChild('modal', { static: true })
   modalTemplate!: TemplateRef<any>;
+
+  @ViewChild('modalVerDatosOec', { static: true })
+  modalDatosOecTemplate!: TemplateRef<any>;
 
   @ViewChild('modalAgenda', { static: true })
   modalAgendaTemplate!: TemplateRef<any>;
@@ -140,7 +147,7 @@ export class GestiondocComponent {
   ];
 
   actions: actionTable[] = [{ icon: 'check_box_outline_blank', id: 8 }];
-  actions2: actionTable[] = [{ icon: 'edit', id: 2, msg: 'Editar'}, { icon: 'delete', id: 3, msg: 'Eliminar' }];
+  actions2: actionTable[] = [{ icon: 'edit', id: 2, msg: 'Editar' }, { icon: 'delete', id: 3, msg: 'Eliminar' }];
   actionsOEC: actionTable[] = [{ icon: 'visibility', id: 10 }, { icon: 'download', id: 11 }];
   actionsProcesoSolicitud: actionTable[] = [{ icon: 'visibility', id: 10 }, { icon: 'download', id: 11 }, { icon: 'publish', id: 12 }];
   actionsOrfeo: actionTable[] = [{ icon: 'calendar_today', id: 2 }];
@@ -462,6 +469,10 @@ export class GestiondocComponent {
         console.error('Error en la solicitud POST', error);
       }
     );
+  }
+
+  openModalVerDatosOec() {
+    this.openDialogWithTemplate(this.modalDatosOecTemplate, '401px', '504px');
   }
 
   openModalObs() {

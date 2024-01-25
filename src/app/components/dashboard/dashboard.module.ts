@@ -17,6 +17,7 @@ import { AgendaComponent } from './agenda/agenda.component';
 import { FullCalendarModule } from '@fullcalendar/angular';
 import { AdmGrupoAcreditacionComponent } from './adm-grupo-acreditacion/adm-grupo-acreditacion.component';
 import { CustomDateFormatPipe } from 'src/app/utils/date-format.pipe';
+import { dashboardOecModule } from "../dashboardOEC/dashboardOec.module";
 
 const moment = _moment;
 
@@ -34,29 +35,30 @@ export const MY_FORMATS = {
 };
 
 @NgModule({
-  declarations: [DashboardComponent, GestiondocComponent, AgendaComponent, AdmGrupoAcreditacionComponent, CustomDateFormatPipe],
-  imports: [
-    CommonModule,
-    FormsModule,
-    DashboardRoutingModule,
-    MaterialModule,
-    LayoutsModule,
-    SharedModule,
-    MatIconModule,
-    ReactiveFormsModule,
-    MatRadioModule,
-    MatMomentDateModule,
-    FullCalendarModule
-  ],
-  providers: [
-    // Configura los proveedores para el formato de fecha
-    { provide: MAT_DATE_LOCALE, useValue: 'es-ES' }, // Puedes ajustar el locale según tus necesidades
-    {
-      provide: DateAdapter,
-      useClass: MomentDateAdapter,
-      deps: [MAT_DATE_LOCALE],
-    },
-    { provide: MAT_DATE_FORMATS, useValue: MY_FORMATS },
-  ],
+    declarations: [DashboardComponent, GestiondocComponent, AgendaComponent, AdmGrupoAcreditacionComponent, CustomDateFormatPipe],
+    providers: [
+        // Configura los proveedores para el formato de fecha
+        { provide: MAT_DATE_LOCALE, useValue: 'es-ES' },
+        {
+            provide: DateAdapter,
+            useClass: MomentDateAdapter,
+            deps: [MAT_DATE_LOCALE],
+        },
+        { provide: MAT_DATE_FORMATS, useValue: MY_FORMATS },
+    ],
+    imports: [
+        CommonModule,
+        FormsModule,
+        DashboardRoutingModule,
+        MaterialModule,
+        LayoutsModule,
+        SharedModule,
+        MatIconModule,
+        ReactiveFormsModule,
+        MatRadioModule,
+        MatMomentDateModule,
+        FullCalendarModule,
+        dashboardOecModule
+    ]
 })
 export class DashboardModule { }

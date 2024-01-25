@@ -12,7 +12,7 @@
           </button>
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1">
-          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="openModalObs()"
+          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="openModalVerDatosOec()"
             [disabled]="solicitud == 0">
             Ver Solicitud
           </button>
@@ -308,7 +308,8 @@
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Estado</mat-label>
-            <mat-select placeholder="Estado" [(ngModel)]="idestadoNuevo" (ngModelChange)="getUsuariosReenviar()" required>
+            <mat-select placeholder="Estado" [(ngModel)]="idestadoNuevo" (ngModelChange)="getUsuariosReenviar()"
+              required>
               <mat-option *ngFor="let option of options_estados_nuevos" [value]="option.idEstadosSolicitud">{{
                 option.descripcion }}</mat-option>
             </mat-select>
@@ -352,7 +353,7 @@
     <app-tablet *ngIf="orfeo == 1" [data]="documentosdeOrfeoTable" [headers]="headersOrfeo" [actions]="actionsOrfeo"
       (actionClicked)="openModalAddRadicado($event)"></app-tablet>
     <hr color="gray" width="100%" size="2" align="left" />
-    <br>    
+    <br>
     <div class="padre" *ngIf="documentos == 1">
       <div class="icon">
         <mat-icon style="color: #0062A9">folder_open</mat-icon>
@@ -368,6 +369,18 @@
     </div>
   </div>
 </div>
+
+<ng-template #modalVerDatosOec>
+  <label mat-dialog-title class="label-modal">&nbsp; Datos OEC</label>
+  <div mat-dialog-content>
+    <app-consultar></app-consultar>
+  </div>
+  <div mat-dialog-actions>
+    <button mat-stroked-button color="primary" mat-dialog-close>
+      CERRAR
+    </button>
+  </div>
+</ng-template>
 
 <ng-template #modalObs><mat-icon style="color: #0062A9">notification_important</mat-icon>
   <label mat-dialog-title class="label-modal">&nbsp; Observaciones</label>
