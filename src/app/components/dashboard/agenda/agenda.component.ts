@@ -29,13 +29,12 @@ import esLocale from '@fullcalendar/core/locales/es';
 })
 export class AgendaComponent {
   selected!: Date | null;
+  agendaLider: any[] = [];
   calendarOptions: CalendarOptions = {
     plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
     initialView: 'dayGridMonth',
     weekends: true,
-    events: [
-      { title: 'Meeting', start: new Date() }
-    ],
+    events: '',
     locale: esLocale
   };
 
@@ -108,7 +107,10 @@ export class AgendaComponent {
     const data = { fecha: this.selected?.toISOString(), oec: this.idOrganizacion, lider: this.idExperto }
     this.docManagementService.getAgenda(data)
       .subscribe((response: any) => {
-        console.log('Solicitud POST exitosa', response);
+        for (let i = 0; i < response.result.length; i++) {
+          this.agendaLider.push({ title: `Visita: ${response.result[i].oec}`, start: new Date(response.result[i].fdesde) })
+        }
+        this.calendarOptions.events = this.agendaLider;
       },
         (error) => {
           console.error('Error en la solicitud POST', error);
