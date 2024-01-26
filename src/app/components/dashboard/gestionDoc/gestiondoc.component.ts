@@ -31,6 +31,7 @@ export class GestiondocComponent {
   AuthUserState = this.store.selectSnapshot(authsState);
   dataOrg: any[] = [];
   idUser = 0;
+  idorganizacion = 0;
   nroSolicitud = null;
   fechaEnvio = "";
   nombreOrganizacion = null;
@@ -241,7 +242,10 @@ export class GestiondocComponent {
     this.docManagementService
       .getAllWorkFlowbyUser(idUser)
       .subscribe((response: any) => {
-        if (!response.isSuccess) this.showMsg(response.messages, 'info', 'info');
+        if (!response.isSuccess) {
+          this.showMsg(response.messages, 'info', 'info');
+          this.isLoading = true;
+        }
         if (response.isSuccess) {
           this.solicitudTable = response.result;
           this.dataStatic = response.result;
@@ -283,7 +287,7 @@ export class GestiondocComponent {
 
   paso1_1() {
     this.solicitudesSrv
-      .ObtenerOrganizacionPaso1(12)
+      .ObtenerOrganizacionPaso1(this.idorganizacion)
       .subscribe(async (data: any) => {
         if (data !== undefined) {
           if (data.isSuccess) {
@@ -310,6 +314,7 @@ export class GestiondocComponent {
           this.idWorkFlow = response.result.idWorkFlow;
           this.idUsuario = response.result.idUsuario;
           this.idSolicitud = response.result.idSolicitud;
+          this.idorganizacion = response.result.idorganizacion;
           this.observaciones = response.result.observaciones;
           this.idRol = response.result.idRol;
           this.asignacion = response.result.asignacion;
@@ -459,7 +464,7 @@ export class GestiondocComponent {
         (respuesta: any) => {
           if (respuesta.messages = 'Proceso realizado éxitosamente.') {
             this.showMsg(respuesta.messages, 'info', 'info');
-            location.reload();
+            //location.reload();
           } else {
             this.showMsg(respuesta.messages, 'info', 'info');
           }

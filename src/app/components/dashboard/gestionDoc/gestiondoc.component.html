@@ -1,6 +1,5 @@
 <div class="row">
   <div class="content">
-    <app-snackbar [message]="messageGeneral" [action]="action" [panelClass]="panelClass"></app-snackbar>
     <p class="title">Gestión Documental</p>
     <hr color="gray" width="100%" size="2" align="left" />
     <div class="table-container">
@@ -60,6 +59,7 @@
     </div>
     <!--<app-tablet [data]="solicitudTable" [headers]="headers" [actions]="actions"
       (actionClicked)="handleAction($event)"></app-tablet>-->
+    <app-snackbar *ngIf="!isLoading" [message]="messageGeneral" [action]="action" [panelClass]="panelClass"></app-snackbar>
     <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
     <table class="tableSolicitud">
       <thead>

@@ -20,20 +20,22 @@
           </mat-card>
           <div style="margin-top: 2%;">
             <p>HOY: {{selected | customDateFormat }}</p>
-            <mat-form-field appearance="outline">
+            <mat-form-field appearance="outline" style="width: 254px;">
               <mat-label>OEC</mat-label>
               <mat-select placeholder="OEC" [(ngModel)]="idOrganizacion">
                 <mat-option *ngFor="let option of options_oec" [value]="option.idOrganizacion">{{
                   option.razonSocial }}</mat-option>
               </mat-select>
             </mat-form-field>
-            <mat-form-field appearance="outline">
+            <mat-form-field appearance="outline" style="width: 254px;">
               <mat-label>Lider</mat-label>
-              <mat-select placeholder="Lider" [(ngModel)]="idExperto" (ngModelChange)="getAgenda()">
+              <mat-select placeholder="Lider" [(ngModel)]="idExperto">
                 <mat-option *ngFor="let option of options_lider" [value]="option.idExperto">{{
                   option.nombre }}</mat-option>
               </mat-select>
             </mat-form-field>
+            <button mat-button color="primary" id="btnSearch"
+              (click)="getAgenda()"><mat-icon>search</mat-icon>Buscar</button>
           </div>
         </div>
         <div style="width: 80%; margin-left: 1%; margin-top: 1%;">
