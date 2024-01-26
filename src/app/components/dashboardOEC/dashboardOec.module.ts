@@ -26,6 +26,8 @@ import { VariablesAsociadasComponent } from './forms/variables-asociadas/variabl
 import { InformacionActividadesComponent } from './forms/informacion-actividades/informacion-actividades.component';
 import { MiorganizacionComponent } from './miorganizacion/miorganizacion.component';
 import { ConsultarComponent } from './miorganizacion/consultar/consultar.component';
+import { ConsultarAcreditacionComponent } from './acreditacion/consultar/consultar-acreditacion.component';
+import { ConsultarAutorizacionComponent } from './autorizacion/consultar/consultar-autorizacion.component';
 
 @NgModule({
   declarations: [
@@ -47,7 +49,9 @@ import { ConsultarComponent } from './miorganizacion/consultar/consultar.compone
     VariablesAsociadasComponent,
     InformacionActividadesComponent,
     MiorganizacionComponent,
-    ConsultarComponent
+    ConsultarComponent,
+    ConsultarAcreditacionComponent,
+    ConsultarAutorizacionComponent
   ],
   imports: [
     CommonModule,
@@ -63,7 +67,9 @@ import { ConsultarComponent } from './miorganizacion/consultar/consultar.compone
   exports: [
     SimulatorComponent,
     MiorganizacionComponent,
-    ConsultarComponent
+    ConsultarComponent,
+    ConsultarAcreditacionComponent,
+    ConsultarAutorizacionComponent
   ]
 })
 export class dashboardOecModule { }

@@ -11,7 +11,7 @@
           </button>
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1">
-          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="openModalVerDatosOec()"
+          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="openModalVerSolicitud()"
             [disabled]="solicitud == 0">
             Ver Solicitud
           </button>
@@ -59,7 +59,8 @@
     </div>
     <!--<app-tablet [data]="solicitudTable" [headers]="headers" [actions]="actions"
       (actionClicked)="handleAction($event)"></app-tablet>-->
-    <app-snackbar *ngIf="!isLoading" [message]="messageGeneral" [action]="action" [panelClass]="panelClass"></app-snackbar>
+    <app-snackbar *ngIf="!isLoading" [message]="messageGeneral" [action]="action"
+      [panelClass]="panelClass"></app-snackbar>
     <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
     <table class="tableSolicitud">
       <thead>
@@ -374,6 +375,30 @@
   <label mat-dialog-title class="label-modal">&nbsp; Datos OEC</label>
   <div mat-dialog-content>
     <app-consultar [data]="dataOrg"></app-consultar>
+  </div>
+  <div mat-dialog-actions>
+    <button mat-stroked-button color="primary" mat-dialog-close>
+      CERRAR
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #modalVerSolicitudAc>
+  <label mat-dialog-title class="label-modal">&nbsp; Datos Acre</label>
+  <div mat-dialog-content>
+    <app-consultar-acreditacion [data]="dataOrg"></app-consultar-acreditacion>
+  </div>
+  <div mat-dialog-actions>
+    <button mat-stroked-button color="primary" mat-dialog-close>
+      CERRAR
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #modalVerSolicitudAu>
+  <label mat-dialog-title class="label-modal">&nbsp; Datos Aut</label>
+  <div mat-dialog-content>
+    <app-consultar-autorizacion [data]="dataOrg"></app-consultar-autorizacion>
   </div>
   <div mat-dialog-actions>
     <button mat-stroked-button color="primary" mat-dialog-close>
