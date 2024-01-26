@@ -104,6 +104,7 @@ export class AgendaComponent {
   }
 
   getAgenda() {
+    this.agendaLider = [];
     const data = { fecha: this.selected?.toISOString(), oec: this.idOrganizacion, lider: this.idExperto }
     this.docManagementService.getAgenda(data)
       .subscribe((response: any) => {
