@@ -3,6 +3,8 @@ import { Router } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { authsState } from 'src/app/state/auth/auth.state';
 import { ConsultarComponent } from 'src/app/components/dashboardOEC/miorganizacion/consultar/consultar.component';
+import { ConsultarAcreditacionComponent } from '../../dashboardOEC/acreditacion/consultar/consultar-acreditacion.component';
+import { ConsultarAutorizacionComponent } from '../../dashboardOEC/autorizacion/consultar/consultar-autorizacion.component';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { FileInputComponent } from 'src/app/shared/file-input/file-input.component';
 import { Documentos, Solicitud } from 'src/app/models/solicitud';
@@ -95,6 +97,12 @@ export class GestiondocComponent {
   @ViewChild(ConsultarComponent)
   consultarComp!: ConsultarComponent;
 
+  @ViewChild(ConsultarAcreditacionComponent)
+  consultarAcComp!: ConsultarAcreditacionComponent;
+
+  @ViewChild(ConsultarAutorizacionComponent)
+  consultarAuComp!: ConsultarAutorizacionComponent;
+
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
 
@@ -106,6 +114,12 @@ export class GestiondocComponent {
 
   @ViewChild('modalVerDatosOec', { static: true })
   modalDatosOecTemplate!: TemplateRef<any>;
+
+  @ViewChild('modalVerSolicitudAc', { static: true })
+  modalVerSolicitudAcTemplate!: TemplateRef<any>;
+
+  @ViewChild('modalVerSolicitudAu', { static: true })
+  modalVerSolicitudAuTemplate!: TemplateRef<any>;
 
   @ViewChild('modalAgenda', { static: true })
   modalAgendaTemplate!: TemplateRef<any>;
@@ -270,7 +284,12 @@ export class GestiondocComponent {
       .subscribe((response: any) => {
         if (response.result) {
           console.log(response.result);
-          location.reload();
+          if (response.messages = 'Proceso realizado éxitosamente.') {
+            this.showMsg('Se ha asignado correctamente al responsable para la evaluación de la solicitud.', 'info', 'info');
+            location.reload();
+          } else {
+            this.showMsg(response.messages, 'info', 'info');
+          }
         }
       });
   }
@@ -498,6 +517,13 @@ export class GestiondocComponent {
   openModalVerDatosOec() {
     this.paso1_1();
     this.openDialogWithTemplate(this.modalDatosOecTemplate, '980px', '1020px');
+  }
+
+  openModalVerSolicitud() {
+    if (this.tipoSolicitud == 'Acreditación') {
+      this.openDialogWithTemplate(this.modalVerSolicitudAcTemplate, '980px', '1020px');
+    }
+    this.openDialogWithTemplate(this.modalVerSolicitudAuTemplate, '980px', '1020px');
   }
 
   openModalObs() {
