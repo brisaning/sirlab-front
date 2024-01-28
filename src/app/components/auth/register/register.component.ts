@@ -13,12 +13,15 @@ import { Router } from '@angular/router';
 import { Item, Cities } from 'src/app/core/models/general.model';
 import { responseRegister } from 'src/app/core/models/auth.model';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
+import { SnackbarComponent } from 'src/app/shared/snackbar/snackbar.component';
+import { ViewChild } from '@angular/core';
+import { ChangeDetectorRef } from '@angular/core';
 
 @Component({
   selector: 'app-register',
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.scss'],
-})
+})     
 export class RegisterComponent {
   registerForm: FormGroup;
   typeDocument = new FormControl('');
@@ -29,6 +32,13 @@ export class RegisterComponent {
 
   emailInit = '';
 
+  @ViewChild(SnackbarComponent)
+  snackbar!: SnackbarComponent;
+  message!: string;
+  actionMessage!: string;
+  panelClass!: string;
+  action: string = '';
+
   constructor(
     private authSvc: AuthService,
     private gnralSrv: GeneralhttpService,
@@ -36,6 +46,7 @@ export class RegisterComponent {
     private fb: FormBuilder,
     private ActiveRouter: ActivatedRoute,
     private snackbarService: SnackbarService,
+    private cdr: ChangeDetectorRef,
   ) {
     this.registerForm = this.fb.group({
       name:  ['', [Validators.required, Validators.minLength(4),  Validators.maxLength(50), this.noSpecialCharsValidator()]],
@@ -116,8 +127,12 @@ export class RegisterComponent {
     const now = new Date();
     const formattedDate = now.toISOString();
 
-    console.log('Formulario válido:', formattedDate, this.registerForm.value);
+    if (!this.registerForm.value.termsandconditions) {
+      this.showMsg('Debe aceptar los términos y condiciones para continuar', 'error', 'error');
+      return;
+    }
 
+    console.log('Formulario válido:', formattedDate, this.registerForm.value);
     const objRequestRegister = {
       idUsuario: 0,
       fechaRegistro: formattedDate,
@@ -129,16 +144,14 @@ export class RegisterComponent {
       idCiudad: this.registerForm.value.locateexpidition,
       estado: 0,
       descEstado: "string",
-      autorizoCorreo: 0,
-      autorizoTratamiento: 0,
+      autorizoCorreo: this.registerForm.value.authorizemessages ? 1 : 0,
+      autorizoTratamiento: this.registerForm.value.termsandconditions ? 1 : 0,
       validado: 0,
       contraseña: "12345678",
       idOrganizacion: 0,
       messages: "mensajw",
       isSuccess: true
     }
-
-
 
     if (this.registerForm.valid) {
       this.authSvc.register(objRequestRegister).subscribe(
@@ -151,5 +164,13 @@ export class RegisterComponent {
         }
         )
     }
+  }
+
+  showMsg(message: string, action: string, panelClass: string) {
+    this.message = message;
+    this.action = action;
+    this.panelClass = panelClass;
+    this.cdr.detectChanges();
+    this.snackbar.openSuccessSnackBar();
   }
 }
