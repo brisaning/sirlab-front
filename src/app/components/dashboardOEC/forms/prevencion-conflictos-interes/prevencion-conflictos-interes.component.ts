@@ -10,6 +10,7 @@ import { Store } from '@ngxs/store';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 import { authsState } from 'src/app/state/auth/auth.state';
+import { DateAdapter } from '@angular/material/core';
 
 @Component({
   selector: 'app-prevencion-conflictos-interes',
@@ -69,13 +70,16 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     private fb: FormBuilder,
     private solicitudesSrv: SolicitudesService,
     private snackbarService: SnackbarService,
-    private routeActive: ActivatedRoute
+    private routeActive: ActivatedRoute,
+    private dateAdapter: DateAdapter<Date>,
   ) {
     this.conflictosForm = this.fb.group({
       idSolicitud: ['', [Validators.required]],
       lastname: ['', [Validators.required]],
       typeDocument: ['', Validators.required],
     });
+
+    this.dateAdapter.setLocale('en-GB');
   }
 
   noSpecialCharsValidator() {
