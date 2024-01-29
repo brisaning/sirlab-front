@@ -42,6 +42,17 @@
     margin-right: -21%;
 }
 
+#btnAddPerfil {
+    font-family: 'Roboto';
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    width: 349px;
+    height: 44px;
+    border: 1px solid #0062A9;
+    color: #0062A9;
+}
+
 .content {
     padding: 1%;
     text-align: left;
@@ -212,15 +223,6 @@ mat-form-field+mat-form-field {
 }
 
 .label-modal {
-    height: 24px;
-    font-family: 'Lato';
-    font-weight: 700;
-    font-size: 16px;
-    line-height: 19.2px;
-}
-
-.label-modal-adic {
-    height: 32px;
     font-family: 'Roboto';
     font-weight: 400;
     font-size: 24px;

@@ -9,7 +9,8 @@
                 </mat-grid-tile>
                 <mat-grid-tile cols="1">
                 </mat-grid-tile>
-                <mat-grid-tile cols="1"><button mat-raised-button color="basic" id="btnAdd">Agregar
+                <mat-grid-tile cols="1"><button mat-raised-button color="basic" id="btnAdd"
+                        (click)="openModalAddAc()">Agregar
                         acreditado<mat-icon>add</mat-icon></button></mat-grid-tile>
             </mat-grid-list>
         </div>
@@ -29,3 +30,141 @@
         </div>
     </div>
 </div>
+
+<!--/ Templates Modals-->
+<ng-template #modal>
+    <div mat-dialog-title class="modalTitle">
+        <mat-label class="label-modal"><mat-icon style="color: #0062A9">person</mat-icon>&nbsp;Agregar
+            acreditado</mat-label>
+    </div>
+    <div mat-dialog-content class="modalContent">
+        <p class="subtitle2">Por favor, complete la información general sobre el personal del equipo de acreditación.
+            Además, suministre
+            una descripción concisa del perfil educativo del individuo acreditado e incluya las funciones asociadas a
+            dicho perfil, así como las capacidades acreditadas para llevar a cabo dichas funciones.</p><br>
+        <mat-grid-list cols="2" rowHeight="90px">
+            <mat-grid-tile colspan="1" rowspan="1">
+                <mat-form-field appearance="outline" style="width: 349px;">
+                    <mat-label>Apellidos</mat-label>
+                    <input matInput placeholder="Apellidos">
+                </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile colspan="1" rowspan="1">
+                <mat-form-field appearance="outline" style="width: 349px;">
+                    <mat-label>Nombres</mat-label>
+                    <input matInput placeholder="Nombres">
+                </mat-form-field>
+            </mat-grid-tile>
+        </mat-grid-list>
+        <mat-grid-list cols="2" rowHeight="140px">
+            <mat-grid-tile colspan="1" rowspan="1">
+                <mat-form-field appearance="outline" style="width: 349px;">
+                    <mat-label>No. de contrato</mat-label>
+                    <input matInput placeholder="Apellidos">
+                </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile colspan="1" rowspan="1">
+                <mat-form-field appearance="outline" style="width: 349px;">
+                    <mat-label>Fecha de inicio contrato</mat-label>
+                    <input matInput [matDatepicker]="picker" (dateInput)="addEvent($event)"
+                        (dateChange)="addEvent($event)">
+                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
+            </mat-grid-tile>
+        </mat-grid-list><br><br>
+        <mat-grid-list cols="2" rowHeight="58px">
+            <mat-grid-tile colspan="1" rowspan="1">
+            </mat-grid-tile>
+            <mat-grid-tile colspan="1" rowspan="1"><button mat-raised-button color="basic" id="btnAddPerfil"
+                    (click)="openModalAddPerfil()">AGREGAR PERFIL
+                    PROFESIONAL<mat-icon>add</mat-icon></button></mat-grid-tile>
+        </mat-grid-list><br><br>
+        <app-tablet [data]="table" [headers]="headersPerfilProf" [actions]="actionsPerfilProf"
+            (actionClicked)="handleAction($event)"></app-tablet><br>
+        <mat-grid-list cols="2" rowHeight="58px">
+            <mat-grid-tile colspan="1" rowspan="1">
+            </mat-grid-tile>
+            <mat-grid-tile colspan="1" rowspan="1"><button mat-raised-button color="basic" id="btnAddPerfil"
+                    (click)="openModalAddCapacidades()">AGREGAR CAPACIDADES DE
+                    ACREDITACIÓN<mat-icon>add</mat-icon></button></mat-grid-tile>
+        </mat-grid-list><br><br>
+        <app-tablet [data]="table" [headers]="headersCapacidades" [actions]="actionsCapacidades"
+            (actionClicked)="handleAction($event)"></app-tablet>
+    </div>
+    <div mat-dialog-actions class="modalActions">
+        <button mat-stroked-button color="primary" mat-dialog-close class="cancelButton">
+            CERRAR
+        </button>
+        <button mat-raised-button color="primary" mat-dialog-close class="addButton">
+            GUARDAR
+        </button>
+    </div>
+</ng-template>
+
+<ng-template #modalAddPerfil>
+    <div mat-dialog-title class="modalTitle">
+        <mat-label class="label-modal">Agregar
+            perfil profesional</mat-label>
+    </div>
+    <div mat-dialog-content class="modalContent">
+        <p class="subtitle2">Perfil profesional proporcionando detalles específicos sobre sus logros académicos. Incluya
+            el nombre de su título, especialización, maestría, doctorado, y la fecha en que obtuvo cada uno de ellos.
+        </p>
+        <mat-form-field appearance="outline" style="width: 448px;">
+            <mat-label>Titulo</mat-label>
+            <input matInput placeholder="Titulo">
+        </mat-form-field>
+        <mat-form-field appearance="outline" style="width: 448px;">
+            <mat-label>Año</mat-label>
+            <input matInput [matDatepicker]="picker" (dateInput)="addEvent($event)" (dateChange)="addEvent($event)">
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+    </div>
+    <div mat-dialog-actions class="modalActions">
+        <button mat-stroked-button color="primary" mat-dialog-close class="cancelButton">
+            CANCELAR
+        </button>
+        <button mat-raised-button color="primary" mat-dialog-close class="addButton">
+            CONFIRMAR
+        </button>
+    </div>
+</ng-template>
+
+<ng-template #modalAddCapacidades>
+    <div mat-dialog-title class="modalTitle">
+        <mat-label class="label-modal">Agregar
+            capacidades de acreditación</mat-label>
+    </div>
+    <div mat-dialog-content class="modalContent">
+        <p class="subtitle2">Seleccione primero la matriz. A continuación, se cargará la lista con las variables
+            correspondientes de la matriz elegida, las cuales se encuentran disponibles como capacidades de
+            acreditación.
+        </p>
+        <mat-form-field appearance="outline" style="width: 448px;">
+            <mat-label>Matriz</mat-label>
+            <mat-select placeholder="Matriz">
+                <mat-option></mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline" style="width: 448px;">
+            <mat-label>Variables</mat-label>
+            <input matInput placeholder="Buscar Variable" [(ngModel)]="searchTerm" (input)="onSearch()">
+            <button matSuffix mat-icon-button aria-label="Clear">
+                <mat-icon>search</mat-icon>
+            </button>
+            <button matSuffix mat-icon-button aria-label="Clear" (click)="resetSearch()" *ngIf="searchTerm">
+                <mat-icon>close</mat-icon>
+            </button>
+        </mat-form-field>
+    </div>
+    <div mat-dialog-actions class="modalActions">
+        <button mat-stroked-button color="primary" mat-dialog-close class="cancelButton">
+            CERRAR
+        </button>
+        <button mat-raised-button color="primary" mat-dialog-close class="addButton">
+            AGREGAR
+        </button>
+    </div>
+</ng-template>
