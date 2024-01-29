@@ -181,9 +181,10 @@ export class TalentoHumanoComponent implements OnInit {
         nombre: this.formTalentoHumano.value.nombre,
         cargoAutorizado: this.formTalentoHumano.value.cargo,
         fecha: showFecha,
-        fechaConFormato : fechaFormateada,
+        fechaConFormato: fechaFormateada,
         fechaSinformato: this.formTalentoHumano.value.fechaAutorizacion,
-        index: index
+        index: index,
+        fechaAutorizacion: fechaFormateada
       }
 
       console.log(this.actividad, info);
