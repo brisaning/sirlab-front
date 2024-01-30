@@ -146,11 +146,11 @@
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Buscar</mat-label>
-            <input matInput placeholder="Buscar..." [(ngModel)]="searchTerm" (input)="onSearch(1)">
+            <input matInput placeholder="Buscar..." [(ngModel)]="searchTermOEC" (input)="onSearch(1)">
             <button matSuffix mat-icon-button aria-label="Clear">
               <mat-icon>search</mat-icon>
             </button>
-            <button matSuffix mat-icon-button aria-label="Clear" (click)="resetSearch(1)" *ngIf="searchTerm">
+            <button matSuffix mat-icon-button aria-label="Clear" (click)="resetSearch(1)" *ngIf="searchTermOEC">
               <mat-icon>close</mat-icon>
             </button>
           </mat-form-field>
@@ -384,9 +384,9 @@
 </ng-template>
 
 <ng-template #modalVerSolicitudAc>
-  <label mat-dialog-title class="label-modal">&nbsp; Datos Acre</label>
+  <label mat-dialog-title class="label-modal">Solicitud acreditación</label><br>
   <div mat-dialog-content>
-    <app-consultar-acreditacion [data]="dataOrg"></app-consultar-acreditacion>
+    <app-consultar-acreditacion [data]="dataSolicitudAc"></app-consultar-acreditacion>
   </div>
   <div mat-dialog-actions>
     <button mat-stroked-button color="primary" mat-dialog-close>
@@ -398,7 +398,7 @@
 <ng-template #modalVerSolicitudAu>
   <label mat-dialog-title class="label-modal">&nbsp; Datos Aut</label>
   <div mat-dialog-content>
-    <app-consultar-autorizacion [data]="dataOrg"></app-consultar-autorizacion>
+    <app-consultar-autorizacion [data]="dataSolicitudAc"></app-consultar-autorizacion>
   </div>
   <div mat-dialog-actions>
     <button mat-stroked-button color="primary" mat-dialog-close>

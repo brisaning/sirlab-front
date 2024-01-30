@@ -141,4 +141,14 @@ export class DocManagementService {
         })
       );
   }
+
+  obtenerAcreditacionResumen(IdSolicitud: number) {
+    return this.http
+      .get<responseHttp>(`${this.apiUrlOEC}SolicitudAcreditacion/ObtenerAcreditacionResumen?IdSolicitud=${IdSolicitud}`)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
 }

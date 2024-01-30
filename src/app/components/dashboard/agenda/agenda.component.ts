@@ -120,7 +120,7 @@ export class AgendaComponent {
   }
 
   openModal() {
-    this.openDialogWithTemplate(this.modalTemplate, '662px', '565px');
+    this.openDialogWithTemplate(this.modalTemplate, '662px', '920px');
   }
 
   openDialogWithTemplate(

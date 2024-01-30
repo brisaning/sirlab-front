@@ -62,7 +62,7 @@ export interface tipoOrganiList {
 export interface tipoOrganiListResult {
   idTipoOrganizacion: number,
   descripcion: string,
-} 
+}
 
 export interface identificacionOrganismoPaso1 {
   idSolicitud: number;
@@ -177,4 +177,14 @@ export interface firmaYenvio {
   responsable: string;
   cargo: string;
   DocumentoSolicitud: file;
+}
+
+export interface conflictoInteres {
+  representanteLegal: string,
+  tipoPersona: string,
+  nombreAsesor: string,
+  fechaInformeFinal: string,
+  nombreLaboratorio: string,
+  direccion: string,
+  departamento: string
 }

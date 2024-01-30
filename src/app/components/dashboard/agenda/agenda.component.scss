@@ -136,7 +136,7 @@ mat-form-field+mat-form-field {
 }
 
 .modalTitle {
-  margin-bottom: 8%;
+  margin-bottom: 1%;
 }
 
 .label-modal {
@@ -153,11 +153,6 @@ mat-form-field+mat-form-field {
   font-weight: 400;
   font-size: 24px;
   line-height: 32px;
-}
-
-.modalContent {
-  display: flex;
-  flex-direction: column;
 }
 
 .modalFormField {

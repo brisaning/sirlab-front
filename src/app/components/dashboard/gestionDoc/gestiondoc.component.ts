@@ -9,6 +9,7 @@ import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { FileInputComponent } from 'src/app/shared/file-input/file-input.component';
 import { Documentos, Solicitud } from 'src/app/models/solicitud';
 import { headerTable, actionTable } from 'src/app/core/models/general.model';
+import { conflictoInteres } from 'src/app/core/models/solicitudes';
 import { Action } from 'src/app/core/const/action';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { MatDialogRef } from '@angular/material/dialog';
@@ -24,6 +25,7 @@ import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes
 const ELEMENT_DATA: Solicitud[] = [];
 const ELEMENT_DATA_DOCS: Documentos[] = [];
 
+
 @Component({
   selector: 'app-gestiondoc',
   templateUrl: './gestiondoc.component.html',
@@ -32,6 +34,7 @@ const ELEMENT_DATA_DOCS: Documentos[] = [];
 export class GestiondocComponent {
   AuthUserState = this.store.selectSnapshot(authsState);
   dataOrg: any[] = [];
+  dataSolicitudAc: any[] = [];
   idUser = 0;
   idorganizacion = 0;
   nroSolicitud = null;
@@ -191,6 +194,7 @@ export class GestiondocComponent {
   tipoVisita!: string;
 
   searchTerm = '';
+  searchTermOEC = '';
   descripcionTipoSolicitud = '';
   msn1DiasAdic = '';
   msn2DiasAdic = '';
@@ -229,18 +233,19 @@ export class GestiondocComponent {
     if (type == 1) {
       this.documentosdeOECTable = this.documentosdeOECTableStatic.filter(
         (item: any) =>
-          item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-          item.tipoDocumento.toLowerCase().includes(this.searchTerm.toLowerCase())
+          item.descripcion.toLowerCase().includes(this.searchTermOEC.toLowerCase()) ||
+          item.tipoDocumento.toLowerCase().includes(this.searchTermOEC.toLowerCase())
       );
     }
   }
 
   resetSearch(type: number) {
-    this.searchTerm = '';
     if (type == 0) {
+      this.searchTerm = '';
       this.solicitudTable = this.dataStatic;
     }
     if (type == 1) {
+      this.searchTermOEC = '';
       this.documentosdeOECTable = this.documentosdeOECTableStatic;
     }
   }
@@ -514,16 +519,31 @@ export class GestiondocComponent {
     );
   }
 
+  // Método para consultar solicitud acreditación
+  ObtenerAcreditacionResumen() {
+    this.docManagementService.obtenerAcreditacionResumen(this.idSolicitud).subscribe(
+      (respuesta: any) => {
+        console.log('Solicitud POST exitosa', respuesta);
+        this.dataSolicitudAc = respuesta.result;
+      },
+      (error) => {
+        console.error('Error en la solicitud POST', error);
+      }
+    );
+  }
+
   openModalVerDatosOec() {
     this.paso1_1();
     this.openDialogWithTemplate(this.modalDatosOecTemplate, '980px', '1020px');
   }
 
   openModalVerSolicitud() {
-    if (this.tipoSolicitud == 'Acreditación') {
-      this.openDialogWithTemplate(this.modalVerSolicitudAcTemplate, '980px', '1020px');
+    if (this.proceso == 'SOLICITUD DE ACREDITACION') {
+      this.ObtenerAcreditacionResumen();
+      this.openDialogWithTemplate(this.modalVerSolicitudAcTemplate, '947px', '1298px');
+    } else {
+      this.openDialogWithTemplate(this.modalVerSolicitudAuTemplate, '947px', '1298px');
     }
-    this.openDialogWithTemplate(this.modalVerSolicitudAuTemplate, '980px', '1020px');
   }
 
   openModalObs() {
