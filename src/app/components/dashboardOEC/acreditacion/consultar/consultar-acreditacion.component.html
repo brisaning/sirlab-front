@@ -17,16 +17,38 @@
                     </mat-list-item>
                 </mat-list>
                 <mat-list>
-                    <mat-list-item>Información general</mat-list-item>
+                    <mat-list-item><b class="text1">Información general</b></mat-list-item>
                     <mat-list-item>Representante legal {{data.conflictoInteres.representanteLegal}}</mat-list-item>
                     <mat-list-item>Tipo de persona {{data.conflictoInteres.tipoPersona}}</mat-list-item>
                     <mat-list-item>Nombre acesor/consultor {{data.conflictoInteres.nombreAsesor}}</mat-list-item>
                     <mat-list-item>Fecha informe final {{data.conflictoInteres.fechaInformeFinal}}</mat-list-item>
                 </mat-list>
             </mat-tab>
-            <mat-tab label="Alcance"> Content 2 </mat-tab>
-            <mat-tab label="Talento humano"> Content 3 </mat-tab>
-            <mat-tab label="Firma"> Content 3 </mat-tab>
+            <mat-tab label="Alcance">
+                <p class="l1"><mat-icon>view_list</mat-icon><label>Lista
+                        de variables
+                        agregadas</label></p><br> <app-tablet [data]="data.alcances.variablesAgrupadas"
+                    [headers]="headers"></app-tablet>
+            </mat-tab>
+            <mat-tab label="Talento humano"> <app-tablet [data]="data.talentoHumano.personalTh"
+                    [headers]="headersTh"></app-tablet> </mat-tab>
+            <mat-tab label="Firma">
+                <mat-list>
+                    <mat-list-item><b class="text1">Responsable del diligenciamiento de la solicitud</b></mat-list-item>
+                    <mat-list-item>Nombre del representante {{data.firma.nombreRepresentante}}</mat-list-item>
+                    <mat-list-item>Cargo {{data.firma.cargo}}</mat-list-item>
+                </mat-list>
+                <mat-grid-list cols="4" rowHeight="100px">
+                    <mat-grid-tile colspan="1" rowspan="2"><mat-icon
+                            style="height: 52px; width: 52px;">picture_as_pdf</mat-icon></mat-grid-tile>
+                    <mat-grid-tile colspan="1" rowspan="1"><label class="text3">Solicitud de
+                            acreditación<span class="text4">{{data.firma.documentoSolicitud}}</span></label>
+                    </mat-grid-tile>
+                    <mat-grid-tile colspan="1" rowspan="2"><button mat-stroked-button color="primary"
+                            id="btnDownload">Descargar Documento
+                            <mat-icon>upload_file</mat-icon></button></mat-grid-tile>
+                </mat-grid-list>
+            </mat-tab>
         </mat-tab-group>
     </div>
 </div>
