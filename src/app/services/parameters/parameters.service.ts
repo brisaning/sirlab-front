@@ -564,37 +564,21 @@ export class ParametersService {
   }
 
   InsertVariable(data:any){
-    return this.http.post<responseRegister>(`${this.apiUrl}Variable/InsertVariable`, JSON.stringify(data), this.httpOptions).pipe(
-      map((response) => {
-        if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
-        } else {
-          return of(false);
-        }
-      }),
+    return this.http.post<responseRegister>(`${this.apiUrl}Variable/InsertVariable`, JSON.stringify(data), this.httpOptions)
+    .pipe(
       catchError((error) => {
         console.error('Error en la solicitud:', error);
-        // Puedes manejar el error aquí si es necesario
-        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+        throw error;
       })
     );
   }
 
   EditVariable(data:any){
-    return this.http.put<responseRegister>(`${this.apiUrl}Variable/EditVariable`, JSON.stringify(data), this.httpOptions).pipe(
-      map((response) => {
-        if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
-        } else {
-          return of(false);
-        }
-      }),
+    return this.http.put<responseRegister>(`${this.apiUrl}Variable/EditVariable`, JSON.stringify(data), this.httpOptions)
+    .pipe(
       catchError((error) => {
         console.error('Error en la solicitud:', error);
-        // Puedes manejar el error aquí si es necesario
-        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+        throw error;
       })
     );
   }
