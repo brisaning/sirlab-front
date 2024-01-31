@@ -182,10 +182,9 @@ export class TalentoHumanoComponent implements OnInit {
       const showFechaAux = fechaFormateada.split('T');
       const showFecha = showFechaAux[0];
 
-      let index = this.data.length == 0 ? 0 : this.data.length;
-      const existId = this.data.some((x) => x.index == index);
-      if (existId) {
-        index += 1;
+      let index = 0;
+      while (this.data.some((x) => x.index === index)) {
+        index++;
       }
 
       const info = {
@@ -203,7 +202,8 @@ export class TalentoHumanoComponent implements OnInit {
         this.data.push(info);
       } else if(this.actividad == 'editar') {
         info.index = this.idTalento;
-        this.data[this.idTalento] = info;
+        const indexToUpdate = this.data.findIndex((item) => item.index === info.index);
+        this.data[indexToUpdate] = info;
       }
 
       this.cdr.detectChanges();
@@ -229,7 +229,7 @@ export class TalentoHumanoComponent implements OnInit {
   }
 
   eliminarTalentoHumano() {
-    let index =  this.elementSelect.index - 1;
+    let index = this.idTalento;
     this.data.splice(index, 1);
     this.cdr.detectChanges();
     this.tableComp.cargeData();
