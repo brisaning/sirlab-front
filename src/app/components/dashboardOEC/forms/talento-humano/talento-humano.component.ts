@@ -11,6 +11,7 @@ import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes
 import { Store } from '@ngxs/store';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 import { ActivatedRoute } from '@angular/router';
+import { DateAdapter } from '@angular/material/core';
 
 @Component({
   selector: 'app-talento-humano',
@@ -58,6 +59,8 @@ export class TalentoHumanoComponent implements OnInit {
   @Input()
   tipoSolicitud!: number;
 
+  public idTalento: number = 0;
+
   constructor(
     private fb: FormBuilder,
     private cdr: ChangeDetectorRef,
@@ -65,7 +68,8 @@ export class TalentoHumanoComponent implements OnInit {
     private store: Store,
     private solicitudesSrv: SolicitudesService,
     private snackbarService: SnackbarService,
-    private routeActive: ActivatedRoute
+    private routeActive: ActivatedRoute,
+    private dateAdapter: DateAdapter<Date>,
   ) {
     this.formTalentoHumano = this.fb.group({
       nombre: ['', [  Validators.required,  Validators.minLength(6), Validators.maxLength(50) ]],
@@ -73,6 +77,8 @@ export class TalentoHumanoComponent implements OnInit {
       fechaAutorizacion : ['', [  Validators.required, ]]
     });
     this.getUserData();
+
+    this.dateAdapter.setLocale('en-GB');
   }
 
   origen:any;
@@ -110,13 +116,14 @@ export class TalentoHumanoComponent implements OnInit {
   handleAction(actionElement: any) {
     console.log(actionElement.element);
      this.elementSelect= actionElement.element;
+     this.idTalento = this.elementSelect.index;
     if (Action.read === actionElement.action) {
       this.name = 'Talento Humano';
       this.descr = 'Nombre: ' + actionElement.element.nombre + 'Cargo: ' +  actionElement.element.cargoAutorizado + 'Fecha autorización: ' + actionElement.element.fechaSinformato;
       this.openDialogCustom(this.name, this.descr);
       this.actividad=='ver';
     }  else if (Action.update === actionElement.action) {
-      const fechaSeleccionada = new Date(actionElement.element.fechaConFormato);
+      const fechaSeleccionada = new Date(actionElement.element.fechaConFormato.replace("Z", ""));
       this.formTalentoHumano.patchValue({
         nombre: actionElement.element.nombre,
         cargo: actionElement.element.cargoAutorizado,
@@ -175,7 +182,11 @@ export class TalentoHumanoComponent implements OnInit {
       const showFechaAux = fechaFormateada.split('T');
       const showFecha = showFechaAux[0];
 
-    const index = this.data.length + 1;
+      let index = this.data.length == 0 ? 0 : this.data.length;
+      const existId = this.data.some((x) => x.index == index);
+      if (existId) {
+        index += 1;
+      }
 
       const info = {
         nombre: this.formTalentoHumano.value.nombre,
@@ -191,10 +202,9 @@ export class TalentoHumanoComponent implements OnInit {
       if (this.actividad == 'crear') {
         this.data.push(info);
       } else if(this.actividad == 'editar') {
-        let index =  this.elementSelect.index - 1;
-        this.data[index] = info;
+        info.index = this.idTalento;
+        this.data[this.idTalento] = info;
       }
-
 
       this.cdr.detectChanges();
       this.tableComp.cargeData();
