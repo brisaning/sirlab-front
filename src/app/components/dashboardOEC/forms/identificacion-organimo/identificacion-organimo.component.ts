@@ -214,9 +214,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
       this.getAllActividad();
       this.getOrganismoTipo();
     }
-    if (this.tipoSolicitud == 3 || this.idSolicitud == '0') {
-      this.getDataOrganizacion();
-    }
+    
+    this.getDataOrganizacion();
     this.getDepto();
     this.getUserData();
   }
