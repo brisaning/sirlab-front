@@ -155,14 +155,6 @@
             </button>
           </mat-form-field>
         </mat-grid-tile>
-        <!--<mat-grid-tile colspan="1" rowspan="1">
-          <mat-form-field appearance="outline">
-            <mat-label>Tipo de documento</mat-label>
-            <mat-select>
-              <mat-option value="suboption3">Seleccione...</mat-option>
-            </mat-select>
-          </mat-form-field>
-        </mat-grid-tile>-->
       </mat-grid-list>
     </div>
     <app-tablet *ngIf="documentosdeOEC == 1" [data]="documentosdeOECTable" [headers]="headersOEC" [actions]="actionsOEC"
@@ -396,9 +388,9 @@
 </ng-template>
 
 <ng-template #modalVerSolicitudAu>
-  <label mat-dialog-title class="label-modal">&nbsp; Datos Aut</label>
+  <label mat-dialog-title class="label-modal">Solicitud autorización</label>
   <div mat-dialog-content>
-    <app-consultar-autorizacion [data]="dataSolicitudAc"></app-consultar-autorizacion>
+    <app-consultar-autorizacion [data]="dataSolicitudAu"></app-consultar-autorizacion>
   </div>
   <div mat-dialog-actions>
     <button mat-stroked-button color="primary" mat-dialog-close>

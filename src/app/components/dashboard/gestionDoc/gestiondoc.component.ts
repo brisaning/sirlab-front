@@ -35,6 +35,7 @@ export class GestiondocComponent {
   AuthUserState = this.store.selectSnapshot(authsState);
   dataOrg: any[] = [];
   dataSolicitudAc: any[] = [];
+  dataSolicitudAu: any[] = [];
   idUser = 0;
   idorganizacion = 0;
   nroSolicitud = null;
@@ -520,11 +521,24 @@ export class GestiondocComponent {
   }
 
   // Método para consultar solicitud acreditación
-  ObtenerAcreditacionResumen() {
+  obtenerAcreditacionResumen() {
     this.docManagementService.obtenerAcreditacionResumen(this.idSolicitud).subscribe(
       (respuesta: any) => {
         console.log('Solicitud POST exitosa', respuesta);
         this.dataSolicitudAc = respuesta.result;
+      },
+      (error) => {
+        console.error('Error en la solicitud POST', error);
+      }
+    );
+  }
+
+  // Método para consultar solicitud autorización
+  obtenerAutorizacionResumen() {
+    this.docManagementService.obtenerAutorizacionResumen(this.idSolicitud).subscribe(
+      (respuesta: any) => {
+        console.log('Solicitud POST exitosa', respuesta);
+        this.dataSolicitudAu = respuesta.result;
       },
       (error) => {
         console.error('Error en la solicitud POST', error);
@@ -539,10 +553,11 @@ export class GestiondocComponent {
 
   openModalVerSolicitud() {
     if (this.proceso == 'SOLICITUD DE ACREDITACION') {
-      this.ObtenerAcreditacionResumen();
-      this.openDialogWithTemplate(this.modalVerSolicitudAcTemplate, '947px', '1298px');
+      this.obtenerAcreditacionResumen();
+      this.openDialogWithTemplate(this.modalVerSolicitudAcTemplate, '720px', '1298px');
     } else {
-      this.openDialogWithTemplate(this.modalVerSolicitudAuTemplate, '947px', '1298px');
+      this.obtenerAutorizacionResumen();
+      this.openDialogWithTemplate(this.modalVerSolicitudAuTemplate, '720px', '1298px');
     }
   }
 

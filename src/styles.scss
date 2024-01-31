@@ -5,6 +5,7 @@
     @import '~bootstrap/dist/css/bootstrap.css';
     @import 'bootstrap/scss/bootstrap';
     @import './app/utils/scss/variables';
+
     @font-face {
         font-family: 'LibreFranklin-Italic';
         src: url('./assets/fonts/LibreFranklin-Italic-VariableFont_wght.ttf') format('truetype');
@@ -75,6 +76,7 @@
         float: right;
         color: #fff !important;
     }
+
     /* estilo carrousel */
 
     .carousel-control-prev-icon {
@@ -87,6 +89,7 @@
         background-image: url('./assets/img/flecha_derecha.png') !important;
         margin-right: -170%;
     }
+
     /*estilo dialog modal*/
 
     .mat-mdc-dialog-container {
@@ -126,6 +129,7 @@
         border-radius: 30px;
         padding: 30px;
     }
+
     /* table app table */
 
     .mat-mdc-paginator {
@@ -165,6 +169,7 @@
         overflow: hidden;
         text-overflow: ellipsis;
     }
+
     /* estilo del menu */
 
     .mat-drawer-side {
@@ -196,6 +201,7 @@
         border-left: 10px solid #fff;
         padding: 0 30px !important;
     }
+
     /* tooltip */
 
     .mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
@@ -235,6 +241,7 @@
         position: absolute;
         bottom: -1px;
     }
+
     /* fin estilo menu */
 
     .header1 {
@@ -252,6 +259,7 @@
         display: table-caption;
         vertical-align: text-top;
     }
+
     /* .logoHeader {
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
@@ -311,6 +319,7 @@ body {
         border-radius: 30px;
         padding: 30px;
     }
+
     /* table app table */
 
     app-tablet {
@@ -323,6 +332,7 @@ body {
         overflow: hidden;
         text-overflow: ellipsis;
     }
+
     /* estilo del menu */
 
     .mat-drawer-side {
@@ -354,6 +364,7 @@ body {
         border-left: 10px solid #fff;
         padding: 0 30px !important;
     }
+
     /* tooltip */
 
     .mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
@@ -393,6 +404,7 @@ body {
         position: absolute;
         bottom: -1px;
     }
+
     /* fin estilo menu */
 
     .header1 {
@@ -410,6 +422,7 @@ body {
         display: table-caption;
         vertical-align: text-top;
     }
+
     /* .logoHeader {
     float: left;
     margin-right: 1%;
@@ -453,6 +466,7 @@ body {
         display: table-cell;
         padding-bottom: 10px;
     }
+
     /* Auth  module styles */
     /* Importing Bootstrap SCSS file. */
 
@@ -491,6 +505,7 @@ body {
         margin-left: 28%;
         width: 50px;
     }
+
     /* Style add Material */
     /* Estilo para el input sin fondo y con borde */
 
@@ -502,6 +517,7 @@ body {
         border-radius: 4px;
         /* Opcional: Agrega bordes redondeados */
     }
+
     /* Estilo para el input cuando está enfocado (opcional) */
 
     .mat-form-field-appearance-fill .mat-form-field-underline {
@@ -532,11 +548,13 @@ body {
     .efectZoom1:hover {
         transform: scale3d(1.03, 1.03, 1);
         cursor: pointer;
+
         p,
         h2 {
             color: $principal_sirlab;
         }
     }
+
     /* pagias tipo dashboard */
 
     .contentMain {
@@ -554,6 +572,7 @@ body {
     app-breadcrumbs .breadcrumbs {
         padding: 10px 30px;
     }
+
     /*mensajes de notificaciones snackbar  */
 
     .mat-mdc-snack-bar-actions {
@@ -592,14 +611,11 @@ body {
         font-family: Roboto, "Helvetica Neue", sans-serif;
     }
 
-    
-    /* Importing Bootstrap SCSS file. */
-
-    @import 'bootstrap/scss/bootstrap';
     .textDest {
         font-weight: bold;
         margin-left: 10px;
     }
+
     /* Auth  module styles */
     /* Importing Bootstrap SCSS file. */
 
@@ -638,6 +654,7 @@ body {
         margin-left: 28%;
         width: 50px;
     }
+
     /* Style add Material */
     /* Estilo para el input sin fondo y con borde */
 
@@ -649,15 +666,12 @@ body {
         border-radius: 4px;
         /* Opcional: Agrega bordes redondeados */
     }
+
     /* Estilo para el input cuando está enfocado (opcional) */
 
     .mat-form-field-appearance-fill .mat-form-field-underline {
         border-color: #007bff;
         /* Cambia el color del borde al enfocar el input */
-    }
-
-    .mat-mdc-form-field {
-        min-width: $ancho_components !important;
     }
 
     .mat-sidenav-content {
@@ -679,11 +693,13 @@ body {
     .efectZoom1:hover {
         transform: scale3d(1.03, 1.03, 1);
         cursor: pointer;
+
         p,
         h2 {
             color: $principal_sirlab;
         }
     }
+
     /* pagias tipo dashboard */
 
     .contentMain {
@@ -703,6 +719,7 @@ body {
     app-breadcrumbs .breadcrumbs {
         padding: 10px 30px;
     }
+
     /*mensajes de notificaciones snackbar  */
 
     .mat-mdc-snack-bar-actions {
@@ -782,37 +799,28 @@ body {
     .mat-mdc-tab-group {
         height: calc(100vh - 200px);
     }
- 
-    // body {
-    //     margin: 0;
-    //     font-family: Roboto, "Helvetica Neue", sans-serif;
-    // }
-    /* Importing Bootstrap SCSS file. */
-
-    @import "bootstrap/scss/bootstrap";
-
 
     .mat-mdc-tab-body-content {
         padding: 10px !important;
     }
-    
+
     .mat-mdc-tab-group {
         border-left: 1px solid #ccc !important;
     }
-    
-    .mdc-tab{
+
+    .mdc-tab {
         background-color: rgb(213, 224, 233) !important;
         border-radius: 5px 5px 0 0 !important;
         margin-right: 5px !important;
         border: 1px solid #e9eef2 !important;
     }
-    
+
     .mat-mdc-tab-body-content {
         overflow-x: hidden !important;
     }
-    
 
-    .mdc-tab--active{
+
+    .mdc-tab--active {
         background-color: #2566af !important;
         color: #fff !important;
         border-bottom: 4px solid $verde_sirlab !important;

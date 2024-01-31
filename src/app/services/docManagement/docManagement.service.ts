@@ -151,4 +151,14 @@ export class DocManagementService {
         })
       );
   }
+
+  obtenerAutorizacionResumen(IdSolicitud: number) {
+    return this.http
+      .get<responseHttp>(`${this.apiUrlOEC}SolicitudAutorizacion/ObtenerAutorizacionResumen?IdSolicitud=${IdSolicitud}`)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
 }

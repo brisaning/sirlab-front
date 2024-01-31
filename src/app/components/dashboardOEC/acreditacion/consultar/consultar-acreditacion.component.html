@@ -21,7 +21,8 @@
                     <mat-list-item>Representante legal {{data.conflictoInteres.representanteLegal}}</mat-list-item>
                     <mat-list-item>Tipo de persona {{data.conflictoInteres.tipoPersona}}</mat-list-item>
                     <mat-list-item>Nombre acesor/consultor {{data.conflictoInteres.nombreAsesor}}</mat-list-item>
-                    <mat-list-item>Fecha informe final {{data.conflictoInteres.fechaInformeFinal}}</mat-list-item>
+                    <mat-list-item>Fecha informe final {{data.conflictoInteres.fechaInformeFinal |
+                        date: 'shortDate' }}</mat-list-item>
                 </mat-list>
             </mat-tab>
             <mat-tab label="Alcance">
@@ -38,16 +39,19 @@
                     <mat-list-item>Nombre del representante {{data.firma.nombreRepresentante}}</mat-list-item>
                     <mat-list-item>Cargo {{data.firma.cargo}}</mat-list-item>
                 </mat-list>
-                <mat-grid-list cols="4" rowHeight="100px">
-                    <mat-grid-tile colspan="1" rowspan="2"><mat-icon
-                            style="height: 52px; width: 52px;">picture_as_pdf</mat-icon></mat-grid-tile>
-                    <mat-grid-tile colspan="1" rowspan="1"><label class="text3">Solicitud de
-                            acreditación<span class="text4">{{data.firma.documentoSolicitud}}</span></label>
-                    </mat-grid-tile>
-                    <mat-grid-tile colspan="1" rowspan="2"><button mat-stroked-button color="primary"
-                            id="btnDownload">Descargar Documento
-                            <mat-icon>upload_file</mat-icon></button></mat-grid-tile>
-                </mat-grid-list>
+                <div class="container">
+                    <div class="pdf-icon">
+                        <mat-icon class="icon-display">picture_as_pdf</mat-icon>
+                        <div class="pdf-info">
+                            <p class="title"><b>Documento Solicitud de acreditación</b></p>
+                            <p class="filename">{{data.firma.documentoSolicitud}}</p>
+                        </div>
+                    </div>
+                    <a href={{data.firma.documentoSolicitud}} target="_blank" class="link-pdf">
+                        <button mat-stroked-button color="primary" id="download-btn">DESCARGAR
+                            DOCUMENTO<mat-icon>upload_file</mat-icon></button>
+                    </a>
+                </div>
             </mat-tab>
         </mat-tab-group>
     </div>
