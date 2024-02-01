@@ -1,4 +1,6 @@
 <div class="content">
+    <app-snackbar *ngIf="!isLoading" [message]="messageGeneral" [action]="action"
+        [panelClass]="panelClass"></app-snackbar>
     <div class="row">
         <div class="div-title">
             <mat-grid-list cols="4" rowHeight="58px">
@@ -25,8 +27,45 @@
                     <mat-icon>close</mat-icon>
                 </button>
             </mat-form-field>
-            <app-tablet [data]="table" [headers]="headers" [actions]="actions"
-                (actionClicked)="handleAction($event)"></app-tablet>
+            <table class="tableSolicitud">
+                <thead>
+                    <tr>
+                        <th *ngFor="let title of headers" scope="col" style="
+                          background-color: #5785a6;
+                          font-weight: bold;
+                          color: #fff;
+                          height: 48px;
+                        ">
+                            {{ title.name }}
+                        </th>
+                        <th style="
+                          background-color: #5785a6;
+                          font-weight: bold;
+                          color: #fff;
+                          height: 48px;
+                        ">ACCIONES</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let parameter of table; index as i">
+                        <td>
+                            {{ parameter.contrato }}
+                        </td>
+                        <td>{{ parameter.fContrato }}</td>
+                        <td>{{ parameter.nombre }}</td>
+                        <td>
+                            <mat-icon style="color: blue; cursor: pointer">visibility</mat-icon>
+                            <mat-icon style="color: blue; cursor: pointer">edit</mat-icon>
+                            <mat-icon style="color: blue; cursor: pointer" *ngIf="parameter.activo==0"
+                                (click)="activaInactivaExperto(parameter.idExpertos,1)">lock</mat-icon>
+                            <mat-icon style="color: blue; cursor: pointer" *ngIf="parameter.activo==1"
+                                (click)="activaInactivaExperto(parameter.idExpertos,0)">no_encryption</mat-icon>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <!--<app-tablet [data]="table" [headers]="headers" [actions]="actions"
+                (actionClicked)="handleAction($event)"></app-tablet>-->
         </div>
     </div>
 </div>

@@ -1,5 +1,4 @@
-import { Component, TemplateRef, ViewChild } from '@angular/core';
-import { GrupoAcreditacion } from 'src/app/models/parameters';
+import { ChangeDetectorRef, Component, TemplateRef, ViewChild } from '@angular/core';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { headerTable, actionTable } from 'src/app/core/models/general.model';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
@@ -7,8 +6,12 @@ import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { Action } from 'src/app/core/const/action';
 import { MatDatepickerInputEvent } from '@angular/material/datepicker';
+import { ParametersService } from 'src/app/services/parameters/parameters.service';
+import { Expertos } from 'src/app/models/expertos';
+import { SnackbarComponent } from 'src/app/shared/snackbar/snackbar.component';
 
-const ELEMENT_DATA: GrupoAcreditacion[] = [];
+
+const ELEMENT_DATA: Expertos[] = [];
 
 @Component({
   selector: 'app-adm-grupo-acreditacion',
@@ -17,6 +20,7 @@ const ELEMENT_DATA: GrupoAcreditacion[] = [];
 })
 export class AdmGrupoAcreditacionComponent {
   searchTerm = '';
+  isLoading: boolean = false;
 
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
@@ -30,13 +34,19 @@ export class AdmGrupoAcreditacionComponent {
   @ViewChild('modalAddCapacidades', { static: true })
   modalAddCapacidadesTemplate!: TemplateRef<any>;
 
+  @ViewChild(SnackbarComponent)
+  snackbar!: SnackbarComponent;
+
+  messageGeneral!: string;
+  action!: string;
+  panelClass!: string;
+
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
   headers: headerTable[] = [
-    { name: 'NO. CONTRATO', descripcion: 'noContrato' },
-    { name: 'FECHA INICIO', descripcion: 'fechaInicio' },
-    { name: 'NOMBRES', descripcion: 'nombres' },
-    { name: 'APELLIDOS', descripcion: 'apellidos' }
+    { name: 'NO. CONTRATO', descripcion: 'contrato' },
+    { name: 'FECHA INICIO', descripcion: 'fContrato' },
+    { name: 'NOMBRE COMPLETO', descripcion: 'nombre' }
   ];
 
   headersPerfilProf: headerTable[] = [
@@ -58,11 +68,55 @@ export class AdmGrupoAcreditacionComponent {
   table = ELEMENT_DATA;
 
   constructor(
-    private dialogService: DialogService
+    private dialogService: DialogService,
+    private parameterService: ParametersService,
+    private cdr: ChangeDetectorRef
   ) {
   }
 
+  ngOnInit() {
+    this.getAllExpertos();
+  }
+
   onSearch() {
+
+  }
+
+  getAllExpertos() {
+    this.parameterService
+      .getAllExpertos()
+      .subscribe((response: any) => {
+        if (response) {
+          this.table = response;
+        }
+      });
+  }
+
+  activaInactivaExperto(idExperto: number, valor: number) {
+    this.parameterService
+      .activaInactivaExperto(idExperto, valor)
+      .subscribe((response: any) => {
+        if (response) {
+          if (valor == 0) {
+            this.showMsg('Experto desactivado exitosamente', 'info', 'info');
+          }
+          if (valor == 1) {
+            this.showMsg('Experto activado exitosamente', 'info', 'info');
+          }
+          this.table = [];
+          this.getAllExpertos();
+        }
+      });
+  }
+
+  showMsg(message: string, action: string, panelClass: string) {
+    this.messageGeneral = message;
+    this.action = action;
+    this.panelClass = panelClass;
+
+    this.cdr.detectChanges(); // Forzar una actualización del ciclo de detección de cambios
+
+    this.snackbar.openSuccessSnackBar();
   }
 
   handleAction(event: any) {

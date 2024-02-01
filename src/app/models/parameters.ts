@@ -96,10 +96,3 @@ export interface Detalle {
   usuarioCreacion: string;
   usuarioModificacion: string
 }
-
-export interface GrupoAcreditacion {
-  noContrato: number;
-  fechaInicio: string;
-  nombres: string;
-  apellidos: string;
-}
