@@ -409,6 +409,27 @@ export class ParametersService {
       );
   }
 
+  getAllExpertoVariableEstudioById(idExperto: number) {
+    return this.http
+      .get<any>(
+        `${this.apiUrl}Parametros/GetAllExpertoVariableEstudioById/${idExperto}`
+      )
+      .pipe(
+        map((result) => {
+          if (result.isSuccess) {
+            return result.result;
+          } else {
+            console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+            return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+          }
+        }),
+        catchError((error) => {
+          console.error(error); // Manejo de errores en la solicitud HTTP
+          return of(undefined); // Otra forma de devolver undefined en caso de error
+        })
+      );
+  }
+
   DeleteMatrizllena(data: any) {
     return this.http.put<responseRegister>(`${this.apiUrl}Matriz/DeleteMatrizllena`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {

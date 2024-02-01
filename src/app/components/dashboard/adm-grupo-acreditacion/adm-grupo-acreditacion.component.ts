@@ -22,11 +22,22 @@ export class AdmGrupoAcreditacionComponent {
   searchTerm = '';
   isLoading: boolean = false;
 
+  idExperto: number = 0;
+  nombre: string = '';
+  direccion: string = '';
+  idcargo: number = 0;
+  activo: number = 0;
+  contrato: string = '';
+  fContrato: string = '';
+
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
 
   @ViewChild('modal', { static: true })
   modalTemplate!: TemplateRef<any>;
+
+  @ViewChild('modalVerAcreditado', { static: true })
+  modalVerAcreditadoTemplate!: TemplateRef<any>;
 
   @ViewChild('modalAddPerfil', { static: true })
   modalAddPerfilTemplate!: TemplateRef<any>;
@@ -51,7 +62,7 @@ export class AdmGrupoAcreditacionComponent {
 
   headersPerfilProf: headerTable[] = [
     { name: 'TITULO', descripcion: 'titulo' },
-    { name: 'AÑO', descripcion: 'anio' }
+    { name: 'AÑO', descripcion: 'año' }
   ];
 
   headersCapacidades: headerTable[] = [
@@ -66,6 +77,9 @@ export class AdmGrupoAcreditacionComponent {
   actionsCapacidades: actionTable[] = [{ icon: 'edit', id: 2 }, { icon: 'lock', id: 5 }];
 
   table = ELEMENT_DATA;
+
+  variables: any[] = [];
+  estudios: any[] = [];
 
   constructor(
     private dialogService: DialogService,
@@ -109,6 +123,21 @@ export class AdmGrupoAcreditacionComponent {
       });
   }
 
+  getAllExpertoVariableEstudioById(idExperto: number) {
+    this.parameterService
+      .getAllExpertoVariableEstudioById(idExperto)
+      .subscribe((response: any) => {
+        if (response) {
+          console.log(response);
+          this.idExperto = response.experto.idExpertos;
+          this.nombre = response.experto.nombre;
+          this.contrato = response.experto.contrato;
+          this.variables = response.variables;
+          this.estudios = response.estudios;
+        }
+      });
+  }
+
   showMsg(message: string, action: string, panelClass: string) {
     this.messageGeneral = message;
     this.action = action;
@@ -128,6 +157,11 @@ export class AdmGrupoAcreditacionComponent {
 
   openModalAddAc() {
     this.openDialogWithTemplate(this.modalTemplate, '1260px', '756px');
+  }
+
+  openModalVerAc(idExperto: number) {
+    this.getAllExpertoVariableEstudioById(idExperto);
+    this.openDialogWithTemplate(this.modalVerAcreditadoTemplate, '1260px', '756px');
   }
 
   openModalAddPerfil() {

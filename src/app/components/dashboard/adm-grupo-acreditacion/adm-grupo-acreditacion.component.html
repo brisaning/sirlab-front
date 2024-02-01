@@ -54,8 +54,10 @@
                         <td>{{ parameter.fContrato }}</td>
                         <td>{{ parameter.nombre }}</td>
                         <td>
-                            <mat-icon style="color: blue; cursor: pointer">visibility</mat-icon>
-                            <mat-icon style="color: blue; cursor: pointer">edit</mat-icon>
+                            <mat-icon style="color: blue; cursor: pointer"
+                                (click)="openModalVerAc(parameter.idExpertos)">visibility</mat-icon>
+                            <mat-icon style="color: blue; cursor: pointer"
+                                (click)="getAllExpertoVariableEstudioById(parameter.idExpertos)">edit</mat-icon>
                             <mat-icon style="color: blue; cursor: pointer" *ngIf="parameter.activo==0"
                                 (click)="activaInactivaExperto(parameter.idExpertos,1)">lock</mat-icon>
                             <mat-icon style="color: blue; cursor: pointer" *ngIf="parameter.activo==1"
@@ -137,6 +139,51 @@
         </button>
         <button mat-raised-button color="primary" mat-dialog-close class="addButton">
             GUARDAR
+        </button>
+    </div>
+</ng-template>
+
+<ng-template #modalVerAcreditado>
+    <div mat-dialog-title class="modalTitle">
+        <mat-label class="label-modal"><mat-icon style="color: #0062A9">person</mat-icon>&nbsp;Acreditado</mat-label>
+    </div>
+    <div mat-dialog-content class="modalContent">
+        <p class="subtitle2">Perfil educativo del acreditado e incluya las funciones asociadas a dicho perfil, así como
+            las capacidades acreditadas para llevar a cabo dichas funciones.</p>
+        <mat-grid-list cols="2" rowHeight="90px">
+            <mat-grid-tile colspan="1" rowspan="1">
+                <mat-form-field appearance="outline" style="width: 349px;">
+                    <mat-label>Apellidos</mat-label>
+                    <input matInput placeholder="Apellidos">
+                </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile colspan="1" rowspan="1">
+                <mat-form-field appearance="outline" style="width: 349px;">
+                    <mat-label>Nombres</mat-label>
+                    <input matInput [(ngModel)]="nombre">
+                </mat-form-field>
+            </mat-grid-tile>
+        </mat-grid-list><br>
+        <mat-grid-list cols="2" rowHeight="140px">
+            <mat-grid-tile colspan="1" rowspan="1">
+                <mat-form-field appearance="outline" style="width: 349px;">
+                    <mat-label>No. de contrato</mat-label>
+                    <input matInput [(ngModel)]="contrato">
+                </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile colspan="1" rowspan="1">
+                <mat-form-field appearance="outline" style="width: 349px;">
+                    <mat-label>Fecha de inicio contrato</mat-label>
+                    <input matInput [(ngModel)]="fContrato">
+                </mat-form-field>
+            </mat-grid-tile>
+        </mat-grid-list><br><br><br>
+        <app-tablet [data]="table" [headers]="headersPerfilProf"></app-tablet><br>
+        <app-tablet [data]="table" [headers]="headersCapacidades"></app-tablet>
+    </div>
+    <div mat-dialog-actions class="modalActions">
+        <button mat-stroked-button color="primary" mat-dialog-close class="cancelButton">
+            CERRAR
         </button>
     </div>
 </ng-template>
