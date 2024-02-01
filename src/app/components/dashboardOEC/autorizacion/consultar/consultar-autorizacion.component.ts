@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, ViewChild } from '@angular/core';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { headerTable } from 'src/app/core/models/general.model';
 
