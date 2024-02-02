@@ -5,13 +5,17 @@ import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { Action } from 'src/app/core/const/action';
-import { MatDatepickerInputEvent } from '@angular/material/datepicker';
+import { MatDatepicker, MatDatepickerInputEvent } from '@angular/material/datepicker';
 import { ParametersService } from 'src/app/services/parameters/parameters.service';
-import { Expertos } from 'src/app/models/expertos';
+import { Estudios, Expertos, Matriz, Variables } from 'src/app/models/expertos';
 import { SnackbarComponent } from 'src/app/shared/snackbar/snackbar.component';
+import { FormControl } from '@angular/forms';
+import * as moment from 'moment';
 
 
-const ELEMENT_DATA: Expertos[] = [];
+const ELEMENT_DATA_EXPERTOS: Expertos[] = [];
+const ELEMENT_DATA_VARIABLES: Variables[] = [];
+const ELEMENT_DATA_ESTUDIOS: Estudios[] = [];
 
 @Component({
   selector: 'app-adm-grupo-acreditacion',
@@ -19,16 +23,24 @@ const ELEMENT_DATA: Expertos[] = [];
   styleUrls: ['./adm-grupo-acreditacion.component.scss']
 })
 export class AdmGrupoAcreditacionComponent {
+  date = new FormControl(moment());
+  idMatriz = 0;
+
   searchTerm = '';
   isLoading: boolean = false;
+  accion = '';
 
   idExperto: number = 0;
   nombre: string = '';
+  apellido: string = '';
   direccion: string = '';
+  telefono: string = '';
   idcargo: number = 0;
   activo: number = 0;
   contrato: string = '';
-  fContrato: string = '';
+  fContrato!: any;
+  titulo: string = '';
+  anio: number = 0;
 
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
@@ -57,7 +69,8 @@ export class AdmGrupoAcreditacionComponent {
   headers: headerTable[] = [
     { name: 'NO. CONTRATO', descripcion: 'contrato' },
     { name: 'FECHA INICIO', descripcion: 'fContrato' },
-    { name: 'NOMBRE COMPLETO', descripcion: 'nombre' }
+    { name: 'NOMBRES', descripcion: 'nombre' },
+    { name: 'APELLIDOS', descripcion: 'apellido' }
   ];
 
   headersPerfilProf: headerTable[] = [
@@ -76,10 +89,12 @@ export class AdmGrupoAcreditacionComponent {
 
   actionsCapacidades: actionTable[] = [{ icon: 'edit', id: 2 }, { icon: 'lock', id: 5 }];
 
-  table = ELEMENT_DATA;
+  expertos = ELEMENT_DATA_EXPERTOS;
+  dataStatic = ELEMENT_DATA_EXPERTOS;
+  variables = ELEMENT_DATA_VARIABLES;
+  estudios = ELEMENT_DATA_ESTUDIOS;
 
-  variables: any[] = [];
-  estudios: any[] = [];
+  option_matriz: Matriz[] = [];
 
   constructor(
     private dialogService: DialogService,
@@ -93,7 +108,13 @@ export class AdmGrupoAcreditacionComponent {
   }
 
   onSearch() {
-
+    this.expertos = this.dataStatic.filter(
+      (item: any) =>
+        item.nombre.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+        item.apellido.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+        item.contrato.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+        item.fContrato.includes(this.searchTerm)
+    );
   }
 
   getAllExpertos() {
@@ -101,7 +122,28 @@ export class AdmGrupoAcreditacionComponent {
       .getAllExpertos()
       .subscribe((response: any) => {
         if (response) {
-          this.table = response;
+          this.expertos = response;
+          this.dataStatic = response;
+        }
+      });
+  }
+
+  GetAllMatriz() {
+    this.parameterService
+      .GetAllMatriz()
+      .subscribe((response: any) => {
+        if (response) {
+          this.option_matriz = response.result;
+        }
+      });
+  }
+
+  GetVariableByMatrizExperto() {
+    this.parameterService
+      .GetVariableByMatrizExperto(this.idMatriz, this.idExperto)
+      .subscribe((response: any) => {
+        if (response) {
+          this.variables = response.result;
         }
       });
   }
@@ -117,7 +159,7 @@ export class AdmGrupoAcreditacionComponent {
           if (valor == 1) {
             this.showMsg('Experto activado exitosamente', 'info', 'info');
           }
-          this.table = [];
+          this.expertos = [];
           this.getAllExpertos();
         }
       });
@@ -131,12 +173,98 @@ export class AdmGrupoAcreditacionComponent {
           console.log(response);
           this.idExperto = response.experto.idExpertos;
           this.nombre = response.experto.nombre;
+          this.apellido = response.experto.apellido;
           this.contrato = response.experto.contrato;
           this.variables = response.variables;
           this.estudios = response.estudios;
         }
       });
   }
+
+  addPerfilProf() {
+    const perfilProf = {
+      idExpertoEstudios: 0,
+      idExperto: this.idExperto,
+      titulo: this.titulo,
+      año: this.anio,
+      caminoPdf: ''
+    }
+    this.estudios.push(perfilProf);
+  }
+
+  setMonthAndYear(normalizedMonthAndYear: moment.Moment, datepicker: MatDatepicker<moment.Moment>) {
+    const ctrlValue = this.date.value ?? moment();
+    ctrlValue.month(normalizedMonthAndYear.month());
+    ctrlValue.year(normalizedMonthAndYear.year());
+    this.anio = normalizedMonthAndYear.year();
+    this.date.setValue(ctrlValue);
+    datepicker.close();
+  }
+
+  // Método para guardar datos al servidor
+  insertExperto(accion: string) {
+    const fechaContrato = this.fContrato.toISOString();
+    const datos = {
+      experto: {
+        idExpertos: this.idExperto,
+        nombre: this.nombre,
+        apellido: this.apellido,
+        direccion: this.direccion,
+        telefono: this.telefono,
+        idcargo: this.idcargo,
+        activo: this.activo,
+        contrato: this.contrato,
+        fContrato: fechaContrato,
+      },
+      variables: this.variables,
+      estudios: this.estudios,
+      isSuccess: true,
+      message: ''
+    };
+
+    if (accion === 'add') {
+      this.parameterService.insertExperto(datos).subscribe(
+        (respuesta: any) => {
+          if (respuesta.messages = 'Proceso realizado éxitosamente.') {
+            this.showMsg(respuesta.messages, 'info', 'info');
+          } else {
+            this.showMsg(respuesta.messages, 'info', 'info');
+          }
+        },
+        (error) => {
+          console.error('Error en la solicitud POST', error);
+        }
+      );
+    }
+
+    if (accion === 'edit') {
+      this.parameterService.editExpertoVariable(datos).subscribe(
+        (respuesta: any) => {
+          if (respuesta.messages = 'Proceso realizado éxitosamente.') {
+            this.showMsg(respuesta.messages, 'info', 'info');
+          } else {
+            this.showMsg(respuesta.messages, 'info', 'info');
+          }
+        },
+        (error) => {
+          console.error('Error en la solicitud POST', error);
+        }
+      );
+    }
+    this.resetData();
+  }
+
+  resetData() {
+    this.nombre = '';
+    this.apellido = '';
+    this.direccion = '';
+    this.telefono = '';
+    this.contrato = '';
+    this.fContrato = '';
+    this.estudios = [];
+    this.variables = [];
+  }
+
 
   showMsg(message: string, action: string, panelClass: string) {
     this.messageGeneral = message;
@@ -155,7 +283,11 @@ export class AdmGrupoAcreditacionComponent {
     console.log(event);
   }
 
-  openModalAddAc() {
+  openModalAddAc(accion: string, idExperto: number = 0) {
+    this.accion = accion;
+    if (accion === 'edit') {
+      this.getAllExpertoVariableEstudioById(idExperto);
+    }
     this.openDialogWithTemplate(this.modalTemplate, '1260px', '756px');
   }
 
@@ -169,11 +301,17 @@ export class AdmGrupoAcreditacionComponent {
   }
 
   openModalAddCapacidades() {
+    this.GetAllMatriz();
     this.openDialogWithTemplate(this.modalAddCapacidadesTemplate, '690px', '573px');
+  }
+
+  getMatrizExperto() {
+    this.GetVariableByMatrizExperto();
   }
 
   resetSearch() {
     this.searchTerm = '';
+    this.expertos = this.dataStatic;
   }
 
   openDialogWithTemplate(

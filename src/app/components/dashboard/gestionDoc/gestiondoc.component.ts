@@ -9,7 +9,6 @@ import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { FileInputComponent } from 'src/app/shared/file-input/file-input.component';
 import { Documentos, Solicitud } from 'src/app/models/solicitud';
 import { headerTable, actionTable } from 'src/app/core/models/general.model';
-import { conflictoInteres } from 'src/app/core/models/solicitudes';
 import { Action } from 'src/app/core/const/action';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { MatDialogRef } from '@angular/material/dialog';
@@ -432,7 +431,7 @@ export class GestiondocComponent {
       if (this.retirarDias === true) {
         this.diasAdicionales = -this.diasAdicionales;
       }
-      const fechaDaysAdicFormat = this.diasAdicFecRad.toISOString;
+      const fechaDaysAdicFormat = this.diasAdicFecRad.toISOString();
       const datos = {
         nroSolicitud: this.nroSolicitud,
         fechaEnvio: this.fechaEnvio,

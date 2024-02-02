@@ -4,6 +4,7 @@ import { Observable, catchError, map, of, throwError } from 'rxjs';
 import { ApiResponseAcreditacion } from 'src/app/models/parameters';
 import { environment } from 'src/app/environment/environment';
 import { responseRegister } from 'src/app/core/models/auth.model';
+import { responseHttp } from 'src/app/core/models/admin.model';
 @Injectable({
   providedIn: 'root',
 })
@@ -36,6 +37,24 @@ export class ParametersService {
           return dataResult;
         })
       );
+  }
+
+  GetVariableByMatrizExperto(idMatriz: number, idexperto: number) {
+    return this.http
+      .get<ApiResponseAcreditacion>(`${this.apiUrl}Parametros/GetVariableByMatrizExperto/${idMatriz}/${idexperto}`)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
+
+  GetAllMatriz() {
+    return this.http.get<ApiResponseAcreditacion>(`${this.apiUrl}Matriz/GetAllMatriz`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
   }
 
   getAllMatriz(idParametro: number) {
@@ -468,14 +487,14 @@ export class ParametersService {
     );
   }
 
-  insertMatriz(data:any){
+  insertMatriz(data: any) {
     return this.http.post<responseRegister>(`${this.apiUrl}Matriz/InsertMatriz`, JSON.stringify(data), this.httpOptions)
-    .pipe(
-      catchError((error) => {
-        console.error('Error en la solicitud:', error);
-        throw error;
-      })
-    );
+      .pipe(
+        catchError((error) => {
+          console.error('Error en la solicitud:', error);
+          throw error;
+        })
+      );
   }
 
   InsertComponente(data: any) {
@@ -622,24 +641,24 @@ export class ParametersService {
     );
   }
 
-  InsertVariable(data:any){
+  InsertVariable(data: any) {
     return this.http.post<responseRegister>(`${this.apiUrl}Variable/InsertVariable`, JSON.stringify(data), this.httpOptions)
-    .pipe(
-      catchError((error) => {
-        console.error('Error en la solicitud:', error);
-        throw error;
-      })
-    );
+      .pipe(
+        catchError((error) => {
+          console.error('Error en la solicitud:', error);
+          throw error;
+        })
+      );
   }
 
-  EditVariable(data:any){
+  EditVariable(data: any) {
     return this.http.put<responseRegister>(`${this.apiUrl}Variable/EditVariable`, JSON.stringify(data), this.httpOptions)
-    .pipe(
-      catchError((error) => {
-        console.error('Error en la solicitud:', error);
-        throw error;
-      })
-    );
+      .pipe(
+        catchError((error) => {
+          console.error('Error en la solicitud:', error);
+          throw error;
+        })
+      );
   }
 
   InsertTecnica(data: any) {
@@ -678,24 +697,24 @@ export class ParametersService {
     );
   }
 
-  InsertMetodo(data:any){
+  InsertMetodo(data: any) {
     return this.http.post<responseRegister>(`${this.apiUrl}Metodo/InsertMetodo`, JSON.stringify(data), this.httpOptions)
-    .pipe(
-      catchError((error) => {
-        console.error('Error en la solicitud:', error);
-        throw error;
-      })
-    );
+      .pipe(
+        catchError((error) => {
+          console.error('Error en la solicitud:', error);
+          throw error;
+        })
+      );
   }
 
-  EditMetodo(data:any){
+  EditMetodo(data: any) {
     return this.http.put<responseRegister>(`${this.apiUrl}Metodo/EditMetodo`, JSON.stringify(data), this.httpOptions)
-    .pipe(
-      catchError((error) => {
-        console.error('Error en la solicitud:', error);
-        throw error;
-      })
-    );
+      .pipe(
+        catchError((error) => {
+          console.error('Error en la solicitud:', error);
+          throw error;
+        })
+      );
   }
 
   EditTarifa(data: any) {
@@ -753,14 +772,34 @@ export class ParametersService {
     );
   }
 
-  editMatriz(data:any){
+  editMatriz(data: any) {
     return this.http.put<responseRegister>(`${this.apiUrl}Matriz/EditMatriz/`, JSON.stringify(data), this.httpOptions)
-    .pipe(
-      catchError((error) => {
-        console.error('Error en la solicitud:', error);
-        throw error;
-      })
-    );
+      .pipe(
+        catchError((error) => {
+          console.error('Error en la solicitud:', error);
+          throw error;
+        })
+      );
+  }
+
+  insertExperto(data: any) {
+    return this.http
+      .post<responseHttp>(`${this.apiUrl}Parametros/InsertExperto`, data)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
+
+  editExpertoVariable(data: any) {
+    return this.http
+      .post<responseHttp>(`${this.apiUrl}Parametros/EditExpertoVariable`, data)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
   }
 }
 
