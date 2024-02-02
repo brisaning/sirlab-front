@@ -19,14 +19,15 @@
         <div>
             <mat-form-field appearance="outline" style="width: 100%;">
                 <mat-label>Buscar</mat-label>
-                <input matInput placeholder="Buscar..." [(ngModel)]="searchTerm" (input)="onSearch()">
+                <input matInput placeholder="Buscar..." [(ngModel)]="searchTerm" (input)="onSearch(0)">
                 <button matSuffix mat-icon-button aria-label="Clear">
                     <mat-icon>search</mat-icon>
                 </button>
-                <button matSuffix mat-icon-button aria-label="Clear" (click)="resetSearch()" *ngIf="searchTerm">
+                <button matSuffix mat-icon-button aria-label="Clear" (click)="resetSearch(0)" *ngIf="searchTerm">
                     <mat-icon>close</mat-icon>
                 </button>
             </mat-form-field>
+            <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
             <table class="table table-striped">
                 <thead>
                     <tr>
@@ -241,21 +242,24 @@
         </mat-form-field>
         <mat-form-field appearance="outline" style="width: 448px;">
             <mat-label>Variables</mat-label>
-            <input matInput placeholder="Buscar Variable" [(ngModel)]="searchTerm" (input)="onSearch()">
+            <input matInput placeholder="Buscar Variable" [(ngModel)]="searchTermVar" (input)="onSearch(1)">
             <button matSuffix mat-icon-button aria-label="Clear">
                 <mat-icon>search</mat-icon>
             </button>
-            <button matSuffix mat-icon-button aria-label="Clear" (click)="resetSearch()" *ngIf="searchTerm">
+            <button matSuffix mat-icon-button aria-label="Clear" (click)="resetSearch(1)" *ngIf="searchTermVar">
                 <mat-icon>close</mat-icon>
             </button>
         </mat-form-field>
+        <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
         <table class="table table-striped">
             <tbody>
-                <tr *ngFor="let parameter of variables; index as i">
+                <tr *ngFor="let parameter of variablesExperto; index as i">
                     <td>
                         {{parameter.variable}}
                     </td>
                     <td>
+                        <mat-checkbox class="example-margin" [(ngModel)]="parameter.activo"
+                            (click)="addVariable(parameter)"></mat-checkbox>
                     </td>
                 </tr>
             </tbody>

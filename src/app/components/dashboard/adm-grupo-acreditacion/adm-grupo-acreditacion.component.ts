@@ -23,10 +23,12 @@ const ELEMENT_DATA_ESTUDIOS: Estudios[] = [];
   styleUrls: ['./adm-grupo-acreditacion.component.scss']
 })
 export class AdmGrupoAcreditacionComponent {
+  checked = false;
   date = new FormControl(moment());
   idMatriz = 0;
 
   searchTerm = '';
+  searchTermVar = '';
   isLoading: boolean = false;
   accion = '';
 
@@ -92,6 +94,8 @@ export class AdmGrupoAcreditacionComponent {
   expertos = ELEMENT_DATA_EXPERTOS;
   dataStatic = ELEMENT_DATA_EXPERTOS;
   variables = ELEMENT_DATA_VARIABLES;
+  variablesExperto = ELEMENT_DATA_VARIABLES;
+  dataStaticVar = ELEMENT_DATA_VARIABLES;
   estudios = ELEMENT_DATA_ESTUDIOS;
 
   option_matriz: Matriz[] = [];
@@ -107,23 +111,37 @@ export class AdmGrupoAcreditacionComponent {
     this.getAllExpertos();
   }
 
-  onSearch() {
-    this.expertos = this.dataStatic.filter(
-      (item: any) =>
-        item.nombre.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-        item.apellido.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-        item.contrato.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-        item.fContrato.includes(this.searchTerm)
-    );
+  onSearch(type: number) {
+    if (type === 0) {
+      this.expertos = this.dataStatic.filter(
+        (item: any) =>
+          item.nombre.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+          item.apellido.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+          item.contrato.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+          item.fContrato.includes(this.searchTerm)
+      );
+    }
+    if (type === 1) {
+      this.variablesExperto = this.dataStaticVar.filter(
+        (item: any) =>
+          item.variable.toLowerCase().includes(this.searchTermVar.toLocaleLowerCase())
+      );
+    }
   }
 
   getAllExpertos() {
+    this.isLoading = false;
     this.parameterService
       .getAllExpertos()
       .subscribe((response: any) => {
-        if (response) {
-          this.expertos = response;
-          this.dataStatic = response;
+        if (!response.isSuccess) {
+          this.showMsg(response.messages, 'info', 'info');
+          this.isLoading = true;
+        }
+        if (response.isSuccess) {
+          this.expertos = response.result;
+          this.dataStatic = response.result;
+          this.isLoading = true;
         }
       });
   }
@@ -139,13 +157,30 @@ export class AdmGrupoAcreditacionComponent {
   }
 
   GetVariableByMatrizExperto() {
+    this.isLoading = false;
     this.parameterService
       .GetVariableByMatrizExperto(this.idMatriz, this.idExperto)
       .subscribe((response: any) => {
-        if (response) {
-          this.variables = response.result;
+        if (!response.isSuccess) {
+          this.showMsg(response.messages, 'info', 'info');
+          this.isLoading = true;
+        }
+        if (response.isSuccess) {
+          this.variablesExperto = response.result;
+          this.dataStaticVar = response.result;
+          this.isLoading = true;
         }
       });
+  }
+
+  addVariable(variable: any) {
+    console.log(variable);
+    let indiceAReemplazar = this.variablesExperto.indexOf(variable);
+
+    if (indiceAReemplazar !== -1) {
+      this.variablesExperto.splice(indiceAReemplazar, 1, variable);
+    }
+    console.log(this.variablesExperto);
   }
 
   activaInactivaExperto(idExperto: number, valor: number) {
@@ -170,7 +205,6 @@ export class AdmGrupoAcreditacionComponent {
       .getAllExpertoVariableEstudioById(idExperto)
       .subscribe((response: any) => {
         if (response) {
-          console.log(response);
           this.idExperto = response.experto.idExpertos;
           this.nombre = response.experto.nombre;
           this.apellido = response.experto.apellido;
@@ -263,6 +297,7 @@ export class AdmGrupoAcreditacionComponent {
     this.fContrato = '';
     this.estudios = [];
     this.variables = [];
+    this.variablesExperto = [];
   }
 
 
@@ -309,9 +344,15 @@ export class AdmGrupoAcreditacionComponent {
     this.GetVariableByMatrizExperto();
   }
 
-  resetSearch() {
-    this.searchTerm = '';
-    this.expertos = this.dataStatic;
+  resetSearch(type: number) {
+    if (type === 0) {
+      this.searchTerm = '';
+      this.expertos = this.dataStatic;
+    }
+    if (type === 1) {
+      this.searchTermVar = '';
+      this.variablesExperto = this.dataStaticVar;
+    }
   }
 
   openDialogWithTemplate(
