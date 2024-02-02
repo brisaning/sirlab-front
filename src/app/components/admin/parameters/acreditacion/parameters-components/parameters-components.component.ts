@@ -162,25 +162,33 @@ export class ParametersComponentsComponent {
       if (this.action == 'Crear') {
         this.parametersService
           .InsertComponente(data)
-          .subscribe((data) => {
-            if (data) {
-              this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
-            } else {
+          .subscribe(
+            (response) => {
+              if (response.isSuccess) {
+                this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
+                this.getAllActividad(this.idMatriz);
+              } else {
+                this.snackbarService.open(response.messages, 'Error', 'error');
+              }
+            },
+            (error) => {
               this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
             }
-
-      this.getAllActividad(this.idMatriz);
-          });
+          );
       } else if (this.action == 'Editar') {
-        this.parametersService.EditComponente(data).subscribe((data) => {
-          if (data) {
-            this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
-          } else {
+        this.parametersService.EditComponente(data).subscribe(
+          (response) => {
+            if (response.isSuccess) {
+              this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
+              this.getAllActividad(this.idMatriz);
+            } else {
+              this.snackbarService.open(response.messages, 'Error', 'error');
+            }
+          },
+          (error) => {
             this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
-
-      this.getAllActividad(this.idMatriz);
-        });
+        );
       }
 
       this.parametersForm.reset();
