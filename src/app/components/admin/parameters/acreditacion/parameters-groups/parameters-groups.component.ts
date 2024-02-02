@@ -154,24 +154,30 @@ export class ParametersGroupsComponent {
 
       if (this.action == "Crear") {
         this.parametersService.InsertGrupo(data).subscribe(
-            data=>{
-              if (data) {
-                this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
-                this.getAllGrupo();
-              } else {
-                this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
-              }
+          (response) => {
+            if (response.isSuccess) {
+              this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
+              this.getAllGrupo();
+            } else {
+              this.snackbarService.open(response.messages, 'Error', 'error');
             }
-          );
+          },
+          (error) => {
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
+          }
+        );
       } else if (this.action == "Editar") {
         this.parametersService.EditGrupo(data).subscribe(
-          data=>{
-            if (data) {
+          (response) => {
+            if (response.isSuccess) {
               this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
               this.getAllGrupo();
             } else {
-              this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
+              this.snackbarService.open(response.messages, 'Error', 'error');
             }
+          },
+          (error) => {
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
         );
       }
