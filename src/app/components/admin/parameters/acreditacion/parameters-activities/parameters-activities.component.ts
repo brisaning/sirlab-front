@@ -152,23 +152,33 @@ idComponente='';
 
     if (this.parametersForm.valid) {
       if (this.action == 'Crear') {
-        this.parametersService.InsertActividad(data).subscribe((data) => {
-          if (data) {
-            this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
-             this.getAllActividad(this.idParametroMatriz, this.idComponente);
-          } else {
+        this.parametersService.InsertActividad(data).subscribe(
+          (response) => {
+            if (response.isSuccess) {
+              this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
+              this.getAllActividad(this.idParametroMatriz, this.idComponente);
+            } else {
+              this.snackbarService.open(response.messages, 'Error', 'error');
+            }
+          },
+          (error) => {
             this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
-        });
+        );
       } else if (this.action == 'Editar') {
-        this.parametersService.EditActividad(data).subscribe((data) => {
-          if (data) {
-            this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
-             this.getAllActividad(this.idParametroMatriz, this.idComponente);
-          } else {
+        this.parametersService.EditActividad(data).subscribe(
+          (response) => {
+            if (response.isSuccess) {
+              this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
+              this.getAllActividad(this.idParametroMatriz, this.idComponente);
+            } else {
+              this.snackbarService.open(response.messages, 'Error', 'error');
+            }
+          },
+          (error) => {
             this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
-        });
+        );
       }
 
       this.parametersForm.reset();
