@@ -37,10 +37,13 @@ export class AgendaComponent {
     events: '',
     locale: esLocale
   };
-
+  messageGeneral!: string;
+  panelClass!: string;
+  action!: string;
+  isLoading: boolean = false;
   idOrganizacion = 0;
   idExperto = 0;
-
+  fechaNoLaboral!: any;
   events: string[] = [];
   options_oec: any[] = [];
   options_lider: any[] = [];
@@ -62,17 +65,18 @@ export class AgendaComponent {
   calendarApi: any;
 
   headers: headerTable[] = [
-    { name: 'Fecha', descripcion: 'fecha' }
+    { name: 'Fecha', descripcion: 'fecharesponse' }
   ];
 
-  actions: actionTable[] = [{ icon: 'edit', id: 2, msg: 'Editar' }, { icon: 'delete', id: 3, msg: 'Eliminar' }];
+  actions: actionTable[] = [{ icon: 'delete', id: 3, msg: 'Eliminar' }];
 
-  diasNoAsignTable: string[] = [];
+  diasNoAsignTable: any[] = [];
   fecha = '';
 
   constructor(
     private dialogService: DialogService,
     private docManagementService: DocManagementService,
+    private cdr: ChangeDetectorRef
   ) {
   }
 
@@ -119,7 +123,47 @@ export class AgendaComponent {
       );
   }
 
+  getNoLaboral() {
+    this.docManagementService
+      .getNoLaboral()
+      .subscribe((response: any) => {
+        if (response.isSuccess == false) {
+          this.showMsg('No hay registros para procesar', 'info', 'info');
+        }
+        if (response.isSuccess == true) {
+          this.diasNoAsignTable = response.result;
+        }
+      });
+    this.isLoading = true;
+  }
+
+  insertNoLaboral() {
+    this.docManagementService.insertNoLaboral(this.fechaNoLaboral).subscribe((response: any) => {
+      this.showMsg(response.messages, 'info', 'info');
+      this.isLoading = true;
+      this.diasNoAsignTable = [];
+    })
+  }
+
+  deleteNoLaboral(parameter: any) {
+    this.diasNoAsignTable = this.diasNoAsignTable.filter(e => e != parameter);
+    this.docManagementService.deleteNoLaboral(parameter).subscribe((response: any) => {
+      this.showMsg(response.messages, 'info', 'info');
+      this.isLoading = true;
+    })
+  }
+
+  showMsg(message: string, action: string, panelClass: string) {
+    this.messageGeneral = message;
+    this.panelClass = panelClass;
+    this.action = action;
+    this.cdr.detectChanges(); // Forzar una actualización del ciclo de detección de cambios
+
+    this.snackbar.openSuccessSnackBar();
+  }
+
   openModal() {
+    this.getNoLaboral();
     this.openDialogWithTemplate(this.modalTemplate, '662px', '920px');
   }
 
@@ -140,9 +184,12 @@ export class AgendaComponent {
   }
 
   addEvent(event: MatDatepickerInputEvent<Date>) {
-    this.diasNoAsignTable.push(`${event.value}`);
-    console.log(this.diasNoAsignTable);
+    const data = {
+      fecharesponse: event.value?.toISOString(),
+      isSucess: true,
+      message: ''
+    }
+    this.fechaNoLaboral = data;
+    this.diasNoAsignTable.push(data);
   }
-
-  handleAction(e: any) { }
 }

@@ -59,19 +59,49 @@
   <div mat-dialog-content>
     <mat-form-field appearance="outline" style="width: 812px;">
       <mat-label>Fecha</mat-label>
-      <input matInput [matDatepicker]="picker" style="width: 100%;" (dateInput)="addEvent($event)"
-        (dateChange)="addEvent($event)">
+      <input matInput [matDatepicker]="picker" style="width: 100%;" (dateInput)="addEvent($event)">
       <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
       <mat-datepicker #picker></mat-datepicker>
     </mat-form-field>
-    <app-tablet [data]="diasNoAsignTable" [headers]="headers" [actions]="actions"
-      (actionClicked)="handleAction($event)"></app-tablet>
+    <app-snackbar *ngIf="!isLoading" [message]="messageGeneral" [action]="action"
+      [panelClass]="panelClass"></app-snackbar>
+      <table class="table table-striped">
+        <thead>
+            <tr>
+                <th *ngFor="let title of headers" scope="col" style="
+                  background-color: #5785a6;
+                  font-weight: bold;
+                  color: #fff;
+                  height: 48px;
+                ">
+                    {{ title.name }}
+                </th>
+                <th style="
+                  background-color: #5785a6;
+                  font-weight: bold;
+                  color: #fff;
+                  height: 48px;
+                ">ACCIONES</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let parameter of diasNoAsignTable; index as i">
+                <td>
+                    {{ parameter.fecharesponse }}
+                </td>
+                <td>
+                    <mat-icon style="color:red; cursor: pointer"
+                        (click)="deleteNoLaboral(parameter)">delete</mat-icon>
+                </td>
+            </tr>
+        </tbody>
+    </table>    
   </div>
   <div mat-dialog-actions class="modalActions">
     <button mat-stroked-button color="primary" mat-dialog-close class="cancelButton">
       CANCELAR
     </button>
-    <button mat-raised-button color="primary" mat-dialog-close class="addButton">
+    <button mat-raised-button color="primary" mat-dialog-close class="addButton" (click)="insertNoLaboral()">
       GUARDAR
     </button>
   </div>
