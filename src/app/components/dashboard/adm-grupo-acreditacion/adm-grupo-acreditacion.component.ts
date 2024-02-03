@@ -174,13 +174,15 @@ export class AdmGrupoAcreditacionComponent {
   }
 
   addVariable(variable: any) {
+    variable.idExperto = this.idExperto;    
     console.log(variable);
-    let indiceAReemplazar = this.variablesExperto.indexOf(variable);
+    this.variables.push(variable);
+    /*let indiceAReemplazar = this.variablesExperto.indexOf(variable);
 
     if (indiceAReemplazar !== -1) {
       this.variablesExperto.splice(indiceAReemplazar, 1, variable);
     }
-    console.log(this.variablesExperto);
+    console.log(this.variablesExperto);*/
   }
 
   activaInactivaExperto(idExperto: number, valor: number) {
@@ -237,7 +239,7 @@ export class AdmGrupoAcreditacionComponent {
 
   // Método para guardar datos al servidor
   insertExperto(accion: string) {
-    const fechaContrato = this.fContrato.toISOString();
+    const fechaContrato = this.fContrato!.toISOString();
     const datos = {
       experto: {
         idExpertos: this.idExperto,
@@ -294,7 +296,7 @@ export class AdmGrupoAcreditacionComponent {
     this.direccion = '';
     this.telefono = '';
     this.contrato = '';
-    this.fContrato = '';
+    this.fContrato = null;
     this.estudios = [];
     this.variables = [];
     this.variablesExperto = [];
