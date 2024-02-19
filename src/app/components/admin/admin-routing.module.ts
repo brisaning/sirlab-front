@@ -19,6 +19,7 @@ import { ParametersAllAutorizacionComponent } from './parameters/autorizacion/pa
 import { RolesComponent } from './roles/roles.component';
 import { UsersComponent } from './users/users.component';
 import { ParametersTarifasComponent } from './parameters/administracion/parameters-tarifas/parameters-tarifas.component';
+import { ParamterspordiasComponent } from './parameters/administracion/paramterspordias/paramterspordias.component';
 
 const routes: Routes = [
   {
@@ -42,6 +43,10 @@ const routes: Routes = [
       {
         path: 'parametros-tarifas',
         component: ParametersTarifasComponent,
+      },
+      {
+        path: 'parametros-por-dias',
+        component: ParamterspordiasComponent,
       },
       {
         path: 'parametros-matrices/:idParametro',

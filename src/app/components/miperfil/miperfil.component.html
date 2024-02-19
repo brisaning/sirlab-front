@@ -1,0 +1,160 @@
+<app-header *ngIf="menuUserTipo === 'OEC'"></app-header>
+<div *ngIf="menuUserTipo !== 'OEC'">
+    <div class="alineadoIzquierda">
+        <a routerLink="/"> <img style="margin-top: 20px;" src="../../../assets/img/logo_sirlab.webp" alt="" id="logoMain"> </a>
+    </div>
+    <div class="alineadoDerecha">
+        <span class="toolbar-item-spacer"></span>
+        <app-menu-user></app-menu-user>
+    </div>
+    <mat-toolbar color="primary" id="barMenu">
+        <mat-toolbar-row>
+            <span class="menu-spacer"></span>
+            <div fxShow="true" fxHide.lt-md class="custom-flex-container">
+                
+            </div>
+        </mat-toolbar-row>
+    </mat-toolbar>
+</div>
+<div class="m-5 content d-flex align-items-center justify-content-center">
+    <div class="row">
+      <div class="col">
+        <div class="card h-100 text-center">
+          <img src="https://mdbcdn.b-cdn.net/img/new/standard/city/044.webp" class="m-3 imgCard mx-auto" alt="Skyscrapers" />
+          <div class="card-body">
+            <h1 class="card-title">{{dataUser.nombres}} {{dataUser.apellidos}}
+                <mat-icon class="mb-1" (click)="openModalEdit()" >edit</mat-icon>
+            </h1> <br>
+            <h3><mat-icon class="pt-1">person</mat-icon> Información general </h3>
+            <p class="card-text">
+                Nombres: {{dataUser.nombres}}
+            </p>
+            <p class="card-text">
+                Apellidos: {{dataUser.apellidos}}
+            </p>
+            <p class="card-text">
+                Identificación: {{dataUser.numeroDocumento}}
+            </p>
+            <p class="card-text">
+                Lugar de expedición: {{ciudadExpedicion}}
+            </p>  
+            <p class="card-text">
+                Correo: {{dataUser.correoElectronico}}
+            </p> 
+          </div>
+          <div class="card-footer">
+            <!-- <small class="text-muted">Last updated 3 mins ago</small> -->
+           
+                <div class="buttonFullStyle" (click)="openModalChangePassword()">
+                    <a mat-button>Cambiar contraseña</a>
+                </div>
+          
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <ng-template #edit>
+    <form [formGroup]="userForm" (ngSubmit)="editUserSubmit()">
+        <h2> Editar información de usuario </h2>
+        <br>
+        <h3><mat-icon class="pt-1">person</mat-icon> Información general </h3>
+        <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <p>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Nombres</mat-label>
+                        <input matInput type="text" placeholder="Nombre" formControlName="name">
+                        <mat-error *ngIf="userForm.get('name')?.hasError('required')">Campo requerido</mat-error>
+                        <mat-error *ngIf="userForm.get('name')?.hasError('minlength')">El campo debe tener mínomo 3 caracteres</mat-error>
+                        <mat-error *ngIf="userForm.get('name')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+                        <mat-error *ngIf="userForm.get('name')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
+                    </mat-form-field>
+                </p>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <p>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Apellidos</mat-label>
+                        <input matInput type="text" placeholder="Apellidos" formControlName="lastname">
+                        <mat-error *ngIf="userForm.get('lastname')?.hasError('required')">Campo requerido</mat-error>
+                        <mat-error *ngIf="userForm.get('lastname')?.hasError('minlength')">El campo debe tener mínomo 3 caracteres</mat-error>
+                        <mat-error *ngIf="userForm.get('lastname')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+                        <mat-error *ngIf="userForm.get('lastname')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
+                    </mat-form-field>
+                </p>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-sm-12">
+                    <p>
+                        <mat-form-field appearance="outline">
+                            <mat-label>Tipo de identificación</mat-label>
+                            <mat-select disableOptionCentering formControlName="typeDocument">
+                                <mat-option *ngFor="let TypeDoc of typeDocumentList" [value]="TypeDoc.id">{{TypeDoc.descripcion}}</mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="userForm.get('typeDocument')?.hasError('required')">Campo requerido</mat-error>
+                        </mat-form-field>
+                    </p>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-12">
+                    <p>
+                        <mat-form-field appearance="outline">
+                            <mat-label>Numero de documento</mat-label>
+                            <input matInput type="text" placeholder="123456" formControlName="numdDocumento">
+                            <mat-error *ngIf="userForm.get('numdDocumento')?.hasError('required')">Campo requerido</mat-error>
+                            <mat-error *ngIf="userForm.get('numdDocumento')?.hasError('pattern')">Solo se permiten caracteres númericos</mat-error>
+                            <mat-error *ngIf="userForm.get('numdDocumento')?.hasError('minlength')">El documento debe tener mínimo 6 caracteres</mat-error>
+                            <mat-error *ngIf="userForm.get('numdDocumento')?.hasError('maxlength')">El documento debe tener máximo 10 caracteres</mat-error>
+                        </mat-form-field>
+                    </p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-sm-12">
+                    <p>
+                        <mat-form-field appearance="outline">
+                            <mat-label>Lugar de expedición</mat-label>
+                            <mat-select disableOptionCentering formControlName="locateexpidition">
+                                <mat-option *ngFor="let cities of locateexpiditionList" [value]="cities.idCiudad">{{cities.nombre}}</mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="userForm.get('locateexpidition')?.hasError('required')">Campo requerido</mat-error>
+                        </mat-form-field>
+                    </p>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-12">
+                    <p>
+                        <mat-form-field appearance="outline">
+                            <mat-label>Correo</mat-label>
+                            <input matInput type="email" formControlName="email" placeholder="mail@ejemplo.com" readonly>
+                            <mat-error *ngIf="userForm.get('email')?.hasError('required')">Campo requerido</mat-error>
+                        </mat-form-field>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <input type="hidden" formControlName="id">
+
+        <button mat-stroked-button type="submit">Aceptar</button>
+        <button mat-button mat-dialog-close>Cancelar</button>
+    </form>
+</ng-template>
+
+<ng-template #editPassword>
+    <h2>Cambiar contraseña</h2>
+    <p>A continuación, por favor ingrese la dirección de correo electrónico con la que se registró. Le enviaremos un correo que le ayudará a recuperar su contraseña.</p>
+    
+    <form [formGroup]="updatePasswordForm" (ngSubmit)="updatePassword()">
+        <p>
+            <mat-form-field appearance="outline">
+                <mat-label>Correo</mat-label>
+                <input matInput type="email" formControlName="email" placeholder="mail@ejemplo.com" readonly>
+                <mat-error *ngIf="updatePasswordForm.get('email')?.hasError('required')">Campo requerido</mat-error>
+            </mat-form-field>
+        </p>
+        <button mat-stroked-button class="btncolorGreenSirlab" type="submit">Confirmar</button>
+    </form>
+</ng-template>
+
+<app-footer></app-footer>

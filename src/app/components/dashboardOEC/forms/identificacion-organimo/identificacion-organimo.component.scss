@@ -3,6 +3,11 @@
     width: 100% !important;
 }
 
+.bannerDescrip {
+    background-color: #ffcc80;
+    margin: 10px 0px 20px 12px;
+}
+
 .title {
     height: 67px;
     background-color: $bg-Section-c1;
@@ -14,6 +19,13 @@
 #textoWarning {
     font-size: 14pt;
     background: #f7eee0;
+}
+
+.mat-icon {
+    margin: -7px 14px -14px 0;
+    font-size: 35px;
+    width: 30px;
+    height: 35px;
 }
 
 #iconWarning {

@@ -28,7 +28,7 @@ export class ForgotPasswordComponent implements OnInit {
      ) {
 
       this.loginForm = this.fb.group({
-        email: ['', [Validators.required, Validators.email]],
+        email: ['', [Validators.required, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)]],
       });
 
      }
@@ -42,10 +42,10 @@ export class ForgotPasswordComponent implements OnInit {
       this.authSvc.remenber(this.loginForm.value.email).subscribe(
         (data: any)=>{
           if (data['isSuccess']) {
-            alert(data.messages);
+          this.snackbarService.open(data.messages, 'Correcto', 'success');
             this.route.navigate(['/auth/login'])
           } else  {
-            alert('Ha ocurrido un error, intente ás tarde');
+            this.snackbarService.open('Ha ocurrido un error, por favor intenta más tarde', 'Error', 'error');
           }
         }
         )

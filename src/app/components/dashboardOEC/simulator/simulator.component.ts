@@ -87,8 +87,8 @@ export class SimulatorComponent implements OnInit {
     { name: 'ACTIVIDAD REALIZADA', descripcion: 'actividad' }
   ];
 
-  actions: actionTable[] = [{ icon: 'add_circle', id: 1 }];
-  actionsAdd: actionTable[] = [{ icon: 'delete', id: 3 }];
+  actions: actionTable[] = [{ icon: 'add_circle', id: 1, msg: 'Añadir' }];
+  actionsAdd: actionTable[] = [{ icon: 'delete', id: 3, msg: 'Eliminar' }];
   receivedData: any;
   cost: number = 0;
 

@@ -53,6 +53,17 @@ export interface identificacionOrganismo {
   paso3: identificacionOrganismoPaso3;
 }
 
+export interface tipoOrganiList {
+  isSuccess: true,
+  messages: "Proceso realizado éxitosamente",
+  result: tipoOrganiListResult[]
+}
+
+export interface tipoOrganiListResult {
+  idTipoOrganizacion: number,
+  descripcion: string,
+}
+
 export interface identificacionOrganismoPaso1 {
   idSolicitud: number;
   tipoSolicitud: number;
@@ -166,4 +177,14 @@ export interface firmaYenvio {
   responsable: string;
   cargo: string;
   DocumentoSolicitud: file;
+}
+
+export interface conflictoInteres {
+  representanteLegal: string,
+  tipoPersona: string,
+  nombreAsesor: string,
+  fechaInformeFinal: string,
+  nombreLaboratorio: string,
+  direccion: string,
+  departamento: string
 }

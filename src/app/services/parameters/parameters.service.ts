@@ -4,6 +4,7 @@ import { Observable, catchError, map, of, throwError } from 'rxjs';
 import { ApiResponseAcreditacion } from 'src/app/models/parameters';
 import { environment } from 'src/app/environment/environment';
 import { responseRegister } from 'src/app/core/models/auth.model';
+import { responseHttp } from 'src/app/core/models/admin.model';
 @Injectable({
   providedIn: 'root',
 })
@@ -28,17 +29,35 @@ export class ParametersService {
   }
 
 
-  getMatrizLaboratorioSolicitud(id:string){
+  getMatrizLaboratorioSolicitud(id: string) {
     return this.http
-    .get<ApiResponseAcreditacion>(`${this.apiUrl}Parametros/GetMatrizLaboratorioSolicitud?IdSolicitud=${id}`)
-    .pipe(
+      .get<ApiResponseAcreditacion>(`${this.apiUrl}Parametros/GetMatrizLaboratorioSolicitud?IdSolicitud=${id}`)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
+
+  GetVariableByMatrizExperto(idMatriz: number, idexperto: number) {
+    return this.http
+      .get<ApiResponseAcreditacion>(`${this.apiUrl}Parametros/GetVariableByMatrizExperto/${idMatriz}/${idexperto}`)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
+
+  GetAllMatriz() {
+    return this.http.get<ApiResponseAcreditacion>(`${this.apiUrl}Matriz/GetAllMatriz`).pipe(
       map((dataResult) => {
         return dataResult;
       })
     );
   }
 
-  getAllMatriz(idParametro:number) {
+  getAllMatriz(idParametro: number) {
     return this.http.get<ApiResponseAcreditacion>(`${this.apiUrl}Matriz/GetAllMatriz?acreditacionAutorizacion=${idParametro}`).pipe(
       map((dataResult) => {
         return dataResult;
@@ -46,7 +65,7 @@ export class ParametersService {
     );
   }
 
-  getAllArrays(idParametro:number) {
+  getAllArrays(idParametro: number) {
     return this.http.get<any>(`${this.apiUrl}Matriz/GetAllMatriz?acreditacionAutorizacion=${idParametro}`).pipe(
       map((result) => {
         if (result.isSuccess) {
@@ -63,7 +82,41 @@ export class ParametersService {
     );
   }
 
-  getComponentesPorMatriz(idParametro:number, idMatriz: any) {
+  GetAllTarifas() {
+    return this.http.get<any>(`${this.apiUrl}Parametros/GetAllTarifas`).pipe(
+      map((result) => {
+        if (result.isSuccess) {
+          return result.result;
+        } else {
+          console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+          return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+        }
+      }),
+      catchError((error) => {
+        console.error(error); // Manejo de errores en la solicitud HTTP
+        return of(undefined); // Otra forma de devolver undefined en caso de error
+      })
+    );
+  }
+
+  GeAllparametrosDias() {
+    return this.http.get<any>(`${this.apiUrl}Parametros/GeAllparametrosDias`).pipe(
+      map((result) => {
+        if (result.isSuccess) {
+          return result.result;
+        } else {
+          console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+          return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+        }
+      }),
+      catchError((error) => {
+        console.error(error); // Manejo de errores en la solicitud HTTP
+        return of(undefined); // Otra forma de devolver undefined en caso de error
+      })
+    );
+  }
+
+  getComponentesPorMatriz(idParametro: number, idMatriz: any) {
     return this.http
       .get<any>(
         `${this.apiUrl}MatrizComponente/GetComponentesPorMatriz?acreditacionAutorizacion=${idParametro}&IdMatriz=${idMatriz}`
@@ -105,7 +158,26 @@ export class ParametersService {
       );
   }
 
-
+  getClaseEquipoPorMatrizComponente(idParametro: number, idMatriz: any, idComponente: any) {
+    return this.http
+      .get<any>(
+        `${this.apiUrl}Actividad/GetMatrizClaseEquipoPorMatrizComponente?acreditacionAutorizacion=${idParametro}&IdMatriz=${idMatriz}&IdComponente=${idComponente}`
+      )
+      .pipe(
+        map((result) => {
+          if (result.isSuccess) {
+            return result.result;
+          } else {
+            console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+            return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+          }
+        }),
+        catchError((error) => {
+          console.error(error); // Manejo de errores en la solicitud HTTP
+          return of(undefined); // Otra forma de devolver undefined en caso de error
+        })
+      );
+  }
 
   GetParametrosAllDetallado() {
     return this.http
@@ -128,7 +200,7 @@ export class ParametersService {
       );
   }
 
-  getGrupoPorActividadMatrizComponente(idParametro:number, idMatriz: any, idComponente: any, idActividad: any) {
+  getGrupoPorActividadMatrizComponente(idParametro: number, idMatriz: any, idComponente: any, idActividad: any) {
     return this.http
       .get<any>(
         `${this.apiUrl}Grupo/GetGrupoPorActividad?acreditacionAutorizacion=${idParametro}&IdMatriz=${idMatriz}&IdComponente=${idComponente}&IdActividad=${idActividad}`
@@ -149,7 +221,7 @@ export class ParametersService {
       );
   }
 
-  getVariablePorGrupo(idParametro:number, idMatriz: any, idComponente: any, idActividad: any, idGrupo: any) {
+  getVariablePorGrupo(idParametro: number, idMatriz: any, idComponente: any, idActividad: any, idGrupo: any) {
     return this.http
       .get<any>(
         `${this.apiUrl}Variable/GetVariablePorGrupo?acreditacionAutorizacion=${idParametro}&IdMatriz=${idMatriz}&IdComponente=${idComponente}&IdActividad=${idActividad}&IdGrupo=${idGrupo}`
@@ -170,7 +242,7 @@ export class ParametersService {
       );
   }
 
-  getTecnicaPorVariable(idParametro:number, idMatriz: any, idComponente: any, idActividad: any, idGrupo: any, idVariable: any) {
+  getTecnicaPorVariable(idParametro: number, idMatriz: any, idComponente: any, idActividad: any, idGrupo: any, idVariable: any) {
     return this.http
       .get<any>(
         `${this.apiUrl}Tecnica/GetTecnicaPorVariable?acreditacionAutorizacion=${idParametro}&IdMatriz=${idMatriz}&IdComponente=${idComponente}&IdActividad=${idActividad}&IdGrupo=${idGrupo}&IdVariable=${idVariable}`
@@ -191,7 +263,7 @@ export class ParametersService {
       );
   }
 
-  getMetodoPorTecnica(idParametro:number, idMatriz: any, idComponente: any, idActividad: any, idGrupo: any, idVariable: any, idTecnica: any) {
+  getMetodoPorTecnica(idParametro: number, idMatriz: any, idComponente: any, idActividad: any, idGrupo: any, idVariable: any, idTecnica: any) {
     return this.http
       .get<any>(
         `${this.apiUrl}Metodo/GetMetodoPorTecnica?acreditacionAutorizacion=${idParametro}&IdMatriz=${idMatriz}&IdComponente=${idComponente}&IdActividad=${idActividad}&IdGrupo=${idGrupo}&IdVariable=${idVariable}&IdTecnica=${idTecnica}`
@@ -267,6 +339,23 @@ export class ParametersService {
     );
   }
 
+  getAllClaseEquipo() {
+    return this.http.get<any>(`${this.apiUrl}ClaseEquipo/GetAllClaseEquipo`).pipe(
+      map((result) => {
+        if (result.isSuccess) {
+          return result.result;
+        } else {
+          console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+          return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+        }
+      }),
+      catchError((error) => {
+        console.error(error); // Manejo de errores en la solicitud HTTP
+        return of(undefined); // Otra forma de devolver undefined en caso de error
+      })
+    );
+  }
+
   getAllMetodo() {
     return this.http.get<any>(`${this.apiUrl}Metodo/GetAllMetodo`).pipe(
       map((result) => {
@@ -301,12 +390,62 @@ export class ParametersService {
     );
   }
 
-  DeleteMatrizllena(data:any){
+  getAllExpertos() {
+    return this.http.get<any>(`${this.apiUrl}Parametros/getAllExpertos`).pipe(
+      map((result) => {
+        return result; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+      })
+    );
+  }
+
+  activaInactivaExperto(idExperto: number, valor: number) {
+    return this.http
+      .get<any>(
+        `${this.apiUrl}Parametros/ActivaInactivaExperto/${idExperto}/${valor}`
+      )
+      .pipe(
+        map((result) => {
+          if (result.isSuccess) {
+            return result.result;
+          } else {
+            console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+            return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+          }
+        }),
+        catchError((error) => {
+          console.error(error); // Manejo de errores en la solicitud HTTP
+          return of(undefined); // Otra forma de devolver undefined en caso de error
+        })
+      );
+  }
+
+  getAllExpertoVariableEstudioById(idExperto: number) {
+    return this.http
+      .get<any>(
+        `${this.apiUrl}Parametros/GetAllExpertoVariableEstudioById/${idExperto}`
+      )
+      .pipe(
+        map((result) => {
+          if (result.isSuccess) {
+            return result.result;
+          } else {
+            console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
+            return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+          }
+        }),
+        catchError((error) => {
+          console.error(error); // Manejo de errores en la solicitud HTTP
+          return of(undefined); // Otra forma de devolver undefined en caso de error
+        })
+      );
+  }
+
+  DeleteMatrizllena(data: any) {
     return this.http.put<responseRegister>(`${this.apiUrl}Matriz/DeleteMatrizllena`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+          return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -320,12 +459,12 @@ export class ParametersService {
     );
   }
 
-  ActiveMatrizllena(data:any){
+  ActiveMatrizllena(data: any) {
     return this.http.post<responseRegister>(`${this.apiUrl}Matriz/ActiveMatrizllena`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+          return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -339,175 +478,120 @@ export class ParametersService {
     );
   }
 
-  insertMatriz(data:any){
-    return this.http.post<responseRegister>(`${this.apiUrl}Matriz/InsertMatriz`, JSON.stringify(data), this.httpOptions).pipe(
-      map((response) => {
-        if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
-        } else {
-          return of(false);
-        }
+  insertMatriz(data: any) {
+    return this.http.post<responseRegister>(`${this.apiUrl}Matriz/InsertMatriz`, JSON.stringify(data), this.httpOptions)
+      .pipe(
+        catchError((error) => {
+          console.error('Error en la solicitud:', error);
+          throw error;
+        })
+      );
+  }
 
-      }),
+  InsertComponente(data: any) {
+    return this.http.post<responseRegister>(`${this.apiUrl}Componente/InsertComponente`, JSON.stringify(data), this.httpOptions)
+    .pipe(
       catchError((error) => {
         console.error('Error en la solicitud:', error);
-        // Puedes manejar el error aquí si es necesario
-        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+        throw error;
       })
     );
   }
 
-  InsertComponente(data:any){
-    return this.http.post<responseRegister>(`${this.apiUrl}Componente/InsertComponente`, JSON.stringify(data), this.httpOptions).pipe(
-      map((response) => {
-        if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
-        } else {
-          return of(false);
-        }
-      }),
+  EditComponente(data: any) {
+    return this.http.put<responseRegister>(`${this.apiUrl}Componente/EditComponente`, JSON.stringify(data), this.httpOptions)
+    .pipe(
       catchError((error) => {
         console.error('Error en la solicitud:', error);
-        // Puedes manejar el error aquí si es necesario
-        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+        throw error;
       })
     );
   }
 
-  EditComponente(data:any){
-    return this.http.put<responseRegister>(`${this.apiUrl}Componente/EditComponente`, JSON.stringify(data), this.httpOptions).pipe(
-      map((response) => {
-        if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
-        } else {
-          return of(false);
-        }
-      }),
+  InsertActividad(data: any) {
+    return this.http.post<responseRegister>(`${this.apiUrl}Actividad/InsertActividad`, JSON.stringify(data), this.httpOptions)
+    .pipe(
       catchError((error) => {
         console.error('Error en la solicitud:', error);
-        // Puedes manejar el error aquí si es necesario
-        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+        throw error;
       })
     );
   }
 
-  InsertActividad(data:any){
-    return this.http.post<responseRegister>(`${this.apiUrl}Actividad/InsertActividad`, JSON.stringify(data), this.httpOptions).pipe(
-      map((response) => {
-        if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
-        } else {
-          return of(false);
-        }
-      }),
+  InsertClaseEquipo(data: any) {
+    return this.http.post<responseRegister>(`${this.apiUrl}ClaseEquipo/InsertClaseEquipo`, JSON.stringify(data), this.httpOptions)
+    .pipe(
       catchError((error) => {
         console.error('Error en la solicitud:', error);
-        // Puedes manejar el error aquí si es necesario
-        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+        throw error;
       })
     );
   }
 
-  EditActividad(data:any){
-    return this.http.put<responseRegister>(`${this.apiUrl}Actividad/EditActividad`, JSON.stringify(data), this.httpOptions).pipe(
-      map((response) => {
-        if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
-        } else {
-          return of(false);
-        }
-      }),
+  EditActividad(data: any) {
+    return this.http.put<responseRegister>(`${this.apiUrl}Actividad/EditActividad`, JSON.stringify(data), this.httpOptions)
+    .pipe(
       catchError((error) => {
         console.error('Error en la solicitud:', error);
-        // Puedes manejar el error aquí si es necesario
-        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+        throw error;
       })
     );
   }
 
-  InsertGrupo(data:any){
+  EditClaseEquipo(data: any) {
+    return this.http.put<responseRegister>(`${this.apiUrl}ClaseEquipo/EditClaseEquipo`, JSON.stringify(data), this.httpOptions).pipe(
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        throw error;
+      })
+    );
+  }
+
+  InsertGrupo(data: any) {
     return this.http.post<responseRegister>(`${this.apiUrl}Grupo/InsertGrupo`, JSON.stringify(data), this.httpOptions).pipe(
-      map((response) => {
-        if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
-        } else {
-          return of(false);
-        }
-      }),
       catchError((error) => {
         console.error('Error en la solicitud:', error);
-        // Puedes manejar el error aquí si es necesario
-        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+        throw error;
       })
     );
   }
 
-  EditGrupo(data:any){
-    return this.http.put<responseRegister>(`${this.apiUrl}Grupo/EditGrupo`, JSON.stringify(data), this.httpOptions).pipe(
-      map((response) => {
-        if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
-        } else {
-          return of(false);
-        }
-      }),
+  EditGrupo(data: any) {
+    return this.http.put<responseRegister>(`${this.apiUrl}Grupo/EditGrupo`, JSON.stringify(data), this.httpOptions)
+    .pipe(
       catchError((error) => {
         console.error('Error en la solicitud:', error);
-        // Puedes manejar el error aquí si es necesario
-        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+        throw error;
       })
     );
   }
 
-  InsertVariable(data:any){
-    return this.http.post<responseRegister>(`${this.apiUrl}Variable/InsertVariable`, JSON.stringify(data), this.httpOptions).pipe(
-      map((response) => {
-        if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
-        } else {
-          return of(false);
-        }
-      }),
-      catchError((error) => {
-        console.error('Error en la solicitud:', error);
-        // Puedes manejar el error aquí si es necesario
-        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
-      })
-    );
+  InsertVariable(data: any) {
+    return this.http.post<responseRegister>(`${this.apiUrl}Variable/InsertVariable`, JSON.stringify(data), this.httpOptions)
+      .pipe(
+        catchError((error) => {
+          console.error('Error en la solicitud:', error);
+          throw error;
+        })
+      );
   }
 
-  EditVariable(data:any){
-    return this.http.put<responseRegister>(`${this.apiUrl}Variable/EditVariable`, JSON.stringify(data), this.httpOptions).pipe(
-      map((response) => {
-        if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
-        } else {
-          return of(false);
-        }
-      }),
-      catchError((error) => {
-        console.error('Error en la solicitud:', error);
-        // Puedes manejar el error aquí si es necesario
-        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
-      })
-    );
+  EditVariable(data: any) {
+    return this.http.put<responseRegister>(`${this.apiUrl}Variable/EditVariable`, JSON.stringify(data), this.httpOptions)
+      .pipe(
+        catchError((error) => {
+          console.error('Error en la solicitud:', error);
+          throw error;
+        })
+      );
   }
 
-  InsertTecnica(data:any){
+  InsertTecnica(data: any) {
     return this.http.post<responseRegister>(`${this.apiUrl}Tecnica/InsertTecnica`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
-        if (response.isSuccess) {
+        if (response) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+          return response; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -520,12 +604,12 @@ export class ParametersService {
     );
   }
 
-  EditTecnica(data:any){
+  EditTecnica(data: any) {
     return this.http.put<responseRegister>(`${this.apiUrl}Tecnica/EditTecnica`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+          return response; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -538,12 +622,32 @@ export class ParametersService {
     );
   }
 
-  InsertMetodo(data:any){
-    return this.http.post<responseRegister>(`${this.apiUrl}Metodo/InsertMetodo`, JSON.stringify(data), this.httpOptions).pipe(
+  InsertMetodo(data: any) {
+    return this.http.post<responseRegister>(`${this.apiUrl}Metodo/InsertMetodo`, JSON.stringify(data), this.httpOptions)
+      .pipe(
+        catchError((error) => {
+          console.error('Error en la solicitud:', error);
+          throw error;
+        })
+      );
+  }
+
+  EditMetodo(data: any) {
+    return this.http.put<responseRegister>(`${this.apiUrl}Metodo/EditMetodo`, JSON.stringify(data), this.httpOptions)
+      .pipe(
+        catchError((error) => {
+          console.error('Error en la solicitud:', error);
+          throw error;
+        })
+      );
+  }
+
+  EditTarifa(data: any) {
+    return this.http.post<responseRegister>(`${this.apiUrl}Parametros/EditTarifaById`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+          return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -556,12 +660,12 @@ export class ParametersService {
     );
   }
 
-  EditMetodo(data:any){
-    return this.http.put<responseRegister>(`${this.apiUrl}Metodo/EditMetodo`, JSON.stringify(data), this.httpOptions).pipe(
+  EditParametrosDias(data: any) {
+    return this.http.post<responseRegister>(`${this.apiUrl}Parametros/EditParametroDia`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+          return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -574,12 +678,12 @@ export class ParametersService {
     );
   }
 
-  insertComponentesPorMatriz(data:any){
+  insertComponentesPorMatriz(data: any) {
     return this.http.post<responseRegister>(`${this.apiUrl}Matriz/ComponentesPorMatriz`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
+          return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }
@@ -593,23 +697,34 @@ export class ParametersService {
     );
   }
 
-  editMatriz(data:any){
-    return this.http.put<responseRegister>(`${this.apiUrl}Matriz/EditMatriz/`, JSON.stringify(data), this.httpOptions).pipe(
-      map((response) => {
-        if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
-        return response.result; // Devuelve la respuesta exitosa
-        } else {
-          return of(false);
-        }
+  editMatriz(data: any) {
+    return this.http.put<responseRegister>(`${this.apiUrl}Matriz/EditMatriz/`, JSON.stringify(data), this.httpOptions)
+      .pipe(
+        catchError((error) => {
+          console.error('Error en la solicitud:', error);
+          throw error;
+        })
+      );
+  }
 
-      }),
-      catchError((error) => {
-        console.error('Error en la solicitud:', error);
-        // Puedes manejar el error aquí si es necesario
-        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
-      })
-    );
+  insertExperto(data: any) {
+    return this.http
+      .post<responseHttp>(`${this.apiUrl}Parametros/InsertExperto`, data)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
+
+  editExpertoVariable(data: any) {
+    return this.http
+      .post<responseHttp>(`${this.apiUrl}Parametros/EditExpertoVariable`, data)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
   }
 }
 

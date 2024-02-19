@@ -1,0 +1,192 @@
+@import "~@angular/material/prebuilt-themes/indigo-pink.css";
+@import "~bootstrap/dist/css/bootstrap.css";
+@import "bootstrap/scss/bootstrap";
+@import "../../../../app/utils/scss/variables";
+
+.title {
+  font-family: "Roboto";
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 28.13px;
+  margin-left: -200px;
+}
+
+.subtitle {
+  font-family: "Roboto";
+  font-weight: bold;
+  font-size: 16pt;
+}
+
+.subtitle1 {
+  font-family: "Roboto";
+  font-weight: 700;
+  font-size: 14pt;
+  line-height: 20px;
+}
+
+.subtitle2 {
+  font-family: "Roboto";
+  font-weight: 400;
+  font-size: 14pt;
+  line-height: 20px;
+}
+
+#btnSearch {
+  font-family: 'Roboto';
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  text-transform: none !important;
+  width: 254px;
+  height: 44px;
+  color: white;
+  background-color: #8DC63F;
+  border-radius: 4px;
+}
+
+#btnConfig {
+  font-family: 'Roboto';
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  text-transform: none !important;
+  width: 340px;
+  height: 44px;
+  color: white;
+  background-color: #8DC63F;
+  border-radius: 4px;
+}
+
+.content {
+  padding: 1%;
+  text-align: left;
+}
+
+.form {
+  margin-left: -1%;
+}
+
+.form2 {
+  margin-left: -3%;
+}
+
+.padre {
+  display: flex;
+  align-items: center;
+}
+
+.icon {
+  margin-top: 0.4%;
+  margin-right: 0.6%;
+}
+
+mat-form-field+mat-form-field {
+  width: 240px;
+}
+
+#divBtnEnviar {
+  text-align: right;
+}
+
+#btnEnviar {
+  font-family: "LibreFranklin-Medium";
+  font-size: 14pt;
+  width: 140px;
+  height: 44px;
+  border-radius: 3%;
+  text-align: right;
+  margin-right: 1%;
+}
+
+.table {
+  border: 1pt gray;
+  width: 100%;
+}
+
+.thtable {
+  font-family: "LibreFranklin-Regular";
+  font-weight: 700;
+  font-size: 16pt;
+  line-height: 20px;
+  color: #ffff;
+  background-color: #5785a6;
+  height: 40px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.tdtitle {
+  font-family: "LibreFranklin-Regular";
+  font-weight: 700;
+  font-size: 16pt;
+  line-height: 19.39px;
+  height: 40px;
+  vertical-align: middle;
+  text-align: left;
+}
+
+.table-container {
+  padding: 2px;
+  margin-bottom: 20px;
+}
+
+.tableSolicitud {
+  border: 1pt gray;
+  width: 100%;
+}
+
+.modalTitle {
+  margin-bottom: 1%;
+}
+
+.label-modal {
+  height: 24px;
+  font-family: 'Lato';
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 19.2px;
+}
+
+.label-modal-adic {
+  height: 32px;
+  font-family: 'Roboto';
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.modalFormField {
+  width: 100%;
+  /* Asegura que los campos de formulario ocupen todo el ancho disponible */
+  margin-bottom: 10px;
+  /* Añade un espacio entre los campos de formulario */
+}
+
+.modalActions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.cancelButton {
+  margin-right: auto;
+  /* Mueve el botón "Cancelar" a la izquierda */
+  width: 120px;
+  height: 48px;
+  font-family: 'LibreFranklin-Regular';
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+}
+
+.addButton {
+  margin-left: auto;
+  /* Mueve el botón "Agregar" a la derecha */
+  width: 120px;
+  height: 48px;
+  font-family: 'LibreFranklin-Regular';
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+}

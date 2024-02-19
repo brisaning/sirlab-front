@@ -15,11 +15,29 @@ export interface Item {
   // Agrega cualquier otra propiedad que sea relevante
 }
 
+export interface OrigenAutorizacionAcreditacion {
+  opcn: 'verSolicitud' | 'editarSolicitud' | 'editarSolicitud' | 'editarOrganizacion';
+}
+
+//1= Editar Organización // 2 Crear o editar solicitud // 3 = consultar solicitud;
+
 export interface Cities {
   idCiudad: number;
   idDepartamento: number;
   codigoDANECiudad: string;
   nombre: string;
+}
+
+export interface Actividades {
+  idActividad: number,
+  idMatriz: number,
+  idComponent: number,
+  descripcion: string,
+}
+
+export interface Equipos {
+  idClaseEquipo: number,
+  descripcion: string
 }
 
 export interface Item {
@@ -70,6 +88,7 @@ export interface headerTable {
 export interface actionTable {
   icon: string;
   id: number;
+  msg?: string;
 }
 
 export interface cargeFile {
@@ -78,11 +97,26 @@ export interface cargeFile {
   radicado: string;
   descripcion: string;
   camino: string;
-  docBase64:string;
+  docBase64: string;
 }
 
 interface Contacto {
   contacto: string;
   nombres: string;
   telefonos: string;
+}
+
+export interface NotificationResponse {
+  isSuccess: boolean;
+  messages: string;
+  result: {
+    notificaciones: Notification[];
+  };
+}
+
+export interface Notification {
+  tipoNotificacion: string;
+  titulo: string;
+  descripcion: string;
+  ago: string;
 }

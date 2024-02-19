@@ -1,0 +1,77 @@
+@import "src/app/utils/scss/_variables.scss";
+
+.text1 {
+    font-family: 'LibreFranklin-Regular';
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 18px;
+}
+
+.text2 {
+    font-family: 'Roboto';
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 18.75px;
+}
+
+.content {
+    background-color: white;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px;
+}
+
+.pdf-icon {
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    margin-left: 3%;
+}
+
+.pdf-info {
+    display: flex;
+    flex-direction: column;
+    margin-left: 10%;
+    width: 280px;
+}
+
+.pdf-info .title {
+    color: black;
+    font-family: 'Lato';
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 16.8px;
+}
+
+.pdf-info .filename {
+    color: black;
+    font-family: 'Lato';
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 16.8px;
+}
+
+.link-pdf {
+    margin-right: 30%;
+}
+
+.icon-display {
+    transform: scale(3);
+}
+
+#download-btn {
+    display: inline-block;
+    width: 292px;
+    height: 45px;
+    border-radius: 2px;
+    font-family: 'Roboto';
+    color: $principal_sirlab;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 19px;
+    border: 1px solid $principal_sirlab;
+}

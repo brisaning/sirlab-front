@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -25,13 +25,15 @@ import { NgxsStoragePluginModule } from '@ngxs/storage-plugin';
 import { authsState } from 'src/app/state/auth/auth.state';
 
 import { environment } from './environment/environment';
-import { LocationStrategy, HashLocationStrategy } from '@angular/common';
+import { LocationStrategy, HashLocationStrategy, CurrencyPipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { UpdatepasswordComponent } from './components/updatepassword/updatepassword.component';
 import { AddressFormatPipe } from './diectives/pipes/address-format.pipe';
 import { VerCotizadorComponent } from './components/notRollAsigg/ver-cotizador/ver-cotizador.component';
 import { dashboardOecModule } from "./components/dashboardOEC/dashboardOec.module";
 import { SnackbarService } from './shared/snackbar/snackbar.service';
+import { InactivityTimerInterceptor } from './core/interceptors/authtentications';
+import { MiperfilComponent } from './components/miperfil/miperfil.component';
 
 @NgModule({
     declarations: [
@@ -39,9 +41,19 @@ import { SnackbarService } from './shared/snackbar/snackbar.service';
         RoleDirective,
         UpdatepasswordComponent,
         AddressFormatPipe,
-        VerCotizadorComponent
+        VerCotizadorComponent,
+        MiperfilComponent
     ],
-    providers: [{ provide: LocationStrategy, useClass: HashLocationStrategy }, SnackbarService],
+    providers: [
+        CurrencyPipe,
+        { provide: LocationStrategy, useClass: HashLocationStrategy },
+         SnackbarService,
+         {
+            provide: HTTP_INTERCEPTORS,
+            useClass: InactivityTimerInterceptor,
+            multi: true,
+          },
+        ],
     bootstrap: [AppComponent],
     imports: [
         BrowserModule,

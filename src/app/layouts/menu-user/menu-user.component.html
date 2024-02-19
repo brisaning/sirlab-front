@@ -1,35 +1,49 @@
 <!-- Menu notificaciones  -->
 
 <button class="floatleft" mat-icon-button matTooltip="Notifications" [matMenuTriggerFor]="notificationMenu">
-  <mat-icon>notifications</mat-icon>
+    <mat-icon>notifications</mat-icon>
 </button>
 <mat-menu #notificationMenu [overlapTrigger]="false" yPosition="below">
 
     <label class="btnClosetooltip" (click)="preventTooltipClose($event, false)"><mat-icon>close</mat-icon></label>
     <div (click)="preventTooltipClose($event, true)">
         <label class="textDest">Notificaciones</label>
+        <!-- notification-list.component.html -->
         <mat-tab-group>
             <mat-tab label="Todas">
-
                 <mat-list role="list">
-                    <mat-list-item role="listitem">Item 1</mat-list-item>
-                    <mat-list-item role="listitem">Item 2</mat-list-item>
-                    <mat-list-item role="listitem">Item 3</mat-list-item>
+                    <mat-list-item *ngFor="let notification of notificaciones" role="listitem" 
+                        (click)="viewNotification(notification)" [class]="notification.tipoNotificacion === 'Alerta'? 'AlertList' : 'SoliList'">
+                        <mat-icon matListItemIcon *ngIf="notification.tipoNotificacion === 'Alerta'">add_alert</mat-icon>
+                        <mat-icon matListItemIcon *ngIf="notification.tipoNotificacion === 'Solicitud'">list</mat-icon>
+                        <span matListItemTitle>{{ notification.titulo }}</span>
+                        <span matListItemLine>{{ notification.descripcion }}</span>
+                        <span matListItemLine>hace: {{ notification.ago }} </span>
+                    </mat-list-item>
                 </mat-list>
-
             </mat-tab>
+
             <mat-tab label="Solicitudes">
                 <mat-list role="list">
-                    <mat-list-item role="listitem">Item 1</mat-list-item>
-                    <mat-list-item role="listitem">Item 2</mat-list-item>
-                    <mat-list-item role="listitem">Item 3</mat-list-item>
+                    <mat-list-item *ngFor="let notification of notifiSolict" role="listitem" 
+                    class="SoliList" (click)="viewNotification(notification)">
+                            <mat-icon matListItemIcon>list</mat-icon>
+                            <span matListItemTitle>{{ notification.titulo }}</span>
+                            <span matListItemLine>{{ notification.descripcion }}</span>
+                            <span matListItemLine>hace: {{ notification.ago }} </span>
+                    </mat-list-item>
                 </mat-list>
             </mat-tab>
+
             <mat-tab label="Alertas">
                 <mat-list role="list">
-                    <mat-list-item role="listitem">Item 1</mat-list-item>
-                    <mat-list-item role="listitem">Item 2</mat-list-item>
-                    <mat-list-item role="listitem">Item 3</mat-list-item>
+                    <mat-list-item *ngFor="let notification of notifiAlerts" role="listitem" 
+                    class="AlertList" (click)="viewNotification(notification)">
+                        <mat-icon matListItemIcon>add_alert</mat-icon>
+                        <span matListItemTitle>{{ notification.titulo }}</span>
+                        <span matListItemLine>{{ notification.descripcion }}</span>
+                        <span matListItemLine>hace: {{ notification.ago }} </span>
+                    </mat-list-item>
                 </mat-list>
             </mat-tab>
         </mat-tab-group>
@@ -38,8 +52,8 @@
 
         <mat-divider></mat-divider>
         <button mat-menu-item routerLink="#">
-      <mat-icon>exit_to_app</mat-icon>Logout
-    </button>
+            <mat-icon>exit_to_app</mat-icon>Logout
+        </button>
     </div>
 </mat-menu>
 <!--
@@ -48,25 +62,42 @@ Menu Usuario
 
  -->
 <button class="btnTooltipUser" mat-icon-button matTooltip="My Account" [matMenuTriggerFor]="userAccountMenu">
-  <img src="../../../assets/img/labico.JPG" alt="">
-  <p> {{nombre}} </p>
-  <mat-icon>keyboard_arrow_down</mat-icon>
+    <img src="../../../assets/img/labico.JPG" alt="">
+    <p> {{nombre}} </p>
+    <mat-icon>keyboard_arrow_down</mat-icon>
 </button>
 <mat-menu #userAccountMenu [overlapTrigger]="false" yPosition="below">
-    <!-- <button mat-menu-item routerLink="#">
-    <mat-icon>person</mat-icon><span>My Account</span>
-</button>
-    <button mat-menu-item routerLink="#"> this.isDasboard
-    <mat-icon>settings</mat-icon><span>Settings</span>
-</button> -->
+    <button mat-menu-item routerLink="/miperfil">
+        <mat-icon>person</mat-icon><span>Mi perfil</span>
+    </button>
+    <!--<button mat-menu-item routerLink="#"> this.isDasboard
+        <mat-icon>settings</mat-icon><span>Settings</span>
+    </button> -->
     <button mat-menu-item routerLink="/admin" *ngIf="isAdmin">
-  <mat-icon>settings</mat-icon><span>Administrar</span>
-</button>
+        <mat-icon>settings</mat-icon><span>Administrar</span>
+    </button>
+
+    <button mat-menu-item *ngIf="isOec" routerLink="/dashboardOEC/miorganizacion">
+        <mat-icon>business</mat-icon><span>Mi organización</span>
+    </button>
+    <button mat-menu-item routerLink="/dashboardOEC" *ngIf="isOec">
+        <mat-icon>dashboard</mat-icon><span>Dashboard OEC</span>
+    </button>
     <button mat-menu-item routerLink="/dashboard" *ngIf="isDasboard">
-  <mat-icon>picture_as_pdf</mat-icon><span>Gestión documental</span>
-</button>
+        <mat-icon>picture_as_pdf</mat-icon><span>Gestión documental</span>
+    </button>
     <mat-divider></mat-divider>
     <button mat-menu-item (click)="logout()">
-    <mat-icon>exit_to_app</mat-icon>Logout
-</button>
+        <mat-icon>exit_to_app</mat-icon>Logout
+    </button>
 </mat-menu>
+
+<ng-template #edit>
+    <div class="contend">
+        <h1> {{notifiSelect.titulo}} </h1>
+        <h3> {{notifiSelect.descripcion}} </h3>
+        <h5> Hace: {{notifiSelect.ago}} </h5>
+
+        <button mat-button mat-dialog-close>Cerrar</button>
+    </div>
+</ng-template>

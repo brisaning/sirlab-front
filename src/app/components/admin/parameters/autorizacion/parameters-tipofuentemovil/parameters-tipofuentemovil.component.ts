@@ -30,8 +30,8 @@ export class ParametersTipofuentemovilComponent {
 
   dataStatic: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2 },
-    { icon: 'add_circle', id: 1 },
+    { icon: 'edit', id: 2, msg: 'Editar'},
+    { icon: 'add_circle', id: 1, msg: 'nuevo párametro' },
   ];
   isLoading: boolean = false;
   description = '';
@@ -56,7 +56,7 @@ export class ParametersTipofuentemovilComponent {
     private snackbarService: SnackbarService,
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(6), this.noSpecialCharsValidator()]],
+      descripcion: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(50)]],
       id: ['', [Validators.nullValidator]]
     });
     this.getUserData();
@@ -73,7 +73,7 @@ export class ParametersTipofuentemovilComponent {
 
   noSpecialCharsValidator() {
     return (control: { value: string; }) => {
-      const regex = /^[a-zA-ZñÑáéíóúÁÉÍÓÚüÜ\s]+$/;;
+      const regex = /^[a-zA-Z\s]+$/;
       const isValid = regex.test(control.value);
 
       return isValid ? null : { invalidChars: true };
@@ -118,7 +118,7 @@ export class ParametersTipofuentemovilComponent {
         this.dataStatic = data;
         this.isLoading = true;
       } else {
-        alert('Error al realizar la consulta');
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
       }
     });
   }
@@ -160,10 +160,10 @@ export class ParametersTipofuentemovilComponent {
             data=>{
               if (data) {
                 console.log(data);
-                alert('Registro creado correctamente');
+                this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
                 this.getAllGrupo();
               } else {
-                alert('Ha ocurrido un error, por favor intenta màs tarde')
+                this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
               }
             }
           );
@@ -171,11 +171,10 @@ export class ParametersTipofuentemovilComponent {
         this.parametersService.EditGrupo(data).subscribe(
           data=>{
             if (data) {
-              console.log(data);
-              alert('Registro creado correctamente');
+              this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
               this.getAllGrupo();
             } else {
-              alert('Ha ocurrido un error, por favor intenta màs tarde')
+              this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
             }
           }
         );

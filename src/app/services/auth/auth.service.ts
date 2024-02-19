@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, catchError, map, of, throwError } from 'rxjs';
+import { Observable, catchError, map, of, throwError, timer } from 'rxjs';
+import { tap, switchMap, take } from 'rxjs/operators';
+
 import { environment } from 'src/app/environment/environment';
 
 import { Store, Select } from '@ngxs/store';
@@ -9,6 +11,7 @@ import { reponseAuth as AuthStateModel, reponseAuth, requestChangePassword, resp
 import { responsePreRegister } from '../../core/models/auth.model';
 
 import { ResponseTypeDocument } from 'src/app/core/models/general.model';
+import { responseHttp } from 'src/app/core/models/admin.model';
 
 @Injectable({
   providedIn: 'root',
@@ -26,19 +29,33 @@ export class AuthService {
   router: any;
   // private isAuthenticated: boolean = false;
 
-  constructor(private http: HttpClient, private store: Store) {
+  private inactivityTimer$ = timer(1200000); 
+
+
+  constructor(
+    private http: HttpClient, 
+    private store: Store,
+    ) {
     this.auth = this.store.select((state) => state.auth.auth);
 
   }
 
+  resetInactivityTimer() {
+    this.inactivityTimer$ = this.inactivityTimer$.pipe(
+      switchMap(() => timer(1200000))
+    );
+  }
+
   login(email: string, password: string): Observable<reponseAuth> {
+    
     const data = { user:email, password:password };
 
     return this.http.post<reponseAuth>(`${this.apiUrl}Usuarios/Autentication`, JSON.stringify(data), this.httpOptions).pipe(
       map((result) => {
         console.log(result);
         if (result.isSuccess || result.messages == 'El usuario no esta activo') {
-          this.store.dispatch(new LoginAction(result));
+          this.saveStorageUser(result); 
+          this.resetInactivityTimer();
         }
         return result;
       }),
@@ -50,11 +67,21 @@ export class AuthService {
     );
   }
 
+  saveStorageUser(data:AuthStateModel){
+    this.store.dispatch(new LoginAction(data)); 
+  }
+
+  observeInactivityTimer() {
+    return this.inactivityTimer$.pipe(
+      tap(() => {
+      })
+    );
+  }
+
 
   // Método para cerrar sesión y desautenticar al usuario
   logout(): void {
     let resetAuth: AuthStateModel = {
-
         token: "",
         nombres: "",
         apellidos: "",
@@ -65,6 +92,8 @@ export class AuthService {
         activo: 0,
         desActivo: "",
         rols: "",
+        numeroDocumento:0,
+        correoElectronico:"",
         accesos: [],
         oec: {
           idOrganizacion: 0,
@@ -105,6 +134,21 @@ export class AuthService {
             console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
             return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
           }
+        }),
+        catchError((error) => {
+          console.error(error); // Manejo de errores en la solicitud HTTP
+          return of(undefined); // Otra forma de devolver undefined en caso de error
+        })
+      );
+  }
+
+  getInfoPerfil(id:number) {
+    return this.http
+      .get<responseHttp>(`${this.apiUrl}Usuarios/GetUserById/${id}`)
+      .pipe(
+        map((result) => {
+            return result.result;
+          
         }),
         catchError((error) => {
           console.error(error); // Manejo de errores en la solicitud HTTP

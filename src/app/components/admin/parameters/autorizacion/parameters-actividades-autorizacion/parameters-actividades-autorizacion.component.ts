@@ -38,14 +38,13 @@ export class ParametersActividadesAutorizacionComponent {
 
   dataStatic: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2 },
-    { icon: 'add_circle', id: 1 },
+    { icon: 'edit', id: 2, msg: 'Editar'},
   ];
 
   dataStatic2: any[] = [];
   yourActions2: any[] = [
-    { icon: 'edit', id: 2 },
-    { icon: 'add_circle', id: 1 },
+    { icon: 'edit', id: 2, msg: 'Editar'},
+    { icon: 'add_circle', id: 1, msg: 'nuevo párametro' },
   ];
 
   isLoading: boolean = false;
@@ -59,7 +58,8 @@ export class ParametersActividadesAutorizacionComponent {
   action = '';
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
   idParametroMatriz='';
-idComponente='';
+  idComponente='';
+  titleActividad ='';
 
   constructor(
     private parametersService: ParametersService,
@@ -71,7 +71,7 @@ idComponente='';
     private snackbarService: SnackbarService,
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(6), this.noSpecialCharsValidator()]],
+      descripcion: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(50)]],
       id:['', [Validators.nullValidator]]
     });
 
@@ -80,7 +80,7 @@ idComponente='';
 
   noSpecialCharsValidator() {
     return (control: { value: string; }) => {
-      const regex = /^[a-zA-ZñÑáéíóúÁÉÍÓÚüÜ\s]+$/;;
+      const regex = /^[a-zA-Z\s]+$/;
       const isValid = regex.test(control.value);
 
       return isValid ? null : { invalidChars: true };
@@ -101,6 +101,7 @@ idComponente='';
       const idComponente = params.get('idParametroComponente');
       this.idComponente = idComponente?idComponente:'';
       this.getAllActividad(idParametroMatriz, idComponente);
+      this.getAllClaseEquipo(idParametroMatriz, idComponente);
     });
   }
 
@@ -129,19 +130,19 @@ idComponente='';
         this.dataStatic = data;
         this.isLoading = true;
       } else {
-        alert('Error al realizar la consulta');
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
       }
     });
   }
 
-  getAllActividad2(idMatriz:string|null, idComponente:string|null) {
-    this.parametersService.getActividadPorMatrizComponente(parseInt(this.idParametro),idMatriz, idComponente).subscribe((data) => {
+  getAllClaseEquipo(idMatriz:string|null, idComponente:string|null) {
+    this.parametersService.getClaseEquipoPorMatrizComponente(parseInt(this.idParametro),idMatriz, idComponente).subscribe((data) => {
       if (data) {
         this.yourData2 = data;
         this.dataStatic2 = data;
         this.isLoading = true;
       } else {
-        alert('Error al realizar la consulta');
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
       }
     });
   }
@@ -176,6 +177,7 @@ idComponente='';
       idMatriz: this.idParametroMatriz,
       idComponent: this.idComponente,
       idActividad: this.parametersForm.value.id,
+      idClaseEquipo: this.parametersForm.value.id,
       descripcion: this.parametersForm.value.descripcion,
       acreditacionAutorizacion: parseInt(this.idParametro),
       fechaCreacion: new Date(),
@@ -184,27 +186,66 @@ idComponente='';
       fechaModificacion: new Date(),
     };
 
+
     if (this.parametersForm.valid) {
-      if (this.action == 'Crear') {
-        this.parametersService.InsertActividad(data).subscribe((data) => {
-          if (data) {
-            console.log(data);
-            alert('Registro creado correctamente');
-             this.getAllActividad(this.idParametroMatriz, this.idComponente);
-          } else {
-            alert('Ha ocurrido un error, por favor intenta màs tarde');
+      if (this.action == 'Crear' && this.titleActividad == 'ACTIVIDAD') {
+        this.parametersService.InsertActividad(data).subscribe(
+          (response) => {
+            if (response.isSuccess) {
+              this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
+              this.getAllActividad(this.idParametroMatriz, this.idComponente);
+            } else {
+              this.snackbarService.open(response.messages, 'Error', 'error');
+            }
+          },
+          (error) => {
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
-        });
-      } else if (this.action == 'Editar') {
-        this.parametersService.EditActividad(data).subscribe((data) => {
-          if (data) {
-            console.log(data);
-            alert('Registro creado correctamente');
-             this.getAllActividad(this.idParametroMatriz, this.idComponente);
-          } else {
-            alert('Ha ocurrido un error, por favor intenta màs tarde');
+        );
+      } else if (this.action == 'Editar'  && this.titleActividad == 'ACTIVIDAD') {
+        this.parametersService.EditActividad(data).subscribe(
+          (response) => {
+            if (response.isSuccess) {
+              this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
+              this.getAllActividad(this.idParametroMatriz, this.idComponente);
+            } else {
+              this.snackbarService.open(response.messages, 'Error', 'error');
+            }
+          },
+          (error) => {
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
-        });
+        );
+      }
+
+      if (this.action == 'Crear' && this.titleActividad=='CLASE DE EQUIPO') {
+        this.parametersService.InsertClaseEquipo(data).subscribe(
+          (response) => {
+            if (response.isSuccess) {
+              this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
+              this.getAllActividad(this.idParametroMatriz, this.idComponente);
+            } else {
+              this.snackbarService.open(response.messages, 'Error', 'error');
+            }
+          },
+          (error) => {
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
+          }
+        );
+      } else if (this.action == 'Editar' && this.titleActividad=='CLASE DE EQUIPO') {
+        this.parametersService.EditClaseEquipo(data).subscribe(
+          (response) => {
+            if (response.isSuccess) {
+              this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
+              this.getAllActividad(this.idParametroMatriz, this.idComponente);
+            } else {
+              this.snackbarService.open(response.messages, 'Error', 'error');
+            }
+          },
+          (error) => {
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
+          }
+        );
       }
 
       this.parametersForm.reset();
@@ -212,17 +253,8 @@ idComponente='';
     }
   }
 
-  createActivity() {
-    this.parametersForm.patchValue({
-      descripcion: '',
-      id:0
-    });
-    this.action = 'Crear';
-
-    this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
-  }
-
-  createActivity2() {
+  createActivity(origen:string) {
+    this.titleActividad = 'CREAR ' + origen;
     this.parametersForm.patchValue({
       descripcion: '',
       id:0
@@ -249,7 +281,17 @@ idComponente='';
   }
 
   handleAction(actionElement: any) {
-    console.log(actionElement);
+    if (Action.update === actionElement.action) {
+      this.action = 'Editar';
+      this.parametersForm.patchValue({
+        descripcion: actionElement.element.descripcion,
+        id:actionElement.element.idActividad
+      });
+      this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
+    }
+  }
+
+  handleAction2(actionElement: any) {
     if (Action.create === actionElement.action) {
       this.router.navigate([
         `/admin/parametros-tipofuentemovil/${this.idParametro}/${this.idParametroMatriz}/${this.idComponente}/${actionElement.element.idActividad}`,
@@ -263,4 +305,5 @@ idComponente='';
       this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
     }
   }
+
 }

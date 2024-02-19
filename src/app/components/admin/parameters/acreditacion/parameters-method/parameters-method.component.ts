@@ -30,7 +30,7 @@ export class ParametersMethodComponent {
 
   dataStatic: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2 }
+    { icon: 'edit', id: 2, msg: 'Editar'}
   ];
   isLoading: boolean = false;
   description = '';
@@ -58,14 +58,14 @@ export class ParametersMethodComponent {
     private snackbarService: SnackbarService,
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(4)]],
+      descripcion: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
       id: ['', [Validators.nullValidator]]
     });
   }
 
   noSpecialCharsValidator() {
     return (control: { value: string; }) => {
-      const regex = /^[a-zA-ZñÑáéíóúÁÉÍÓÚüÜ\s]+$/;;
+      const regex = /^[a-zA-Z\s]+$/;
       const isValid = regex.test(control.value);
 
       return isValid ? null : { invalidChars: true };
@@ -95,6 +95,7 @@ export class ParametersMethodComponent {
       this.idParametroTecnica = idParametroTecnica ? idParametroTecnica : '';
     });
     this.getAllMetodo();
+    this.getUserData();
   }
 
   getAllMetodo() {
@@ -112,7 +113,7 @@ export class ParametersMethodComponent {
         this.dataStatic = data;
         this.isLoading = true;
       } else {
-        alert('Error al realizar la consulta');
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
       }
     });
   }
@@ -134,11 +135,9 @@ export class ParametersMethodComponent {
   }
 
   onSearch() {
-    //console.log( this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>
       item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
-    console.log(this.yourData);
     this.tableComp.cargeData();
   }
 
@@ -176,29 +175,36 @@ export class ParametersMethodComponent {
       fechaModificacion: new Date(),
     };
 
-    console.log(data);
 
     if (this.parametersForm.valid) {
       if (this.action == 'Crear') {
-        this.parametersService.InsertMetodo(data).subscribe((data) => {
-          if (data) {
-            console.log(data);
-            alert('Registro creado correctamente');
-            this.getAllMetodo();
-          } else {
-            alert('Ha ocurrido un error, por favor intenta màs tarde');
+        this.parametersService.InsertMetodo(data).subscribe(
+          (response) => {
+            if (response.isSuccess) {
+              this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
+              this.getAllMetodo();
+            } else {
+              this.snackbarService.open(response.messages, 'Error', 'error');
+            }
+          },
+          (error) => {
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
-        });
+        );
       } else if (this.action == 'Editar') {
-        this.parametersService.EditMetodo(data).subscribe((data) => {
-          if (data) {
-            console.log(data);
-            alert('Registro creado correctamente');
-            this.getAllMetodo();
-          } else {
-            alert('Ha ocurrido un error, por favor intenta màs tarde');
+        this.parametersService.EditMetodo(data).subscribe(
+          (response) => {
+            if (response.isSuccess) {
+              this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
+              this.getAllMetodo();
+            } else {
+              this.snackbarService.open(response.messages, 'Error', 'error');
+            }
+          },
+          (error) => {
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
-        });
+        );
       }
 
       this.parametersForm.reset();
@@ -229,7 +235,6 @@ export class ParametersMethodComponent {
         descripcion: actionElement.element.descripcion,
         id: actionElement.element.idMetodo,
       });
-      console.log(this.parametersForm);
       this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
     }
   }

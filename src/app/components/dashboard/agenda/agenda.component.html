@@ -1,0 +1,108 @@
+<div class="content">
+  <div class="row">
+    <div class="div-title">
+      <mat-grid-list cols="4" rowHeight="44px">
+        <mat-grid-tile cols="1">
+          <p class="title">Agenda</p>
+        </mat-grid-tile>
+        <mat-grid-tile cols="1">
+        </mat-grid-tile>
+        <mat-grid-tile cols="1">
+        </mat-grid-tile>
+        <mat-grid-tile cols="1"><button mat-button color="primary" id="btnConfig"
+            (click)="openModal()"><mat-icon>event</mat-icon>Configurar días no
+            asignables</button></mat-grid-tile>
+      </mat-grid-list>
+      <div class="modalActions">
+        <div style="width: 20%; margin-top: 1%;">
+          <mat-card class="demo-inline-calendar-card">
+            <mat-calendar [(selected)]="selected"></mat-calendar>
+          </mat-card>
+          <div style="margin-top: 2%;">
+            <p>HOY: {{selected | customDateFormat }}</p>
+            <mat-form-field appearance="outline" style="width: 254px;">
+              <mat-label>OEC</mat-label>
+              <mat-select placeholder="OEC" [(ngModel)]="idOrganizacion">
+                <mat-option *ngFor="let option of options_oec" [value]="option.idOrganizacion">{{
+                  option.razonSocial }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline" style="width: 254px;">
+              <mat-label>Lider</mat-label>
+              <mat-select placeholder="Lider" [(ngModel)]="idExperto">
+                <mat-option *ngFor="let option of options_lider" [value]="option.idExperto">{{
+                  option.nombre }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <button mat-button color="primary" id="btnSearch"
+              (click)="getAgenda()"><mat-icon>search</mat-icon>Buscar</button>
+          </div>
+        </div>
+        <div style="width: 80%; margin-left: 1%; margin-top: 1%;">
+          <full-calendar [options]="calendarOptions" (initialized)="handleCalendarInit($event)"><ng-template
+              #eventContent let-arg>
+              <b>{{arg.timeText}}</b>
+              <i>{{arg.event.title}}</i>
+            </ng-template></full-calendar>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--/ Templates Modals-->
+<ng-template #modal>
+  <div mat-dialog-title class="modalTitle">
+    <mat-label class="label-modal"><mat-icon style="color: #0062A9">calendar_today</mat-icon>&nbsp;Configurar días
+      no asignables</mat-label>
+  </div><br>
+  <div mat-dialog-content>
+    <mat-form-field appearance="outline" style="width: 812px;">
+      <mat-label>Fecha</mat-label>
+      <input matInput [matDatepicker]="picker" style="width: 100%;" (dateInput)="addEvent($event)">
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+    <app-snackbar *ngIf="!isLoading" [message]="messageGeneral" [action]="action"
+      [panelClass]="panelClass"></app-snackbar>
+      <table class="table table-striped">
+        <thead>
+            <tr>
+                <th *ngFor="let title of headers" scope="col" style="
+                  background-color: #5785a6;
+                  font-weight: bold;
+                  color: #fff;
+                  height: 48px;
+                ">
+                    {{ title.name }}
+                </th>
+                <th style="
+                  background-color: #5785a6;
+                  font-weight: bold;
+                  color: #fff;
+                  height: 48px;
+                ">ACCIONES</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let parameter of diasNoAsignTable; index as i">
+                <td>
+                    {{ parameter.fecharesponse }}
+                </td>
+                <td>
+                    <mat-icon style="color:red; cursor: pointer"
+                        (click)="deleteNoLaboral(parameter)">delete</mat-icon>
+                </td>
+            </tr>
+        </tbody>
+    </table>    
+  </div>
+  <div mat-dialog-actions class="modalActions">
+    <button mat-stroked-button color="primary" mat-dialog-close class="cancelButton">
+      CANCELAR
+    </button>
+    <button mat-raised-button color="primary" mat-dialog-close class="addButton" (click)="insertNoLaboral()">
+      GUARDAR
+    </button>
+  </div>
+</ng-template>

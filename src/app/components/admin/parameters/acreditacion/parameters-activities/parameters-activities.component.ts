@@ -35,8 +35,8 @@ export class ParametersActivitiesComponent {
 
   dataStatic: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2 },
-    { icon: 'add_circle', id: 1 },
+    { icon: 'edit', id: 2, msg: 'Editar'},
+    { icon: 'add_circle', id: 1, msg: 'nuevo párametro' },
   ];
   isLoading: boolean = false;
   description = '';
@@ -60,7 +60,7 @@ idComponente='';
     private snackbarService: SnackbarService,
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(6), this.noSpecialCharsValidator()]],
+      descripcion: ['', [Validators.required, Validators.minLength(4),  Validators.maxLength(50)]],
       id:['', [Validators.nullValidator]]
     });
 
@@ -69,7 +69,7 @@ idComponente='';
 
   noSpecialCharsValidator() {
     return (control: { value: string; }) => {
-      const regex = /^[a-zA-ZñÑáéíóúÁÉÍÓÚüÜ\s]+$/;;
+      const regex = /^[a-zA-Z\s]+$/;
       const isValid = regex.test(control.value);
 
       return isValid ? null : { invalidChars: true };
@@ -124,11 +124,9 @@ idComponente='';
   }
 
   onSearch() {
-    console.log(this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>
       item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
-    console.log(this.yourData);
     this.tableComp.cargeData();
   }
 
@@ -154,25 +152,33 @@ idComponente='';
 
     if (this.parametersForm.valid) {
       if (this.action == 'Crear') {
-        this.parametersService.InsertActividad(data).subscribe((data) => {
-          if (data) {
-            console.log(data);
-            this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
-             this.getAllActividad(this.idParametroMatriz, this.idComponente);
-          } else {
+        this.parametersService.InsertActividad(data).subscribe(
+          (response) => {
+            if (response.isSuccess) {
+              this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
+              this.getAllActividad(this.idParametroMatriz, this.idComponente);
+            } else {
+              this.snackbarService.open(response.messages, 'Error', 'error');
+            }
+          },
+          (error) => {
             this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
-        });
+        );
       } else if (this.action == 'Editar') {
-        this.parametersService.EditActividad(data).subscribe((data) => {
-          if (data) {
-            console.log(data);
-            this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
-             this.getAllActividad(this.idParametroMatriz, this.idComponente);
-          } else {
+        this.parametersService.EditActividad(data).subscribe(
+          (response) => {
+            if (response.isSuccess) {
+              this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
+              this.getAllActividad(this.idParametroMatriz, this.idComponente);
+            } else {
+              this.snackbarService.open(response.messages, 'Error', 'error');
+            }
+          },
+          (error) => {
             this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
-        });
+        );
       }
 
       this.parametersForm.reset();
@@ -207,7 +213,6 @@ idComponente='';
   }
 
   handleAction(actionElement: any) {
-    console.log(actionElement);
     if (Action.create === actionElement.action) {
       this.router.navigate([
         `/admin/parametros-grupos/${this.idParametro}/${this.idParametroMatriz}/${this.idComponente}/${actionElement.element.idActividad}`,

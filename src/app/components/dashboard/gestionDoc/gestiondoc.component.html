@@ -1,6 +1,5 @@
 <div class="row">
   <div class="content">
-    <app-snackbar [message]="messageGeneral" [action]="action" [panelClass]="panelClass"></app-snackbar>
     <p class="title">Gestión Documental</p>
     <hr color="gray" width="100%" size="2" align="left" />
     <div class="table-container">
@@ -8,19 +7,19 @@
         <mat-grid-tile colspan="1" rowspan="1">
           <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="asignAllSolicitud()"
             [disabled]="asignacion == 0">
-            ASIGNACIÓN AUTOMÁTICA
+            Asignación Automática
           </button>
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1">
-          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="openModalObs()"
+          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="openModalVerSolicitud()"
             [disabled]="solicitud == 0">
-            VER SOLICITUD
+            Ver Solicitud
           </button>
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1">
-          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="openModalObs()"
+          <button mat-raised-button color="basic" id="btnVerSolicitud" (click)="openModalVerDatosOec()"
             [disabled]="datoOEC == 0">
-            VER DATOS OEC
+            Ver datos OEC
           </button>
         </mat-grid-tile>
       </mat-grid-list>
@@ -36,8 +35,13 @@
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Buscar</mat-label>
-            <mat-icon matSuffix>search</mat-icon>
-            <input matInput placeholder="Buscar..." [(ngModel)]="searchTerm" (input)="onSearch()" />
+            <input matInput placeholder="Buscar..." [(ngModel)]="searchTerm" (input)="onSearch(0)">
+            <button matSuffix mat-icon-button aria-label="Clear">
+              <mat-icon>search</mat-icon>
+            </button>
+            <button matSuffix mat-icon-button aria-label="Clear" (click)="resetSearch(0)" *ngIf="searchTerm">
+              <mat-icon>close</mat-icon>
+            </button>
           </mat-form-field>
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1">
@@ -53,27 +57,71 @@
         <mat-grid-tile colspan="1" rowspan="1"> </mat-grid-tile>
       </mat-grid-list>
     </div>
-    <app-tablet [data]="solicitudTable" [headers]="headers" [actions]="actions"
-      (actionClicked)="handleAction($event)"></app-tablet><br />
+    <!--<app-tablet [data]="solicitudTable" [headers]="headers" [actions]="actions"
+      (actionClicked)="handleAction($event)"></app-tablet>-->
+    <app-snackbar *ngIf="!isLoading" [message]="messageGeneral" [action]="action"
+      [panelClass]="panelClass"></app-snackbar>
+    <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
+    <table class="tableSolicitud">
+      <thead>
+        <tr>
+          <th style="
+                background-color: #5785a6;
+                font-weight: bold;
+                color: #fff;
+                height: 48px;
+              "></th>
+          <th *ngFor="let title of headers" scope="col" style="
+                background-color: #5785a6;
+                font-weight: bold;
+                color: #fff;
+                height: 48px;
+              ">
+            {{ title.name }}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let parameter of solicitudTable; index as i">
+          <td>
+            <mat-radio-button style="color:#0062A9" value={{parameter.nroSolicitud}}
+              (click)="toggleCheckbox(parameter.idWorkFlow, parameter.idSolicitud, parameter.idConfiguraFlujo)"></mat-radio-button>
+          </td>
+          <td>
+            {{ parameter.nroSolicitud }}
+          </td>
+          <td>{{ parameter.fechaEnvio }}</td>
+          <td>{{ parameter.nombreOrganizacion }}</td>
+          <td>{{ parameter.proceso }}</td>
+          <td>{{ parameter.tipoSolicitud }}</td>
+          <td>{{ parameter.estadoSolicitud }}</td>
+          <td>{{ parameter.usuario }}</td>
+          <td>{{ parameter.fechaLimite }}</td>
+
+        </tr>
+      </tbody>
+    </table>
+
+    <br />
     <hr color="gray" width="100%" size="2" align="left" />
     <div class="form">
       <mat-grid-list cols="6" rowHeight="100px">
         <mat-grid-tile colspan="1" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Tipo de solicitud</mat-label>
-            <input [disabled]="tipoSolicitud == null" matInput [value]="tipoSolicitud" />
+            <input matInput [value]="tipoSolicitud" disabled />
           </mat-form-field>
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Proceso</mat-label>
-            <input [disabled]="proceso == null" matInput [value]="proceso" />
+            <input matInput [value]="proceso" disabled />
           </mat-form-field>
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Actividad</mat-label>
-            <input [disabled]="actividad == null" matInput [value]="actividad" />
+            <input matInput [value]="actividad" disabled />
           </mat-form-field>
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1"> </mat-grid-tile>
@@ -86,6 +134,7 @@
         </mat-grid-tile>
       </mat-grid-list>
     </div>
+    <hr color="gray" width="100%" size="2" align="left" />
     <div class="padre" *ngIf="documentosdeOEC == 1">
       <div class="icon">
         <mat-icon style="color: #0062A9">folder_open</mat-icon>
@@ -97,16 +146,13 @@
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Buscar</mat-label>
-            <mat-icon matSuffix>search</mat-icon>
-            <input matInput placeholder="Buscar..." />
-          </mat-form-field>
-        </mat-grid-tile>
-        <mat-grid-tile colspan="1" rowspan="1">
-          <mat-form-field appearance="outline">
-            <mat-label>Tipo de documento</mat-label>
-            <mat-select>
-              <mat-option value="suboption3">Seleccione...</mat-option>
-            </mat-select>
+            <input matInput placeholder="Buscar..." [(ngModel)]="searchTermOEC" (input)="onSearch(1)">
+            <button matSuffix mat-icon-button aria-label="Clear">
+              <mat-icon>search</mat-icon>
+            </button>
+            <button matSuffix mat-icon-button aria-label="Clear" (click)="resetSearch(1)" *ngIf="searchTermOEC">
+              <mat-icon>close</mat-icon>
+            </button>
           </mat-form-field>
         </mat-grid-tile>
       </mat-grid-list>
@@ -117,23 +163,26 @@
     <div class="form2" *ngIf="diasAdic == 1">
       <mat-grid-list cols="3" rowHeight="83px">
         <mat-grid-tile colspan="1" rowspan="1">
-          <button mat-raised-button color="basic" id="btnTime" (click)="openModalObs()">
+          <button mat-raised-button color="basic" id="btnTime" (click)="openModalDiasAdic(0)">
             Consideraciones para adicionar tiempo
           </button>
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1">
-          <button mat-raised-button color="basic" id="btnTime" (click)="openModalObs()">
+          <button mat-raised-button color="basic" id="btnTime" (click)="openModalDiasAdic(1)">
             Consideraciones para retirar tiempo
           </button>
         </mat-grid-tile>
       </mat-grid-list>
     </div>
-    <div class="form2" *ngIf="diasAdic == 1">
-      <mat-grid-list cols="6" rowHeight="83px">
-        <mat-grid-tile colspan="2" rowspan="1">
-          <button mat-raised-button color="basic" id="btnTime" (click)="openModalObs()">
-            Adición necesaria de: 10 Días
+    <div class="form2" *ngIf="showDiasAdicTotal">
+      <mat-grid-list cols="3" rowHeight="83px">
+        <mat-grid-tile colspan="1" rowspan="1">
+          <button mat-raised-button color="basic" id="btnTimeTotal">
+            {{msn4DiasAdic}} de: {{diasAdicionales}} Días
           </button>
+        </mat-grid-tile>
+        <mat-grid-tile colspan="1" rowspan="1">
+          <button mat-button id="btnElimDias" (click)="deleteDays()"><mat-icon>delete</mat-icon>Eliminar</button>
         </mat-grid-tile>
       </mat-grid-list>
     </div>
@@ -143,7 +192,7 @@
       <div class="subtitle">PROGRAMAR AGENDAMIENTO</div>
     </div>
     <br>
-    <div class="form2" *ngIf="cantidadParametros > 0">
+    <div class="form2" *ngIf="agendamiento == 1">
       <mat-grid-list cols="6" rowHeight="150px">
         <mat-grid-tile colspan="3" rowspan="1">
           <table class="table">
@@ -177,15 +226,16 @@
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Tipo de visita</mat-label>
-            <mat-select>
-              <mat-option value="suboption3">Etapa 1 o Etapa 2</mat-option>
+            <mat-select [(ngModel)]="tipoVisita">
+              <mat-option value="1">Etapa 1</mat-option>
+              <mat-option value="2">Etapa 2</mat-option>
             </mat-select>
           </mat-form-field>
         </mat-grid-tile>
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Fecha desde</mat-label>
-            <input matInput [matDatepicker]="picker">
+            <input matInput [matDatepicker]="picker" [(ngModel)]="fechaDesde" (ngModelChange)="buscaUltimaFecha()">
             <mat-hint>MM/DD/YYYY</mat-hint>
             <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
             <mat-datepicker #picker></mat-datepicker>
@@ -194,7 +244,7 @@
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Fecha hasta</mat-label>
-            <input matInput [matDatepicker]="picker">
+            <input matInput [matDatepicker]="picker" [(ngModel)]="fechaHasta">
             <mat-hint>MM/DD/YYYY</mat-hint>
             <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
             <mat-datepicker #picker></mat-datepicker>
@@ -209,7 +259,7 @@
     <div class="form2" *ngIf="agendamiento == 1">
       <mat-grid-list cols="6" rowHeight="83px">
         <mat-grid-tile colspan="2" rowspan="1">
-          <button mat-raised-button color="basic" id="btnAsigAuto" (click)="openModalObs()">
+          <button mat-raised-button color="basic" id="btnAsigAuto" (click)="agendamientoAutomatico()">
             ASIGNAR Responsables automaticamente +
           </button>
         </mat-grid-tile>
@@ -217,13 +267,13 @@
 
         </mat-grid-tile>
         <mat-grid-tile colspan="1" rowspan="1">
-          <button mat-raised-button color="basic" id="btnAsigManual" (click)="openModalObs()">
+          <button mat-raised-button color="basic" id="btnAsigManual" (click)="openModalAgenda()">
             Asignar manualmente +
           </button>
         </mat-grid-tile>
       </mat-grid-list>
     </div>
-    <app-tablet *ngIf="agendamiento == 1" [data]="solicitudTable" [headers]="headersVars" [actions]="actions2"
+    <app-tablet *ngIf="agendamiento == 1" [data]="agendaTable" [headers]="headersVars" [actions]="actions2"
       (actionClicked)="handleAction($event)"></app-tablet><br />
     <hr color="gray" width="100%" size="2" align="left" />
     <div class="form2" *ngIf="prorroga == 1">
@@ -231,8 +281,9 @@
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Prorroga</mat-label>
-            <mat-select>
-              <mat-option value="suboption3">Aceptar / Rechazar</mat-option>
+            <mat-select [(ngModel)]="prorroga">
+              <mat-option value="0">Aceptar</mat-option>
+              <mat-option value="1">Rechazar</mat-option>
             </mat-select>
           </mat-form-field>
         </mat-grid-tile>
@@ -250,7 +301,8 @@
         <mat-grid-tile colspan="2" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Estado</mat-label>
-            <mat-select placeholder="Estadp" [(ngModel)]="idestadoNuevo">
+            <mat-select placeholder="Estado" [(ngModel)]="idestadoNuevo" (ngModelChange)="getUsuariosReenviar()"
+              required>
               <mat-option *ngFor="let option of options_estados_nuevos" [value]="option.idEstadosSolicitud">{{
                 option.descripcion }}</mat-option>
             </mat-select>
@@ -259,8 +311,8 @@
         <mat-grid-tile colspan="1" rowspan="1">
           <mat-form-field appearance="outline">
             <mat-label>Enviar a</mat-label>
-            <mat-select placeholder="Estadp" [(ngModel)]="idusuarioNuevo">
-              <mat-option *ngFor="let option of options_usuarios_reenviar" [value]="option.idUsuario">{{
+            <mat-select [formControl]="selectedOptionsUsuarios" multiple placeholder="Enviar a" required>
+              <mat-option *ngFor="let option of options_usuarios_reenviar" [value]="option">{{
                 option.nombres }} {{option.apellidos}}</mat-option>
             </mat-select>
           </mat-form-field>
@@ -280,8 +332,9 @@
       próximo responsable en el proceso pueda tenerlo en cuenta.
     </p>
     <mat-form-field class="example-full-width">
-      <textarea matInput placeholder="Observaciones del JR  sobre la solicitud etc.."
-        [(ngModel)]="observacionesGenerales"></textarea>
+      <textarea matInput placeholder="Observaciones del JR sobre la solicitud etc.."
+        [(ngModel)]="observacionesGenerales" #obsv maxlength="300"></textarea>
+      <mat-hint align="end">{{obsv.value.length}} / 300</mat-hint>
     </mat-form-field>
     <div class="padre" *ngIf="orfeo == 1">
       <div class="icon">
@@ -290,22 +343,10 @@
       <div class="subtitle">Radicado del oficio ORFEO</div>
     </div>
     <br>
-    <app-tablet *ngIf="orfeo == 1" [data]="solicitudTable" [headers]="headers" [actions]="actions"
-      (actionClicked)="handleAction($event)"></app-tablet>
+    <app-tablet *ngIf="orfeo == 1" [data]="documentosdeOrfeoTable" [headers]="headersOrfeo" [actions]="actionsOrfeo"
+      (actionClicked)="openModalAddRadicado($event)"></app-tablet>
     <hr color="gray" width="100%" size="2" align="left" />
     <br>
-    <div class="form2" *ngIf="documentos == 1">
-      <mat-grid-list cols="6" rowHeight="83px">
-        <mat-grid-tile colspan="2" rowspan="1">
-          <mat-form-field appearance="outline">
-            <mat-label>Hay hallazgos?</mat-label>
-            <mat-select>
-              <mat-option value="suboption3">Si</mat-option>
-            </mat-select>
-          </mat-form-field>
-        </mat-grid-tile>
-      </mat-grid-list>
-    </div>
     <div class="padre" *ngIf="documentos == 1">
       <div class="icon">
         <mat-icon style="color: #0062A9">folder_open</mat-icon>
@@ -317,10 +358,46 @@
       [actions]="actionsProcesoSolicitud" (actionClicked)="handleAction($event)"></app-tablet>
     <hr *ngIf="documentos == 1" color="gray" width="100%" size="2" align="left" />
     <div id="divBtnEnviar">
-      <button mat-raised-button color="primary" id="btnEnviar" (click)="grabaWorkFlow()">ENVIAR</button>
+      <button type="submit" mat-raised-button color="primary" id="btnEnviar" (click)="grabaWorkFlow()">ENVIAR</button>
     </div>
   </div>
 </div>
+
+<ng-template #modalVerDatosOec>
+  <label mat-dialog-title class="label-modal">&nbsp; Datos OEC</label>
+  <div mat-dialog-content>
+    <app-consultar [data]="dataOrg"></app-consultar>
+  </div>
+  <div mat-dialog-actions>
+    <button mat-stroked-button color="primary" mat-dialog-close>
+      CERRAR
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #modalVerSolicitudAc>
+  <label mat-dialog-title class="label-modal">Solicitud acreditación</label><br>
+  <div mat-dialog-content>
+    <app-consultar-acreditacion [data]="dataSolicitudAc"></app-consultar-acreditacion>
+  </div>
+  <div mat-dialog-actions>
+    <button mat-stroked-button color="primary" mat-dialog-close>
+      CERRAR
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #modalVerSolicitudAu>
+  <label mat-dialog-title class="label-modal">Solicitud autorización</label>
+  <div mat-dialog-content>
+    <app-consultar-autorizacion [data]="dataSolicitudAu"></app-consultar-autorizacion>
+  </div>
+  <div mat-dialog-actions>
+    <button mat-stroked-button color="primary" mat-dialog-close>
+      CERRAR
+    </button>
+  </div>
+</ng-template>
 
 <ng-template #modalObs><mat-icon style="color: #0062A9">notification_important</mat-icon>
   <label mat-dialog-title class="label-modal">&nbsp; Observaciones</label>
@@ -337,25 +414,30 @@
   </div>
 </ng-template>
 
-<ng-template #modal><mat-icon style="color: #0062A9">calendar_today</mat-icon>
-  <label mat-dialog-title class="label-modal">&nbsp; Agregar No. Radicado</label>
-  <div mat-dialog-content>
-    <mat-form-field appearance="outline">
+<ng-template #modal>
+  <div mat-dialog-title class="modalTitle">
+    <mat-label class="label-modal"><mat-icon style="color: #0062A9">calendar_today</mat-icon>&nbsp;Agregar No.
+      Radicado</mat-label>
+  </div>
+  <div mat-dialog-content class="modalContent">
+    <mat-form-field class="modalFormField" appearance="outline" style="width: 424px;">
       <mat-label>No. Radicado</mat-label>
-      <input matInput placeholder="Placeholder">
+      <input matInput #nradicado maxlength="20" placeholder="No. Radicado" style="width: 100%; height: 56px;"
+        [(ngModel)]="noRadicado">
+      <mat-hint align="end">{{nradicado.value.length}} / 20</mat-hint>
     </mat-form-field>
-    <mat-form-field appearance="outline">
+    <mat-form-field class="modalFormField" appearance="outline" style="width: 424px;">
       <mat-label>Fecha Radicado</mat-label>
-      <input matInput [matDatepicker]="picker">
+      <input matInput [matDatepicker]="picker" style="width: 100%; height: 56px;" [(ngModel)]="fechaRadicado">
       <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
       <mat-datepicker #picker></mat-datepicker>
     </mat-form-field>
   </div>
-  <div mat-dialog-actions>
-    <button mat-stroked-button color="primary" mat-dialog-close>
+  <div mat-dialog-actions class="modalActions">
+    <button mat-stroked-button color="primary" mat-dialog-close class="cancelButton">
       CANCELAR
     </button>
-    <button mat-raised-button color="primary" mat-dialog-close>
+    <button mat-raised-button color="primary" mat-dialog-close class="addButton" (click)="addRadicado()">
       AGREGAR
     </button>
   </div>
@@ -365,21 +447,148 @@
   <label mat-dialog-title class="label-modal">&nbsp; Cargar Documento</label>
   <div mat-dialog-content>
     <label for="btnCargarDoc">Soporte Documental</label><br>
-    <button mat-stroked-button color="primary" mat-dialog-close id="btnCargarDoc">
-      CARGAR DOCUMENTO<mat-icon style="color: #0062A9">unarchive</mat-icon>
-    </button>
-    <div>
-      <mat-icon>insert_drive_file</mat-icon>
-      Cargar documento
-      Nombre documento cargado.PDF <mat-icon>cancel</mat-icon>
-    </div>
+    <app-file-input [acceptedFileType]="'application/pdf'"
+      (fileChanged)="handleFileChange($event, '')"></app-file-input>
   </div>
   <div mat-dialog-actions>
     <button mat-stroked-button color="primary" mat-dialog-close>
       CANCELAR
     </button>
-    <button mat-raised-button color="primary" mat-dialog-close>
+    <button mat-raised-button color="primary" mat-dialog-close (click)="addFileProcesoSolicitud()">
       AGREGAR
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #modalAgenda>
+  <div mat-dialog-title class="modalTitle">
+    <mat-label class="label-modal">Asignar responsables</mat-label>
+  </div>
+  <div mat-dialog-content class="modalContent">
+    <mat-form-field class="modalFormField" appearance="outline" style="width: 424px;">
+      <mat-label>No. Radicado</mat-label>
+      <input matInput placeholder="No. Radicado" style="width: 100%; height: 56px;" [(ngModel)]="noRadicado">
+    </mat-form-field>
+    <mat-form-field class="modalFormField" appearance="outline" style="width: 424px;">
+      <mat-label>Fecha Radicado</mat-label>
+      <input matInput [matDatepicker]="picker" style="width: 100%; height: 56px;" [(ngModel)]="fechaRadicado">
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+  </div>
+  <div mat-dialog-actions class="modalActions">
+    <button mat-stroked-button color="primary" mat-dialog-close class="cancelButton">
+      CANCELAR
+    </button>
+    <button mat-raised-button color="primary" mat-dialog-close class="addButton" (click)="addRadicado()">
+      AGREGAR
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #modalDiasAdic>
+  <div mat-dialog-title>
+    <mat-label class="label-modal-adic">Consideraciones para {{msn1DiasAdic}} tiempo</mat-label>
+  </div>
+  <div mat-dialog-content>
+    <div class="container">
+      <div class="row">
+        <div class="col">
+          <mat-label class="subtitle2">Teniendo en cuenta los desplazamientos necesarios para la realización de las
+            actividades de toma de
+            muestra/muestreo se considera necesario {{msn1DiasAdic}}</mat-label>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Días</mat-label>
+            <input matInput type="number" [(ngModel)]="diasAdicTomas" (ngModelChange)="sumDias()">
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <mat-label class="subtitle2">Con base en las consideraciones realizadas en el acto de inicio se considera
+            necesario {{msn1DiasAdic}}</mat-label>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Días</mat-label>
+            <input matInput type="number" [(ngModel)]="diasAdicActa" (ngModelChange)="sumDias()">
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <mat-label class="subtitle2">Considerando la capacidad operativa del OEC se hace necesaria {{msn2DiasAdic}}
+            de</mat-label>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Días</mat-label>
+            <input matInput type="number" [(ngModel)]="diasAdicOec" (ngModelChange)="sumDias()">
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <mat-label class="subtitle1">Por solicitud propia</mat-label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <mat-label class="subtitle2">Por favor, proporciónenos el número de radicado, la fecha y la cantidad de días
+            que
+            {{msn3DiasAdic}} la cotización.</mat-label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>No. Radicado</mat-label>
+            <input matInput [(ngModel)]="diasAdicRad">
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Fecha</mat-label>
+            <input matInput [matDatepicker]="picker">
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker [(ngModel)]="diasAdicFecRad"></mat-datepicker>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <mat-label class="subtitle1">Consideraciones/Observaciones</mat-label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <mat-form-field>
+            <mat-label>Descripción</mat-label>
+            <textarea matInput [(ngModel)]="diasAdicObs"></textarea>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <mat-label class="subtitle2">Con base en lo anterior se hace necesaria {{msn2DiasAdic}} de:</mat-label>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Días</mat-label>
+            <input matInput type="number" [(ngModel)]="diasAdicionales">
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div mat-dialog-actions>
+    <button mat-button color="primary" mat-dialog-close (click)="addDiasAdicTotal()">
+      Aceptar
+    </button>
+    <button mat-button color="primary" mat-dialog-close>
+      Cancelar
     </button>
   </div>
 </ng-template>

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { AuthService } from 'src/app/services/auth/auth.service';
+import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { authsState } from 'src/app/state/auth/auth.state';
 
 @Component({
@@ -12,8 +13,9 @@ import { authsState } from 'src/app/state/auth/auth.state';
 export class HeaderComponent {
   title = 'app';
   isAdmin: boolean = false;
-
+  
   constructor(
+    private solicitudesSrv: SolicitudesService,
     private store: Store,
     private router: Router,
     private authSvc: AuthService
@@ -29,8 +31,22 @@ export class HeaderComponent {
       if (adminObjects.length > 0) {
         this.isAdmin = true;
       }
+
     }
   }
 
   public onToggleSidenav = () => {};
+
+  ruterPage(item:string){
+    
+    this.solicitudesSrv.setIdSolicitud(0);
+    this.solicitudesSrv.setCurrentStep(1);
+    this.solicitudesSrv.setStepFinish(1);
+    if (item=='acreditacion') {
+      this.router.navigate(['/dashboardOEC/acreditacion/crearSolicitud/0']);
+    } else if (item=='autorizacion') {
+      this.router.navigate(['/dashboardOEC/autorizacion/crearSolicitud/0']);
+    }
+  }
+
 }

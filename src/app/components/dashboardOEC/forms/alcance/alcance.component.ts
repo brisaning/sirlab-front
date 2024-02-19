@@ -19,26 +19,6 @@ export class AlcanceComponent implements OnInit {
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
 
-  /*  "idParametrosAcreditacion": 3,
-            "idMatriz": 4,
-            "matrizDescripcion": "SVCA",
-            "idComponente": 9,
-            "componenteDescripcion": "Calidad del Aire",
-            "idActividad": 15,
-            "actividadDescripcion": "---",
-            "idGrupo": 52,
-            "grupoDescripcion": "Material Particulado Menor a 10 micras",
-            "idVariable": 1183,
-            "variableDescripcion": "Ejercicio",
-            "idTecnica": 60,
-            "tecnicaDescripcion": "Revisión",
-            "idMetodo": 1,
-            "metodoDescripcion": "---",
-            "equivalencia": 0,
-            "idTipoSolicitud": 0,
-            "versionMetodo": "",
-            "intervaloTrabajo": "" */
-
   yourHeaders:headerTable[] = [
     { name: 'MATRIZ', descripcion: 'matrizDescripcion' },
     { name: 'COMPONENTE', descripcion: 'componenteDescripcion' },
@@ -71,6 +51,11 @@ export class AlcanceComponent implements OnInit {
     this.solicitudesSrv.setbtnFInalPaso1(false);
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
     this.getAllMatriz();
+    this.solicitudesSrv.getStepFinish().subscribe(step => {
+      if (step < 5) {
+        this.solicitudesSrv.setStepFinish(5);
+      }
+    });
   }
 
   getAllMatriz() {
@@ -105,6 +90,20 @@ export class AlcanceComponent implements OnInit {
 
   }
 
+  getDataSolicitud() {
+    let isSol = parseInt(this.idSolicitud);
+    this.solicitudesSrv
+      .GetMatrizLaboratorio(isSol, 1)
+      .subscribe((data: any) => {
+        if (data !== undefined) {
+          console.log(data);
+          this.yourData = data.result;
+        } else {
+
+        }
+      });
+  }
+
   onSearch() {
     //console.log( this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>
@@ -119,6 +118,14 @@ export class AlcanceComponent implements OnInit {
     this.yourData = this.dataStatic.filter((item) =>
       item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
+  }
+
+  atras(){
+    this.solicitudesSrv.setCurrentStep(4);
+  }
+
+  siguiente(){
+    this.solicitudesSrv.setCurrentStep(6);
   }
 
 }

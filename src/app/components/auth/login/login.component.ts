@@ -3,18 +3,21 @@ import {
   AfterViewInit,
   ViewChild,
   ChangeDetectorRef,
+  OnInit,
 } from '@angular/core';
 import { AuthService } from '../../../services/auth/auth.service';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SnackbarComponent } from 'src/app/shared/snackbar/snackbar.component';
 
+import { CookieService } from 'ngx-cookie-service';
+
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
 })
-export class LoginComponent implements AfterViewInit {
+export class LoginComponent implements OnInit {
   message!: string;
   action!: string;
   panelClass!: string;
@@ -26,22 +29,34 @@ export class LoginComponent implements AfterViewInit {
 
   loginForm: FormGroup;
 
+  viewPass = false;
+
   constructor(
     private authSvc: AuthService,
     private route: Router,
     private fb: FormBuilder,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private cookieService: CookieService
   ) {
     this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
+      email: ['', [Validators.required, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)]],
       password: ['', [Validators.required, Validators.minLength(6)]],
+      rememberMe: [false]
     });
     this.message = '';
     this.action = '';
     this.panelClass = '';
   }
 
-  ngAfterViewInit() {}
+  ngOnInit(): void {
+    const storedToken = this.cookieService.get('S1r_');
+    console.log('storedToken', storedToken);
+    if (storedToken) {
+      console.log('Token almacenado:', storedToken);
+    } else {
+      console.log('No se encontró la cookie');
+    }
+  }
 
   showMsg(message: string, action: string, panelClass: string) {
     this.message = message;
@@ -65,7 +80,17 @@ export class LoginComponent implements AfterViewInit {
           next: (data:any) => {
             this.isLoading = false;
             if (data.messages=="Proceso realizado exitosamente.") {
-              //this.route.navigate(['/', 'dashboardOEC']);
+              
+              if (this.loginForm.value.rememberMe) {
+                
+                const token = 'P4sw0rd*123';
+
+                const now = new Date();
+                now.setHours(now.getDay() + 7);
+                const secureFlag = true;
+                this.cookieService.set('S1r_', token, now, '/', '/', secureFlag);
+                
+              }
 
               let rols = data.result.rols;
 
@@ -81,11 +106,7 @@ export class LoginComponent implements AfterViewInit {
                 const OECObjects = rols.filter(
                   (rol: { descripcion: string | string[] }) =>
                     rol.descripcion.includes('OEC')
-                );
-
-                console.log('adminObjects', data.result.rols);
-                console.log('adminObjects', adminObjects);
-                console.log('OECObjects', OECObjects);
+                );  
 
                 if (adminObjects.length > 0) {
                   this.route.navigate(['/', 'admin']);
@@ -125,5 +146,9 @@ export class LoginComponent implements AfterViewInit {
     } else {
       this.showMsg('Debs enviar toda la info', 'error', 'error');
     }
+  }
+
+  changeViewPassword(){
+    this.viewPass = this.viewPass? false: true;
   }
 }

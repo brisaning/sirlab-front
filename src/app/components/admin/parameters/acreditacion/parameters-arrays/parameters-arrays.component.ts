@@ -30,8 +30,8 @@ export class ParametersArraysComponent implements OnInit {
 
   dataStatic: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2 },
-    { icon: 'add_circle', id: 1 },
+    { icon: 'edit', id: 2, msg: 'Editar'},
+    { icon: 'add_circle', id: 1, msg: 'nuevo párametro' },
   ];
   isLoading: boolean = false;
   description = '';
@@ -53,7 +53,7 @@ export class ParametersArraysComponent implements OnInit {
     private snackbarService: SnackbarService,
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(4), this.noSpecialCharsValidator()]],
+      descripcion: ['', [Validators.required, Validators.minLength(4),  Validators.maxLength(50), this.noSpecialCharsValidator()]],
       id: ['', [Validators.nullValidator]]
     });
     this.getUserData();
@@ -61,7 +61,7 @@ export class ParametersArraysComponent implements OnInit {
 
   noSpecialCharsValidator() {
     return (control: { value: string; }) => {
-      const regex = /^[a-zA-ZñÑáéíóúÁÉÍÓÚüÜ\s]+$/;;
+      const regex = /^[a-zA-Z\s]+$/;
       const isValid = regex.test(control.value);
 
       return isValid ? null : { invalidChars: true };
@@ -108,11 +108,9 @@ export class ParametersArraysComponent implements OnInit {
   }
 
   onSearch() {
-    //console.log( this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>
       item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
-    console.log(this.yourData);
     this.tableComp.cargeData();
   }
 
@@ -138,26 +136,30 @@ export class ParametersArraysComponent implements OnInit {
 
       if (this.action == "Crear") {
         this.parametersService.insertMatriz(data).subscribe(
-            data=>{
-              if (data) {
-                console.log(data);
-                this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
-                this.getAllMatriz();
-              } else {
-                this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
-              }
+          (response) => {
+            if (response.isSuccess) {
+              this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
+              this.getAllMatriz();
+            } else {
+              this.snackbarService.open(response.messages, 'Error', 'error');
             }
-          );
+          },
+          (error) => {
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
+          }
+        );
       } else if (this.action == "Editar") {
         this.parametersService.editMatriz(data).subscribe(
-          data=>{
-            if (data) {
-              console.log(data);
+          (response) => {
+            if (response.isSuccess) {
               this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');
               this.getAllMatriz();
             } else {
-              this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
+              this.snackbarService.open(response.messages, 'Error', 'error');
             }
+          },
+          (error) => {
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
         );
       }
@@ -195,7 +197,6 @@ export class ParametersArraysComponent implements OnInit {
   }
 
   handleAction(actionElement: any) {
-    console.log(actionElement);
     if (Action.create === actionElement.action) {
       this.router.navigate([
         `/admin/parametros-componentes/${this.idParametro}/${actionElement.element.idMatriz}`,

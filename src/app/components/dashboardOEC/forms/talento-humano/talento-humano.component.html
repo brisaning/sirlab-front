@@ -3,7 +3,7 @@
         <h1>Talento humano</h1>
     </div>
     <div class="col-3 divBtnBorrador">
-        <button mat-button color="primary" class="btncolorGreenSirlab" (click)="GuardarTalentoHumano()"><mat-icon>save</mat-icon>GUARDAR BORRADOR</button>
+        <button mat-button color="primary" class="btncolorGreenSirlab" [disabled]="this.origen == 'verSolicitud'" (click)="GuardarTalentoHumano()"><mat-icon>save</mat-icon>GUARDAR BORRADOR</button>
     </div>
 </div>
 <div class="row">
@@ -28,6 +28,19 @@
 
 <div class="row">
     <app-tablet [data]="data" [headers]="header" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="row">
+            <div class="col-6">
+                <button mat-stroked-button color="primary" class="btnCancel" (click)="atras()">ATRÁS</button>
+            </div>
+            <div class="col-6">
+                <button mat-raised-button color="primary" class="btnSgt" (click)="siguiente()">SIGUIENTE ></button>
+            </div>
+        </div>
+    </div>
 </div>
 
 <ng-template #createTalentoH>

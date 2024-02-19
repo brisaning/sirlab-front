@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { DataService } from 'src/app/services/common/data.service';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
@@ -18,6 +17,7 @@ export class AcreditacionComponent {
   textoBtnAtras = 'ATRÁS';
   textBtnSiguiente = 'SIGUIENTE';
   tipoSolicitud = 1;
+  stepFinish = 1;
 
   //pasos:  identificacionOrgnismo - representanteLegal -PrevencioConflicto - seleccionMatrice - alcance - TalentoHumano - firmayEnvio
 
@@ -41,6 +41,9 @@ export class AcreditacionComponent {
             if (this.idSolicitud !== '0') {
               this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
               this.getSolicitudById();
+            } else {
+              this.solicitudesSrv.setCurrentStep(1);
+              this.solicitudesSrv.setStepFinish(7);
             }
           });
 
@@ -57,23 +60,32 @@ export class AcreditacionComponent {
     this.solicitudesSrv.getCurrentStep().subscribe(step => {
       this.currentStep = step;
     });
+    this.solicitudesSrv.getStepFinish().subscribe(step => {
+      this.stepFinish = step;
+    })
   }
 
   getSolicitudById(){
    if (this.idSolicitud && this.idSolicitud!== '0' ) {
     let idSol = parseInt(this.idSolicitud);
-    this.solicitudesSrv.getSolicitudById(idSol).subscribe((solicitud : any)=> {
-      console.log('entro', solicitud);
+    this.solicitudesSrv.getSolicitudAcreditacionById(idSol).subscribe((solicitud : any)=> {
+      console.log(solicitud);
       if (solicitud.result.existe){
         this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
-        this.currentStep = solicitud.result.paso;
+        let paso = this.eliminarDecimalesYConvertirAString(solicitud.result.paso)
+        this.currentStep = paso;
         this.solicitudesSrv.setCurrentStep(this.currentStep);
+        this.solicitudesSrv.setStepFinish(paso);
       } else {
-        alert('La solicitud no existe');
+        this.snackbarService.open('No se encuentra la solicitus', 'Error', 'error');
       }
     });
    }
 
+  }
+
+  eliminarDecimalesYConvertirAString(numero: number): number {
+    return Math.floor(numero);
   }
 
   changeTab(idTab:number){
@@ -100,7 +112,7 @@ export class AcreditacionComponent {
       this.currentStep++;
       this.solicitudesSrv.setCurrentStep(this.currentStep);
     } else {
-      alert('eror, por favor diligencia el formulario para continuar. ');
+      this.snackbarService.open('por favor diligencia el formulario para continuar', 'Error', 'error');
     }
     console.log(this.currentStep);
     this.textoBtnAtras =  this.currentStep==1? 'CANCELAR' : 'ATRÁS';

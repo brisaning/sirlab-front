@@ -1,11 +1,11 @@
 <div class="row contentLogin">
     <app-loading *ngIf="isLoading"></app-loading>
-    <app-snackbar [message]="message" [action]="action" [panelClass]="panelClass"></app-snackbar>
     <div class="col ">
         <div class="divLogo">
             <a routerLink="/"><img class="imgLogoSirlab" src="../../../../assets/img/logo_sirlab.webp" alt=""></a>
             <h3 class="titleSirlab">Sistema de Información de Acreditación de Laboratorios</h3>
-            <button mat-stroked-button color="primary" class="btnOutl" routerLink="/auth/preregister">Regístrarse</button>
+            <button mat-stroked-button color="primary" class="btnOutl"
+                routerLink="/auth/preregister">Regístrarse</button>
         </div>
     </div>
     <div class="col">
@@ -18,22 +18,36 @@
                     <p>
                         <mat-form-field appearance="outline">
                             <mat-label>Correo</mat-label>
-                            <input matInput type="email" placeholder="Ex. Pizza" formControlName="email" placeholder="mail@ejemplo.com">
+                            <input matInput type="email" placeholder="Ex. Pizza" formControlName="email"
+                                placeholder="mail@ejemplo.com">
                             <mat-error *ngIf="loginForm.get('email')?.hasError('required')">Campo requerido</mat-error>
-                            <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Correo electrónico inválido</mat-error>
+                            <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Correo electrónico
+                                inválido</mat-error>
                         </mat-form-field>
                     </p>
 
                     <p>
                         <mat-form-field appearance="outline">
                             <mat-label>Contraseña</mat-label>
-                            <input matInput type="password" placeholder="Ex. Pizza" formControlName="password" placeholder="Contraseña">
-                            <mat-error *ngIf="loginForm.get('password')?.hasError('required')">Campo requerido</mat-error>
-                            <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">La contraseña debe tener al menos 6 caracteres</mat-error>
+                            <input matInput [type]="viewPass ? 'text' : 'password'" placeholder="******"
+                                formControlName="password">
+                            <mat-icon matSuffix (click)="changeViewPassword()">remove_red_eye</mat-icon>
+                            <mat-error *ngIf="loginForm.get('password')?.hasError('required')">Campo
+                                requerido</mat-error>
+                            <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">La contraseña debe tener
+                                al menos 6 caracteres</mat-error>
                         </mat-form-field>
                     </p>
 
-                    <button mat-stroked-button class="btncolorGreenSirlab" type="submit">Iniciar Sesión</button>
+                    <p>
+                        <label>
+                            <input type="checkbox" formControlName="rememberMe"> Recordar contraseña
+                        </label>
+                    </p>
+                    
+                    <p>
+                        <button mat-stroked-button class="btncolorGreenSirlab" type="submit">Iniciar Sesión</button>
+                    </p>
                 </form>
 
                 <a routerLink="/auth/ForgotPassword">¿Olvidaste tu contraseña?</a>
@@ -41,3 +55,4 @@
         </div>
     </div>
 </div>
+<app-snackbar [message]="message" [action]="action" [panelClass]="panelClass"></app-snackbar>

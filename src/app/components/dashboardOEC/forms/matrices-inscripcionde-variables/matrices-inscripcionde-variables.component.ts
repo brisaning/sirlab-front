@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, Input, TemplateRef, ViewChild } from '@angular/core';
-import { FormControl, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { actionTable, headerTable } from 'src/app/core/models/general.model';
 import { Actividades, ApiResponseAcreditacion, Detalle, ParametroAcreditacion } from 'src/app/models/parameters';
 import { DataService } from 'src/app/services/common/data.service';
@@ -12,6 +12,9 @@ import { Action } from 'src/app/core/const/action';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
+import { ActivatedRoute } from '@angular/router';
+import { authsState } from 'src/app/state/auth/auth.state';
+import { Store } from '@ngxs/store';
 
 const ELEMENT_DATA: ParametroAcreditacion[] = [];
 const ELEMENT_DATA_SOLICITUD: Detalle[] = [];
@@ -32,9 +35,12 @@ export class MatricesInscripciondeVariablesComponent {
   @ViewChild('modalCantidad', { static: true })
   modalCantidadTemplate!: TemplateRef<any>;
 
+  
+  inscripcionVariablesForm: FormGroup;
+
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
-  disable=2;
+  disable = 2;
 
   headers: headerTable[] = [
     { name: 'MATRIZ', descripcion: 'matrizDescripcion' },
@@ -56,6 +62,7 @@ export class MatricesInscripciondeVariablesComponent {
     { name: 'MÉTODO', descripcion: 'metodo' },
     { name: 'VERSIÓN MÉTODO', descripcion: 'versionMetodo' },
     { name: 'INTERVALO DE TRABAJO', descripcion: 'intervaloTrabajo' },
+    { name: 'TIPO SOLICITUD', descripcion: 'tipoSolicitud' }
   ];
 
   parameters = ELEMENT_DATA;
@@ -63,14 +70,16 @@ export class MatricesInscripciondeVariablesComponent {
   elementsSolicitud: any = [];
   elementSolicitud!: any;
   selectedLocation = '';
-  actions: actionTable[] = [{ icon: 'add_circle', id: 1 }];
-  actionsAdd: actionTable[] = [{ icon: 'delete', id: 3 }];
+  actions: actionTable[] = [{ icon: 'add_circle', id: 1, msg: 'Añadir' }];
+  actionsAdd: actionTable[] = [{ icon: 'delete', id: 3, msg: 'Eliminar' }];
   name: string = '';
   descr: string = '';
-  verMetodo: string = '';
-  interTrabajo: string = '';
-  isLoading: boolean = false;
 
+  isLoading: boolean = false;
+  origen: any;
+  
+  isAuthenticated = this.store.selectSnapshot(authsState);
+  IdUsuario = '';
   @Input()
   tipoSolicitud!: number;
 
@@ -79,22 +88,45 @@ export class MatricesInscripciondeVariablesComponent {
     private snackbarService: SnackbarService,
     private dialogService: DialogService,
     private dataService: DataService,
-    private solicitudesService: SolicitudesService
+    private store: Store,   
+    private fb: FormBuilder,
+    private solicitudesSrv: SolicitudesService,
+    private routeActive: ActivatedRoute
   ) {
+    this.inscripcionVariablesForm = this.fb.group({
+      tipoSolicitud: ['', [Validators.required]],
+      versionMetodo: ['', [Validators.required, Validators.minLength(3),  Validators.maxLength(20)]],
+      interTrabajo: ['', [Validators.required, Validators.minLength(3),  Validators.maxLength(20)]],
+    });
   }
 
   ngOnInit() {
-    this.solicitudesService.setFormValidity(false);
+    this.solicitudesSrv.setFormValidity(false);
     this.getParameters();
-
-    this.idSolicitud = this.solicitudesService.getIdSolicitud().toString();
+    this.getDataSolicitud();
+    this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
+    this.routeActive.paramMap.subscribe((params) => {
+      this.origen = params.get('origen');
+      if (this.origen == 'verSolicitud') {
+        this.solicitudesSrv.setbtnFInalPaso1(false);
+        this.solicitudesSrv.setFormValidity(false);
+      }
+    });
+    this.solicitudesSrv.getStepFinish().subscribe(step => {
+      if (step < 4) {
+        this.solicitudesSrv.setStepFinish(4);
+      }
+    });
+    this.IdUsuario = this.isAuthenticated?.result?.idUser;
+    this.solicitudesSrv.setFormValidity(false);
+      this.solicitudesSrv.setbtnFInalPaso1(false);
   }
 
   getParameters() {
     this.parametersService
       .getAllParametros()
       .subscribe((response: ApiResponseAcreditacion) => {
-        console.log(response.result.items[0]);
+        // console.log(response.result.items[0]);
         if (response.result.items) {
           this.parameters = response.result.items.map((element) => {
             return {
@@ -116,10 +148,23 @@ export class MatricesInscripciondeVariablesComponent {
               tipoLugar: this.selectedLocation,
               idTipoSolicitud: this.tipoSolicitud,
               intervaloTrabajo: element.intervaloTrabajo,
-              versionMetodo: element.versionMetodo
+              versionMetodo: element.versionMetodo,
+              tipoSolicitud: this.tipoSolicitud == 1 ? 'Acreditación' : 'Autorización'
             };
           });
           this.isLoading = true;
+        }
+      });
+  }
+
+  getDataSolicitud() {
+    let isSol = parseInt(this.idSolicitud);
+    this.solicitudesSrv
+      .GetMatrizLaboratorio(isSol, 1)
+      .subscribe((data: any) => {
+        if (data !== undefined) {
+          console.log(data);
+          this.elementsSolicitud = data.result;
         }
       });
   }
@@ -180,21 +225,21 @@ export class MatricesInscripciondeVariablesComponent {
   }
 
   addElements() {
-    console.log( this.elementSolicitud);
-    console.log( this.verMetodo);
-    this.elementSolicitud.verMetodo = this.verMetodo;
-    this.elementSolicitud.interTrabajo = this.interTrabajo;
+    this.elementSolicitud.verMetodo = this.inscripcionVariablesForm.value.versionMetodo;
+    this.elementSolicitud.interTrabajo = this.inscripcionVariablesForm.value.interTrabajo;
     this.elementSolicitud.idTipoSolicitud = this.tipoSolicitud;
-    this.elementSolicitud.index = this.elementsSolicitud.length +1;
+    this.elementSolicitud.index = this.elementsSolicitud.length + 1;
     this.elementsSolicitud.push(this.elementSolicitud);
     console.log(this.elementsSolicitud);
     this.showTableMatrizAdd = true;
     this.elementSolicitud = null;
   }
+  
+  
 
   deleteItem(item: any) {
     console.log(item);
-    let index =  item.index - 1;
+    let index = item.index - 1;
     this.elementsSolicitud.splice(index, 1);
   }
 
@@ -219,28 +264,30 @@ export class MatricesInscripciondeVariablesComponent {
     const datos = {
       idSolicitud: this.idSolicitud,
       IdTipoSolicitud: this.tipoSolicitud,
-      usuarioCreacion: "string",
+      usuarioCreacion: this.IdUsuario.toString(),
       detalle: this.elementsSolicitud,
     }
 
-    this.solicitudesService
-    .InsertMatriz(datos)
-    .subscribe((data: any) => {
-      console.log(data);
-      if (data.isSuccess) {
-        alert('Datos guardados exitosamente');
-       // this.solicitudesSrv.setbtnFInalPaso1(true);
-       // this.solicitudesSrv.setFormValidity(true);
-
-    this.solicitudesService.setFormValidity(true);
-      } else {
-        alert('Ha ocurrido un error ' + data.messages);
-      }
-    });
+    this.solicitudesSrv
+      .InsertMatriz(datos)
+      .subscribe((data: any) => {
+        console.log(data);
+        if (data.isSuccess) {
+          this.snackbarService.open('Datos guardados correctamente', 'Correcto', 'success');
+          this.solicitudesSrv.setCurrentStep(5);
+        } else {
+          this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
+        }
+      });
   }
 
-  guardar(){
+  guardar() {
     this.InsertMatriz();
   }
+
+  atras(){
+    this.solicitudesSrv.setCurrentStep(3);
+  }
+
 
 }

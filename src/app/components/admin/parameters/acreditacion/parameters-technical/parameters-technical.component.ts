@@ -35,8 +35,8 @@ export class ParametersTechnicalComponent {
 
   dataStatic: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2 },
-    { icon: 'add_circle', id: 1 },
+    { icon: 'edit', id: 2, msg: 'Editar'},
+    { icon: 'add_circle', id: 1, msg: 'nuevo párametro' },
   ];
   isLoading: boolean = false;
   description = '';
@@ -63,14 +63,14 @@ export class ParametersTechnicalComponent {
     private snackbarService: SnackbarService,
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(6), this.noSpecialCharsValidator()]],
+      descripcion: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50), this.noSpecialCharsValidator()]],
       id: ['', [Validators.nullValidator]],
     });
   }
 
   noSpecialCharsValidator() {
     return (control: { value: string; }) => {
-      const regex = /^[a-z]+$/;
+      const regex = /^[a-zA-Z\s]+$/;
       const isValid = regex.test(control.value);
 
       return isValid ? null : { invalidChars: true };
@@ -98,6 +98,7 @@ export class ParametersTechnicalComponent {
       this.idParametroVariable = idParametroVariable ? idParametroVariable : '';
     });
     this.getAllMatriz();
+    this.getUserData();
   }
 
   getAllMatriz() {
@@ -116,9 +117,8 @@ export class ParametersTechnicalComponent {
           this.dataStatic = data;
           this.isLoading = true;
         } else {
-          alert('Error al realizar la consulta');
+          this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
         }
-        console.log(this.yourData);
       });
   }
 
@@ -151,11 +151,9 @@ export class ParametersTechnicalComponent {
   }
 
   onSearch() {
-    //console.log( this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>
       item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
-    console.log(this.yourData);
     this.tableComp.cargeData();
   }
 
@@ -182,27 +180,24 @@ export class ParametersTechnicalComponent {
       fechaModificacion: new Date(),
     };
 
-    console.log(data);
 
     if (this.parametersForm.valid) {
       if (this.action == 'Crear') {
-        this.parametersService.InsertTecnica(data).subscribe((data) => {
-          if (data) {
-            console.log(data);
-            alert('Registro creado correctamente');
+        this.parametersService.InsertTecnica(data).subscribe((data: any) => {
+          if (data.isSuccess) {
+            this.snackbarService.open(data.messages, 'Correcto', 'success');
             this.getAllMatriz();
           } else {
-            alert('Ha ocurrido un error, por favor intenta màs tarde');
+            this.snackbarService.open(data.messages, 'Error', 'error');
           }
         });
       } else if (this.action == 'Editar') {
-        this.parametersService.EditTecnica(data).subscribe((data) => {
-          if (data) {
-            console.log(data);
-            alert('Registro creado correctamente');
+        this.parametersService.EditTecnica(data).subscribe((data: any) => {
+          if (data) {;
+            this.snackbarService.open(data.messages, 'Correcto', 'success');
             this.getAllMatriz();
           } else {
-            alert('Ha ocurrido un error, por favor intenta màs tarde');
+            this.snackbarService.open(data.messages, 'Error', 'error');
           }
         });
       }
@@ -239,7 +234,6 @@ export class ParametersTechnicalComponent {
         descripcion: actionElement.element.descripcion,
         id: actionElement.element.idTecnica,
       });
-      console.log(this.parametersForm);
       this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
     }
   }

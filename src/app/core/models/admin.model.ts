@@ -53,6 +53,14 @@ export interface responseHttp {
   result: any[];
 }
 
+export interface responseDate {
+  isSuccess: boolean | null;
+  messages: string | null;
+  result: {
+    fecharesponse: string
+  }
+}
+
 export interface responsegetAllUser {
   isSuccess: boolean | null;
   messages: string | null;
@@ -107,7 +115,7 @@ export interface showTableUsers {
   userName: string;
   idUsuario: number;
   activate?: number;
-  tipoDoc?:number;
+  tipoDoc?: number;
 }
 
 export interface module {

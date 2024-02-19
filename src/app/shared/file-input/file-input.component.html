@@ -1,6 +1,7 @@
 <div class="row">
     <div class="col-6">
-        <span class="nameFile">{{ selectedFileName }}</span>
+        <span class="nameFile" *ngIf="archivoValido">{{ selectedFileName }}</span>
+        <span class="nameFile" *ngIf="!archivoValido">No se ha seleccionado ningun archivo</span>
     </div>
     <div class="col-6">
         <button class="custom-file-button" (click)="fileInput.click()">Seleccionar Archivo</button>

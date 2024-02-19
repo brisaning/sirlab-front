@@ -6,5 +6,5 @@ import { Component } from '@angular/core';
   styleUrls: ['./ver-cotizador.component.scss']
 })
 export class VerCotizadorComponent {
-
+  tap='cotizador';
 }

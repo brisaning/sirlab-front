@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, Subject, catchError, map, of, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, Subject, catchError, map, of, throwError } from 'rxjs';
 import { environment } from 'src/app/environment/environment';
 
 import { responseRegister } from 'src/app/core/models/auth.model';
@@ -31,10 +31,12 @@ export class SolicitudesService {
   };
 
   private idSolicitud = 0;
+  private stepFinish = new BehaviorSubject<number>(1)
   private tipoSolicitud =1; // 1 acreditación 2 autorización
-  private currentStep = new Subject<number>();
+  private currentStep = new BehaviorSubject<number>(1)
   private formValidSubject = new Subject<boolean>();
   private btnFInalPaso1ValidSubject = new Subject<boolean>();
+  private tipoOrganismo = 0;
 
   constructor(private http: HttpClient) {
 
@@ -48,12 +50,30 @@ export class SolicitudesService {
     this.idSolicitud = id;
   }
 
+
+  setStepFinish(step: number) {
+    this.stepFinish.next(step);
+  }
+
+  
+  getStepFinish() {
+    return this.stepFinish.asObservable();
+  }
+
   getTipoSolicitud() {
     return this.tipoSolicitud
   }
 
   setTipoSolicitud(tipo: number) {
     this.tipoSolicitud = tipo;
+  }
+
+  getTipotipoOrganismo() {
+    return this.tipoOrganismo
+  }
+
+  setTipotipoOrganismo(tipo: number) {
+    this.tipoOrganismo = tipo;
   }
 
   getCurrentStep() {
@@ -118,8 +138,69 @@ export class SolicitudesService {
     );
   }
 
+  DeleteSolicitud(data: any) {
+    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/EliminarSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+        console.log(response);
+        if (response.isSuccess) {
+          console.log('Respuesta de la API:', response);
+          return response.result; // Devuelve la respuesta exitosa
+        } else {
+          return of(false);
+        }
+
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+
   getSolicitudById(id: number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ExisteAcreditacion?IdSolicitudAcreditacion=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  getSolicitudById_Auto(id: number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ExisteAutorizacion?IdSolicitudAcreditacion=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  ObtenerOrganizacionPaso1(id: number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}Organizacion/ObtenerOrganizacionPaso1?IdOrganizacion=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  ObtenerOrganizacionPaso2(id: number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}Organizacion/ObtenerOrganizacionPaso2?IdOrganizacion=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  getSolicitudAcreditacionById(id: number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ExisteAcreditacion?IdSolicitudAcreditacion=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  getSolicitudAutorizacionById(id: number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAutorizacion/ExisteAutorizacion?IdSolicitudAcreditacion=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
       })
@@ -198,7 +279,6 @@ export class SolicitudesService {
   }
 
   InsertIdentificacionOrganismoSolicitud(data: any) {
-    //http://181.224.34.32:4002/solicitud/Api/
     return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/InsertSolicitudAutorizacionPaso`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response) {
@@ -236,8 +316,58 @@ export class SolicitudesService {
     );
   }
 
-  getIdentificacionOrganismoSolicitud(id: number, tipo:number) {
-    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAutorizacion/ObtenerSolicitudPaso1?IdSolicitud=${id}&IdtipoSolicitud=${tipo}`).pipe(
+  getIdentificacionOrganismoSolicitud(paso:number, id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAutorizacion/ObtenerSolicitudPaso${paso}?IdSolicitud=${id}&IdtipoSolicitud=${tipo}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  getRepresentante( id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ObtenerRepresentante?IdSolicitud=${id}&IdTipoSolicitud=${tipo}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  getDocRepresentante( id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ObtenerDocumentosRepresentante?IdSolicitud=${id}&IdTipoSolicitud=${tipo}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  getActividadEquipos(id: number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAutorizacion/ObtenerActividadEquipos?IdSolicitud=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  private apiUrlAdmin = environment.urlBaseAdmin;
+
+  GetMatrizLaboratorio( id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrlAdmin}Parametros/GetMatrizLaboratorioSolicitud?IdSolicitud=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  getConflictoInteres(paso:number, id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ObtenerConflictoInteres?IdSolicitudAcreditacion=${id}&IdTipoSolicitud=${tipo}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  ObtenerPersonal( id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ObtenerPersonal?IdSolicitud=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
       })
@@ -246,6 +376,22 @@ export class SolicitudesService {
 
   getAllSolicitudesAcreditacion() {
     return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/GetAllSolicitudAcreditaciones`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  getAllSolicitudes(id:string) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/GetAllSolicitudes?IdUsuario=${id}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  getEnvioSolicitud( id: number, tipo:number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ObtenerEnvioSolicitud?IdSolicitud=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
       })
@@ -403,7 +549,7 @@ export class SolicitudesService {
   }
 
   InsertActividadPersonalSolicitud(data:any){
-    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAcreditacion/InsertPersonal`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAcreditacion/InsertActividadPersonal`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
@@ -412,6 +558,20 @@ export class SolicitudesService {
           return of(false);
         }
 
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        // Puedes manejar el error aquí si es necesario
+        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      })
+    );
+  }
+
+  InsertRegistroActividadEquipos(data:any){
+    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/InsertRegistroActividadEquipos`, JSON.stringify(data), this.httpOptions).pipe(
+      map((response) => {
+          console.log('Respuesta de la API:', response);
+          return response; // Devuelve la respuesta exitosa
       }),
       catchError((error) => {
         console.error('Error en la solicitud:', error);

@@ -3,7 +3,7 @@
         <h1>Información para prevenir posibles conflictos de interés</h1>
     </div>
     <div class="col-3 divBtnBorrador">
-        <button mat-button color="primary" class="btncolorGreenSirlab" (click)="enviarPeticion()"><mat-icon>save</mat-icon>GUARDAR BORRADOR</button>
+        <button mat-button color="primary" class="btncolorGreenSirlab" [disabled]="this.origen == 'verSolicitud'" (click)="enviarPeticion('guardar')"><mat-icon>save</mat-icon>GUARDAR BORRADOR</button>
     </div>
     <div class="col">
 
@@ -17,9 +17,9 @@
             <div class="col-6">
                 <div appearance="outline">
                     <label></label>
-                    <select class="form-select" [(ngModel)]="servcioConsultoriaSelect" (change)="onChangePregunta()">
-                <option *ngFor="let pregunta of selectOption" [ngValue]="pregunta">{{pregunta.name}}</option>
-            </select>
+                    <select class="form-select" [(ngModel)]="servcioConsultoriaSelect" (change)="onChangePregunta()" [disabled]="origen == 'verSolicitud'">
+                        <option *ngFor="let pregunta of selectOption" [ngValue]="pregunta">{{pregunta.name}}</option>
+                    </select>
                 </div>
             </div>
         </div>
@@ -41,16 +41,19 @@
                                 <mat-form-field appearance="outline">
                                     <mat-label>Representante legal</mat-label>
                                     <input matInput type="text" placeholder="Nombre" formControlName="nombre">
-                                    <mat-error *ngIf="formulariosDinamicos[i].get('nombre + i')?.hasError('required')">Campo requerido</mat-error>
+                                    <mat-error *ngIf="formulario.get('nombre')?.hasError('required')">Campo requerido</mat-error>
+                                    <mat-error *ngIf="formulario.get('nombre')?.hasError('minlength')">Debe tener mínimo 6 caracteres</mat-error>
+                                    <mat-error *ngIf="formulario.get('nombre')?.hasError('maxlength')">Debe tener máximo 50 caracteres</mat-error>
+                                    <mat-error *ngIf="formulario.get('nombre')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                                 </mat-form-field>
                             </div>
                             <div class="col-6">
                                 <mat-form-field appearance="outline">
                                     <mat-label>Tipo de representante</mat-label>
-                                    <mat-select formControlName="tipoRepresentante">
+                                    <mat-select disableOptionCentering formControlName="tipoRepresentante">
                                         <mat-option *ngFor="let TypeDoc of tipoRepresentante" [value]="TypeDoc.id">{{TypeDoc.name}}</mat-option>
                                     </mat-select>
-                                    <mat-error *ngIf="formulariosDinamicos[i].get('tipoRepresentante')?.hasError('required')">Campo requerido</mat-error>
+                                    <mat-error *ngIf="formulario.get('tipoRepresentante')?.hasError('required')">Campo requerido</mat-error>
                                 </mat-form-field>
                             </div>
                         </div>
@@ -59,7 +62,10 @@
                                 <mat-form-field appearance="outline">
                                     <mat-label>Nombre asesor/consultor</mat-label>
                                     <input matInput type="text" placeholder="Nombre" formControlName="nombreAsesor">
-                                    <mat-error *ngIf="formulariosDinamicos[i].get('nombreAsesor')?.hasError('required')">Campo requerido</mat-error>
+                                    <mat-error *ngIf="formulario.get('nombreAsesor')?.hasError('required')">Campo requerido</mat-error>
+                                    <mat-error *ngIf="formulario.get('nombreAsesor')?.hasError('minlength')">Debe tener mínimo 6 caracteres</mat-error>
+                                    <mat-error *ngIf="formulario.get('nombreAsesor')?.hasError('maxlength')">Debe tener máximo 50 caracteres</mat-error>
+                                    <mat-error *ngIf="formulario.get('nombreAsesor')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                                 </mat-form-field>
                             </div>
 
@@ -90,7 +96,7 @@
             <div class="col-6">
                 <div appearance="outline">
                     <label></label>
-                    <select class="form-select" [(ngModel)]="auditoriaInternaSelect" (change)="onChangePregunta()">
+                    <select class="form-select" [(ngModel)]="auditoriaInternaSelect" (change)="onChangePregunta()" [disabled]="origen == 'verSolicitud'">
                         <option *ngFor="let pregunta of selectOption" [ngValue]="pregunta">{{pregunta.name}}</option>
                     </select>
                 </div>
@@ -116,16 +122,19 @@
                                         <mat-form-field appearance="outline">
                                             <mat-label>Representante legal</mat-label>
                                             <input matInput type="text" placeholder="Nombre" formControlName="nombre2" (blur)="changeForm()">
-                                            <mat-error *ngIf="formulariosDinamicos2[i].get('nombre2')?.hasError('required')">Campo requerido</mat-error>
+                                            <mat-error *ngIf="formulario2.get('nombre2')?.hasError('required')">Campo requerido</mat-error>
+                                            <mat-error *ngIf="formulario2.get('nombre2')?.hasError('minlength')">Debe tener mínimo 6 caracteres</mat-error>
+                                            <mat-error *ngIf="formulario2.get('nombre2')?.hasError('maxlength')">Debe tener máximo 50 caracteres</mat-error>
+                                            <mat-error *ngIf="formulario2.get('nombre2')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                                         </mat-form-field>
                                     </div>
                                     <div class="col-6">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Tipo de representante</mat-label>
-                                            <mat-select formControlName="tipoRepresentante2" (blur)="changeForm()">
+                                            <mat-select disableOptionCentering formControlName="tipoRepresentante2" (blur)="changeForm()">
                                                 <mat-option *ngFor="let TypeDoc of tipoRepresentante" [value]="TypeDoc.id">{{TypeDoc.name}}</mat-option>
                                             </mat-select>
-                                            <mat-error *ngIf="formulariosDinamicos2[i].get('tipoRepresentante2')?.hasError('required')">Campo requerido</mat-error>
+                                            <mat-error *ngIf="formulario2.get('tipoRepresentante2')?.hasError('required')">Campo requerido</mat-error>
                                         </mat-form-field>
                                     </div>
                                 </div>
@@ -134,7 +143,10 @@
                                         <mat-form-field appearance="outline">
                                             <mat-label>Nombre asesor/consultor</mat-label>
                                             <input matInput type="text" placeholder="Nombre asesor/consultor" formControlName="nombreAsesor2" (blur)="changeForm()">
-                                            <mat-error *ngIf="formulariosDinamicos2[i].get('nombreAsesor2')?.hasError('required')">Campo requerido</mat-error>
+                                            <mat-error *ngIf="formulario2.get('nombreAsesor2')?.hasError('required')">Campo requerido</mat-error>
+                                            <mat-error *ngIf="formulario2.get('nombreAsesor2')?.hasError('minlength')">Debe tener mínimo 6 caracteres</mat-error>
+                                            <mat-error *ngIf="formulario2.get('nombreAsesor2')?.hasError('maxlength')">Debe tener máximo 50 caracteres</mat-error>
+                                            <mat-error *ngIf="formulario2.get('nombreAsesor2')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                                         </mat-form-field>
                                     </div>
 
@@ -144,7 +156,7 @@
                                             <input matInput [matDatepicker]="picker" formControlName="fechaRadicado2" (dateChange)="changeForm()">
                                             <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
                                             <mat-datepicker #picker></mat-datepicker>
-                                            <mat-error *ngIf="formulariosDinamicos2[i].get('fechaRadicado2')?.hasError('required')">Campo requerido</mat-error>
+                                            <mat-error *ngIf="formulario2.get('fechaRadicado2')?.hasError('required')">Campo requerido</mat-error>
                                         </mat-form-field>
                                     </div>
                                 </div>
@@ -160,6 +172,19 @@
 
             </div>
         </div>
+
+        <div class="col-12">
+            <div class="row">
+                <div class="col-6">
+                    <button mat-stroked-button color="primary" class="btnCancel" (click)="atras()">ATRÁS</button>
+                </div>
+                <div class="col-6">
+                    <button mat-raised-button color="primary" class="btnSgt" (click)="enviarPeticion('siguiente')">SIGUIENTE ></button>
+                </div>
+            </div>
+        </div>
+   
+    
 
     </div>
 </div>

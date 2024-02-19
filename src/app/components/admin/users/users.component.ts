@@ -23,9 +23,11 @@ import {
 } from 'src/app/core/models/general.model';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import {
+  AbstractControl,
   FormBuilder,
   FormControl,
   FormGroup,
+  ValidatorFn,
   Validators,
 } from '@angular/forms';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
@@ -99,10 +101,12 @@ export class UsersComponent {
   dataRoles: showtabletRoles[] = [];
   dataStatic: showTableUsers[] = [];
   actions: actionTable[] = [
-    { icon: 'edit', id: 2 },
-    { icon: 'verified_user', id: 7 },
-    { icon: 'lock', id: 5 },
+    { icon: 'edit', id: 2, msg: 'Editar'},
+    { icon: 'verified_user', id: 7, msg: 'Asignar rol' },
+    { icon: 'lock', id: 5, msg: 'Activar/Desactivar' },
   ];
+
+  viewPass = false;
 
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
@@ -141,6 +145,7 @@ export class UsersComponent {
           Validators.required,
           Validators.minLength(3),
           Validators.maxLength(50),
+          this.noSpecialCharsValidator()
         ],
       ],
       lastname: [
@@ -149,6 +154,7 @@ export class UsersComponent {
           Validators.required,
           Validators.minLength(3),
           Validators.maxLength(50),
+          this.noSpecialCharsValidator()
         ],
       ],
       typeDocument: ['', Validators.required],
@@ -162,25 +168,7 @@ export class UsersComponent {
         ],
       ],
       locateexpidition: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
-      /*  NewPassword: [
-        '',
-        [
-          Validators.required,
-          Validators.minLength(8),
-          Validators.maxLength(10),
-          Validators.pattern(/^[A-Za-z0-9%-.@]*$/),
-        ],
-      ],
-      RepetNewPassword: [
-        '',
-        [
-          Validators.required,
-          Validators.minLength(8),
-          Validators.maxLength(10),
-          Validators.pattern(/^[A-Za-z0-9%-.@]*$/),
-        ],
-      ], */
+      email: ['', [Validators.required, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)]],
     });
 
     this.updatePasswordForm = this.fb.group({
@@ -190,7 +178,7 @@ export class UsersComponent {
           Validators.required,
           Validators.minLength(8),
           Validators.maxLength(10),
-          Validators.pattern(/^[A-Za-z0-9%-.@]*$/),
+          Validators.pattern(/^(?=.*((\S*\d){1,}))(?=.*((\S*[A-Z]){1,}))(?=.*[a-z])(?=.*[\W])\S{8,}$/),
         ],
       ],
       RepetNewPassword: [
@@ -199,16 +187,32 @@ export class UsersComponent {
           Validators.required,
           Validators.minLength(8),
           Validators.maxLength(10),
-          Validators.pattern(/^[A-Za-z0-9%-.@]*$/),
+          Validators.pattern(/^(?=.*((\S*\d){1,}))(?=.*((\S*[A-Z]){1,}))(?=.*[a-z])(?=.*[\W])\S{8,}$/),
         ],
       ],
     });
+  }
+
+  noNumbersValidator(): ValidatorFn {
+    return (control: AbstractControl): { [key: string]: any } | null => {
+      const forbidden = /[0-9]/.test(control.value);
+      return forbidden ? { 'noNumbers': { value: control.value } } : null;
+    };
   }
 
   ngOnInit() {
     this.getAllUser();
     this.getTypeDocuments();
     this.getCities();
+  }
+
+  noSpecialCharsValidator() {
+    return (control: { value: string; }) => {
+      const regex = /^[a-zA-Z\s]+$/;
+      const isValid = regex.test(control.value);
+
+      return isValid ? null : { invalidChars: true };
+    };
   }
 
   getAllUser() {
@@ -497,7 +501,7 @@ export class UsersComponent {
   }
 
   openChangePassword() {
-    this.openDialogWithTemplate(this.editPasswordTemplate, '300px', '400px');
+    this.openDialogWithTemplate(this.editPasswordTemplate, '500px', '400px');
   }
 
   updatePassword() {
@@ -508,7 +512,7 @@ export class UsersComponent {
       this.action = 'UpdatePassword';
       this.editUserSubmit();
     } else {
-      alert('las contraseñas ingresadas no coinciden');
+      this.snackbarService.open('Las contraseñas ingresadas no coinciden', 'Error', 'error');
     }
   }
 
@@ -533,28 +537,35 @@ export class UsersComponent {
     const now = new Date();
     const formattedDate = now.toISOString();
 
-    //  console.log(this.dataRoles);
-    //this.dataRoles
-    let roles: any[] = this.dataRoles
-      .filter((element) => element?.selected)
-      .map((element) => ({
-        idUsuarioRol: this.userSelect.idUsuario,
-        idRol: element.id,
-        idusuario: this.userSelect.idUsuario,
-        descRol: element.descripcion,
-        nombre: 'string',
-        messages: 'string',
-        isSuccess: true,
-      }));
+   
+      let roles: any[] = this.dataRoles
+        .filter((element) => element?.selected)
+        .map((element) => ({
+          idUsuarioRol: this.userSelect.idUsuario,
+          idRol: element.id,
+          idusuario: this.userSelect.idUsuario,
+          descRol: element.descripcion,
+          nombre: 'string',
+          messages: 'string',
+          isSuccess: true,
+        }));
+        
+    if (roles.length > 0) {
+      this.usrSvc.AddRolUser(roles).subscribe((data: any) => {
+        if (data) {
+          this.snackbarService.open('Permisos guardados correctamente', 'Correcto', 'success');
+        } else {
+          this.snackbarService.open('Ha ocurrido un error', 'Error', 'error');
+        }
+        this.closeDialog();
+      });
+    } else {
+      this.snackbarService.open('Debe seleccionar por lo menos un rol', 'Advertencia', 'warning');
+    }
+  }
 
-    this.usrSvc.AddRolUser(roles).subscribe((data: any) => {
-      if (data) {
-        alert('permisos guardados correctamente');
-      } else {
-        alert('Ha ocurrido un error');
-      }
-      this.closeDialog();
-    });
+  changeViewPassword(){
+    this.viewPass = this.viewPass? false: true;
   }
 
   closeDialog() {

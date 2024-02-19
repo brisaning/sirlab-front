@@ -34,6 +34,9 @@
                                     <mat-label>Nombre del responsable</mat-label>
                                     <input matInput type="text" formControlName="responsable" placeholder="Nombre Apellido">
                                     <mat-error *ngIf="responsableForm.get('responsable')?.hasError('required')">Campo requerido</mat-error>
+                                    <mat-error *ngIf="responsableForm.get('responsable')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                                    <mat-error *ngIf="responsableForm.get('responsable')?.hasError('maxlength')">El campo debe tener máximo 30 caracteres</mat-error>
+                                    <mat-error *ngIf="responsableForm.get('responsable')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
 
                                 </mat-form-field>
                             </div>
@@ -42,7 +45,9 @@
                                     <mat-label>Cargo</mat-label>
                                     <input matInput type="text" formControlName="cargo" placeholder="Cargo 1">
                                     <mat-error *ngIf="responsableForm.get('cargo')?.hasError('required')">Campo requerido</mat-error>
-                                    <mat-error *ngIf="responsableForm.get('cargo')?.hasError('minlength')">La contraseña debe tener al menos 6 caracteres</mat-error>
+                                    <mat-error *ngIf="responsableForm.get('cargo')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
+                                    <mat-error *ngIf="responsableForm.get('cargo')?.hasError('maxlength')">El campo debe tener máximo 30 caracteres</mat-error>
+                                    <mat-error *ngIf="responsableForm.get('cargo')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                                 </mat-form-field>
                             </div>
                         </div>
@@ -70,17 +75,27 @@
                         <div class="col-4">
                             <label>Documento Solicitud de acreditación</label><br>
                         </div>
-                        <div class="col-6">
+                        <div class="col-6" *ngIf="origen != 'verSolicitud'">
                             <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'documentoSolicituAcreditacion')"></app-file-input>
+                        </div>
+                        <div class="col-6" *ngIf="origen == 'verSolicitud'">
+                            {{documentoSolicituAcreditacion}}
                         </div>
                     </div>
 
-                    <div class="row">
-                        <div class="col-8"></div>
-                        <div class="col-4">
-                            <button mat-stroked-button color="primary" class="btnSgt" (click)="enviar()"> Finalizar </button>
+                    <div class="row mt-5">
+                        <div class="col-6">
+                            <button mat-stroked-button color="primary" class="btnCancel" (click)="atras()">ATRÁS</button>
+                        </div>
+                        <div class="col-6">
+                            <button mat-stroked-button color="primary" class="btnSgt" (click)="enviar('No')"> Finalizar </button>
                         </div>
 
+                    </div>
+
+                    <div *ngIf="1!==1">
+                        <br> <br>
+                        <app-base64-to-file [base64String]="base64File" fileName="archivo.pdf"></app-base64-to-file>
                     </div>
 
                 </div>
@@ -105,7 +120,16 @@
     </div>
     <div class="row m5">
         <div class="col-12 buttonFullStyle">
-            <a mat-button routerLink="/dashboardOEC">Volver a principal</a>
+            <a mat-button (click)="finalizar()">Volver a principal</a>
         </div>
     </div>
 </div>
+
+<ng-template #delete>
+    <h1 mat-dialog-title>¿Está Esta Seguro que desea enviar la solicitud?</h1>
+    <div mat-dialog-content> Tenga en cuenta que una vez enviada la solicitud, esta ya no podrá ser modificada. </div>
+    <div mat-dialog-actions>
+        <button mat-button (click)="enviar('Si')">Aceptar</button>
+        <button mat-button mat-dialog-close>Cerrar</button>
+    </div>
+</ng-template>

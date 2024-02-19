@@ -40,17 +40,41 @@
     <h1 mat-dialog-title> {{action}} Variable</h1>
     <div mat-dialog-content>
         <form [formGroup]="parametersForm">
-            <mat-form-field>
+            <p>
+              <mat-form-field>
+                <mat-label>Nombre</mat-label>
                 <input matInput placeholder="Nombre nueva variable" formControlName="descripcion" />
                 <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('required')">Campo requerido</mat-error>
                 <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('minlength')">El campo debe tener al menos 6 caracteres</mat-error>
-                <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
-            </mat-form-field>
+                <mat-error *ngIf="parametersForm.get('descripcion')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+              </mat-form-field>
+            </p>
+          
+            <p>
+              <mat-form-field appearance="outline">
+                <mat-label>Factor equivalente</mat-label>
+                <input matInput placeholder="Factor equivalente" formControlName="factor" />
+                <mat-error *ngIf="parametersForm.get('factor')?.hasError('required')">Campo requerido</mat-error>
+                <mat-error *ngIf="parametersForm.get('factor')?.hasError('pattern')">Debe ser un número con 2 decimales p. ej. 0.23</mat-error>
+              </mat-form-field>
+            </p>
+          
+            <p>
+              <mat-form-field appearance="outline">
+                <mat-label>Variable agrupada</mat-label>
+                <mat-select formControlName="variableAgrupada">
+                  <mat-option *ngFor="let pregunta of selectOption" [value]="pregunta">{{pregunta}}</mat-option>
+                </mat-select>
+                <mat-error *ngIf="parametersForm.get('variableAgrupada')?.hasError('required')">Campo requerido</mat-error>
+              </mat-form-field>
+            </p>
+          
             <input type="hidden" formControlName="id">
-        </form>
-    </div>
-    <div mat-dialog-actions>
-        <button mat-button (click)="onSave()">Guardar</button>
-        <button mat-button mat-dialog-close>Cancelar</button>
+            <div mat-dialog-actions>
+                <button mat-button (click)="onSave()">Guardar</button>
+                <button mat-button mat-dialog-close>Cancelar</button>
+            </div>
+          </form>
+          
     </div>
 </ng-template>

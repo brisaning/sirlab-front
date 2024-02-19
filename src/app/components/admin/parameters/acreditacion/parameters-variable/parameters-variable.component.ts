@@ -33,10 +33,12 @@ export class ParametersVariableComponent {
   yourHeaders: any[] = [{ name: 'VARIABLE ', descripcion: 'descripcion' }];
   yourData: any[] = [];
 
+  selectOption = ['Si', 'No'];
+
   dataStatic: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2 },
-    { icon: 'add_circle', id: 1 },
+    { icon: 'edit', id: 2, msg: 'Editar'},
+    { icon: 'add_circle', id: 1, msg: 'nuevo párametro' },
   ];
   isLoading: boolean = false;
   description = '';
@@ -62,15 +64,17 @@ export class ParametersVariableComponent {
     private snackbarService: SnackbarService,
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(4), this.noSpecialCharsValidator()]],
+      descripcion: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
       id: ['', [Validators.nullValidator]],
+      factor: ['', [Validators.required, Validators.pattern(/^(-)?\d+\.\d{2}$/)]],
+      variableAgrupada: ['', [Validators.required]]
     });
     this.getUserData();
   }
 
   noSpecialCharsValidator() {
     return (control: { value: string; }) => {
-      const regex = /^[a-zA]+$/;
+      const regex = /^[a-zA-Z\s]+$/;
       const isValid = regex.test(control.value);
 
       return isValid ? null : { invalidChars: true };
@@ -132,27 +136,22 @@ export class ParametersVariableComponent {
           this.dataStatic = data;
           this.isLoading = true;
         } else {
-          alert('Error al realizar la consulta');
+          this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
         }
       });
   }
 
   createVariable() {
-    this.parametersForm.patchValue({
-      descripcion: '',
-      id: 0,
-    });
+    this.parametersForm.reset();
     this.action = 'Crear';
 
-    this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
+    this.openDialogWithTemplate(this.editTemplate, '450px', '400px');
   }
 
   onSearch() {
-    //console.log( this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>
       item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
-    console.log(this.yourData);
     this.tableComp.cargeData();
   }
 
@@ -176,31 +175,38 @@ export class ParametersVariableComponent {
       usuarioCreacion: this.rolUser + '-' + this.nameUser,
       usuarioModificacion: this.rolUser + '-' + this.nameUser,
       fechaModificacion: new Date(),
+      factor: this.parametersForm.value.factor,
+      variableAgrupada: this.parametersForm.value.variableAgrupada
     };
-
-    console.log(data);
-
     if (this.parametersForm.valid) {
       if (this.action == 'Crear') {
-        this.parametersService.InsertVariable(data).subscribe((data) => {
-          if (data) {
-            console.log(data);
-            alert('Registro creado correctamente');
-            this.getAllVariable();
-          } else {
-            alert('Ha ocurrido un error, por favor intenta màs tarde');
+        this.parametersService.InsertVariable(data).subscribe(
+          (response) => {
+            if (response.isSuccess) {
+              this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
+              this.getAllVariable();
+            } else {
+              this.snackbarService.open(response.messages, 'Error', 'error');
+            }
+          },
+          (error) => {
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
-        });
+        );
       } else if (this.action == 'Editar') {
-        this.parametersService.EditVariable(data).subscribe((data) => {
-          if (data) {
-            console.log(data);
-            alert('Registro creado correctamente');
-            this.getAllVariable();
-          } else {
-            alert('Ha ocurrido un error, por favor intenta màs tarde');
+        this.parametersService.EditVariable(data).subscribe(
+          (response) => {
+            if (response.isSuccess) {
+              this.snackbarService.open('Registro actualizado correctamente', 'Correcto', 'success');;
+              this.getAllVariable();
+            } else {
+              this.snackbarService.open(response.messages, 'Error', 'error');
+            }
+          },
+          (error) => {
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
-        });
+        );
       }
 
       this.parametersForm.reset();
@@ -236,7 +242,7 @@ export class ParametersVariableComponent {
         descripcion: actionElement.element.descripcion,
         id: actionElement.element.idVariable,
       });
-      this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
+      this.openDialogWithTemplate(this.editTemplate, '450px', '400px');
     }
   }
 }

@@ -50,7 +50,7 @@ export class ModulesComponent implements OnInit {
 
   data: showtabletRoles[] = [];
   dataStatic: showtabletRoles[] = [];
-  actions: actionTable[] = [{ icon: 'visibility', id: 3 }];
+  actions: actionTable[] = [{ icon: 'visibility', id: 3, msg:'Ver' }];
 
   constructor(
     private modSvc: ModulesService,
@@ -64,7 +64,6 @@ export class ModulesComponent implements OnInit {
         this.data = data.result.map((element) => {
           return { descripcion: element.descripcion.trim(), id: element.idRol };
         });
-        console.log(this.data);
         this.dataStatic = this.data;
         this.cdr.detectChanges();
         this.tableComp.cargeData();

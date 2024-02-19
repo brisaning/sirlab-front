@@ -24,6 +24,10 @@ import { FirmayEnvioComponent } from './forms/firmay-envio/firmay-envio.componen
 import { AlcanceComponent } from './forms/alcance/alcance.component';
 import { VariablesAsociadasComponent } from './forms/variables-asociadas/variables-asociadas.component';
 import { InformacionActividadesComponent } from './forms/informacion-actividades/informacion-actividades.component';
+import { MiorganizacionComponent } from './miorganizacion/miorganizacion.component';
+import { ConsultarComponent } from './miorganizacion/consultar/consultar.component';
+import { ConsultarAcreditacionComponent } from './acreditacion/consultar/consultar-acreditacion.component';
+import { ConsultarAutorizacionComponent } from './autorizacion/consultar/consultar-autorizacion.component';
 
 @NgModule({
   declarations: [
@@ -43,7 +47,11 @@ import { InformacionActividadesComponent } from './forms/informacion-actividades
     FirmayEnvioComponent,
     AlcanceComponent,
     VariablesAsociadasComponent,
-    InformacionActividadesComponent
+    InformacionActividadesComponent,
+    MiorganizacionComponent,
+    ConsultarComponent,
+    ConsultarAcreditacionComponent,
+    ConsultarAutorizacionComponent
   ],
   imports: [
     CommonModule,
@@ -57,7 +65,11 @@ import { InformacionActividadesComponent } from './forms/informacion-actividades
     SharedModule,
   ],
   exports: [
-    SimulatorComponent
+    SimulatorComponent,
+    MiorganizacionComponent,
+    ConsultarComponent,
+    ConsultarAcreditacionComponent,
+    ConsultarAutorizacionComponent
   ]
 })
-export class dashboardOecModule {}
+export class dashboardOecModule { }

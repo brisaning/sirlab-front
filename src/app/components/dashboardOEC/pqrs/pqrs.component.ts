@@ -37,22 +37,22 @@ export class PqrsComponent implements OnInit{
     this.pqrsForm = this.fb.group({
       type: ['', [Validators.required]],
       organizacionOec: ['', [Validators.required]],
-      name: ['', [Validators.required, Validators.minLength(6)]],
-      email: ['', [Validators.required, Validators.email]],
-      descripcion: ['', [Validators.required, Validators.minLength(6)]],
+      name: ['', [Validators.required, Validators.minLength(4)]],
+      email: ['', [Validators.required, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)]],
+      descripcion: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(200)]],
     });
   }
 
   ngOnInit(): void {
    this.getTipoQuejas();
-  // console.log(this.isAuthenticated);
+  console.log(this.isAuthenticated);
    this.pqrsForm.patchValue({
-    email: this.isAuthenticated.result.correoElectronico,
-    name: this.isAuthenticated.result.nombres + ' ' + this.isAuthenticated.result.apellidos,
+    email: this.isAuthenticated.result?.correoElectronico,
+    name: this.isAuthenticated.result?.nombres + ' ' + this.isAuthenticated.result?.apellidos,
     //organizacionOec: this.isAuthenticated.result.oec.idOrganizacion
-    organizacionOec: this.isAuthenticated.result.oec.razonSocial
+    organizacionOec: this.isAuthenticated.result?.oec?.razonSocial
   });
-  this.idOrganizacion= this.isAuthenticated.result.oec.idOrganizacion;
+  this.idOrganizacion= this.isAuthenticated.result?.oec?.idOrganizacion;
 
   }
 
@@ -86,7 +86,7 @@ export class PqrsComponent implements OnInit{
           promises.push(this.readFile(files[i], i));
         }
         else {
-          alert('solo es posible subir archivos .pdf');
+          this.snackbarService.open('solo es posible subir archivos .pdf', 'Error', 'error');
         }
       }
 
@@ -164,9 +164,9 @@ export class PqrsComponent implements OnInit{
       this.gnrSrv.InsertQuejas(dataSentPqrs).subscribe(
         (data:any)=>{
           if (data.isSuccess) {
-            alert('registro guardado correctamente');
+            this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
           } else {
-            alert('ha ocurrido un error, por favor intente mas tarde. ');
+            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
           }
         }
       )

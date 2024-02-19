@@ -42,7 +42,7 @@
           </mat-grid-tile>
           <mat-grid-tile [colspan]="1" [rowspan]="1">
             <mat-form-field class="select-field">
-              <mat-select placeholder="Tipo de solicitud" [(ngModel)]="selectedOptionTipoSolicitud"
+              <mat-select disableOptionCentering placeholder="Tipo de solicitud" [(ngModel)]="selectedOptionTipoSolicitud"
                 (ngModelChange)="onOptionTipoSolicitudChange($event)">
                 <mat-option *ngFor="let option of options_tipo_solicitud" [value]="option.value">{{ option.label
                   }}</mat-option>
@@ -51,7 +51,7 @@
           </mat-grid-tile>
           <mat-grid-tile [colspan]="1" [rowspan]="1">
             <mat-form-field class="select-field" *ngIf="selectedOptionTipoSolicitud === 'option2'">
-              <mat-select placeholder="Tipo de Organización" [(ngModel)]="idTipoOrganizacion"
+              <mat-select disableOptionCentering placeholder="Tipo de Organización" [(ngModel)]="idTipoOrganizacion"
                 (ngModelChange)="getParametersAut()">
                 <mat-option *ngFor="let option of options_tipo_org" [value]="option.idTipoOrganizacion">{{
                   option.descripcion }}</mat-option>
@@ -60,7 +60,7 @@
           </mat-grid-tile>
           <mat-grid-tile [colspan]="1" [rowspan]="1">
             <mat-form-field class="select-field" *ngIf="selectedOptionTipoSolicitud !== ''">
-              <mat-select placeholder="Ubicación OEC" [(value)]="selectedLocation">
+              <mat-select disableOptionCentering placeholder="Ubicación OEC" [(value)]="selectedLocation">
                 <mat-option value="Fuera de Bogotá">Fuera de Bogotá</mat-option>
                 <mat-option value="Dentro de Bogotá">Dentro de Bogotá</mat-option>
               </mat-select>
@@ -68,7 +68,7 @@
           </mat-grid-tile>
           <mat-grid-tile [colspan]="1" [rowspan]="1">
             <mat-form-field class="select-field" *ngIf="selectedOptionTipoSolicitud !== ''">
-              <mat-select placeholder="Tipo de cotización" [(ngModel)]="selectedOptionTipoCotizacion"
+              <mat-select disableOptionCentering placeholder="Tipo de cotización" [(ngModel)]="selectedOptionTipoCotizacion"
                 (ngModelChange)="onOptionTipoCotizacionChange($event)">
                 <mat-option value="suboption3">Por Días</mat-option>
                 <mat-option value="suboption4">Por Matriz</mat-option>

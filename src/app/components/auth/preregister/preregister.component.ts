@@ -25,7 +25,7 @@ export class PreregisterComponent {
      ) {
 
       this.preregisterForm = this.fb.group({
-        email: ['', [Validators.required, Validators.email]]
+        email: ['', [Validators.required, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)]]
       });
 
      }
@@ -38,11 +38,10 @@ export class PreregisterComponent {
       // console.log('Formulario válido:', this.preregisterForm.value);
       this.authSvc.preregister(this.preregisterForm.value.email).subscribe((data: any) => {
         if (data.isSuccess) {
-          console.log(data);
-          alert('Puede proceder a crear tu usuario');
+          this.snackbarService.open('Puede proceder a crear tu usuario', 'Info', 'info');
           this.route.navigate(['/auth/register'], { queryParams: { email: this.preregisterForm.value.email.toLowerCase() } });
         } else {
-          alert(data.messages);
+          this.snackbarService.open(data.messages, 'Error', 'error');
         }
       });
 

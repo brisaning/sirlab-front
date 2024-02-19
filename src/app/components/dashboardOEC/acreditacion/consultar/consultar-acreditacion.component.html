@@ -1,0 +1,62 @@
+<div class="content">
+    <div class="row">
+        <mat-tab-group>
+            <mat-tab label="Posibles conflictos de interés">
+                <mat-list>
+                    <mat-list-item>
+                        <li type="circle">¿Ha utilizado servicios de consultoría/asesoría para el establecimiento,
+                            mantenimiento, mejora del Sistema de Gestión? <mat-form-field>
+                                <input matInput [value]="data.servicioConsultoria ? 'SI':'NO'" disabled>
+                            </mat-form-field></li>
+                    </mat-list-item>
+                </mat-list>
+                <mat-divider></mat-divider>
+                <mat-list>
+                    <mat-list-item>
+                        <li type="circle">¿La auditoría interna del Sistema de Gestión la ha realizado por medio de
+                            auditor
+                            externo?<mat-form-field>
+                                <input matInput [value]="data.auditoriaInterna ? 'SI':'NO'" disabled>
+                            </mat-form-field></li>
+                    </mat-list-item>
+                </mat-list>
+                <mat-list>
+                    <mat-list-item><b class="text1">Información general</b></mat-list-item>
+                    <mat-list-item>Representante legal {{data.conflictoInteres.representanteLegal}}</mat-list-item>
+                    <mat-list-item>Tipo de persona {{data.conflictoInteres.tipoPersona}}</mat-list-item>
+                    <mat-list-item>Nombre acesor/consultor {{data.conflictoInteres.nombreAsesor}}</mat-list-item>
+                    <mat-list-item>Fecha informe final {{data.conflictoInteres.fechaInformeFinal |
+                        date: 'shortDate' }}</mat-list-item>
+                </mat-list>
+            </mat-tab>
+            <mat-tab label="Alcance">
+                <p class="l1"><mat-icon>view_list</mat-icon><label>Lista
+                        de variables
+                        agregadas</label></p><br> <app-tablet [data]="data.alcances.variablesAgrupadas"
+                    [headers]="headers"></app-tablet>
+            </mat-tab>
+            <mat-tab label="Talento humano"> <app-tablet [data]="data.talentoHumano.personalTh"
+                    [headers]="headersTh"></app-tablet> </mat-tab>
+            <mat-tab label="Firma">
+                <mat-list>
+                    <mat-list-item><b class="text1">Responsable del diligenciamiento de la solicitud</b></mat-list-item>
+                    <mat-list-item>Nombre del representante {{data.firma.nombreRepresentante}}</mat-list-item>
+                    <mat-list-item>Cargo {{data.firma.cargo}}</mat-list-item>
+                </mat-list>
+                <div class="container">
+                    <div class="pdf-icon">
+                        <mat-icon class="icon-display">picture_as_pdf</mat-icon>
+                        <div class="pdf-info">
+                            <p class="title"><b>Documento Solicitud de acreditación</b></p>
+                            <p class="filename">{{data.firma.documentoSolicitud}}</p>
+                        </div>
+                    </div>
+                    <a href={{data.firma.documentoSolicitud}} target="_blank" class="link-pdf">
+                        <button mat-stroked-button color="primary" id="download-btn">DESCARGAR
+                            DOCUMENTO<mat-icon>upload_file</mat-icon></button>
+                    </a>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+</div>
