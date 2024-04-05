@@ -744,6 +744,7 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
             if (dataEnv.paso1.idSolicitud == '0') {
               let tipo = this.tipoSolicitud == 1 ? 'acreditacion' : 'autorizacion';
               this.route.navigate([`/dashboardOEC/${tipo}/editarSolicitud/${this.idSolicitud}`]);
+              this.agregarNuevoFormulario2(this.dataInitForm2, 5);
             }
           }
         } else {
