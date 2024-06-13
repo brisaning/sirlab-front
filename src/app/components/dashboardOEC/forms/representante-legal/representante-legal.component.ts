@@ -292,6 +292,7 @@ export class RepresentanteLegalComponent implements OnInit {
         idMunicipioExpedicion: this.formRepresentanteLegal.value.ciudadExpidition,
         idDepartamentoResidencia: this.formRepresentanteLegal.value.deptoResidencia,
         idMunicipioResidencia: this.formRepresentanteLegal.value.ciudadResidencia,
+        idOrganizacion: this.formRepresentanteLegal.value.idOrganizacion,
         fechaCreacion: fechaFormateada,
         usuarioCreacion: this.IdUsuario.toString(),
         fechaModificacion: fechaFormateada,

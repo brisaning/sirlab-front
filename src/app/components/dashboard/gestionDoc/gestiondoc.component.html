@@ -308,8 +308,8 @@
             </mat-select>
           </mat-form-field>
         </mat-grid-tile>
-        <mat-grid-tile colspan="1" rowspan="1">
-          <mat-form-field appearance="outline">
+        <mat-grid-tile class= "enviarancho" colspan="2" rowspan="1">
+          <mat-form-field appearance="outline" >
             <mat-label>Enviar a</mat-label>
             <mat-select [formControl]="selectedOptionsUsuarios" multiple placeholder="Enviar a" required>
               <mat-option *ngFor="let option of options_usuarios_reenviar" [value]="option">{{
@@ -331,6 +331,8 @@
       sobre la revisión o actividad que estás realizando, de manera que el
       próximo responsable en el proceso pueda tenerlo en cuenta.
     </p>
+    
+    <app-snackbar></app-snackbar>
     <mat-form-field class="example-full-width">
       <textarea matInput placeholder="Observaciones del JR sobre la solicitud etc.."
         [(ngModel)]="observacionesGenerales" #obsv maxlength="300"></textarea>
@@ -591,4 +593,5 @@
       Cancelar
     </button>
   </div>
+
 </ng-template>

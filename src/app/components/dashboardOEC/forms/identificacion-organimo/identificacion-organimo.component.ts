@@ -211,7 +211,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       this.formIdentificacionOrganismo1.addControl('actividad1', this.fb.control('', Validators.required));
       this.formIdentificacionOrganismo1.addControl('actividad2', this.fb.control('', Validators.nullValidator));
       this.formIdentificacionOrganismo1.addControl('actividad3', this.fb.control('', Validators.nullValidator));
-      this.getAllActividad();
+      this.getAllActividadbyTipo(2);
       this.getOrganismoTipo();
     }
     
@@ -418,6 +418,17 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
 
   }
 
+
+  getAllActividadbyTipo(tipo: number) {
+    this.parametersService.getAllActividadbyTipo(tipo).subscribe((data) => {
+      if (data) {
+        this.typeActividad = data;
+      } else {
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
+      }
+    });
+
+  }
   onSubmit() { }
 
   async agregarNuevoFormulario2(datos: any = '', posci:number) {
@@ -578,7 +589,7 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
   }
 
   agregarActividad() {
-    if (this.contadorActividad.length < 3) {
+    if (this.contadorActividad.length < 6) {
       const nuevoIndice = this.contadorActividad.length + 1;
       const actividadControlName = `actividad${nuevoIndice}`;
 

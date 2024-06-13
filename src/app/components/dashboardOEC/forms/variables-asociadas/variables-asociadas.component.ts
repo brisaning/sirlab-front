@@ -187,7 +187,7 @@ export class VariablesAsociadasComponent {
   ngOnInit(): void {
     this.getDepto();
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
-    this.getAllActividad();
+    this.getAllActividadbyTipo();
     this.solicitudesSrv.setbtnFInalPaso1(false);
     this.solicitudesSrv.setFormValidity(false);
   }
@@ -204,6 +204,17 @@ export class VariablesAsociadasComponent {
 
   }
 
+  getAllActividadbyTipo() {
+    this.parametersService.getAllActividadbyTipo(2).subscribe((data) => {
+      if (data) {
+        this.typeActividad = data;
+      } else {
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
+      }
+      this.getAllClaseEquipo();
+    });
+
+  }
   getAllClaseEquipo() {
     this.parametersService.getAllClaseEquipo().subscribe((data) => {
       if (data) {
@@ -407,8 +418,8 @@ export class VariablesAsociadasComponent {
         soporte_acdemico: this.formActividadPersonal1.value.soporte_acdemico,
         soporte_experiencia : this.formActividadPersonal1.value.soporte_experiencia,
         soporte_curso: this.formActividadPersonal1.value.soporte_curso,
-        usuarioCreacion: this.IdUsuario,
-        usuarioModificacion: this.IdUsuario,
+        usuarioCreacion: '',
+        usuarioModificacion: '',
         idSolicitud: this.idSolicitud
       }
 
