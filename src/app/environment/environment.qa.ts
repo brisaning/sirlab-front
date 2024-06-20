@@ -1,7 +1,7 @@
 export const environment = {
   production : false,
-  urlBase: 'http://181.224.34.32:5003/seguridad/Api/',
-  urlBaseAdmin: 'http://181.224.34.32:5001/administracion/Api/',
-  urlBaseSolicitud: 'http://181.224.34.32:5002/solicitud/Api/',
-  urlFlujoTrabajo: 'http://181.224.34.32:5004/flujotrabajo/api/'
+  urlBase: 'http://172.206.250.152:5003/seguridad/Api/', // 'https://localhost:44397/api/',
+  urlBaseAdmin: 'http://172.206.250.152:5001/administracion/Api/', // 'https://localhost:44332/api/',
+  urlBaseSolicitud:'http://172.206.250.152:5002/solicitud/Api/', 
+  urlFlujoTrabajo: 'http://172.206.250.152:5004/flujotrabajo/api/'
 }

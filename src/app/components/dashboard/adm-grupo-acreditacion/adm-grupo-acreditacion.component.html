@@ -77,10 +77,10 @@
 <!--/ Templates Modals-->
 <ng-template #modal>
     <div mat-dialog-title class="modalTitle">
-        <mat-label class="label-modal"><mat-icon style="color: #0062A9">person</mat-icon>&nbsp;Agregar
+        <mat-label class="label-modal"><mat-icon style="color: #0062A9">person</mat-icon>&nbsp;Agregar-Editar
             acreditado</mat-label>
     </div>
-    <div mat-dialog-content class="modalContent">
+    <div mat-dialog-content>
         <p class="subtitle2">Por favor, complete la información general sobre el personal del equipo de acreditación.
             Además, suministre
             una descripción concisa del perfil educativo del individuo acreditado e incluya las funciones asociadas a
@@ -123,7 +123,7 @@
                     (click)="openModalAddPerfil()">AGREGAR PERFIL
                     PROFESIONAL<mat-icon>add</mat-icon></button></mat-grid-tile>
         </mat-grid-list><br><br>
-        <app-tablet [data]="estudios" [headers]="headersPerfilProf" [actions]="actionsPerfilProf"
+        <app-tablet  style="height: 100em;" [data]="estudios" [headers]="headersPerfilProf" [actions]="actionsPerfilProf"
             (actionClicked)="handleAction($event)"></app-tablet><br>
         <mat-grid-list cols="2" rowHeight="58px">
             <mat-grid-tile colspan="1" rowspan="1">
@@ -132,7 +132,7 @@
                     (click)="openModalAddCapacidades()">AGREGAR CAPACIDADES DE
                     ACREDITACIÓN<mat-icon>add</mat-icon></button></mat-grid-tile>
         </mat-grid-list><br><br>
-        <app-tablet [data]="variables" [headers]="headersCapacidades" [actions]="actionsCapacidades"
+        <app-tablet  style="height: 100em;" #tableVariables [data]="variables" [headers]="headersCapacidades" [actions]="actionsCapacidades"
             (actionClicked)="handleAction($event)"></app-tablet>
     </div>
     <div mat-dialog-actions class="modalActions">
@@ -149,7 +149,7 @@
     <div mat-dialog-title class="modalTitle">
         <mat-label class="label-modal"><mat-icon style="color: #0062A9">person</mat-icon>&nbsp;Acreditado</mat-label>
     </div>
-    <div mat-dialog-content class="modalContent">
+    <div mat-dialog-content >
         <p class="subtitle2">Perfil educativo del acreditado e incluya las funciones asociadas a dicho perfil, así como
             las capacidades acreditadas para llevar a cabo dichas funciones.</p>
         <mat-grid-list cols="2" rowHeight="90px">
@@ -180,8 +180,8 @@
                 </mat-form-field>
             </mat-grid-tile>
         </mat-grid-list><br><br><br>
-        <app-tablet [data]="estudios" [headers]="headersPerfilProf"></app-tablet><br>
-        <app-tablet [data]="variables" [headers]="headersCapacidades"></app-tablet>
+        <app-tablet  style="height: 100em;"  [data]="estudios" [headers]="headersPerfilProf"></app-tablet><br>
+        <app-tablet  style="height: 100em;"  [data]="variables" [headers]="headersCapacidades"></app-tablet>
     </div>
     <div mat-dialog-actions class="modalActions">
         <button mat-stroked-button color="primary" mat-dialog-close class="cancelButton">
