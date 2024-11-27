@@ -1,7 +1,7 @@
 export const environment = {
   production: true,
-  urlBase: 'http://181.224.34.32:4003/seguridad/Api/',
-  urlBaseAdmin: 'http://181.224.34.32:4001/administracion/Api/',
-  urlBaseSolicitud: 'http://181.224.34.32:4002/solicitud/Api/',
-  urlFlujoTrabajo: 'http://181.224.34.32:4004/flujotrabajo/api/'
+  urlBase: 'seguridad-api.sirlab-muletto.svc.cluster.local/Api/',
+  urlBaseAdmin: 'administracion-api.sirlab-muletto.svc.cluster.local/Api/',
+  urlBaseSolicitud: 'solicitud-api.sirlab-muletto.svc.cluster.local/Api/',
+  urlFlujoTrabajo: 'flujotrabajo-api.sirlab-muletto.svc.cluster.local/api/'
 };

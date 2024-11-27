@@ -1,7 +1,7 @@
 export const environment = {
    production: true,
-  urlBase: 'https://seguridad-api-sirlab-qa.apps.cldrh-infratec.ideam.gov.co/api/',
-  urlBaseAdmin: 'https://administracion-api-sirlab-qa.apps.cldrh-infratec.ideam.gov.co/api/',
-  urlBaseSolicitud: 'https://solicitud-api-sirlab-qa.apps.cldrh-infratec.ideam.gov.co/api/',
-  urlFlujoTrabajo: 'https://flujotrabajo-api-sirlab-qa.apps.cldrh-infratec.ideam.gov.co/api/'
+  urlBase: 'seguridad-api.sirlab-muletto.svc.cluster.local/api/',
+  urlBaseAdmin: 'administracion-api.sirlab-muletto.svc.cluster.local/api/',
+  urlBaseSolicitud: 'solicitud-api.sirlab-muletto.svc.cluster.local/api/',
+  urlFlujoTrabajo: 'flujotrabajo-api.sirlab-muletto.svc.cluster.local/api/'
 };
