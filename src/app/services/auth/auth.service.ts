@@ -50,7 +50,9 @@ export class AuthService {
     
     const data = { user:email, password:password };
 
-    return this.http.post<reponseAuth>(`${this.apiUrl}Usuarios/Autentication`, JSON.stringify(data), this.httpOptions).pipe(
+    console.log("Autenticando");
+
+    return this.http.post<reponseAuth>(`seguridad-api/Api/Usuarios/Autentication`, JSON.stringify(data), this.httpOptions).pipe(
       map((result) => {
         console.log(result);
         if (result.isSuccess || result.messages == 'El usuario no esta activo') {
