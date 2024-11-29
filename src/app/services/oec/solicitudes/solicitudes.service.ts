@@ -553,7 +553,7 @@ export class SolicitudesService {
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-          return response.result; // Devuelve la respuesta exitosa
+          return response; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }

@@ -120,6 +120,13 @@ export class MatricesInscripciondeVariablesComponent {
     this.IdUsuario = this.isAuthenticated?.result?.idUser;
     this.solicitudesSrv.setFormValidity(false);
       this.solicitudesSrv.setbtnFInalPaso1(false);
+      this.dataService.getSharedData().subscribe(
+        data=> {
+          debugger;
+         this.parameters = data;
+          
+        }
+      )
   }
 
   getParameters() {

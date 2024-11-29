@@ -136,7 +136,7 @@ export class UpdatepasswordComponent {
             console.log(data);
             if (data['isSuccess']) {
               this.snackbarService.open('Tu clave se ha actualizado exitosamente', 'Correcto', 'success');
-              this.route.navigate(['/dashboard']);
+              this.router.navigate(['/auth/login/']);
             } else {
               this.snackbarService.open(data.messages, 'Error', 'error');
             }

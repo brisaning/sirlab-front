@@ -432,7 +432,7 @@ export class UsersComponent {
         estado: 1,
         messages: 'mensajw',
         isSuccess: true,
-        contraseña: 'x',
+        contraseña: this.updatePasswordForm.value.NewPassword,
       };
     } else if (this.action == 'Activar' || this.action == 'UpdatePassword') {
       objRequestRegister = {
@@ -449,9 +449,8 @@ export class UsersComponent {
         messages: 'mensajw',
         isSuccess: true,
         contraseña:
-          this.action == 'Activar'
-            ? ''
-            : this.updatePasswordForm.value.NewPassword,
+          this.action == 'UpdatePassword'
+            ? this.updatePasswordForm.value.NewPassword:'',
       };
     }
 
@@ -472,6 +471,7 @@ export class UsersComponent {
       (this.action == 'Editar' && this.userForm.valid) ||
       this.action == 'UpdatePassword'
     ) {
+      debugger;
       this.authSvc.editUser(objRequestRegister).subscribe((data: any) => {
         if (data['isSuccess']) {
           this.getAllUser();
@@ -510,6 +510,7 @@ export class UsersComponent {
       this.updatePasswordForm.value.RepetNewPassword
     ) {
       this.action = 'UpdatePassword';
+
       this.editUserSubmit();
     } else {
       this.snackbarService.open('Las contraseñas ingresadas no coinciden', 'Error', 'error');

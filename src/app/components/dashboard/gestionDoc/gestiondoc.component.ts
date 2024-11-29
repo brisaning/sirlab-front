@@ -379,7 +379,7 @@ export class GestiondocComponent {
   }
 
   getUsuariosReenviar() {
-    this.docManagementService.getUsuariosReenviar(this.idActividad, this.idRol, this.idEstado, this.idestadoNuevo).subscribe((response: responseHttp) => {
+    this.docManagementService.getUsuariosReenviar(this.idActividad, this.idRol, this.idEstado, this.idestadoNuevo,this.idSolicitud).subscribe((response: responseHttp) => {
       this.options_usuarios_reenviar = response.result;
     })
   }
