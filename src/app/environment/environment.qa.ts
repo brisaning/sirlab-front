@@ -1,7 +1,7 @@
 export const environment = {
   production : false,
-  urlBase: 'seguridad-api/Api/',
-  urlBaseAdmin: 'administracion-api/Api/',
-  urlBaseSolicitud: 'solicitud-api/Api/',
-  urlFlujoTrabajo: 'flujotrabajo-api/api/'
+  urlBase: 'http://seguridad-api/Api/',
+  urlBaseAdmin: 'http://administracion-api/Api/',
+  urlBaseSolicitud: 'http://solicitud-api/Api/',
+  urlFlujoTrabajo: 'http://flujotrabajo-api/api/'
 }

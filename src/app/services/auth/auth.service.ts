@@ -52,7 +52,7 @@ export class AuthService {
 
     console.log("Autenticando");
 
-    return this.http.post<reponseAuth>(`seguridad-api/Api/Usuarios/Autentication`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<reponseAuth>(`${this.apiUrl}Usuarios/Autentication`, JSON.stringify(data), this.httpOptions).pipe(
       map((result) => {
         console.log(result);
         if (result.isSuccess || result.messages == 'El usuario no esta activo') {
