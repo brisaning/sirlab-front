@@ -15,6 +15,7 @@ import { ParametersService } from 'src/app/services/parameters/parameters.servic
 import { take } from 'rxjs/operators';
 import { el } from '@fullcalendar/core/internal-common';
 import { RFC_2822 } from 'moment';
+import { normalizePassiveListenerOptions } from '@angular/cdk/platform';
 
 @Component({
   selector: 'app-variables-asociadas',
@@ -413,14 +414,18 @@ export class VariablesAsociadasComponent {
         numeroIdentificacion: this.formActividadPersonal1.value.numeroIdentificacion,
         cargo : this.formActividadPersonal1.value.cargo,
         experiencia: this.formActividadPersonal1.value.experiencia,
-        formacionAcademica: this.formActividadPersonal1.value.formacionAcademica,
+        IdFormacionAcademica: this.formActividadPersonal1.value.formacionAcademica,
         cursoRelacionado: this.formActividadPersonal1.value.cursoRelacionado,
         soporte_acdemico: this.formActividadPersonal1.value.soporte_acdemico,
         soporte_experiencia : this.formActividadPersonal1.value.soporte_experiencia,
         soporte_curso: this.formActividadPersonal1.value.soporte_curso,
+         Descripcion : this.formActividadPersonal1.value.nombres,
         usuarioCreacion: '',
         usuarioModificacion: '',
-        idSolicitud: this.idSolicitud
+        idSolicitud: this.idSolicitud,
+        idActividad: 0,
+        
+
       }
 
 
@@ -429,12 +434,16 @@ export class VariablesAsociadasComponent {
         .InsertActividadPersonalSolicitud(info)
         .subscribe((data: any) => {
           console.log(data);
+          debugger;
           if (data.isSuccess) {
+            debugger;
             this.snackbarService.open('Datos guardados correctamente', 'Correcto', 'success');
             this.dataPersonal.push(info);
+            this.cdr.detectChanges();
+            this.tableComp.cargeData();
           // this.solicitudesSrv.setCurrentStep(4);
           } else {
-            this.snackbarService.open('Ha ocurrido un error, por favor intenta más tarde.', 'Error', 'error');
+            this.snackbarService.open(data.message, 'Error', 'error');
           }
         });
       }
@@ -551,16 +560,18 @@ export class VariablesAsociadasComponent {
   }
 
   GuardarPaso(){
-
+    debugger;
     if (this.contador==0 && this.data.length >0) {
       this.snackbarService.open('Correcto', 'Correcto', 'success');
       this.contador = 1;
     }
 
     else {
-
-    const fechaActual = new Date();
-    const fechaFormateada = fechaActual.toISOString();
+      const fechaActual = new Date();
+      const fechaFormateada = fechaActual.toISOString();
+      this.solicitudesSrv.setCurrentStep(4);
+    }
+    /* VAP coreccion 24/09/2024 Hora 11:39 pm
     if (this.dataPersonal.length>0) {
       let data = {
         personal: this.dataPersonal,
@@ -571,9 +582,11 @@ export class VariablesAsociadasComponent {
         .InsertActividadPersonalSolicitud(data)
         .subscribe((data: any) => {
           console.log(data);
+          debugger;
           if (data.isSuccess) {
+            debugger;
             this.snackbarService.open('Datos guardados correctamente', 'Correcto', 'success');
-           this.solicitudesSrv.setCurrentStep(4);
+           
           } else {
             this.snackbarService.open('Ha ocurrido un error, por favor intenta más tarde.', 'Error', 'error');
           }
@@ -582,7 +595,7 @@ export class VariablesAsociadasComponent {
         this.snackbarService.open('Registra por lo menos una Actividad - Equipo.', 'Error', 'error');
       }
     }
-
+*/
     
 
   }

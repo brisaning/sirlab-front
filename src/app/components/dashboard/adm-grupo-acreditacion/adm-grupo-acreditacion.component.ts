@@ -11,6 +11,7 @@ import { Estudios, Expertos, Matriz, Variables } from 'src/app/models/expertos';
 import { SnackbarComponent } from 'src/app/shared/snackbar/snackbar.component';
 import { FormControl } from '@angular/forms';
 import * as moment from 'moment';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 
 const ELEMENT_DATA_EXPERTOS: Expertos[] = [];
@@ -23,6 +24,8 @@ const ELEMENT_DATA_ESTUDIOS: Estudios[] = [];
   styleUrls: ['./adm-grupo-acreditacion.component.scss']
 })
 export class AdmGrupoAcreditacionComponent {
+
+  
   checked = false;
   date = new FormControl(moment());
   idMatriz = 0;
@@ -65,7 +68,7 @@ export class AdmGrupoAcreditacionComponent {
   @ViewChild(SnackbarComponent)
   snackbar!: SnackbarComponent;
 
-  messageGeneral!: string;
+  message!: string;
   action!: string;
   panelClass!: string;
 
@@ -106,7 +109,8 @@ export class AdmGrupoAcreditacionComponent {
   constructor(
     private dialogService: DialogService,
     private parameterService: ParametersService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private snackBar: MatSnackBar
   ) {
   }
 
@@ -211,7 +215,7 @@ export class AdmGrupoAcreditacionComponent {
           this.contrato = response.experto.contrato;
           this.variables = response.variables;
           this.estudios = response.estudios;
-          this.fContrato = response.fechaContrato
+          this.fContrato = response.fechaContrato          
         }
       });
   }
@@ -241,7 +245,7 @@ export class AdmGrupoAcreditacionComponent {
 
   // Método para guardar datos al servidor
   insertExperto(accion: string) {
-    debugger;
+
     const fechaContrato = this.fContrato!.toISOString();
     const datos = {
       experto: {
@@ -264,7 +268,10 @@ export class AdmGrupoAcreditacionComponent {
     if (accion === 'add') {
       this.parameterService.insertExperto(datos).subscribe(
         (respuesta: any) => {
-          if (respuesta.messages = 'Proceso realizado éxitosamente.') {
+          if (respuesta.messages == 'Proceso realizado éxitosamente.') {
+            debugger;
+            this.resetData();
+            this.getAllExpertos();
             this.showMsg(respuesta.messages, 'info', 'info');
           } else {
             this.showMsg(respuesta.messages, 'info', 'info');
@@ -282,7 +289,12 @@ export class AdmGrupoAcreditacionComponent {
       this.parameterService.editExpertoVariable(datos).subscribe(
         (respuesta: any) => {
           if (respuesta.messages = 'Proceso realizado éxitosamente.') {
+           
+            this.resetData();
+            this.getAllExpertos();
             this.showMsg(respuesta.messages, 'info', 'info');
+
+            
           } else {
             this.showMsg(respuesta.messages, 'info', 'info');
           }
@@ -292,7 +304,7 @@ export class AdmGrupoAcreditacionComponent {
         }
       );
     }
-    this.resetData();
+   
   }
 
   resetData() {
@@ -309,12 +321,12 @@ export class AdmGrupoAcreditacionComponent {
 
 
   showMsg(message: string, action: string, panelClass: string) {
-    this.messageGeneral = message;
+    this.message = message;
     this.action = action;
     this.panelClass = panelClass;
 
-    this.cdr.detectChanges(); // Forzar una actualización del ciclo de detección de cambios
-
+    //this.cdr.detectChanges(); // Forzar una actualización del ciclo de detección de cambios
+   
     this.snackbar.openSuccessSnackBar();
   }
 

@@ -1,5 +1,5 @@
 <div class="content">
-    <app-snackbar *ngIf="!isLoading" [message]="messageGeneral" [action]="action"
+    <app-snackbar  [message]="message" [action]="action"
         [panelClass]="panelClass"></app-snackbar>
     <div class="row">
         <div class="div-title">
@@ -51,8 +51,8 @@
                     <tr *ngFor="let parameter of expertos; index as i">
                         <td>
                             {{ parameter.contrato }}
-                        </td>
-                        <td>{{ parameter.fContrato }}</td>
+                        </td>                        
+                        <td>{{ parameter.fContrato | date: 'yyyy-MM-dd' }}</td>
                         <td>{{ parameter.nombre }}</td>
                         <td>{{ parameter.apellido }}</td>
                         <td>

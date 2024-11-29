@@ -16,7 +16,7 @@ export class SnackbarComponent {
 
   // Snackbar that opens with success background
   openSuccessSnackBar() {
-    this._snackBar.open(this.message, this.action, {
+      this._snackBar.open(this.message, this.action, {
       verticalPosition: 'top',
       horizontalPosition: 'center',
       duration: 3000,

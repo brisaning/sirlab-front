@@ -132,9 +132,9 @@ export class DocManagementService {
       );
   }
 
-  getUsuariosReenviar(IdActividad: number, IdRol: number, Idestado: number, IdestadoNuevo: number) {
+  getUsuariosReenviar(IdActividad: number, IdRol: number, Idestado: number, IdestadoNuevo: number,IdSolicitud: number) {
     return this.http
-      .get<responseHttp>(`${this.apiUrl}FlujoTrabajo/GetUsuariosReenviar/${IdActividad}/${IdRol}/${Idestado}/${IdestadoNuevo}`)
+      .get<responseHttp>(`${this.apiUrl}FlujoTrabajo/GetUsuariosReenviar/${IdActividad}/${IdRol}/${Idestado}/${IdestadoNuevo}/${IdSolicitud}`)
       .pipe(
         map((dataResult) => {
           return dataResult;
