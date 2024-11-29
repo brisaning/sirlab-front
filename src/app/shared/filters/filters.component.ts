@@ -104,6 +104,7 @@ export class FiltersComponent {
   }
 
   getParametrosByCriterio(idMatriz: any, idComponente: any, idActividad: any, idGrupo: any, idVariable: any, idTecnica: any, idMetodo: any): void {
+    debugger;
     this.parametersService.getParametrosByCriterio(idMatriz, idComponente, idActividad, idGrupo, idVariable, idTecnica, idMetodo)
       .subscribe((response: any) => {
         if (response) {

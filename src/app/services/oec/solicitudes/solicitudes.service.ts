@@ -549,11 +549,11 @@ export class SolicitudesService {
   }
 
   InsertActividadPersonalSolicitud(data:any){
-    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAcreditacion/InsertActividadPersonal`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/InsertActividadPersonal`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
           console.log('Respuesta de la API:', response);
-          return response.result; // Devuelve la respuesta exitosa
+          return response; // Devuelve la respuesta exitosa
         } else {
           return of(false);
         }

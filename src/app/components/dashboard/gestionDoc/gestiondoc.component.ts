@@ -279,7 +279,9 @@ export class GestiondocComponent {
     this.panelClass = panelClass;
 
     this.cdr.detectChanges(); // Forzar una actualización del ciclo de detección de cambios
-
+    this.snackbar.message = message;
+    this.snackbar.action = action;
+    this.snackbar.panelClass = panelClass;
     this.snackbar.openSuccessSnackBar();
   }
 
@@ -377,7 +379,7 @@ export class GestiondocComponent {
   }
 
   getUsuariosReenviar() {
-    this.docManagementService.getUsuariosReenviar(this.idActividad, this.idRol, this.idEstado, this.idestadoNuevo).subscribe((response: responseHttp) => {
+    this.docManagementService.getUsuariosReenviar(this.idActividad, this.idRol, this.idEstado, this.idestadoNuevo,this.idSolicitud).subscribe((response: responseHttp) => {
       this.options_usuarios_reenviar = response.result;
     })
   }
@@ -422,6 +424,7 @@ export class GestiondocComponent {
 
   // Método para enviar datos al servidor
   grabaWorkFlow() {
+
     // Acceder a los valores seleccionados
     const selectedValues = this.selectedOptionsUsuarios.value;
     console.log('Valores seleccionados:', selectedValues);
@@ -430,8 +433,9 @@ export class GestiondocComponent {
     } else {
       if (this.retirarDias === true) {
         this.diasAdicionales = -this.diasAdicionales;
+        
       }
-      const fechaDaysAdicFormat = this.diasAdicFecRad.toISOString();
+      const fechaDaysAdicFormat = this.diasAdicFecRad==undefined ? this.diasAdicFecRad.toISOString():null;
       const datos = {
         nroSolicitud: this.nroSolicitud,
         fechaEnvio: this.fechaEnvio,
@@ -484,20 +488,25 @@ export class GestiondocComponent {
         agenda: this.agendaTable
       };
 
-      this.docManagementService.grabaWorkFlow(datos).subscribe(
-        (respuesta: any) => {
+      this.docManagementService.grabaWorkFlow(datos).subscribe({
+        next: (respuesta: any) => {
           if (respuesta.messages = 'Proceso realizado éxitosamente.') {
-            this.showMsg(respuesta.messages, 'info', 'info');
-            //location.reload();
-          } else {
+            
+          this.showMsg(respuesta.messages, 'info', 'info');
+          location.reload;
+            } else {
             this.showMsg(respuesta.messages, 'info', 'info');
           }
         },
-        (error) => {
+        error: (error) => {
           console.error('Error en la solicitud POST', error);
         }
+      }
+
+
       );
     }
+    
   }
 
   // Método para asignar responsables automaticamente

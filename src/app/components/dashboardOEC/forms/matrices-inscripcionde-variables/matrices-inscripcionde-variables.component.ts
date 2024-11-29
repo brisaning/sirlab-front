@@ -120,6 +120,13 @@ export class MatricesInscripciondeVariablesComponent {
     this.IdUsuario = this.isAuthenticated?.result?.idUser;
     this.solicitudesSrv.setFormValidity(false);
       this.solicitudesSrv.setbtnFInalPaso1(false);
+      this.dataService.getSharedData().subscribe(
+        data=> {
+          debugger;
+         this.parameters = data;
+          
+        }
+      )
   }
 
   getParameters() {
@@ -225,8 +232,11 @@ export class MatricesInscripciondeVariablesComponent {
   }
 
   addElements() {
+    debugger;
     this.elementSolicitud.verMetodo = this.inscripcionVariablesForm.value.versionMetodo;
+    this.elementSolicitud.versionMetodo = this.inscripcionVariablesForm.value.versionMetodo;
     this.elementSolicitud.interTrabajo = this.inscripcionVariablesForm.value.interTrabajo;
+    this.elementSolicitud.intervaloTrabajo = this.inscripcionVariablesForm.value.interTrabajo;
     this.elementSolicitud.idTipoSolicitud = this.tipoSolicitud;
     this.elementSolicitud.index = this.elementsSolicitud.length + 1;
     this.elementsSolicitud.push(this.elementSolicitud);
@@ -261,11 +271,13 @@ export class MatricesInscripciondeVariablesComponent {
 
   // Método para insertar matriz
   InsertMatriz() {
+
     const datos = {
       idSolicitud: this.idSolicitud,
       IdTipoSolicitud: this.tipoSolicitud,
       usuarioCreacion: this.IdUsuario.toString(),
       detalle: this.elementsSolicitud,
+
     }
 
     this.solicitudesSrv

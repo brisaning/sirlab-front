@@ -11,6 +11,7 @@ import { Estudios, Expertos, Matriz, Variables } from 'src/app/models/expertos';
 import { SnackbarComponent } from 'src/app/shared/snackbar/snackbar.component';
 import { FormControl } from '@angular/forms';
 import * as moment from 'moment';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 
 const ELEMENT_DATA_EXPERTOS: Expertos[] = [];
@@ -23,6 +24,8 @@ const ELEMENT_DATA_ESTUDIOS: Estudios[] = [];
   styleUrls: ['./adm-grupo-acreditacion.component.scss']
 })
 export class AdmGrupoAcreditacionComponent {
+
+  
   checked = false;
   date = new FormControl(moment());
   idMatriz = 0;
@@ -47,6 +50,9 @@ export class AdmGrupoAcreditacionComponent {
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
 
+  @ViewChild('tableVariables')
+  tableCompVariables!: TabletComponent;
+
   @ViewChild('modal', { static: true })
   modalTemplate!: TemplateRef<any>;
 
@@ -62,7 +68,7 @@ export class AdmGrupoAcreditacionComponent {
   @ViewChild(SnackbarComponent)
   snackbar!: SnackbarComponent;
 
-  messageGeneral!: string;
+  message!: string;
   action!: string;
   panelClass!: string;
 
@@ -81,8 +87,8 @@ export class AdmGrupoAcreditacionComponent {
   ];
 
   headersCapacidades: headerTable[] = [
-    { name: 'MATRIZ', descripcion: 'matriz' },
-    { name: 'VARIABLE', descripcion: 'variables' }
+    { name: 'MATRIZ', descripcion: 'idmatriz' },
+    { name: 'VARIABLE', descripcion: 'variable' }
   ];
 
   actions: actionTable[] = [{ icon: 'visibility', id: 10 }, { icon: 'edit', id: 2 }, { icon: 'lock', id: 5 }];
@@ -103,7 +109,8 @@ export class AdmGrupoAcreditacionComponent {
   constructor(
     private dialogService: DialogService,
     private parameterService: ParametersService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private snackBar: MatSnackBar
   ) {
   }
 
@@ -177,12 +184,7 @@ export class AdmGrupoAcreditacionComponent {
     variable.idExperto = this.idExperto;    
     console.log(variable);
     this.variables.push(variable);
-    /*let indiceAReemplazar = this.variablesExperto.indexOf(variable);
-
-    if (indiceAReemplazar !== -1) {
-      this.variablesExperto.splice(indiceAReemplazar, 1, variable);
-    }
-    console.log(this.variablesExperto);*/
+    this.tableCompVariables.cargeData();
   }
 
   activaInactivaExperto(idExperto: number, valor: number) {
@@ -213,19 +215,23 @@ export class AdmGrupoAcreditacionComponent {
           this.contrato = response.experto.contrato;
           this.variables = response.variables;
           this.estudios = response.estudios;
+          this.fContrato = response.fechaContrato          
         }
       });
   }
 
   addPerfilProf() {
-    const perfilProf = {
+    const perfilProf : Estudios = {
       idExpertoEstudios: 0,
       idExperto: this.idExperto,
       titulo: this.titulo,
       año: this.anio,
       caminoPdf: ''
     }
+
     this.estudios.push(perfilProf);
+    this.tableComp.cargeData();
+
   }
 
   setMonthAndYear(normalizedMonthAndYear: moment.Moment, datepicker: MatDatepicker<moment.Moment>) {
@@ -239,10 +245,11 @@ export class AdmGrupoAcreditacionComponent {
 
   // Método para guardar datos al servidor
   insertExperto(accion: string) {
+
     const fechaContrato = this.fContrato!.toISOString();
     const datos = {
       experto: {
-        idExpertos: this.idExperto,
+        idExpertos: 0,
         nombre: this.nombre,
         apellido: this.apellido,
         direccion: this.direccion,
@@ -261,7 +268,10 @@ export class AdmGrupoAcreditacionComponent {
     if (accion === 'add') {
       this.parameterService.insertExperto(datos).subscribe(
         (respuesta: any) => {
-          if (respuesta.messages = 'Proceso realizado éxitosamente.') {
+          if (respuesta.messages == 'Proceso realizado éxitosamente.') {
+            debugger;
+            this.resetData();
+            this.getAllExpertos();
             this.showMsg(respuesta.messages, 'info', 'info');
           } else {
             this.showMsg(respuesta.messages, 'info', 'info');
@@ -274,10 +284,17 @@ export class AdmGrupoAcreditacionComponent {
     }
 
     if (accion === 'edit') {
+      debugger;
+      datos.experto.idExpertos = this.idExperto;
       this.parameterService.editExpertoVariable(datos).subscribe(
         (respuesta: any) => {
           if (respuesta.messages = 'Proceso realizado éxitosamente.') {
+           
+            this.resetData();
+            this.getAllExpertos();
             this.showMsg(respuesta.messages, 'info', 'info');
+
+            
           } else {
             this.showMsg(respuesta.messages, 'info', 'info');
           }
@@ -287,7 +304,7 @@ export class AdmGrupoAcreditacionComponent {
         }
       );
     }
-    this.resetData();
+   
   }
 
   resetData() {
@@ -304,12 +321,12 @@ export class AdmGrupoAcreditacionComponent {
 
 
   showMsg(message: string, action: string, panelClass: string) {
-    this.messageGeneral = message;
+    this.message = message;
     this.action = action;
     this.panelClass = panelClass;
 
-    this.cdr.detectChanges(); // Forzar una actualización del ciclo de detección de cambios
-
+    //this.cdr.detectChanges(); // Forzar una actualización del ciclo de detección de cambios
+   
     this.snackbar.openSuccessSnackBar();
   }
 
