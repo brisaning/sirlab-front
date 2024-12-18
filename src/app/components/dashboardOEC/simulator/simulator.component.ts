@@ -143,6 +143,7 @@ export class SimulatorComponent implements OnInit {
   }
 
   getParameters() {
+
     this.parametersService
       .getAllParametros()
       .subscribe((response: ApiResponseAcreditacion) => {
@@ -200,6 +201,7 @@ export class SimulatorComponent implements OnInit {
   onOptionTipoCotizacionChange(event: any) {
     console.log(event);
     console.log(this.selectedOptionTipoSolicitud);
+
     if (
       event !== 'suboption3' ||
       event !== 'suboption4' ||
@@ -289,7 +291,10 @@ export class SimulatorComponent implements OnInit {
 
   // Método para enviar datos al servidor
   sendSimuladorPorMatrizAcreditacion() {
+
+    this.updateTipoLugar();
     const datos = this.parametersAdd;
+
     this.simulatorService.setSimuladorPorMatrizAcreditacion(datos).subscribe(
       (respuesta: any) => {
         this.cantParameters = respuesta.result.cantidad;
@@ -304,6 +309,18 @@ export class SimulatorComponent implements OnInit {
       }
     );
   }
+
+  updateTipoLugar() {
+
+    this.parametersAdd = this.parametersAdd.map((item) => {
+      return {
+        ...item, 
+        tipoLugar: this.selectedLocation,
+      };
+    });
+  
+  }
+  
 
   deleteItem(item: any) {
     this.parametersAdd = this.parametersAdd.filter(e => e != item);
