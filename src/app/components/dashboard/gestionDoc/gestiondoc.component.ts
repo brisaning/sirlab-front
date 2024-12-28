@@ -93,7 +93,7 @@ export class GestiondocComponent {
   action!: string;
   panelClass!: string;
   isLoading: boolean = false;
-
+  
   @ViewChild(SnackbarComponent)
   snackbar!: SnackbarComponent;
 
@@ -493,7 +493,7 @@ export class GestiondocComponent {
           if (respuesta.messages = 'Proceso realizado éxitosamente.') {
             
           this.showMsg(respuesta.messages, 'info', 'info');
-          location.reload;
+          location.reload();
             } else {
             this.showMsg(respuesta.messages, 'info', 'info');
           }
@@ -502,11 +502,8 @@ export class GestiondocComponent {
           console.error('Error en la solicitud POST', error);
         }
       }
-
-
       );
     }
-    
   }
 
   // Método para asignar responsables automaticamente
