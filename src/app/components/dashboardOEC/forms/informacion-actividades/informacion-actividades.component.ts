@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, Input, OnInit, TemplateRef, ViewChild } f
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { authsState } from 'src/app/state/auth/auth.state';
-import { Actividades, Item, actionTable, headerTable } from 'src/app/core/models/general.model';
+import { Actividades, Equipos, Item, actionTable, headerTable } from 'src/app/core/models/general.model';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
@@ -22,6 +22,8 @@ export class InformacionActividadesComponent implements OnInit {
   @Input()
   idSolicitud!: string;
 
+  contador = 0;
+
   @ViewChild('createTalentoH', { static: true })
   createTalentoHumanoTemplate!: TemplateRef<any>;
 
@@ -30,6 +32,7 @@ export class InformacionActividadesComponent implements OnInit {
 
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
+  
 
   header: headerTable[] = [
     { name: 'actividad', descripcion: 'actividad' },
@@ -60,6 +63,7 @@ export class InformacionActividadesComponent implements OnInit {
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
   mostarFormActiPersonal = false;
   typeActividad: Actividades[] = [];
+  typeEquipo: Equipos[] = [];
   formacionAcademica: Item[] = [
     {
       id: 1,
@@ -124,15 +128,52 @@ export class InformacionActividadesComponent implements OnInit {
     this.mostarFormActiPersonal = this.tipoActividadOrg==1 ? true: false;
   }
 
-  getAllActividad() {
+    getAllActividad() {
     this.parametersService.getAllActividad().subscribe((data) => {
       if (data) {
-        this.typeActividad = data;
+        this.typeActividad = data; 
       } else {
         this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
       }
+      this.getAllClaseEquipo();
     });
+  }
 
+  getAllActividadbyTipo() {
+    this.parametersService.getAllActividadbyTipo(2).subscribe((data) => {
+      if (data) {
+        this.typeActividad = data; 
+      } else {
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
+      }
+      this.getAllClaseEquipo(); 
+    });
+  }
+  getAllClaseEquipo() {
+  this.parametersService.getAllClaseEquipo().subscribe((data) => {
+    if (data) {
+      this.typeEquipo = data;
+    } else {
+    }
+    });
+  } 
+
+  changeSelet(value:any, elementSelec:string){
+    console.log(0,value,elementSelec, this.formActividadPersonal );
+    if (elementSelec == 'Act') {
+      const actividadEncontrada = this.typeActividad.find(act => act.idActividad === value.value);
+     
+      this.formActividadPersonal.patchValue({
+        actividadName: actividadEncontrada?.descripcion
+      })
+    }
+    else if (elementSelec == 'Equipo') {
+      const equipo = this.typeEquipo.find(act => act.idClaseEquipo === value.value);
+     
+      this.formActividadPersonal.patchValue({
+        equipoName: equipo?.descripcion
+      })
+    }
   }
 
   handleAction(actionElement: any) {
@@ -289,52 +330,88 @@ export class InformacionActividadesComponent implements OnInit {
     });
   }
 
-  GuardarPaso(){
-    this.createArrPersonalData();
-    const fechaActual = new Date();
-    const fechaFormateada = fechaActual.toISOString();
-    if (this.data.length>0) {
-      let data = {
-        personal: this.arrPersonal,
-        "usuarioCreacion": this.IdUsuario.toString(),
-        "usuarioModificacion": this.IdUsuario
-      }
-      this.solicitudesSrv
-        .InsertTalentoHumanoSolicitud(data)
-        .subscribe((data: any) => {
-          console.log(data);
-          if (data.isSuccess) {
-            alert('Datos guardados exitosamente');
-            this.solicitudesSrv.setbtnFInalPaso1(true);
-            this.solicitudesSrv.setFormValidity(true);
-          } else {
-            this.snackbarService.open('Ha ocurrido un error ' + data.messages, 'Error', 'error');
-          }
-        });
-    } else {
-      this.snackbarService.open('Por favor agrega como mínimo un registro', 'Error', 'error');
-    }
-
-  }
-
-  atras(){
+  // Primeros botones 
+  clickAtras1(){
     this.solicitudesSrv.getCurrentStep().subscribe(currentStep => {
       this.solicitudesSrv.setCurrentStep(3);
     });
   }
 
-  siguiente(){
+  clickSiguiente1() {
     console.log(this.inclusionAct);
     if (this.inclusionAct == '') {
-      this.snackbarService.open('Por favor selecciona una opción para continuar', 'Advertencia', 'warning'); 
-    } else if(this.inclusionAct == 'Si') {
-      this.mostarFormActiPersonal = true;
+        this.snackbarService.open('Por favor selecciona una opción para continuar', 'Advertencia', 'warning'); 
+    } else if (this.inclusionAct == 'Si') {
+        this.mostarFormActiPersonal = true;
     } else if (this.inclusionAct == 'No') {
-      this.solicitudesSrv.getCurrentStep().subscribe(currentStep => {
-        this.solicitudesSrv.setCurrentStep(5);
-      });
+        this.solicitudesSrv.getCurrentStep().subscribe(currentStep => {
+            this.solicitudesSrv.setCurrentStep(5);
+        });
     }
+    this.GuardarPaso1();
+}
+
+  // Segundos botones
+  
+  clickAtras2() {
+    this.solicitudesSrv.getCurrentStep().pipe(
+      take(1)
+    ).subscribe(currentStep => {
+      console.log('mmmmmm', currentStep);
+      this.solicitudesSrv.setCurrentStep(currentStep - 1);
+    });
   }
+
+  clickSiguiente2() {
+    if (this.data.length > 0) {
+        this.contador = 1;
+    } else {
+        this.snackbarService.open('Ingresa por lo menos una actividad - equipo.', 'Error', 'error');
+    }
+    this.GuardarPaso2();
+}
+
+  GuardarPaso1() {
+    this.createArrPersonalData();
+    const fechaActual = new Date();
+    const fechaFormateada = fechaActual.toISOString();
+    
+    if (this.data.length > 0) {
+        let data = {
+            personal: this.arrPersonal,
+            "usuarioCreacion": this.IdUsuario.toString(),
+            "usuarioModificacion": this.IdUsuario.toString()
+        };
+
+        this.solicitudesSrv
+            .InsertTalentoHumanoSolicitud(data)
+            .subscribe((data: any) => {
+                console.log(data);
+                if (data.isSuccess) {
+                    alert('Datos guardados exitosamente');
+                    this.solicitudesSrv.setbtnFInalPaso1(true);
+                    this.solicitudesSrv.setFormValidity(true);
+                } else {
+                    this.snackbarService.open('Ha ocurrido un error ' + data.messages, 'Error', 'error');
+                }
+            });
+    } else {
+        this.snackbarService.open('Por favor agrega como mínimo un registro', 'Error', 'error');
+    }
+}
+
+// Método de guardado para clickSiguiente2
+GuardarPaso2() {
+    debugger;
+    if (this.contador == 0 && this.data.length > 0) {
+        this.snackbarService.open('Correcto', 'Correcto', 'success');
+        this.contador = 1;
+    } else {
+        const fechaActual = new Date();
+        const fechaFormateada = fechaActual.toISOString();
+        this.solicitudesSrv.setCurrentStep(5);
+    }
+}
 
   handleFileChange(base64File: string, namefile = '') {
     // Manejar el archivo en base64, por ejemplo, enviarlo al servidor
@@ -363,5 +440,13 @@ export class InformacionActividadesComponent implements OnInit {
   closeDialog() {
     this.dialogService.closeDialog(this.matDialogRef);
   }
+
+  atras(){
+    this.contador = 0;
+  }
+
+  siguiente(){
+    this.GuardarPaso2();
+  } 
 
 }
