@@ -30,7 +30,7 @@ export class AppComponent implements OnInit {
     this.authService.observeInactivityTimer().subscribe(() => {
       this.authService.logout();
       this.route.navigate(['/auth/login']);
-      this.snackbarService.open('La sessión se ha cerrado por falta de actividad.', 'Advertencia', 'warning');
+      this.snackbarService.open('La sesión se ha cerrado por falta de actividad.', 'Advertencia', 'warning');
       this.closeDialog();
     });
   }

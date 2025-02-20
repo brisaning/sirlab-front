@@ -110,7 +110,7 @@ export class InformacionActividadesComponent implements OnInit {
       nombres: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
       numeroIdentificacion: ['', [Validators.required, Validators.minLength(7), Validators.maxLength(10), Validators.pattern('^[0-9]*$'),]],
       cargo: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
-      experiencia:  ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50)]],
+      experiencia:  ['', [  Validators.required,  Validators.minLength(2), Validators.maxLength(50)]],
       formacionAcademica: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
       cursoRelacionado:  ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50)]],
       soporte_acdemico: ['', [Validators.required]],
