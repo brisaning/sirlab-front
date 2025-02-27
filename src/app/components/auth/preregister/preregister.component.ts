@@ -34,8 +34,6 @@ export class PreregisterComponent {
 
   onSubmit() {
     if (this.preregisterForm.valid) {
-      // Enviar los datos del formulario al servidor o realizar la autenticación aquí
-      // console.log('Formulario válido:', this.preregisterForm.value);
       this.authSvc.preregister(this.preregisterForm.value.email).subscribe((data: any) => {
         if (data.isSuccess) {
           this.snackbarService.open('Puede proceder a crear tu usuario', 'Info', 'info');

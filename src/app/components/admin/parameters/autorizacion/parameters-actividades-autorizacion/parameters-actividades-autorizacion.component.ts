@@ -148,11 +148,9 @@ export class ParametersActividadesAutorizacionComponent {
   }
 
   onSearch() {
-    console.log(this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>
       item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
-    console.log(this.yourData);
     this.tableComp.cargeData();
   }
 
@@ -164,11 +162,9 @@ export class ParametersActividadesAutorizacionComponent {
   }
 
   onSearch2() {
-    console.log(this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>
       item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
-    console.log(this.yourData);
     this.tableComp.cargeData();
   }
 
@@ -276,7 +272,6 @@ export class ParametersActividadesAutorizacionComponent {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 

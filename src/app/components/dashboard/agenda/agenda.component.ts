@@ -179,7 +179,6 @@ export class AgendaComponent {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 

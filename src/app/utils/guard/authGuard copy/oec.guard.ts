@@ -20,13 +20,11 @@ export class OecGuard {
     state: RouterStateSnapshot
   ): Observable<boolean> | Promise<boolean> | boolean => {
     const isAuthenticated = this.store.selectSnapshot(authsState);
-    //console.log(isAuthenticated);
     let rols = isAuthenticated.result.rols;
     let adminObjects = [];
     if (rols) {
         adminObjects = rols.filter((rol: { descripcion: string | string[]; }) => rol.descripcion.includes('OEC'));
     }
-    console.log(adminObjects)
     if (!rols) {
       this.router.navigate(['/auth/login/']);
       return false;

@@ -69,7 +69,6 @@ export class AcreditacionComponent {
    if (this.idSolicitud && this.idSolicitud!== '0' ) {
     let idSol = parseInt(this.idSolicitud);
     this.solicitudesSrv.getSolicitudAcreditacionById(idSol).subscribe((solicitud : any)=> {
-      console.log(solicitud);
       if (solicitud.result.existe){
         this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
         let paso = this.eliminarDecimalesYConvertirAString(solicitud.result.paso)
@@ -102,7 +101,6 @@ export class AcreditacionComponent {
       this.currentStep--;
       this.solicitudesSrv.setCurrentStep(this.currentStep);
     }
-    console.log(this.currentStep);
     this.textoBtnAtras =  this.currentStep==1? 'CANCELAR' : 'ATRÁS';
     this.textBtnSiguiente =  this.currentStep==7? 'FINALIZAR' : 'SIGUIENTE';
   }
@@ -114,7 +112,6 @@ export class AcreditacionComponent {
     } else {
       this.snackbarService.open('por favor diligencia el formulario para continuar', 'Error', 'error');
     }
-    console.log(this.currentStep);
     this.textoBtnAtras =  this.currentStep==1? 'CANCELAR' : 'ATRÁS';
     this.textBtnSiguiente =  this.currentStep==7? 'FINALIZAR' : 'SIGUIENTE';
   }

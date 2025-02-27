@@ -15,7 +15,6 @@ export class AuthGuardIsAdmin {
     state: RouterStateSnapshot
   ): Observable<boolean> | Promise<boolean> | boolean => {
     const isAuthenticated = this.store.selectSnapshot(authsState);
-    console.log(isAuthenticated);
     let rols = isAuthenticated.result.rols;
     let adminObjects = [];
     if (rols) {

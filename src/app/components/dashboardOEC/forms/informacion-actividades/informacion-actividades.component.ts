@@ -106,7 +106,8 @@ export class InformacionActividadesComponent implements OnInit {
     private parametersService: ParametersService
   ) {
     this.formActividadPersonal = this.fb.group({
-      actividad: ['', [  Validators.required ]],
+      actividad: ['', [Validators.required]],
+      actividadName: ['', [Validators.required]],
       nombres: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
       numeroIdentificacion: ['', [Validators.required, Validators.minLength(7), Validators.maxLength(10), Validators.pattern('^[0-9]*$'),]],
       cargo: ['', [  Validators.required,  Validators.minLength(3), Validators.maxLength(50) ]],
@@ -124,12 +125,11 @@ export class InformacionActividadesComponent implements OnInit {
   ngOnInit(): void {
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
     this.tipoActividadOrg = this.solicitudesSrv.getTipotipoOrganismo();
-    console.log('tipoActividadOrg', this.tipoActividadOrg);
     this.mostarFormActiPersonal = this.tipoActividadOrg==1 ? true: false;
   }
 
     getAllActividad() {
-    this.parametersService.getAllActividad().subscribe((data) => {
+    this.parametersService.getAllActividadbyTipo(2).subscribe((data) => {
       if (data) {
         this.typeActividad = data; 
       } else {
@@ -159,7 +159,6 @@ export class InformacionActividadesComponent implements OnInit {
   } 
 
   changeSelet(value:any, elementSelec:string){
-    console.log(0,value,elementSelec, this.formActividadPersonal );
     if (elementSelec == 'Act') {
       const actividadEncontrada = this.typeActividad.find(act => act.idActividad === value.value);
      
@@ -177,7 +176,6 @@ export class InformacionActividadesComponent implements OnInit {
   }
 
   handleAction(actionElement: any) {
-    console.log(actionElement.element);
      this.elementSelect= actionElement.element;
     if (Action.read === actionElement.action) {
       this.name = 'Talento Humano';
@@ -208,7 +206,6 @@ export class InformacionActividadesComponent implements OnInit {
       })
       .afterClosed()
       .subscribe((res) => {
-        //console.log(res);
       });
   }
 
@@ -230,13 +227,11 @@ export class InformacionActividadesComponent implements OnInit {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 
   addActividadPersonal(){
 
-    console.log(this.formActividadPersonal);
     if (this.formActividadPersonal.valid) {
       const fechaFormateada = this.formatFecha();
       const showFechaAux = fechaFormateada.split('T');
@@ -254,7 +249,6 @@ export class InformacionActividadesComponent implements OnInit {
         cursoRelacionado: this.formActividadPersonal.value.cursoRelacionado
       }
 
-      console.log(this.actividad, info);
       if (this.actividad == 'crear') {
         this.data.push(info);
       } else if(this.actividad == 'editar') {
@@ -301,7 +295,6 @@ export class InformacionActividadesComponent implements OnInit {
 
   getDataSolicitud() {
     let isSol = parseInt(this.idSolicitud);
-    console.log(isSol);
     this.solicitudesSrv
       .getIdentificacionOrganismoSolicitud(4, isSol, 1)
       .subscribe((data: any) => {
@@ -338,7 +331,6 @@ export class InformacionActividadesComponent implements OnInit {
   }
 
   clickSiguiente1() {
-    console.log(this.inclusionAct);
     if (this.inclusionAct == '') {
         this.snackbarService.open('Por favor selecciona una opción para continuar', 'Advertencia', 'warning'); 
     } else if (this.inclusionAct == 'Si') {
@@ -357,7 +349,6 @@ export class InformacionActividadesComponent implements OnInit {
     this.solicitudesSrv.getCurrentStep().pipe(
       take(1)
     ).subscribe(currentStep => {
-      console.log('mmmmmm', currentStep);
       this.solicitudesSrv.setCurrentStep(currentStep - 1);
     });
   }
@@ -386,7 +377,6 @@ export class InformacionActividadesComponent implements OnInit {
         this.solicitudesSrv
             .InsertTalentoHumanoSolicitud(data)
             .subscribe((data: any) => {
-                console.log(data);
                 if (data.isSuccess) {
                     alert('Datos guardados exitosamente');
                     this.solicitudesSrv.setbtnFInalPaso1(true);
@@ -414,8 +404,6 @@ GuardarPaso2() {
 }
 
   handleFileChange(base64File: string, namefile = '') {
-    // Manejar el archivo en base64, por ejemplo, enviarlo al servidor
-    //console.log('Archivo en base64:', base64File);
     if (base64File =='archivonovalido') {
       this.snackbarService.open('Selecciona un archivo de formato .pdf', 'Error', 'error');
       base64File ='';

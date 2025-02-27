@@ -77,7 +77,6 @@ export class AutorizacionComponent {
    if (this.idSolicitud && this.idSolicitud!== '0' ) {
     let idSol = parseInt(this.idSolicitud);
     this.solicitudesSrv.getSolicitudById_Auto(idSol).subscribe((solicitud : any)=> {
-      console.log('entro', solicitud);
       if (solicitud.result.existe){
         this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
         let paso = this.eliminarDecimalesYConvertirAString(solicitud.result.paso)
@@ -109,7 +108,6 @@ export class AutorizacionComponent {
       this.currentStep--;
       this.solicitudesSrv.setCurrentStep(this.currentStep);
     }
-    console.log(this.currentStep);
     this.textoBtnAtras =  this.currentStep==1? 'CANCELAR' : 'ATRÁS';
     this.textBtnSiguiente =  this.currentStep==7? 'FINALIZAR' : 'SIGUIENTE';
   }
@@ -121,7 +119,6 @@ export class AutorizacionComponent {
     } else {
       this.snackbarService.open('Por favor diligencia todos los campos del formulario y guarda para poder continuar', 'Advertencia', 'warning');
     }
-    console.log(this.currentStep);
     this.textoBtnAtras =  this.currentStep==1? 'CANCELAR' : 'ATRÁS';
     this.textBtnSiguiente =  this.currentStep==7? 'FINALIZAR' : 'SIGUIENTE';
   }

@@ -101,7 +101,6 @@ export class TalentoHumanoComponent implements OnInit {
 
   getDataSolicitud() {
     let isSol = parseInt(this.idSolicitud);
-    console.log(isSol);
     this.solicitudesSrv
       .ObtenerPersonal(isSol, this.tipoSolicitud)
       .subscribe((data: any) => {
@@ -114,7 +113,6 @@ export class TalentoHumanoComponent implements OnInit {
   }
 
   handleAction(actionElement: any) {
-    console.log(actionElement.element);
      this.elementSelect= actionElement.element;
      this.idTalento = this.elementSelect.index;
     if (Action.read === actionElement.action) {
@@ -148,7 +146,6 @@ export class TalentoHumanoComponent implements OnInit {
       })
       .afterClosed()
       .subscribe((res) => {
-        //console.log(res);
       });
   }
 
@@ -170,7 +167,6 @@ export class TalentoHumanoComponent implements OnInit {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 
@@ -197,7 +193,6 @@ export class TalentoHumanoComponent implements OnInit {
         fechaAutorizacion: fechaFormateada
       }
 
-      console.log(this.actividad, info);
       if (this.actividad == 'crear') {
         this.data.push(info);
       } else if(this.actividad == 'editar') {
@@ -272,7 +267,6 @@ export class TalentoHumanoComponent implements OnInit {
       this.solicitudesSrv
         .InsertTalentoHumanoSolicitud(data)
         .subscribe((data: any) => {
-          console.log(data);
           if (data.isSuccess) {
             this.snackbarService.open('Registro guardado correctamente', 'Correcto', 'success');
             this.solicitudesSrv.setCurrentStep(7);

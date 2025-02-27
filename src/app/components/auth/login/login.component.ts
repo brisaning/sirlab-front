@@ -50,11 +50,8 @@ export class LoginComponent implements OnInit {
 
   ngOnInit(): void {
     const storedToken = this.cookieService.get('S1r_');
-    console.log('storedToken', storedToken);
     if (storedToken) {
-      console.log('Token almacenado:', storedToken);
     } else {
-      console.log('No se encontró la cookie');
     }
   }
 
@@ -69,11 +66,9 @@ export class LoginComponent implements OnInit {
   }
 
   onSubmit() {
-    console.log(this.loginForm);
     if (this.loginForm.valid) {
       this.isLoading = true;
       // Enviar los datos del formulario al servidor o realizar la autenticación aquí
-      console.log('Formulario válido:', this.loginForm.value);
       this.authSvc
         .login(this.loginForm.value.email, this.loginForm.value.password)
         .subscribe({

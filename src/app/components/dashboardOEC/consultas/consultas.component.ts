@@ -92,7 +92,6 @@ export class ConsultasComponent {
     
     this.IdUsuario = this.isAuthenticated.result.idUser;
     this.solicitudesSrv.getAllSolicitudes(this.IdUsuario).subscribe((data: any) => {
-      console.log(data);
       if (data.result?.solicitud?.length>0) {
         this.data = data.result.solicitud.map((element: any, index: number) => {
           return {
@@ -107,7 +106,6 @@ export class ConsultasComponent {
            };
         });
         this.isLoading = true;
-        console.log(this.data);
         this.dataStatic = this.data;
         this.cdr.detectChanges();
         this.tableComp.cargeData();
@@ -191,7 +189,6 @@ export class ConsultasComponent {
       })
       .afterClosed()
       .subscribe((res) => {
-        //console.log(res);
       });
   }
 
@@ -207,7 +204,6 @@ export class ConsultasComponent {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 

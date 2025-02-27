@@ -50,11 +50,8 @@ export class AuthService {
     
     const data = { user:email, password:password };
 
-    console.log("Autenticando");
-
     return this.http.post<reponseAuth>(`${this.apiUrl}Usuarios/Autentication`, JSON.stringify(data), this.httpOptions).pipe(
       map((result) => {
-        console.log(result);
         if (result.isSuccess || result.messages == 'El usuario no esta activo') {
           this.saveStorageUser(result); 
           this.resetInactivityTimer();
@@ -162,7 +159,6 @@ export class AuthService {
   register(data: any) {
     return this.http.post<responseRegister>(`${this.apiUrl}Usuarios/Insertusuario`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
-        console.log('Respuesta de la API:', response);
         return response; // Devuelve la respuesta exitosa
       }),
       catchError((error) => {
@@ -180,7 +176,6 @@ export class AuthService {
       )
       .pipe(
         map((result) => {
-          console.log(result);
           return result;
         })
       );
@@ -198,7 +193,6 @@ export class AuthService {
 
   return this.http.post<reponseAuth>(`${this.apiUrl}Usuarios/ChangePassword`, JSON.stringify(dataSend), this.httpOptions).pipe(
     map((result) => {
-      console.log('Respuesta de la API:', result);
       if (result.isSuccess) {
        // this.store.dispatch(new LoginAction(result));
        this.store.dispatch(new UpdateActivateAction(1));
@@ -217,7 +211,6 @@ export class AuthService {
   editUser(data: any) {
     return this.http.post<responseRegister>(`${this.apiUrl}Usuarios/Editusuario`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
-        console.log('Respuesta de la API:', response);
         return response; // Devuelve la respuesta exitosa
       }),
       catchError((error) => {

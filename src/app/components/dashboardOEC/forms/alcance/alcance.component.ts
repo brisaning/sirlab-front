@@ -62,7 +62,6 @@ export class AlcanceComponent implements OnInit {
 
     this.solicitudesSrv.setFormValidity(true);
     this.solicitudesSrv.setbtnFInalPaso1(true);
-    console.log(this.idSolicitud);
     this.parametersService
       .getMatrizLaboratorioSolicitud(this.idSolicitud )
       .subscribe((response: any) => {
@@ -96,27 +95,25 @@ export class AlcanceComponent implements OnInit {
       .GetMatrizLaboratorio(isSol, 1)
       .subscribe((data: any) => {
         if (data !== undefined) {
-          console.log(data);
           this.yourData = data.result;
         } else {
 
         }
       });
   }
-
   onSearch() {
-    //console.log( this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>
-      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+      (item.matrizDescripcion ? item.matrizDescripcion.toLowerCase() : '').includes(this.searchTerm.toLowerCase()) ||
+      (item.componenteDescripcion ? item.componenteDescripcion.toLowerCase() : '').includes(this.searchTerm.toLowerCase()) ||
+      (item.actividadDescripcion ? item.actividadDescripcion.toLowerCase() : '').includes(this.searchTerm.toLowerCase())
     );
-    console.log(this.yourData);
     this.tableComp.cargeData();
   }
-
+  
   clearSearch() {
     this.searchTerm = '';
     this.yourData = this.dataStatic.filter((item) =>
-      item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
+      item.matrizDescripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
   }
 

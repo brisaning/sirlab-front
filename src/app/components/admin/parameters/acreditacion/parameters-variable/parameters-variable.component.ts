@@ -226,12 +226,10 @@ export class ParametersVariableComponent {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 
   handleAction(actionElement: any) {
-    console.log(actionElement);
     if (Action.create === actionElement.action) {
       this.router.navigate([
         `/admin/parametros-tecnica/${this.idParametro}/${this.idParametroMatriz}/${this.idComponente}/${this.idActividad}/${this.idParametroGrupo}/${actionElement.element.idVariable}`,

@@ -224,7 +224,6 @@ export class ParametersMethodComponent {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 

@@ -44,7 +44,6 @@ export class UsersService {
       )
       .pipe(
         map((response) => {
-          console.log('Respuesta de la API:', response);
           return response;
         }),
         catchError((error) => {
@@ -68,7 +67,6 @@ export class UsersService {
       )
       .pipe(
         map((response) => {
-          console.log('Respuesta de la API:', response);
           return response;
         }),
         catchError((error) => {
@@ -81,7 +79,6 @@ export class UsersService {
   AddRolUser(data: any) {
     return this.http.post<responseRegister>(`${this.apiUrl}Rol/InsertUsuarioRol`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
-        console.log('Respuesta de la API:', response);
         return response; // Devuelve la respuesta exitosa
       }),
       catchError((error) => {

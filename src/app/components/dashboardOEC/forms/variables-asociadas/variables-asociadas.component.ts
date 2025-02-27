@@ -227,18 +227,14 @@ export class VariablesAsociadasComponent {
   }
 
   getCities(element: any) {
-    console.log(element);
     let id = this.idDepetoSelect !== 0 ? element: element.value;
     this.gnralSrv.getCiudadByDeptoId(id).subscribe((data) => {
       if (data !== undefined) {
-        //console.log(data);
         this.cityList = data;
         if (this.idDepetoSelect !== 0) {
           this.getcitySelect();
         }
       } else {
-        // Manejar el caso de respuesta no exitosa aquí
-        //console.error('La solicitud no fue exitosa');
       }
     });
 
@@ -248,7 +244,6 @@ export class VariablesAsociadasComponent {
     this.gnralSrv.getCiudadByDeptoId(idDepartamento).subscribe((data:any) => {
       if (data !== undefined) {
         const ciudad = data.find((data: { idCiudad: number; }) => data.idCiudad === idCiudad);
-        console.log(ciudad);
         this.cityList = data;
         
         if (formulario=='ActividadEquipo') {
@@ -266,20 +261,16 @@ export class VariablesAsociadasComponent {
   getDepto() {
     this.gnralSrv.getAllDepartamento().subscribe((data) => {
       if (data !== undefined) {
-        //console.log(data);
         this.deptoList = data;
         if (this.idSolicitud !== '') {
           this.getDataSolicitud();
         }
       } else {
-        // Manejar el caso de respuesta no exitosa aquí
-        //console.error('La solicitud no fue exitosa');
       }
     });
   }
 
   getcitySelect() {
-    console.log( this.cityList, this.idCiudadSelect);
     this.formActividadPersonal.patchValue({
       ciudad: this.idCiudadSelect,
     });
@@ -299,7 +290,6 @@ export class VariablesAsociadasComponent {
   }
 
   changeSelet(value:any, elementSelec:string){
-    console.log(0,value,elementSelec, this.formActividadPersonal );
     if (elementSelec == 'Act') {
       const actividadEncontrada = this.typeActividad.find(act => act.idActividad === value.value);
      
@@ -317,7 +307,6 @@ export class VariablesAsociadasComponent {
   }
 
   handleAction(actionElement: any) {
-    console.log(actionElement.element);
     this.elementSelect= actionElement.element;
     if (Action.read === actionElement.action) {
       this.name = 'Marca Equipo';
@@ -357,7 +346,6 @@ export class VariablesAsociadasComponent {
   }
 
   handleAction2(actionElement: any) {
-    console.log(actionElement.element);
   }
 
   openDialogCustom(name: string, descr: string) {
@@ -368,7 +356,6 @@ export class VariablesAsociadasComponent {
       })
       .afterClosed()
       .subscribe((res) => {
-        //console.log(res);
       });
   }
 
@@ -396,13 +383,11 @@ export class VariablesAsociadasComponent {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 
 
   addActividadPersonal(){
-    console.log('addActividadPersonal', this.actividad, this.dataPersonal, this.formActividadPersonal1);
     if (this.formActividadPersonal1.valid) {
       const fechaFormateada = this.formatFecha();
       const showFechaAux = fechaFormateada.split('T');
@@ -433,10 +418,7 @@ export class VariablesAsociadasComponent {
         this.solicitudesSrv
         .InsertActividadPersonalSolicitud(info)
         .subscribe((data: any) => {
-          console.log(data);
-          debugger;
           if (data.isSuccess) {
-            debugger;
             this.snackbarService.open('Datos guardados correctamente', 'Correcto', 'success');
             this.dataPersonal.push(info);
             this.cdr.detectChanges();
@@ -455,7 +437,6 @@ export class VariablesAsociadasComponent {
         this.dataPersonal[index] = info;
       }
 
-      console.log(this.dataPersonal);
       this.cdr.detectChanges();
       this.tableComp.cargeData();
       this.closeDialog();
@@ -522,11 +503,10 @@ export class VariablesAsociadasComponent {
 
       this.data.push(data);
       this.tableComp.cargeData();
-/* 
+      /* 
       this.solicitudesSrv
         .InsertRegistroActividadEquipos(data)
         .subscribe((data: any) => {
-          console.log(data);
           if (data.isSuccess) {
             this.snackbarService.open('Registro guardado correctamente.', 'Correcto', 'success');
           } else {
@@ -546,7 +526,6 @@ export class VariablesAsociadasComponent {
     this.solicitudesSrv.getCurrentStep().pipe(
       take(1)
     ).subscribe(currentStep => {
-      console.log('mmmmmm', currentStep);
       this.solicitudesSrv.setCurrentStep(currentStep - 1);
     });
   }
@@ -581,7 +560,6 @@ export class VariablesAsociadasComponent {
       this.solicitudesSrv
         .InsertActividadPersonalSolicitud(data)
         .subscribe((data: any) => {
-          console.log(data);
           debugger;
           if (data.isSuccess) {
             debugger;

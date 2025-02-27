@@ -212,7 +212,6 @@ export class ParametersGroupsComponent {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 

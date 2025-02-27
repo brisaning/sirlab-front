@@ -133,7 +133,6 @@ export class MatricesInscripciondeVariablesComponent {
     this.parametersService
       .getAllParametros()
       .subscribe((response: ApiResponseAcreditacion) => {
-        // console.log(response.result.items[0]);
         if (response.result.items) {
           this.parameters = response.result.items.map((element) => {
             return {
@@ -170,7 +169,6 @@ export class MatricesInscripciondeVariablesComponent {
       .GetMatrizLaboratorio(isSol, 1)
       .subscribe((data: any) => {
         if (data !== undefined) {
-          console.log(data);
           this.elementsSolicitud = data.result;
         }
       });
@@ -191,7 +189,6 @@ export class MatricesInscripciondeVariablesComponent {
 
   onOptionTipoCotizacionChange() {
 
-    console.log(this.selectedOptionTipoSolicitud);
     this.getParameters();
     this.showCotizador = false;
     this.showTablesAcred = false;
@@ -204,7 +201,6 @@ export class MatricesInscripciondeVariablesComponent {
     if (Action.create === event.action) {
       this.parametersAdd.push(event.element);
       this.showTableMatrizAdd = true;
-      console.log(this.parametersAdd);
 
       this.tableComp.cargeData();
     }
@@ -221,13 +217,11 @@ export class MatricesInscripciondeVariablesComponent {
       })
       .afterClosed()
       .subscribe((res) => {
-        //console.log(res);
       });
   }
 
   showModal(e: any) {
     this.elementSolicitud = e.element;
-    console.log(this.elementSolicitud);
     this.openDialogWithTemplate(this.modalCantidadTemplate, '416px', '420px');
   }
 
@@ -240,7 +234,6 @@ export class MatricesInscripciondeVariablesComponent {
     this.elementSolicitud.idTipoSolicitud = this.tipoSolicitud;
     this.elementSolicitud.index = this.elementsSolicitud.length + 1;
     this.elementsSolicitud.push(this.elementSolicitud);
-    console.log(this.elementsSolicitud);
     this.showTableMatrizAdd = true;
     this.elementSolicitud = null;
   }
@@ -248,7 +241,6 @@ export class MatricesInscripciondeVariablesComponent {
   
 
   deleteItem(item: any) {
-    console.log(item);
     let index = item.index - 1;
     this.elementsSolicitud.splice(index, 1);
   }
@@ -265,7 +257,6 @@ export class MatricesInscripciondeVariablesComponent {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 
@@ -283,7 +274,6 @@ export class MatricesInscripciondeVariablesComponent {
     this.solicitudesSrv
       .InsertMatriz(datos)
       .subscribe((data: any) => {
-        console.log(data);
         if (data.isSuccess) {
           this.snackbarService.open('Datos guardados correctamente', 'Correcto', 'success');
           this.solicitudesSrv.setCurrentStep(5);

@@ -218,7 +218,6 @@ export class UsersComponent {
   getAllUser() {
     this.usrSvc.GetAllUser().subscribe((data: responsegetAllUser) => {
       if (data.result) {
-        //console.log(data.result);
         this.data = data.result.map((element) => {
           return {
             nombres: element.nombres.trim(),
@@ -236,7 +235,6 @@ export class UsersComponent {
             activate: element.estado,
           };
         });
-        // console.log(this.data);
         this.dataStatic = this.data;
         this.cdr.detectChanges();
         this.tableComp.cargeData();
@@ -247,7 +245,6 @@ export class UsersComponent {
   getTypeDocuments() {
     this.authSvc.getTypeDocument().subscribe((data) => {
       if (data !== undefined) {
-        //console.log(data);
         this.typeDocumentList = data;
       } else {
       }
@@ -257,7 +254,6 @@ export class UsersComponent {
   getCities() {
     this.gnralSrv.getTypeCities().subscribe((data) => {
       if (data !== undefined) {
-        //console.log(data);
         this.locateexpiditionList = data;
       } else {
       }
@@ -299,7 +295,6 @@ export class UsersComponent {
   }
 
   handleAction(actionElement: any) {
-    //console.log(actionElement);
     this.userSelect = actionElement.element;
     if (Action.read === actionElement.action) {
       this.openDialogCustom(
@@ -307,7 +302,6 @@ export class UsersComponent {
         actionElement.element.descripcion
       );
     } else if (Action.update === actionElement.action) {
-      //console.log(actionElement);
       this.action = 'Editar';
       this.userForm.patchValue({
         name: actionElement.element.nombres,
@@ -341,7 +335,6 @@ export class UsersComponent {
             this.relacionarRolesUser(data.result);
             this.openDialogWithTemplate(this.asignarRolesTemplate, '500px', '600px');
           } else {
-            console.log(data);
           }
         });
       });
@@ -364,9 +357,7 @@ export class UsersComponent {
 
   relacionarRolesUser(rolesUser: responseRolesResult[]) {
     for (let i = 0; i < this.dataRoles.length; i++) {
-      //console.log(this.permisions[i]);
       for (let j = 0; j < rolesUser.length; j++) {
-        // console.log(this.permisions[i], ResultPermis[j]);
         if (this.dataRoles[i].id === rolesUser[j].idRol) {
           this.dataRoles[i].selected = true;
           break; // Romper el bucle interno si se encuentra una coincidencia
@@ -397,7 +388,6 @@ export class UsersComponent {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 
@@ -409,7 +399,6 @@ export class UsersComponent {
       })
       .afterClosed()
       .subscribe((res) => {
-        //console.log(res);
       });
   }
 
@@ -453,8 +442,6 @@ export class UsersComponent {
             ? this.updatePasswordForm.value.NewPassword:'',
       };
     }
-
-    //console.log(objRequestRegister);
 
     if (this.action == 'Crear' && this.userForm.valid) {
       this.authSvc.register(objRequestRegister).subscribe((data: any) => {
@@ -531,7 +518,6 @@ export class UsersComponent {
       this.dataRoles[indexEncontrado].selected = false;
     }
 
-    // console.log(this.permisions);
   }
 
   changeRoles() {

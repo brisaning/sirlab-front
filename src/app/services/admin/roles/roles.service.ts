@@ -49,7 +49,6 @@ export class RolesService {
   registerRol(data: any) {//revisar back
     return this.http.post<any>(`${this.apiUrl}Rol/InsertRol`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
-        console.log('Respuesta de la API:', response);
         return response;
       }),
       catchError((error) => {
@@ -62,7 +61,6 @@ export class RolesService {
   editRol(data: any) {//revisar back
     return this.http.post<any>(`${this.apiUrl}Rol/EditRol`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
-        console.log('Respuesta de la API:', response);
         return response;
       }),
       catchError((error) => {
@@ -99,7 +97,6 @@ export class RolesService {
   InsertUsuarioRol(data: any) {//revisar back
     return this.http.post<any>(`${this.apiUrl}Rol/InsertUsuarioRol`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
-        console.log('Respuesta de la API:', response);
         return response;
       }),
       catchError((error) => {
@@ -112,7 +109,6 @@ export class RolesService {
   EditUsuarioRol(data: any) {//revisar back
     return this.http.post<any>(`${this.apiUrl}Rol/EditUsuarioRol`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
-        console.log('Respuesta de la API:', response);
         return response;
       }),
       catchError((error) => {
@@ -178,7 +174,6 @@ export class RolesService {
       return this.http.post<responseRegister>(`${this.apiUrl}Rol/InsertRolesSeguridad`, JSON.stringify(data), this.httpOptions).pipe(
         map((response) => {
           if (response.isSuccess) {
-            console.log('Respuesta de la API:', response);
           return response.result; // Devuelve la respuesta exitosa
           } else {
             return of(false);
@@ -209,7 +204,6 @@ export class RolesService {
   EditRolesSeguridad(data: any){
     return this.http.post<responseRegister>(`${this.apiUrl}Rol/EditRol`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
-        console.log('Respuesta de la API:', response);
         return response; // Devuelve la respuesta exitosa
       }),
       catchError((error) => {

@@ -45,7 +45,6 @@ export class PqrsComponent implements OnInit{
 
   ngOnInit(): void {
    this.getTipoQuejas();
-  console.log(this.isAuthenticated);
    this.pqrsForm.patchValue({
     email: this.isAuthenticated.result?.correoElectronico,
     name: this.isAuthenticated.result?.nombres + ' ' + this.isAuthenticated.result?.apellidos,
@@ -59,7 +58,6 @@ export class PqrsComponent implements OnInit{
   getTipoQuejas(){
     this.gnrSrv.getAllTipoQuejas().subscribe(data=>{
       if (data) {
-        //console.log(data);
         this.typeQueja = data.map((element) => {
           return {
             descripcion: element.descripcion.trim(),
@@ -92,8 +90,6 @@ export class PqrsComponent implements OnInit{
 
       Promise.all(promises)
         .then(() => {
-          // Aquí puedes manejar this.dataFile después de que se han cargado todos los archivos
-          //console.log(this.dataFile);
         })
         .catch(error => {
           console.error('Error al leer archivos:', error);
@@ -156,9 +152,6 @@ export class PqrsComponent implements OnInit{
       isSuccess: true,
       message:''
     }
-
-  //  console.log(this.pqrsForm);
-    console.log(dataSentPqrs);
 
     if (this.pqrsForm.valid) {
       this.gnrSrv.InsertQuejas(dataSentPqrs).subscribe(

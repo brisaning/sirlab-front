@@ -162,7 +162,6 @@ export class RolesComponent implements OnInit {
             detalle: element.detalle,
           };
         });
-        //console.log(this.data);
         this.dataStatic = this.data;
       }
     });
@@ -263,7 +262,6 @@ export class RolesComponent implements OnInit {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 
@@ -275,7 +273,6 @@ export class RolesComponent implements OnInit {
       })
       .afterClosed()
       .subscribe((res) => {
-        //console.log(res);
       });
   }
 
@@ -292,14 +289,11 @@ export class RolesComponent implements OnInit {
     } else {
       this.permisions[indexEncontrado].selected = false;
     }
-
-    // console.log(this.permisions);
   }
 
   getAllPermissions() {
     this.permSvc.getPermissions().subscribe((data: responseRoles) => {
       if (data.result) {
-        //console.log(data);
         this.permisions = data.result.map((element) => {
           return {
             descripcion: element.descripcion.trim(),
@@ -312,7 +306,6 @@ export class RolesComponent implements OnInit {
   }
 
   createRolSubmit() {
-    //console.log(this.action);
     this.roleForm.patchValue({
       id: 0,
     });
@@ -331,7 +324,6 @@ export class RolesComponent implements OnInit {
       this.rolesSvc
         .registerRol(dataForm)
         .subscribe((data: responseRolesResult) => {
-          console.log(data);
           if (data.isSuccess) {
             this.dataSelect.idRol = data.idRol;
             this.snackbarService.open(data.messages, 'Correcto', 'success');
@@ -400,12 +392,8 @@ export class RolesComponent implements OnInit {
       detalleRol: this.dataSelect.detalleRol,
       permisos: nuevoArray,
     };
-    console.log(dataAccess);
-    //console.log(this.permisions);
-    // console.log(this.dataAllRolesSeguridad);
 
     this.rolesSvc.InsertRolesSeguridad(dataAccess).subscribe((data) => {
-      console.log(data);
       if (data) {
         this.updatetablaPerm();
         this.closeDialog();
@@ -427,7 +415,6 @@ export class RolesComponent implements OnInit {
       (item) => item.descripcion
     );
     const resultado = descripcionesSeleccionadas.join(', \n');
-    // console.log(indexEncontrado, resultado);
 
     if (indexEncontrado != -1) {
       this.dataAllRolesSeguridad[indexEncontrado].desAcceso = resultado;
@@ -448,7 +435,6 @@ export class RolesComponent implements OnInit {
           arraAux.push(data);
         });
         //activo: number; desAcceso: string; desOpcion: number; idAcceso: number; idOpcion: number; idRol: number;
-        //console.log(this.dataAllRolesSeguridad);
         this.dataAllRolesSeguridad = arraAux;
         this.combinarArrModulos();
       }
@@ -458,7 +444,6 @@ export class RolesComponent implements OnInit {
   deleteRol() {
     this.rolesSvc.deleteRoles(this.rolSelect.idRol).subscribe((data) => {
       if (data) {
-        console.log(data);
         if (data.isSuccess) {
           this.snackbarService.open('Se ha eliminado el registro correctamente', 'Correcto', 'success');
           this.dataRol();
@@ -484,7 +469,6 @@ export class RolesComponent implements OnInit {
 
     const resultado: any = [];
     this.dataAllRolesSeguridad.forEach((obj) => {
-      console.log(obj );
       if (obj.activo =="Activo" ) {
         if (resultado[obj.idOpcion]) {
         resultado[obj.idOpcion].desAcceso += `, ${obj.desAcceso}`;
@@ -508,7 +492,6 @@ export class RolesComponent implements OnInit {
       .GetallRolesSeguridadxRol(id)
       .subscribe((data: responseRoles) => {
         if (data.result) {
-          //console.log(data.result);
           this.dataAllRolesSeguridad = data.result.map((element) => {
             return {
               desOpcion: element.desOpcion,
@@ -537,7 +520,6 @@ export class RolesComponent implements OnInit {
     this.dataSelect.descRol = this.roleForm.value.name;
     this.dataSelect.desOpcion = actionElement.element.desOpcion;
     this.dataSelect.detalleRol = this.roleForm.value.descripcion;
-    //console.log(actionElement)
     if (Action.update === actionElement.action) {
       this.action = 'Editar';
 
@@ -560,21 +542,18 @@ export class RolesComponent implements OnInit {
     this.rolesSvc
       .InactiveModulo(this.dataSelect.idRol, this.dataSelect.idOpcion)
       .subscribe((data) => {
-        //console.log(data);
       });
   }
 
   agruparpermisos(ResultPermis: responseRolesResult[]) {
     for (let i = 0; i < this.permisions.length; i++) {
-      //console.log(this.permisions[i]);
       for (let j = 0; j < ResultPermis.length; j++) {
-        // console.log(this.permisions[i], ResultPermis[j]);
         if (
           this.permisions[i].descripcion === ResultPermis[j].descripcion &&
           ResultPermis[j].activo == 1
         ) {
           this.permisions[i].selected = true;
-          break; // Romper el bucle interno si se encuentra una coincidencia
+          break;
         }
       }
     }
@@ -585,7 +564,6 @@ export class RolesComponent implements OnInit {
       .GetallRolesSeguridad(id_rol, id_modulo)
       .subscribe((data: responseRoles) => {
         if (data.result) {
-          console.log(data);
 
           let ResultPermis = data.result;
           this.agruparpermisos(ResultPermis);
@@ -596,7 +574,6 @@ export class RolesComponent implements OnInit {
   }
 
   changePermissions() {
-    //console.log(this.moduloSelect);
 
     if (this.action == 'asignarPermiso') {
       this.dataSelect.idOpcion = this.moduloSelect.id;

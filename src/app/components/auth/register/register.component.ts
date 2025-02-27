@@ -93,7 +93,6 @@ export class RegisterComponent {
 
   }
 
-
   ngOnInit() {
     this.getTypeDocuments();
     this.getCities();
@@ -102,11 +101,8 @@ export class RegisterComponent {
   getTypeDocuments() {
     this.authSvc.getTypeDocument().subscribe((data) => {
       if (data !== undefined) {
-        //console.log(data);
         this.typeDocumentList = data;
       } else {
-        // Manejar el caso de respuesta no exitosa aquí
-        //console.error('La solicitud no fue exitosa');
       }
     });
   }
@@ -114,11 +110,8 @@ export class RegisterComponent {
   getCities() {
     this.gnralSrv.getTypeCities().subscribe((data) => {
       if (data !== undefined) {
-        //console.log(data);
         this.locateexpiditionList = data;
       } else {
-        // Manejar el caso de respuesta no exitosa aquí
-        //console.error('La solicitud no fue exitosa');
       }
     });
   }
@@ -132,7 +125,6 @@ export class RegisterComponent {
       return;
     }
 
-    console.log('Formulario válido:', formattedDate, this.registerForm.value);
     const objRequestRegister = {
       idUsuario: 0,
       fechaRegistro: formattedDate,
