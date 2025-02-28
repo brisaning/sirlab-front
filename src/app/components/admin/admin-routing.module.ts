@@ -20,6 +20,7 @@ import { RolesComponent } from './roles/roles.component';
 import { UsersComponent } from './users/users.component';
 import { ParametersTarifasComponent } from './parameters/administracion/parameters-tarifas/parameters-tarifas.component';
 import { ParamterspordiasComponent } from './parameters/administracion/paramterspordias/paramterspordias.component';
+import { ParametrizacionComponent } from './parametrizacion/parametrizacion.component';
 
 const routes: Routes = [
   {
@@ -32,6 +33,7 @@ const routes: Routes = [
       { path: 'permissions', component: PermissionsComponent },
       { path: 'roles', component: RolesComponent },
       { path: 'parametros', component: ParametersComponent },
+      { path: 'parametrizacion', component: ParametrizacionComponent },
       {
         path: 'parametros-filtros',
         component: ParametersAllComponent,

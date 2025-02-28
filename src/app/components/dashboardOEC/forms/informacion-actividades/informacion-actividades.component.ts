@@ -367,7 +367,7 @@ export class InformacionActividadesComponent implements OnInit {
     const fechaActual = new Date();
     const fechaFormateada = fechaActual.toISOString();
     
-    if (this.data.length > 0) {
+    /* if (this.data.length > 0) { */
         let data = {
             personal: this.arrPersonal,
             "usuarioCreacion": this.IdUsuario.toString(),
@@ -385,9 +385,9 @@ export class InformacionActividadesComponent implements OnInit {
                     this.snackbarService.open('Ha ocurrido un error ' + data.messages, 'Error', 'error');
                 }
             });
-    } else {
+    /* } else {
         this.snackbarService.open('Por favor agrega como mínimo un registro', 'Error', 'error');
-    }
+    }*/
 }
 
 // Método de guardado para clickSiguiente2

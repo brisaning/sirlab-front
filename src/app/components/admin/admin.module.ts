@@ -30,6 +30,7 @@ import { ParametersMetodosAutorizacionComponent } from './parameters/autorizacio
 import { ParametersAllAutorizacionComponent } from './parameters/autorizacion/parameters-all-autorizacion/parameters-all-autorizacion.component';
 import { ParametersTarifasComponent } from './parameters/administracion/parameters-tarifas/parameters-tarifas.component';
 import { ParamterspordiasComponent } from './parameters/administracion/paramterspordias/paramterspordias.component';
+import { ParametrizacionComponent } from './parametrizacion/parametrizacion.component';
 
 @NgModule({
   declarations: [
@@ -53,7 +54,8 @@ import { ParamterspordiasComponent } from './parameters/administracion/paramters
     ParametersMetodosAutorizacionComponent,
     ParametersAllAutorizacionComponent,
     ParametersTarifasComponent,
-    ParamterspordiasComponent
+    ParamterspordiasComponent,
+    ParametrizacionComponent
   ],
   imports: [
     CommonModule,

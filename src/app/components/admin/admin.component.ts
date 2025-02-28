@@ -40,6 +40,11 @@ export class AdminComponent {
         title: "Gestión documental",
         path: "/dashboard",
         icon: "folder"
+      },
+      {
+        title: "Parametrizacion",
+        path: "parametrizacion",
+        icon: "local_atm"
       }
     ],
     'dashboard': [
