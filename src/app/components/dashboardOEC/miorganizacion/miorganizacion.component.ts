@@ -111,7 +111,6 @@ export class MiorganizacionComponent implements OnInit {
       this.currentStep--;
       this.solicitudesSrv.setCurrentStep(this.currentStep);
     }
-    console.log(this.currentStep);
     this.textoBtnAtras =  this.currentStep==1? 'CANCELAR' : 'ATRÁS';
     this.textBtnSiguiente =  this.currentStep==7? 'FINALIZAR' : 'SIGUIENTE';
   }
@@ -123,7 +122,6 @@ export class MiorganizacionComponent implements OnInit {
     } else {
       this.snackbarService.open('por favor diligencia el formulario para continuar', 'Error', 'error');
     }
-    console.log(this.currentStep);
     this.textoBtnAtras =  this.currentStep==1? 'CANCELAR' : 'ATRÁS';
     this.textBtnSiguiente =  this.currentStep==7? 'FINALIZAR' : 'SIGUIENTE';
   }

@@ -146,7 +146,6 @@ export class ParametersAllAutorizacionComponent {
   }
 
   onSearch() {
-    console.log(this.searchTerm.toLowerCase());
     this.parameters = this.dataStatic.filter(
       (item: any) =>
         item.matrizDescripcion
@@ -171,7 +170,6 @@ export class ParametersAllAutorizacionComponent {
           .toLowerCase()
           .includes(this.searchTerm.toLowerCase())
     );
- console.log(this.parameters);
     this.tableComp.cargeData();
 
   }
@@ -208,7 +206,6 @@ export class ParametersAllAutorizacionComponent {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 

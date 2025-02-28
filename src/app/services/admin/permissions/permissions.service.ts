@@ -47,7 +47,6 @@ export class PermissionsService {
   registerPermissions(data: any) {//revisar back
     return this.http.post<any>(`${this.apiUrl}Permisos/InsertPermiso`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
-        console.log('Respuesta de la API:', response);
         return response;
       }),
       catchError((error) => {
@@ -60,7 +59,6 @@ export class PermissionsService {
   editPermissions(data: any) {//revisar back
     return this.http.post<any>(`${this.apiUrl}Permisos/EditPermiso`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
-        console.log('Respuesta de la API:', response);
         return response;
       }),
       catchError((error) => {

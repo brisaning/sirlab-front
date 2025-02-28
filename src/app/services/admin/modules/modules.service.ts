@@ -35,7 +35,6 @@ export class ModulesService {
   registerModule(data: any) {//revisar back
     return this.http.post<any>(`${this.apiUrl}Permisos/InsertModulo`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
-        console.log('Respuesta de la API:', response);
         return response;
       }),
       catchError((error) => {
@@ -48,7 +47,6 @@ export class ModulesService {
   editModule(data: any) {//revisar back
     return this.http.post<any>(`${this.apiUrl}Permisos/EditModulo`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
-        console.log('Respuesta de la API:', response);
         return response;
       }),
       catchError((error) => {

@@ -460,7 +460,6 @@ export class ParametersService {
     return this.http.put<responseRegister>(`${this.apiUrl}Matriz/DeleteMatrizllena`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -479,7 +478,6 @@ export class ParametersService {
     return this.http.post<responseRegister>(`${this.apiUrl}Matriz/ActiveMatrizllena`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -606,7 +604,6 @@ export class ParametersService {
     return this.http.post<responseRegister>(`${this.apiUrl}Tecnica/InsertTecnica`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response) {
-          console.log('Respuesta de la API:', response);
           return response; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -624,7 +621,6 @@ export class ParametersService {
     return this.http.put<responseRegister>(`${this.apiUrl}Tecnica/EditTecnica`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -662,7 +658,6 @@ export class ParametersService {
     return this.http.post<responseRegister>(`${this.apiUrl}Parametros/EditTarifaById`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -680,7 +675,6 @@ export class ParametersService {
     return this.http.post<responseRegister>(`${this.apiUrl}Parametros/EditParametroDia`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -698,7 +692,6 @@ export class ParametersService {
     return this.http.post<responseRegister>(`${this.apiUrl}Matriz/ComponentesPorMatriz`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);

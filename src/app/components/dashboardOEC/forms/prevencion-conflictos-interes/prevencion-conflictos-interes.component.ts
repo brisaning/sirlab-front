@@ -126,12 +126,10 @@ export class PrevencionConflictosInteresComponent implements OnInit {
 
   getDataSolicitud() {
     let isSol = parseInt(this.idSolicitud);
-    console.log(isSol);
     this.solicitudesSrv
       .getConflictoInteres(4, isSol, this.tipoSolicitud)
       .subscribe((data: any) => {
         if (data !== undefined) {
-          console.log(data);
           this.organizarData(data);
           
           this.solicitudesSrv.setFormValidity(true);
@@ -191,7 +189,6 @@ export class PrevencionConflictosInteresComponent implements OnInit {
   }
 
   changeForm() {
-    console.log(this.formulariosDinamicos);
   }
 
   agregarNuevoFormulario(datos:any = '') {
@@ -211,7 +208,6 @@ export class PrevencionConflictosInteresComponent implements OnInit {
       });
 
       this.formulariosDinamicos.push(nuevoFormulario);
-      console.log('form', this.formulariosDinamicos);
     } else {
       this.snackbarService.open('Solo se permite agregar máximo 4 formularios', 'Error', 'error');
     }
@@ -234,7 +230,6 @@ export class PrevencionConflictosInteresComponent implements OnInit {
       });
 
       this.formulariosDinamicos2.push(nuevoFormulario);
-      console.log('form', this.formulariosDinamicos2);
     } else {
       this.snackbarService.open('Solo se permite agregar máximo 4 formularios', 'Error', 'error');
     }
@@ -330,7 +325,6 @@ export class PrevencionConflictosInteresComponent implements OnInit {
       this.solicitudesSrv
         .InsertconflictosInteresSolicitud(data)
         .subscribe((data: any) => {
-          console.log(data);
           if (data.isSuccess) {
             this.snackbarService.open(data.messages, 'Correcto', 'success');
             if (evento == 'siguiente') {
@@ -344,12 +338,9 @@ export class PrevencionConflictosInteresComponent implements OnInit {
   }
 
   onSubmit() {
-    console.log(this.formulariosDinamicos);
   }
 
   next() {
-    console.log(this.formulariosDinamicos);
-    console.log(this.formulariosDinamicos2);
   }
 
   atras(){

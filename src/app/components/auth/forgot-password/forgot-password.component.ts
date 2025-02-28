@@ -53,6 +53,5 @@ export class ForgotPasswordComponent implements OnInit {
   }
 
   resolved(captchaResponse: string) {
-    console.log(`Resolved captcha with response: ${captchaResponse}`);
   }
 }

@@ -91,12 +91,10 @@ export class FirmayEnvioComponent implements OnInit {
 
   getDataSolicitud() {
     let isSol = parseInt(this.idSolicitud);
-    console.log(isSol);
     this.solicitudesSrv
       .getEnvioSolicitud(isSol, this.tipoSolicitud)
       .subscribe((data: any) => {
         if (data !== undefined) {
-          console.log(data);
           this.responsableForm.patchValue({
             responsable: data.result.responsable,
             cargo: data.result.cargo
@@ -111,7 +109,6 @@ export class FirmayEnvioComponent implements OnInit {
   descargarPDF() {
     let id = parseInt(this.idSolicitud);
     this.solicitudesSrv.getDescargaArchivo(15).subscribe((data: any) => {
-      console.log(this.apiUrl, data);
       let base64String = data.result.base64;
       const byteCharacters = atob(base64String);
       const byteNumbers = new Array(byteCharacters.length);
@@ -164,7 +161,6 @@ export class FirmayEnvioComponent implements OnInit {
         this.solicitudesSrv
           .InsertFirmaYenvioSolicitud(data)
           .subscribe((data: any) => {
-            console.log(data);
             if (data.isSuccess) {
               this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
               this.contador++;
@@ -201,7 +197,6 @@ export class FirmayEnvioComponent implements OnInit {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 

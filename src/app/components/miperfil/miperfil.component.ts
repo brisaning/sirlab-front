@@ -130,7 +130,6 @@ export class MiperfilComponent implements OnInit {
   getTypeDocuments() {
     this.authSvc.getTypeDocument().subscribe((data) => {
       if (data !== undefined) {
-        console.log(data);
         this.typeDocumentList = data;
       } 
     });
@@ -139,7 +138,6 @@ export class MiperfilComponent implements OnInit {
   getCities() {
     this.gnralSrv.getTypeCities().subscribe((data) => {
       if (data !== undefined) {
-        //console.log(data);
         this.locateexpiditionList = data;
         
         const ciudadExpedicion:any = this.locateexpiditionList.find(ciudad => ciudad.idCiudad === this.dataUser.idCiudad);
@@ -152,7 +150,6 @@ export class MiperfilComponent implements OnInit {
   getInfoPerfil() {
     this.authSvc.getInfoPerfil(this.dataUser.idUser).subscribe((data: any) => {
       if (data !== undefined) {
-        console.log('dataaa', data);
         this.dataUser = data;
       }
     });
@@ -217,7 +214,6 @@ export class MiperfilComponent implements OnInit {
       isSuccess: true,
       contraseña: 'x',
     };
-    console.log(objRequestRegister);
     this.authSvc.editUser(objRequestRegister).subscribe((data: any) => {
       if (data['isSuccess']) {
         //this.authSvc.saveStorageUser(data.result);

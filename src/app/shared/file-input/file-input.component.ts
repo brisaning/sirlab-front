@@ -36,7 +36,6 @@ export class FileInputComponent {
   }
 
   private isFileOfTypeAccepted(file: File): boolean {
-    //console.log(this.acceptedFileType, file);
 
     if (this.acceptedFileType == 'application/pdf' && file.name.includes(".pdf")) {
       return true;

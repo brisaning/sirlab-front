@@ -290,7 +290,6 @@ export class GestiondocComponent {
       .asignAllSolicitud(this.idUser)
       .subscribe((response: any) => {
         if (response.result) {
-          console.log(response.result);
           if (response.messages = 'Proceso realizado éxitosamente.') {
             this.showMsg('Se ha asignado correctamente al responsable para la evaluación de la solicitud.', 'info', 'info');
             location.reload();
@@ -415,7 +414,6 @@ export class GestiondocComponent {
     }
     if (Action.upload == event.action) {
       if (event.element.yagrabado == 1) {
-        console.log('item no editable');
       }
       this.elementDoc = event.element;
       this.openDialogWithTemplate(this.modalFileTemplate, '424px', '504px');
@@ -427,7 +425,6 @@ export class GestiondocComponent {
 
     // Acceder a los valores seleccionados
     const selectedValues = this.selectedOptionsUsuarios.value;
-    console.log('Valores seleccionados:', selectedValues);
     if (this.idestadoNuevo === 0) {
       this.showMsg("Debes seleccionar un Estado y Enviar a", 'info', 'info');
     } else {
@@ -517,7 +514,6 @@ export class GestiondocComponent {
 
     this.docManagementService.agendamientoAutomatico(datos).subscribe(
       (respuesta: any) => {
-        console.log('Solicitud POST exitosa', respuesta);
       },
       (error) => {
         console.error('Error en la solicitud POST', error);
@@ -529,7 +525,6 @@ export class GestiondocComponent {
   obtenerAcreditacionResumen() {
     this.docManagementService.obtenerAcreditacionResumen(this.idSolicitud).subscribe(
       (respuesta: any) => {
-        console.log('Solicitud POST exitosa', respuesta);
         this.dataSolicitudAc = respuesta.result;
       },
       (error) => {
@@ -542,7 +537,6 @@ export class GestiondocComponent {
   obtenerAutorizacionResumen() {
     this.docManagementService.obtenerAutorizacionResumen(this.idSolicitud).subscribe(
       (respuesta: any) => {
-        console.log('Solicitud POST exitosa', respuesta);
         this.dataSolicitudAu = respuesta.result;
       },
       (error) => {
@@ -612,7 +606,6 @@ export class GestiondocComponent {
 
   openModalAddRadicado(e: any) {
     if (e.element.yagrabado == 1) {
-      console.log('item no editable');
     }
     this.elementDoc = e.element;
     this.openDialogWithTemplate(this.modalTemplate, '444px', '544px');
@@ -630,7 +623,6 @@ export class GestiondocComponent {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 
@@ -659,7 +651,6 @@ export class GestiondocComponent {
   }
 
   addFileProcesoSolicitud() {
-    console.log(this.documentosdeProcesoSolicitudTable);
     this.showMsg("Adjunto modificado exitosamente", 'info', 'info');
   }
 }

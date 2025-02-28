@@ -117,7 +117,6 @@ export class RepresentanteLegalComponent implements OnInit {
 
   getDataSolicitud() {
     let isSol = parseInt(this.idSolicitud);
-    //console.log(isSol,this.tipoSolicitud);
     this.solicitudesSrv
       .getRepresentante(isSol, this.tipoSolicitud)
       .subscribe((data: any) => {
@@ -180,7 +179,6 @@ export class RepresentanteLegalComponent implements OnInit {
   }
 
   async getCities(element: any, origen='1', ciudad='0') {
-    console.log(element, ciudad);
     let IdDpep = origen=='1' ? element.value : element;
     return new Promise<void>((resolve, reject) => {
       this.gnralSrv.getCiudadByDeptoId(IdDpep).subscribe((data) => {
@@ -192,7 +190,6 @@ export class RepresentanteLegalComponent implements OnInit {
               ciudadExpidition: ciudad,
             });
           } else {
-            console.log(data);
             this.formRepresentanteLegal.patchValue({
               ciudadExpidition: this.cityList[0].idCiudad,
             }); 
@@ -207,12 +204,10 @@ export class RepresentanteLegalComponent implements OnInit {
   }
 
   getCities2(element: any, origen='1', ciudad='0') {
-    console.log(element, ciudad);
     let IdDpep = origen=='1' ? element.value : element;
     return new Promise<void>((resolve, reject) => {
       this.gnralSrv.getCiudadByDeptoId(IdDpep).subscribe((data) => {
         if (data !== undefined) {
-          //console.log(data);
           this.cityList2 = data;
           if (origen=='2') {
             this.formRepresentanteLegal.patchValue({
@@ -220,7 +215,6 @@ export class RepresentanteLegalComponent implements OnInit {
               ciudadResidencia: ciudad,
             });
           }else {
-            console.log(data);
             this.formRepresentanteLegal.patchValue({
               ciudadResidencia: this.cityList2[0].idCiudad,
             }); 
@@ -237,18 +231,14 @@ export class RepresentanteLegalComponent implements OnInit {
   getDepto() {
     this.gnralSrv.getAllDepartamento().subscribe((data) => {
       if (data !== undefined) {
-        //console.log(data);
         this.deptoList = data;
         this.deptoList2 = data;
       } else {
-        // Manejar el caso de respuesta no exitosa aquí
-        //console.error('La solicitud no fue exitosa');
       }
     });
   }
 
   formChange(event: any) {
-    console.log(this.formRepresentanteLegal);
     if (event === 'siguiente') {
     
       if (this.contador === 0 && this.formRepresentanteLegal.valid) {
@@ -277,7 +267,6 @@ export class RepresentanteLegalComponent implements OnInit {
   }
 
   registerPaso1() {
-    console.log('paSO 1');
     const fechaActual = new Date();
     const fechaFormateada = fechaActual.toISOString();
     let data = {
@@ -307,7 +296,6 @@ export class RepresentanteLegalComponent implements OnInit {
     this.solicitudesSrv
       .InsertRepresentanteLegalSolicitud(data)
       .subscribe((data: any) => {
-        console.log(data);
         if (data.isSuccess) {
           this.snackbarService.open('Registro guardado correctamente', 'Correcto', 'success');
           this.contador++;
@@ -362,7 +350,6 @@ export class RepresentanteLegalComponent implements OnInit {
     this.solicitudesSrv
       .InsertRepresentanteLegalSolicitud(data)
       .subscribe((data: any) => {
-        console.log(data);
         if (data.isSuccess) {
           this.snackbarService.open('Registro guardado correctamente', 'Correcto', 'success');
           this.solicitudesSrv.setCurrentStep(3);
@@ -374,8 +361,6 @@ export class RepresentanteLegalComponent implements OnInit {
   }
 
   handleFileChange(base64File: string, namefile = '') {
-    // Manejar el archivo en base64, por ejemplo, enviarlo al servidor
-    //console.log('Archivo en base64:', base64File);
     if (base64File =='archivonovalido') {
       this.snackbarService.open('Selecciona un archivo de formato .pdf', 'Error', 'error');
       base64File ='';

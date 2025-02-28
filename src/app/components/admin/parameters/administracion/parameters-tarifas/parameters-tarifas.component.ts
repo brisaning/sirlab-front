@@ -87,7 +87,6 @@ export class ParametersTarifasComponent {
   valor='';
 
   transformAmount(value: any) {
-    console.log(value);
     this.valor = value;
   }
 
@@ -144,7 +143,6 @@ export class ParametersTarifasComponent {
     this.yourData = this.dataStatic.filter((item: any) =>
       item.concepto.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
-    console.log(this.yourData); 
     this.tableComp.cargeData();
   }
 
@@ -227,7 +225,6 @@ export class ParametersTarifasComponent {
   }
 
   handleAction(actionElement: any) {
-    console.log(actionElement);
     if (Action.create === actionElement.action) {
       this.router.navigate([
         `/admin/parametros-componentes/${this.idParametro}/${actionElement.element.idMatriz}`,

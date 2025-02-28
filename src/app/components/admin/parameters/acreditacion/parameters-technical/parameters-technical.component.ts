@@ -219,7 +219,6 @@ export class ParametersTechnicalComponent {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 

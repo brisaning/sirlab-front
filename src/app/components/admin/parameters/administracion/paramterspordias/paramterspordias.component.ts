@@ -120,7 +120,6 @@ export class ParamterspordiasComponent {
     this.yourData = this.dataStatic.filter((item: any) =>
       item.concepto.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
-    console.log(this.yourData); 
     this.tableComp.cargeData();
   }
 
@@ -205,7 +204,6 @@ export class ParamterspordiasComponent {
   }
 
   handleAction(actionElement: any) {
-    console.log(actionElement);
     if (Action.create === actionElement.action) {
       this.router.navigate([
         `/admin/parametros-componentes/${this.idParametro}/${actionElement.element.idMatriz}`,

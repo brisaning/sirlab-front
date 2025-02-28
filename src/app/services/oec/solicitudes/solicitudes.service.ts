@@ -104,7 +104,6 @@ export class SolicitudesService {
     return this.http.post<responseRegister>(`${this.apiUrl}Solicitud/InsertSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -123,7 +122,6 @@ export class SolicitudesService {
     return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/editSolicitud/`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -141,9 +139,7 @@ export class SolicitudesService {
   DeleteSolicitud(data: any) {
     return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/EliminarSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
-        console.log(response);
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -210,7 +206,6 @@ export class SolicitudesService {
   getDescargaArchivo(id:number){
     return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/DescargaArchivo?IdSolicitud=${id}`).pipe(
       map((dataResult) => {
-        console.log(dataResult);
         return dataResult;
       })
     );
@@ -228,7 +223,6 @@ export class SolicitudesService {
     return this.http.post<responseRegister>(`${this.apiUrl}Solicitud/InsertSedesSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -247,7 +241,6 @@ export class SolicitudesService {
     return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/EditSedesSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -282,7 +275,6 @@ export class SolicitudesService {
     return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/InsertSolicitudAutorizacionPaso`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response) {
-          console.log('Respuesta de la API:', response);
           return response; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -301,7 +293,6 @@ export class SolicitudesService {
     return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/EditIdentificacionOrganismoSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -403,7 +394,6 @@ export class SolicitudesService {
     return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/InsertSolicitudRepresentante`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -422,7 +412,6 @@ export class SolicitudesService {
     return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/EditSedesSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -449,7 +438,6 @@ export class SolicitudesService {
     return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAcreditacion/InsertConflictoInteres`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -468,7 +456,6 @@ export class SolicitudesService {
     return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/EditSedesSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -495,7 +482,6 @@ export class SolicitudesService {
     return this.http.post<responseRegister>(`${this.apiUrl}Solicitud/InsertconMatrizSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -514,7 +500,6 @@ export class SolicitudesService {
     return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/EditMatrizSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -533,7 +518,6 @@ export class SolicitudesService {
     return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAcreditacion/InsertPersonal`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -552,7 +536,6 @@ export class SolicitudesService {
     return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/InsertActividadPersonal`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -570,7 +553,6 @@ export class SolicitudesService {
   InsertRegistroActividadEquipos(data:any){
     return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/InsertRegistroActividadEquipos`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
-          console.log('Respuesta de la API:', response);
           return response; // Devuelve la respuesta exitosa
       }),
       catchError((error) => {
@@ -593,7 +575,6 @@ export class SolicitudesService {
     return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/InsertTalentoHumanoSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -612,7 +593,6 @@ export class SolicitudesService {
     return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAcreditacion/EnvioSolicitudAcreditacion`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
         return response; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -631,7 +611,6 @@ export class SolicitudesService {
     return this.http.put<responseRegister>(`${this.apiUrl}Solicitud/InsertFirmaYenvioSolicitud`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
           return response.result; // Devuelve la respuesta exitosa
         } else {
           return of(false);
@@ -659,7 +638,6 @@ export class SolicitudesService {
     return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAcreditacion/InsertMatriz`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
         if (response.isSuccess) {
-          console.log('Respuesta de la API:', response);
         return response; // Devuelve la respuesta exitosa
         } else {
           return of(false);

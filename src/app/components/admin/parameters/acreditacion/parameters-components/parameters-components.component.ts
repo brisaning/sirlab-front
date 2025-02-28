@@ -208,12 +208,10 @@ export class ParametersComponentsComponent {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 
   handleAction(actionElement: any) {
-    console.log(actionElement);
     if (Action.create === actionElement.action) {
       if (this.idParametro == '1') {
         this.router.navigate([

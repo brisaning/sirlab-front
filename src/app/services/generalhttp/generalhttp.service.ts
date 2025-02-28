@@ -149,7 +149,6 @@ export class GeneralhttpService {
   InsertQuejas(data: any) {
     return this.http.post<ResponseTypeQuejas>(`${this.apiSolicitudes}Quejas/InsertarQueja`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
-        console.log('Respuesta de la API:', response);
         return response; // Devuelve la respuesta exitosa
       }),
       catchError((error) => {

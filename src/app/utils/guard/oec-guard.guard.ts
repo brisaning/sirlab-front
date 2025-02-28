@@ -19,8 +19,6 @@ export class oecGuardGuard {
     const isAuthenticated = this.store.selectSnapshot(authsState);
 
     const origin = next.data['origin'];
-    console.log(origin, isAuthenticated?.isSuccess, isAuthenticated?.result);
-
 
       if (isAuthenticated?.isSuccess && !isAuthenticated?.result.activo) {
         this.router.navigate(['/updatePassword/']);

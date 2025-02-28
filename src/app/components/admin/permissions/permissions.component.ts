@@ -61,7 +61,6 @@ export class PermissionsComponent {
         this.data = data.result.map((element) => {
           return { descripcion: element.descripcion.trim(), id: element.idRol, detalle: element.detalle, activate: element.activate };
         });
-        console.log(this.data);
         this.dataStatic = this.data;
         this.cdr.detectChanges();
         this.tableComp.cargeData();
@@ -102,7 +101,6 @@ export class PermissionsComponent {
       })
       .afterClosed()
       .subscribe((res) => {
-        //console.log(res);
       });
   }
 

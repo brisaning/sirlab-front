@@ -187,7 +187,6 @@ export class SimulatorComponent implements OnInit {
   }
 
   onOptionTipoSolicitudChange(event: any) {
-    console.log(event);
     if (event !== 'option1' || event !== 'option2') {
       this.showFondo = true;
       this.showAviso = false;
@@ -199,8 +198,6 @@ export class SimulatorComponent implements OnInit {
   }
 
   onOptionTipoCotizacionChange(event: any) {
-    console.log(event);
-    console.log(this.selectedOptionTipoSolicitud);
 
     if (
       event !== 'suboption3' ||
@@ -302,7 +299,6 @@ export class SimulatorComponent implements OnInit {
         this.daysModalTotal = respuesta.result.diasEvaluacion;
         this.cost = respuesta.result.valor;
         this.openDialogWithTemplate(this.modalTemplate, '515px', '604px');
-        console.log('Solicitud POST exitosa', respuesta);
       },
       (error) => {
         console.error('Error en la solicitud POST', error);
@@ -349,7 +345,6 @@ export class SimulatorComponent implements OnInit {
         this.daysModalTotal = respuesta.result.diasEvaluacion;
         this.cost = respuesta.result.valor;
         this.openDialogWithTemplate(this.modalTemplate, '515px', '604px');
-        console.log('Solicitud POST exitosa', respuesta);
       },
       (error) => {
         console.error('Error en la solicitud POST', error);
@@ -370,7 +365,6 @@ export class SimulatorComponent implements OnInit {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 }

@@ -111,7 +111,6 @@ export class MenuUserComponent implements OnInit{
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 
@@ -119,7 +118,6 @@ export class MenuUserComponent implements OnInit{
     if (show) {
       event.stopPropagation();
     }
-    //console.log(show);
   }
 
   RouterAdmin() {

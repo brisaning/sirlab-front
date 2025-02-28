@@ -133,11 +133,9 @@ export class ParametersMetodosAutorizacionComponent {
   }
 
   onSearch() {
-    //console.log( this.dataStatic);
     this.yourData = this.dataStatic.filter((item: any) =>
       item.descripcion.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
-    console.log(this.yourData);
     this.tableComp.cargeData();
   }
 
@@ -175,7 +173,6 @@ export class ParametersMetodosAutorizacionComponent {
       fechaModificacion: new Date(),
     };
 
-    console.log(data);
 
     if (this.parametersForm.valid) {
       if (this.action == 'Crear') {
@@ -215,7 +212,6 @@ export class ParametersMetodosAutorizacionComponent {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 
@@ -226,7 +222,6 @@ export class ParametersMetodosAutorizacionComponent {
         descripcion: actionElement.element.descripcion,
         id: actionElement.element.idMetodo,
       });
-      console.log(this.parametersForm);
       this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
     }
   }

@@ -182,7 +182,6 @@ export class AdmGrupoAcreditacionComponent {
 
   addVariable(variable: any) {
     variable.idExperto = this.idExperto;    
-    console.log(variable);
     this.variables.push(variable);
     this.tableCompVariables.cargeData();
   }
@@ -334,7 +333,6 @@ export class AdmGrupoAcreditacionComponent {
   }
 
   addEvent(event: MatDatepickerInputEvent<Date>) {
-    console.log(event);
   }
 
   openModalAddAc(accion: string, idExperto: number = 0) {
@@ -386,7 +384,6 @@ export class AdmGrupoAcreditacionComponent {
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
-      //  console.log(res);
     });
   }
 }

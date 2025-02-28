@@ -69,7 +69,6 @@ export class UpdatepasswordComponent {
   }
 
   ngOnInit() {
-    console.log(this.AuthUserState);
     this.idUser = this.AuthUserState.result?.idUser;
     if (!this.idUser) {
       this.router.navigate(['/auth/login/']);
@@ -106,12 +105,6 @@ export class UpdatepasswordComponent {
     const now = new Date();
     const formattedDate = now.toISOString();
 
-    console.log(
-      'Formulario válido:',
-      formattedDate,
-      this.updatePasswordForm.value
-    );
-
     const objRequestRegister: requestChangePassword = {
       idUsuario: this.idUser,
       password: this.updatePasswordForm.value.NowPassword,
@@ -133,7 +126,6 @@ export class UpdatepasswordComponent {
        this.authSvc
           .changePasswor_firstLogin(objRequestRegister)
           .subscribe((data: any) => {
-            console.log(data);
             if (data['isSuccess']) {
               this.snackbarService.open('Tu clave se ha actualizado exitosamente', 'Correcto', 'success');
               this.router.navigate(['/auth/login/']);

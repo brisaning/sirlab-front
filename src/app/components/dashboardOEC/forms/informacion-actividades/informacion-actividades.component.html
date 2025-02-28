@@ -117,8 +117,7 @@
                         <mat-option *ngFor="let act of typeActividad"
                             [value]="act.idActividad">{{act.descripcion}}</mat-option>
                     </mat-select>
-                    <mat-error *ngIf="formActividadPersonal.get('actividad')?.hasError('required')">Campo
-                        requerido</mat-error>
+                    <mat-error *ngIf="formActividadPersonal.get('actividad')?.hasError('required')">Campo requerido</mat-error>
                 </mat-form-field>
             </div>
         </div>
