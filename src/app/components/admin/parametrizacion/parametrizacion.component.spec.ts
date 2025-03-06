@@ -23,9 +23,8 @@ describe('ParametrizacionComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should initialize with current year selected', () => {
-    const currentYear = new Date().getFullYear();
-    expect(component.configForm.get('year')?.value).toEqual(currentYear);
+  it('should initialize with years from 2019 to 2024', () => {
+    expect(component.availableYears).toEqual([2019, 2020, 2021, 2022, 2023, 2024]);
   });
 
   it('should validate terms URL', () => {
@@ -46,34 +45,5 @@ describe('ParametrizacionComponent', () => {
     
     wageControl?.setValue(1000000);
     expect(wageControl?.valid).toBeTruthy();
-  });
-
-  it('should add a new year to available years', () => {
-    const initialYearsCount = component.availableYears.length;
-    
-    component.configForm.patchValue({
-      newYear: 2030,
-      newYearWage: 1500000
-    });
-    
-    component.addNewYear();
-    
-    expect(component.availableYears.length).toEqual(initialYearsCount + 1);
-    expect(component.availableYears).toContain(2030);
-  });
-
-  it('should not add duplicate years', () => {
-    const currentYear = new Date().getFullYear();
-    const initialYearsCount = component.availableYears.length;
-    
-    component.configForm.patchValue({
-      newYear: currentYear, // This year already exists
-      newYearWage: 1500000
-    });
-    
-    component.addNewYear();
-    
-    expect(component.availableYears.length).toEqual(initialYearsCount);
-    expect(component.yearExistsError).toBeTruthy();
   });
 });

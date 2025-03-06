@@ -13,18 +13,49 @@
   
   .form-row {
     display: flex;
-    padding-top: 60px; 
+    padding-top: 80px; 
+    padding-bottom: 50px; 
     align-items: center;
     margin-bottom: 20px;
     flex-wrap: wrap;
   }
   
+  .form-row-a {
+    display: flex;
+    padding-top: 50px;
+    padding-bottom: 50px;  
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .form-row-v { 
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
   .form-label {
     min-width: 180px;
-    font-weight: bold;
-    margin-right: 10px;
+    margin-right: 20px;
   }
   
+  .form-label-t {
+    min-width: 180px;
+    align-items: baseline;
+    margin-right: 30px; 
+  }
+
+  .form-label-a {
+    min-width: 180px;
+    align-items: baseline;
+  }
+
+  .form-label-v {
+    min-width: 180px;
+    align-items: baseline;
+  }
+
   .form-control {
     padding: 8px;
     border: 1px solid #ccc;
@@ -32,6 +63,16 @@
     flex: 1;
     min-width: 200px;
     max-width: 300px;
+  }
+
+  .form-control-select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    flex: 1;
+    min-width: 200px;
+    max-width: 300px;
+    margin-right: 20px; 
   }
   
   .form-control.ng-invalid.ng-touched {
@@ -94,7 +135,7 @@
   }
   
   .success-message {
-    color: #c3da9d;
+    color: #7faa34;
     margin-top: 20px;
     padding: 10px;
     background-color: #e8f5e9;
@@ -105,3 +146,41 @@
     margin-top: 30px;
     border-top: 1px solid #eee;
   }
+
+  .link-input {
+    cursor: pointer;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: auto;
+    min-width: 200px;
+    max-width: 350px;
+    transition: width 0.3s ease-in-out;
+    text-align: left;
+    font-size: 16px;
+  }
+  
+  .link-input:hover {
+    background-color: #f1f1f1;
+  }
+  
+  button {
+    background-color: #96be53;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 10px;
+  }
+  
+  button:hover {
+    background-color: #c3da9d;
+  }
+  
+  button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+  }
+  
+   
