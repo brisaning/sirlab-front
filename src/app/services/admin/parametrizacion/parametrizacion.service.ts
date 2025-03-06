@@ -1,0 +1,100 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { map, Observable, switchMap } from 'rxjs';
+import { environment } from 'src/app/environment/environment';
+import { ParametroGeneralBackend, ResponseModel, SalarioMinimo, TerminosCondiciones } from './parametrizacion.model';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ParametrizacionService {
+    
+  apiUrl = environment.urlBaseAdmin;
+
+  constructor(private http: HttpClient) {}
+
+  getTerminosCondiciones(): Observable<TerminosCondiciones> {
+    return this.http.get<ResponseModel<ParametroGeneralBackend>>(`${this.apiUrl}ParametroGeneral/GetByParameter?parametro=URL_TERMINOS`).pipe(
+      map(response => {
+        if (!response.isSuccess || !response.result) {
+          throw new Error("No se pudo obtener los datos de términos y condiciones.");
+        }
+        return {
+          idParametro: response.result.idParametro,
+          url: response.result.valor
+        };
+      })
+    );
+  }
+
+  getSalariosMinimos(): Observable<SalarioMinimo[]> {
+    return this.http.get<ResponseModel<ParametroGeneralBackend[]>>(`${this.apiUrl}ParametroGeneral/GetAll`).pipe(
+      map(response => {
+        if (!response.isSuccess || !response.result) {
+          throw new Error("No se pudo obtener los datos de salario mínimo.");
+        }
+  
+        let salarios = response.result
+          .filter(item => item.clase === "SALARIO_MIN")
+          .map(item => ({
+            id: item.idParametro,
+            año: parseInt(item.periodo, 10),
+            salarioMinimo: parseFloat(item.valor),
+            vigente: item.vigente
+          }));
+
+        salarios = salarios.filter((item, index, self) =>
+          index === self.findIndex(t => t.año === item.año)
+        );
+
+        const lastYear = Math.max(...salarios.map(item => item.año));
+        const nextYear = lastYear + 1;
+
+        if (!salarios.find(item => item.año === nextYear)) {
+          salarios.push({ id: 0, año: nextYear, salarioMinimo: 0, vigente: true });
+        }
+
+        return salarios;
+      })
+    );
+  }  
+
+  saveTerminosCondiciones(data: TerminosCondiciones): Observable<ResponseModel<ParametroGeneralBackend>> {
+    return this.getTerminosCondiciones().pipe(
+      switchMap(terminosExistentes => {
+        const body = {
+          idParametro: terminosExistentes.idParametro || 0, 
+          clase: "URL_TERMINOS",
+          tipo: "STRING",
+          periodo: "", 
+          valor: data.url,
+          vigente: true,
+          activo: true
+        };
+        return this.http.post<ResponseModel<ParametroGeneralBackend>>(`${this.apiUrl}ParametroGeneral/Insert`, body);
+      })
+    );
+  }
+
+  saveSalarioMinimo(data: SalarioMinimo): Observable<ResponseModel<ParametroGeneralBackend>> {
+    return this.getSalariosMinimos().pipe(
+      switchMap(salariosExistentes => {
+        const existingRecord = salariosExistentes.find(item => item.año === data.año);
+        const isNew = !existingRecord;
+  
+        const body = {
+          idParametro: isNew ? 0 : existingRecord!.id,  
+          clase: "SALARIO_MIN",
+          tipo: "DECIMAL",
+          periodo: data.año.toString(),
+          valor: data.salarioMinimo.toFixed(0).toString(),
+          vigente: data.vigente,
+          activo: true
+        };
+  
+        return this.http.post<ResponseModel<ParametroGeneralBackend>>(`${this.apiUrl}ParametroGeneral/Insert`, body);
+      })
+    );
+  }
+  
+}

@@ -1,48 +1,52 @@
 <div class="content">
+  <div class="row">
+      <div class="col">
+          <h2 class="title content-Form">Parametrización</h2>
+      </div>
+  </div>
 
-    <div class="row">
-        <div class="col">
-            <h2 class="title content-Form">Parametrizacion</h2>
-        </div>
-        <div class="col">
-        </div>
-    </div>
-
-
-    <form [formGroup]="configForm">
-        <!-- Terms and Conditions Row -->
+  <form [formGroup]="configForm">
         <div class="form-row">
-          <label class="form-label">TERMINOS Y CONDICIONES</label>
+          <label class="form-label-t">TÉRMINOS Y CONDICIONES</label>
           <input 
+            #termsInput
             type="url" 
-            class="form-control" 
+            class="form-control link-input"
             formControlName="termsUrl"
-            placeholder="https://ejemplo.com/terminos">
-          <button 
-            type="button" 
-            [disabled]="configForm.get('termsUrl')?.invalid"
-            (click)="saveTerms()">
+            (click)="openTermsPage($event)"
+            title="Haz clic para ver los términos y condiciones">
+      
+          <button type="button" [disabled]="configForm.get('termsUrl')?.invalid" (click)="saveTerms()">
             Guardar
           </button>
-        </div>
-        <div *ngIf="configForm.get('termsUrl')?.invalid && configForm.get('termsUrl')?.touched" class="error-message">
+      </div>
+      <div *ngIf="configForm.get('termsUrl')?.invalid && configForm.get('termsUrl')?.touched" class="error-message">
           Por favor ingrese una URL válida (debe comenzar con http:// o https://)
-        </div>
-        
-        <!-- Year and Minimum Wage Row -->
-        <div class="form-row">
-          <label class="form-label">AÑO</label>
-          <select class="form-control" formControlName="year">
+      </div>
+      <div *ngIf="termsSuccessMessage" class="success-message">
+        {{ termsSuccessMessage }}
+      </div>
+
+      <hr>
+
+      <div class="form-row-a">
+        <label class="form-label-a">AÑO</label>
+          <select class="form-control-select" formControlName="year" (change)="onYearChange()">
             <option *ngFor="let year of availableYears" [value]="year">{{ year }}</option>
           </select>
-          
-          <label class="form-label">VALOR SALARIO MINIMO</label>
+
+          <label class="form-label-v">VALOR SALARIO MÍNIMO</label>
           <input 
-            type="number" 
+            type="text" 
             class="form-control" 
-            formControlName="minimumWage"
-            placeholder="0">
-          
+            formControlName="minimumWage" 
+            [readonly]="!isNewYearSelected()"
+            (input)="onMinimumWageInput($event)">
+
+          <div *ngIf="wageErrorMessage" class="error-message">
+            {{ wageErrorMessage }}
+          </div>
+      
           <div class="checkbox-container">
             <label class="checkbox-label">VIGENTE</label>
             <input 
@@ -50,66 +54,17 @@
               class="checkbox" 
               formControlName="isValid">
           </div>
-          
-          <button 
-            type="button" 
-            [disabled]="configForm.get('minimumWage')?.invalid"
-            (click)="saveWage()">
+        
+          <button type="button" [disabled]="configForm.get('minimumWage')?.invalid" (click)="saveWage()">
             Guardar
           </button>
-        </div>
-        <div *ngIf="configForm.get('minimumWage')?.invalid && configForm.get('minimumWage')?.touched" class="error-message">
-          Por favor ingrese un valor numérico válido
-        </div>
-        
-        <!-- Add New Year Section -->
-        <div class="add-year-section">
-          <h3>Agregar Nuevo Año</h3>
-          <div class="form-row">
-            <label class="form-label">NUEVO AÑO</label>
-            <input 
-              type="number" 
-              class="form-control" 
-              formControlName="newYear"
-              placeholder="2026">
-            
-            <label class="form-label">VALOR SALARIO MINIMO</label>
-            <input 
-              type="number" 
-              class="form-control" 
-              formControlName="newYearWage"
-              placeholder="0">
-            
-            <div class="checkbox-container">
-              <label class="checkbox-label">VIGENTE</label>
-              <input 
-                type="checkbox" 
-                class="checkbox" 
-                formControlName="newYearIsValid">
-            </div>
-            
-            <button 
-              type="button" 
-              [disabled]="!canAddNewYear()" 
-              (click)="addNewYear()">
-              Agregar
-            </button>
-          </div>
-          <div *ngIf="configForm.get('newYear')?.invalid && configForm.get('newYear')?.touched" class="error-message">
-            Por favor ingrese un año válido
-          </div>
-          <div *ngIf="configForm.get('newYearWage')?.invalid && configForm.get('newYearWage')?.touched" class="error-message">
-            Por favor ingrese un valor numérico válido
-          </div>
-          <div *ngIf="yearExistsError" class="error-message">
-            Este año ya existe en la lista
-          </div>
-        </div>
-      </form>
-      
+      </div>
+      <div *ngIf="configForm.get('minimumWage')?.invalid && configForm.get('minimumWage')?.touched" class="error-message">
+        Por favor ingrese un valor numérico válido.
+      </div>
       <div *ngIf="successMessage" class="success-message">
         {{ successMessage }}
       </div>
-
-
+      <hr>
+  </form>
 </div>

@@ -1,110 +1,200 @@
-import { Component } from "@angular/core";
+import { ChangeDetectorRef, Component, ElementRef, ViewChild } from "@angular/core";
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
-
-
+import { SalarioMinimo, TerminosCondiciones } from "src/app/services/admin/parametrizacion/parametrizacion.model";
+import { ParametrizacionService } from 'src/app/services/admin/parametrizacion/parametrizacion.service';
 @Component({
   selector: 'app-permissions',
   templateUrl: './parametrizacion.component.html',
   styleUrls: ['./parametrizacion.component.scss'],
 })
 export class ParametrizacionComponent {
-    configForm: FormGroup;
+  configForm: FormGroup;
   availableYears: number[] = [];
+  salarioMinimoData: SalarioMinimo[] = [];
+  lastVigenteYear: number = 0;
   successMessage: string = '';
-  yearExistsError: boolean = false;
-  
-  constructor(private fb: FormBuilder) {
+  inputWidth: number = 200;
+  newYear: number = 0;
+  wageErrorMessage: string = '';  
+  termsSuccessMessage: string = '';
+
+  @ViewChild('termsInput') termsInput!: ElementRef;
+
+  constructor(
+    private fb: FormBuilder, 
+    private parametrizacionService: ParametrizacionService,
+    private cdr: ChangeDetectorRef
+  ) {
     this.configForm = this.fb.group({
       termsUrl: ['', [Validators.required, Validators.pattern('https?://.*')]],
-      year: [new Date().getFullYear(), Validators.required],
+      year: ['', Validators.required],
       minimumWage: ['', [Validators.required, Validators.min(0)]],
-      isValid: [false],
-      newYear: ['', [Validators.required, Validators.min(2019)]],
-      newYearWage: ['', [Validators.required, Validators.min(0)]],
-      newYearIsValid: [false]
+      isValid: [false]
     });
-    
-    this.generateYearOptions();
   }
+
+  async ngOnInit() {
+    this.loadTerminosCondiciones();
+    this.loadSalarioMinimo();
+  }
+
+  ngAfterViewInit() {
+    this.adjustInputWidth();
+  }
+
+  loadTerminosCondiciones() {
+    this.parametrizacionService.getTerminosCondiciones().subscribe(response => {
+      if (response?.url) {
+        this.configForm.get('termsUrl')?.setValue(response.url);
+      }
+    });
+  }
+
+  loadSalarioMinimo() {
+    this.parametrizacionService.getSalariosMinimos().subscribe((response: SalarioMinimo[]) => {
+      if (response.length === 0) return;
   
-  ngOnInit() {
-    // Initialize with current year selected
-    const currentYear = new Date().getFullYear();
-    this.configForm.get('year')?.setValue(currentYear);
-  }
+      this.salarioMinimoData = response;
+      this.availableYears = response.map((item: SalarioMinimo) => item.año).sort((a, b) => a - b);
+      this.lastVigenteYear = response.find((item: SalarioMinimo) => item.vigente)?.año || this.availableYears[this.availableYears.length - 1];
   
-  generateYearOptions() {
-    const currentYear = new Date().getFullYear();
-    const nextYear = currentYear + 1;
-    
-    // Generate years from 2019 to next year
-    for (let year = 2019; year <= nextYear; year++) {
-      this.availableYears.push(year);
-    }
-  }
+      this.newYear = this.lastVigenteYear + 1;
+      
+      // Verificar si el año ya existe antes de agregarlo
+      if (!this.availableYears.includes(this.newYear)) {
+        this.availableYears.push(this.newYear);
+        this.salarioMinimoData.push({ id: 0, año: this.newYear, salarioMinimo: 0, vigente: true });
+        this.availableYears.sort((a, b) => a - b);
+      }
+  
+      this.configForm.patchValue({ year: this.lastVigenteYear });
+      this.onYearChange();
+    });
+  }  
   
   saveTerms() {
     if (this.configForm.get('termsUrl')?.valid) {
-      this.successMessage = `Términos y condiciones guardados: ${this.configForm.get('termsUrl')?.value}`;
-      console.log('Terms URL saved:', this.configForm.get('termsUrl')?.value);
-      // Here you would typically send this to your backend
-    }
-  }
+      const newUrl = this.configForm.get('termsUrl')?.value;
+      const data: TerminosCondiciones = { url: newUrl };
   
-  saveWage() {
-    if (this.configForm.get('minimumWage')?.valid) {
-      const year = this.configForm.get('year')?.value;
-      const wage = this.configForm.get('minimumWage')?.value;
-      const isValid = this.configForm.get('isValid')?.value;
-      
-      this.successMessage = `Salario mínimo para el año ${year} guardado: ${wage} (Vigente: ${isValid ? 'Sí' : 'No'})`;
-      console.log('Wage data saved:', {
-        year,
-        wage,
-        isValid
+      this.parametrizacionService.saveTerminosCondiciones(data).subscribe(() => {
+        this.termsSuccessMessage = 'Términos y condiciones guardados correctamente.';
+        this.configForm.patchValue({ termsUrl: newUrl });
+  
+        setTimeout(() => {
+          this.termsSuccessMessage = '';
+        }, 3000); 
       });
-      // Here you would typically send this to your backend
     }
-  }
-  
-  canAddNewYear(): boolean {
-    return !!this.configForm.get('newYear')?.valid && !!this.configForm.get('newYearWage')?.valid;
   }  
+
+  saveWage() {
+    setTimeout(() => {
+      this.wageErrorMessage = '';
+    }, 3000);
+    setTimeout(() => {
+      this.successMessage = '';
+    }, 3000);
+
+    const selectedYear: number = this.configForm.get('year')?.value;
+    const wageStr: string = this.configForm.get('minimumWage')?.value;
+    const wage: number = parseFloat(wageStr.replace(/\D/g, ''));
   
-  addNewYear() {
-    if (this.canAddNewYear()) {
-      const newYear = parseInt(this.configForm.get('newYear')?.value);
-      const newWage = this.configForm.get('newYearWage')?.value;
-      const isValid = this.configForm.get('newYearIsValid')?.value;
-      
-      // Check if year already exists
-      if (this.availableYears.includes(newYear)) {
-        this.yearExistsError = true;
-        return;
+    const previousYear: SalarioMinimo | undefined = this.salarioMinimoData.find(item => item.año === selectedYear - 1);
+    const minAllowedWage: number = previousYear ? previousYear.salarioMinimo : 0;
+  
+    if (selectedYear === this.newYear && wage < minAllowedWage) {
+      this.wageErrorMessage = `El salario mínimo no puede ser menor a ${this.formatToCurrency(minAllowedWage)}.`;
+      return;
+    }
+  
+    const existingRecord: SalarioMinimo | undefined = this.salarioMinimoData.find(item => item.año === selectedYear);
+    const data: SalarioMinimo = {
+      id: existingRecord ? existingRecord.id : 0,
+      salarioMinimo: wage,
+      vigente: selectedYear === this.newYear,
+      año: selectedYear
+    };
+  
+    this.parametrizacionService.saveSalarioMinimo(data).subscribe(response => {
+      if (response.isSuccess) {
+        this.successMessage = `Salario mínimo para el año ${selectedYear} guardado correctamente.`;
+        this.loadSalarioMinimo();
+      } else {
+        this.wageErrorMessage = `Hubo un error al guardar el salario mínimo.`;
       }
-      
-      this.yearExistsError = false;
-      
-      // Add the new year to the list
-      this.availableYears.push(newYear);
-      // Sort the years
-      this.availableYears.sort((a, b) => a - b);
-      
-      this.successMessage = `Nuevo año ${newYear} agregado con salario mínimo: ${newWage} (Vigente: ${isValid ? 'Sí' : 'No'})`;
-      console.log('New year added:', {
-        year: newYear,
-        wage: newWage,
-        isValid
-      });
-      
-      // Reset the new year form fields
-      this.configForm.patchValue({
-        newYear: '',
-        newYearWage: '',
-        newYearIsValid: false
-      });
-      
-      // Here you would typically send this to your backend
+    });
+  }  
+
+  openTermsPage(event: MouseEvent): void {
+    if (event.ctrlKey) {
+      const url = this.configForm.get('termsUrl')?.value;
+      if (url) {
+        window.open(url, '_blank');
+      }
     }
   }
+
+  adjustInputWidth(): void {
+    setTimeout(() => {
+      if (this.termsInput) {
+        const text = this.configForm.get('termsUrl')?.value || "";
+        const fontSize = 16;
+        this.inputWidth = Math.max(200, text.length * fontSize * 0.6);
+      }
+    }, 0);
+  }
+
+  onYearChange() {
+    const selectedYear = Number(this.configForm.get('year')?.value); 
+    const yearData = this.salarioMinimoData.find(item => item.año === selectedYear);
+  
+    if (yearData) {
+      this.configForm.patchValue({
+        minimumWage: this.formatToCurrency(yearData.salarioMinimo),
+        isValid: selectedYear === this.newYear
+      });
+  
+      if (selectedYear === this.newYear) {
+        this.configForm.get('minimumWage')?.enable();
+        this.configForm.get('isValid')?.enable();
+      } else {
+        this.configForm.get('minimumWage')?.disable();
+        this.configForm.get('isValid')?.disable();
+      }
+    } else {
+      this.configForm.patchValue({
+        minimumWage: '',
+        isValid: false
+      });
+  
+      this.configForm.get('minimumWage')?.disable();
+      this.configForm.get('isValid')?.disable();
+    }
+  
+    this.cdr.detectChanges(); 
+  }   
+  
+  formatToCurrency(value: number): string {
+    return new Intl.NumberFormat('es-CO', {
+      style: 'currency',
+      currency: 'COP',
+      minimumFractionDigits: 0
+    }).format(value);
+  }  
+
+  onMinimumWageInput(event: Event) {
+    const inputElement = event.target as HTMLInputElement;
+    let inputValue: string = inputElement.value.replace(/\D/g, '');  
+
+    if (inputValue === '0') inputValue = '';  
+
+    this.configForm.patchValue({
+      minimumWage: this.formatToCurrency(Number(inputValue))
+    });
+  }  
+
+  isNewYearSelected(): boolean {
+    return Number(this.configForm.get('year')?.value) === this.newYear;
+  }  
 }

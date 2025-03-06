@@ -38,9 +38,9 @@
                     <ng-container *ngIf="currentStep === 5">
                         <app-alcance [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-alcance>
                     </ng-container>
-                    <ng-container *ngIf="currentStep === 6 ||currentStep === 7 ">
+                    <ng-container *ngIf="currentStep === 6 || currentStep === 7 || currentStep === 8">
                         <app-firmay-envio [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-firmay-envio>
-                    </ng-container>
+                    </ng-container>                    
                 </div>
               <!--   <div class="row m-3" *ngIf="btnFInalPaso1Valid">
                     <div class="col-4">

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, catchError, map, of, throwError, timer } from 'rxjs';
-import { tap, switchMap, take } from 'rxjs/operators';
+import { Observable, Subject, catchError, map, of, throwError, timer } from 'rxjs';
+import { tap, switchMap, take, takeUntil } from 'rxjs/operators';
 
 import { environment } from 'src/app/environment/environment';
 
@@ -12,6 +12,9 @@ import { responsePreRegister } from '../../core/models/auth.model';
 
 import { ResponseTypeDocument } from 'src/app/core/models/general.model';
 import { responseHttp } from 'src/app/core/models/admin.model';
+import { MatDialog } from '@angular/material/dialog';
+import { ConfirmDialogComponent } from './confirmDialog.component';
+import { NavigationEnd, Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root',
@@ -26,24 +29,52 @@ export class AuthService {
 
   public auth: Observable<AuthStateModel>;
   apiUrl = environment.urlBase;
-  router: any;
-  // private isAuthenticated: boolean = false;
 
-  private inactivityTimer$ = timer(1200000); 
-
+  private inactivityTimer$ = new Subject<void>(); 
+  private inactivityTimeout = 1200000; 
+  private logoutTimeout = 300000; 
+  private stopLogoutTimer$ = new Subject<void>();  
+  private isDialogOpen = false; 
 
   constructor(
     private http: HttpClient, 
     private store: Store,
+    private dialog: MatDialog,
+    private router: Router
     ) {
-    this.auth = this.store.select((state) => state.auth.auth);
-
+      this.auth = this.store.select((state) => state.auth.auth);
+      this.router.events.subscribe(event => {
+        if (event instanceof NavigationEnd) {
+          if (event.url === '/auth/login') {
+            this.stopInactivityTimer(); 
+          } else {
+            this.startInactivityTimer(); 
+          }
+        }
+      });
+      this.startInactivityTimer();
   }
 
   resetInactivityTimer() {
-    this.inactivityTimer$ = this.inactivityTimer$.pipe(
-      switchMap(() => timer(1200000))
-    );
+    if (this.router.url !== '/auth/login') { 
+      this.inactivityTimer$.next(); 
+    }
+  }
+
+  startInactivityTimer() {
+    if (this.router.url === '/auth/login') return; 
+
+    this.inactivityTimer$
+      .pipe(switchMap(() => timer(this.inactivityTimeout)))
+      .subscribe(() => {
+        if (!this.isDialogOpen) { 
+          this.promptSessionContinuation(); 
+        }
+      });
+  }
+
+  stopInactivityTimer() { 
+    this.inactivityTimer$.next(); 
   }
 
   login(email: string, password: string): Observable<reponseAuth> {
@@ -59,9 +90,7 @@ export class AuthService {
         return result;
       }),
       catchError((error) => {
-        console.error('Error en la solicitud:', error);
-        // Puedes manejar el error aquí si es necesario
-        throw error; // Lanza el error en lugar de retornar 'false'
+        throw error;
       })
     );
   }
@@ -71,14 +100,9 @@ export class AuthService {
   }
 
   observeInactivityTimer() {
-    return this.inactivityTimer$.pipe(
-      tap(() => {
-      })
-    );
-  }
+    return this.inactivityTimer$
+  }  
 
-
-  // Método para cerrar sesión y desautenticar al usuario
   logout(): void {
     let resetAuth: AuthStateModel = {
         token: "",
@@ -120,6 +144,7 @@ export class AuthService {
 
     };
     this.store.dispatch(new LogoutAction(resetAuth));
+    window.location.href = '/auth/login'; 
   }
 
   getTypeDocument() {
@@ -130,13 +155,11 @@ export class AuthService {
           if (result.isSuccess) {
             return result.result;
           } else {
-            console.error(result.messages); // Puedes imprimir el mensaje de error si lo deseas
-            return undefined; // O devuelve un arreglo vacío ([]); elige la opción que prefieras
+            return undefined; 
           }
         }),
         catchError((error) => {
-          console.error(error); // Manejo de errores en la solicitud HTTP
-          return of(undefined); // Otra forma de devolver undefined en caso de error
+          return of(undefined);
         })
       );
   }
@@ -150,8 +173,7 @@ export class AuthService {
           
         }),
         catchError((error) => {
-          console.error(error); // Manejo de errores en la solicitud HTTP
-          return of(undefined); // Otra forma de devolver undefined en caso de error
+          return of(undefined); 
         })
       );
   }
@@ -159,12 +181,10 @@ export class AuthService {
   register(data: any) {
     return this.http.post<responseRegister>(`${this.apiUrl}Usuarios/Insertusuario`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
-        return response; // Devuelve la respuesta exitosa
+        return response;
       }),
       catchError((error) => {
-        console.error('Error en la solicitud:', error);
-        // Puedes manejar el error aquí si es necesario
-        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+        return of(false); 
       })
     );
   }
@@ -181,7 +201,6 @@ export class AuthService {
       );
   }
 
-
   changePasswor_firstLogin(data:requestChangePassword) {
 
     let dataSend = {
@@ -194,15 +213,12 @@ export class AuthService {
   return this.http.post<reponseAuth>(`${this.apiUrl}Usuarios/ChangePassword`, JSON.stringify(dataSend), this.httpOptions).pipe(
     map((result) => {
       if (result.isSuccess) {
-       // this.store.dispatch(new LoginAction(result));
        this.store.dispatch(new UpdateActivateAction(1));
       }
       return result;
     }),
     catchError((error) => {
-      console.error('Error en la solicitud:', error);
-      // Puedes manejar el error aquí si es necesario
-      return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+      return of(false);
     })
   );
 
@@ -211,12 +227,10 @@ export class AuthService {
   editUser(data: any) {
     return this.http.post<responseRegister>(`${this.apiUrl}Usuarios/Editusuario`, JSON.stringify(data), this.httpOptions).pipe(
       map((response) => {
-        return response; // Devuelve la respuesta exitosa
+        return response;
       }),
       catchError((error) => {
-        console.error('Error en la solicitud:', error);
-        // Puedes manejar el error aquí si es necesario
-        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+        return of(false);
       })
     );
   }
@@ -237,4 +251,38 @@ export class AuthService {
       );
   }
 
+  promptSessionContinuation(): void {
+    if (this.isDialogOpen) return;  
+    if (this.router.url === '/auth/login') return;
+
+    this.isDialogOpen = true;  
+
+    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
+      width: '400px',
+      data: {
+        title: 'Sesión Inactiva',
+        message: '¿Deseas continuar con la sesión?',
+        confirmText: 'Sí',
+        cancelText: 'No'
+      }
+    });
+
+    const autoLogoutTimer = timer(this.logoutTimeout)
+      .pipe(takeUntil(this.stopLogoutTimer$))
+      .subscribe(() => {
+        dialogRef.close();
+        this.logout();
+      });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      this.isDialogOpen = false;
+      this.stopLogoutTimer$.next(); 
+
+      if (result) {
+        this.resetInactivityTimer();
+      } else {
+        this.logout(); 
+      }
+    });
+  }
 }

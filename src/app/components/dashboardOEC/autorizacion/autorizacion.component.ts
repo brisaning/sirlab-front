@@ -29,7 +29,8 @@ export class AutorizacionComponent {
     { id: 3, label: 'Variables asociadas al alcance en la autorización', disabled: true },
     { id: 4, label: 'Información general de actividades a autorizar', disabled: true },
     { id: 5, label: 'Alcance', disabled: true },
-    { id: 6, label: 'Firma y envio de la solicitud', disabled: true }
+    { id: 6, label: 'Firma y envio de la solicitud', disabled: true },
+    { id: 7, label: 'Confirmación', disabled: true }
   ];
 
   constructor(
@@ -113,7 +114,7 @@ export class AutorizacionComponent {
   }
 
   siguiente() {
-    if (this.currentStep < 7 && this.isFormValid) {
+    if (this.currentStep < 8 && this.isFormValid) {
       this.currentStep++;
       this.solicitudesSrv.setCurrentStep(this.currentStep);
     } else {

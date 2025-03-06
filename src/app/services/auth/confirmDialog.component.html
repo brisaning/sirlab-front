@@ -1,0 +1,9 @@
+<div class="dialog-container">
+    <h2>{{ data.title }}</h2>
+    <p>{{ data.message }}</p>
+    <div class="dialog-buttons">
+        <button mat-button (click)="onConfirm()">{{ data.confirmText }}</button>
+        <button mat-button (click)="onCancel()">{{ data.cancelText }}</button>
+    </div>
+</div>
+  

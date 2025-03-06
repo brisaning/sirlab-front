@@ -34,6 +34,8 @@ import { dashboardOecModule } from "./components/dashboardOEC/dashboardOec.modul
 import { SnackbarService } from './shared/snackbar/snackbar.service';
 import { InactivityTimerInterceptor } from './core/interceptors/authtentications';
 import { MiperfilComponent } from './components/miperfil/miperfil.component';
+import { ConfirmDialogComponent } from './services/auth/confirmDialog.component';
+import { MatDialogModule } from '@angular/material/dialog';
 
 @NgModule({
     declarations: [
@@ -42,7 +44,8 @@ import { MiperfilComponent } from './components/miperfil/miperfil.component';
         UpdatepasswordComponent,
         AddressFormatPipe,
         VerCotizadorComponent,
-        MiperfilComponent
+        MiperfilComponent,
+        ConfirmDialogComponent
     ],
     providers: [
         CurrencyPipe,
@@ -74,7 +77,8 @@ import { MiperfilComponent } from './components/miperfil/miperfil.component';
             disabled: environment.production
         }),
         RouterModule.forRoot([]),
-        dashboardOecModule
+        dashboardOecModule,
+        MatDialogModule
     ]
 })
 export class AppModule { }
