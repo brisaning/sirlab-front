@@ -60,6 +60,7 @@ import { MatDialogModule } from '@angular/material/dialog';
     bootstrap: [AppComponent],
     imports: [
         BrowserModule,
+        BrowserAnimationsModule,
         AppRoutingModule,
         MaterialModule,
         LayoutsModule,

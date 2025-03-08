@@ -38,26 +38,20 @@ export class ParametrizacionService {
           .filter(item => item.clase === "SALARIO_MIN")
           .map(item => ({
             id: item.idParametro,
-            año: parseInt(item.periodo, 10),
+            anio: parseInt(item.periodo, 10),
             salarioMinimo: parseFloat(item.valor),
             vigente: item.vigente
           }));
-
+  
         salarios = salarios.filter((item, index, self) =>
-          index === self.findIndex(t => t.año === item.año)
+          index === self.findIndex(t => t.anio === item.anio)
         );
-
-        const lastYear = Math.max(...salarios.map(item => item.año));
-        const nextYear = lastYear + 1;
-
-        if (!salarios.find(item => item.año === nextYear)) {
-          salarios.push({ id: 0, año: nextYear, salarioMinimo: 0, vigente: true });
-        }
-
+  
         return salarios;
       })
     );
-  }  
+  }
+    
 
   saveTerminosCondiciones(data: TerminosCondiciones): Observable<ResponseModel<ParametroGeneralBackend>> {
     return this.getTerminosCondiciones().pipe(
@@ -79,16 +73,16 @@ export class ParametrizacionService {
   saveSalarioMinimo(data: SalarioMinimo): Observable<ResponseModel<ParametroGeneralBackend>> {
     return this.getSalariosMinimos().pipe(
       switchMap(salariosExistentes => {
-        const existingRecord = salariosExistentes.find(item => item.año === data.año);
+        const existingRecord = salariosExistentes.find(item => item.anio === data.anio);
         const isNew = !existingRecord;
   
         const body = {
           idParametro: isNew ? 0 : existingRecord!.id,  
           clase: "SALARIO_MIN",
           tipo: "DECIMAL",
-          periodo: data.año.toString(),
+          periodo: data.anio.toString(),
           valor: data.salarioMinimo.toFixed(0).toString(),
-          vigente: data.vigente,
+          vigente: true, 
           activo: true
         };
   
@@ -96,5 +90,4 @@ export class ParametrizacionService {
       })
     );
   }
-  
 }

@@ -81,8 +81,10 @@
   
   .error-message {
     color: red;
-    font-size: 12px;
-    margin-top: 5px;
+    background-color: #f5e8e8;
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 4px;
   }
   
   button {
