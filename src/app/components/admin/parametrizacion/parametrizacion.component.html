@@ -23,7 +23,7 @@
       <div *ngIf="configForm.get('termsUrl')?.invalid && configForm.get('termsUrl')?.touched" class="error-message">
           Por favor ingrese una URL válida (debe comenzar con http:// o https://)
       </div>
-      <div *ngIf="termsSuccessMessage" class="success-message">
+      <div *ngIf="termsSuccessMessage" class="success-message" @fadeInOut>
         {{ termsSuccessMessage }}
       </div>
 
@@ -40,12 +40,8 @@
             type="text" 
             class="form-control" 
             formControlName="minimumWage" 
-            [readonly]="!isNewYearSelected()"
+            [readonly]="!isNewYearSelectedValue"
             (input)="onMinimumWageInput($event)">
-
-          <div *ngIf="wageErrorMessage" class="error-message">
-            {{ wageErrorMessage }}
-          </div>
       
           <div class="checkbox-container">
             <label class="checkbox-label">VIGENTE</label>
@@ -62,7 +58,10 @@
       <div *ngIf="configForm.get('minimumWage')?.invalid && configForm.get('minimumWage')?.touched" class="error-message">
         Por favor ingrese un valor numérico válido.
       </div>
-      <div *ngIf="successMessage" class="success-message">
+      <div *ngIf="wageErrorMessage" class="error-message" @fadeInOut>
+        {{ wageErrorMessage }}
+      </div>
+      <div *ngIf="successMessage" class="success-message" @fadeInOut>
         {{ successMessage }}
       </div>
       <hr>

@@ -84,16 +84,18 @@
                     </p>
 
                     <p>
-                        <mat-checkbox color="primary" formControlName="termsandconditions" checked="true">
-                            Aceptar 
-                            <a class="check-terms" 
-                                href="https://sirlab-terminosycondiciones.tiiny.site" 
-                                target="_blank">
-                                términos y condiciones.
-                            </a>
+                        <mat-checkbox color="primary" formControlName="termsandconditions">
+                          Aceptar 
+                          <a class="check-terms" 
+                             [href]="registerForm.get('termsUrl')?.value" 
+                             target="_blank">
+                            términos y condiciones.
+                          </a>
                         </mat-checkbox>
-                        <mat-error *ngIf="registerForm.get('termsandconditions')?.hasError('required')">Campo requerido</mat-error>
-                    </p>
+                        <mat-error *ngIf="registerForm.get('termsandconditions')?.hasError('required')">
+                          Campo requerido
+                        </mat-error>
+                      </p>                      
 
                     <button mat-stroked-button class="btncolorGreenSirlab" type="submit">Registrarse</button>
                 </form>

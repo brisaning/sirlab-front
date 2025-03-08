@@ -4,10 +4,10 @@ export interface TerminosCondiciones {
 }
 
 export interface SalarioMinimo {
+  anio: number;
   id: number;
   salarioMinimo: number;
   vigente: boolean;
-  año: number;
 }
 
 export interface ParametroGeneralBackend {

@@ -16,6 +16,7 @@ import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 import { SnackbarComponent } from 'src/app/shared/snackbar/snackbar.component';
 import { ViewChild } from '@angular/core';
 import { ChangeDetectorRef } from '@angular/core';
+import { ParametrizacionService } from 'src/app/services/admin/parametrizacion/parametrizacion.service';
 
 @Component({
   selector: 'app-register',
@@ -38,6 +39,7 @@ export class RegisterComponent {
   actionMessage!: string;
   panelClass!: string;
   action: string = '';
+  termsUrl: string = ''; 
 
   constructor(
     private authSvc: AuthService,
@@ -47,6 +49,7 @@ export class RegisterComponent {
     private ActiveRouter: ActivatedRoute,
     private snackbarService: SnackbarService,
     private cdr: ChangeDetectorRef,
+    private parametrizacionService: ParametrizacionService,
   ) {
     this.registerForm = this.fb.group({
       name:  ['', [Validators.required, Validators.minLength(4),  Validators.maxLength(50), this.noSpecialCharsValidator()]],
@@ -65,8 +68,10 @@ export class RegisterComponent {
       email: ['', [Validators.required, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)]],
       authorizemessages: [true, [Validators.requiredTrue]],
       termsandconditions: [true, [Validators.requiredTrue]],
+      termsUrl: [true, [Validators.required, Validators.pattern('https?://.*')]],
     });
     this.getParamEmail();
+    this.loadTerminosCondiciones();
   }
 
   noSpecialCharsValidator() {
@@ -96,6 +101,7 @@ export class RegisterComponent {
   ngOnInit() {
     this.getTypeDocuments();
     this.getCities();
+    this.loadTerminosCondiciones();
   }
 
   getTypeDocuments() {
@@ -164,5 +170,13 @@ export class RegisterComponent {
     this.panelClass = panelClass;
     this.cdr.detectChanges();
     this.snackbar.openSuccessSnackBar();
+  }
+
+  loadTerminosCondiciones() {
+    this.parametrizacionService.getTerminosCondiciones().subscribe(response => {
+      if (response?.url) {
+        this.registerForm.get('termsUrl')?.setValue(response.url);
+      }
+    });
   }
 }
