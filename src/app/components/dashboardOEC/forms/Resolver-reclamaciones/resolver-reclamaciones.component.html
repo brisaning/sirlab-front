@@ -1,0 +1,55 @@
+<div class="main">
+  <!-- Encabezado -->
+  <div class="header">
+    <h2>Solicitud Acreditación/Autorización: NO. Solicitud</h2>
+  </div>
+  <hr>
+  <!-- Información del proceso -->
+  <div class="row">
+      <div class="col-3">
+        <label>Proceso</label>
+        <mat-form-field appearance="outline">
+            <input matInput type="text" placeholder="Evaluacion preliminar">  
+        </mat-form-field>
+      </div>
+      <div class="col-3">
+        <label>Estado</label>
+        <mat-form-field appearance="outline">
+            <input matInput type="text" placeholder="Devuelto">  
+        </mat-form-field>
+      </div>
+      <div class="col-3">
+        <label>Actividad</label>
+        <mat-form-field appearance="outline">
+            <input matInput type="text" placeholder="Cumplir con requerimientos">  
+        </mat-form-field>
+      </div>
+  </div>
+  <hr>
+  <!-- Tabla de Requisitos -->
+  <div class="table-container">
+    <h3>Requerimientos</h3>
+    <div class="row">
+      <app-tablet [data]="data" [headers]="headerRequisitos" [actions]="actionsRequisitos" (actionClicked)="handleAction($event)"></app-tablet>
+    </div>
+  </div>
+  <hr>
+  <button mat-button class="custom-button">
+    <mat-icon>edit</mat-icon>
+    Mi solicitud
+  </button>
+  
+  <!-- Tabla de Documentación de la Solicitud -->
+  <div class="table-container">
+    <h3>Documentación de la solicitud</h3>
+    <div class="row-table">
+      <app-tablet [data]="data" [headers]="headerDocumentacion" [actions]="actionsDocumentacion" (actionClicked)="handleAction($event)"></app-tablet>
+    </div>
+  </div>
+
+  <!-- Botones -->
+  <div class="button-container">
+    <button mat-button class="btn-cancel" (click)="volver()">ATRÁS</button>
+    <button mat-raised-button color="primary" class="btn-submit" (click)="enviar()">ENVIAR</button>
+  </div>
+</div>

@@ -12,7 +12,10 @@ mat-sidenav {
 
 .custom-flex-container {
     display: flex;
-    justify-content: space-between;
+    gap: 20px; 
+    justify-content: center;
+    align-items: center; 
+    width: 100%;
 }
 
 .custom-margin-auto {
