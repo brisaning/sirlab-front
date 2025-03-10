@@ -1,0 +1,43 @@
+<div class="content">
+  <div class="row">
+      <div class="col">
+          <h2 class="title content-Form">Gestión de Especialidades</h2>
+      </div>
+  </div>
+
+<!-- Botón para agregar nueva especialidad -->
+<button mat-raised-button color="primary" (click)="openDialog()">
+  <mat-icon>add</mat-icon> Agregar Especialidad
+</button>
+
+<!-- Tabla de especialidades -->
+<table mat-table [dataSource]="especialidades" class="mat-elevation-z8">
+  <ng-container matColumnDef="nombre">
+    <th mat-header-cell *matHeaderCellDef> Nombre </th>
+    <td mat-cell *matCellDef="let especialidad"> {{ especialidad.nombre }} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="acciones">
+    <th mat-header-cell *matHeaderCellDef> Acciones </th>
+    <td mat-cell *matCellDef="let especialidad">
+      <!-- Botón de editar -->
+      <button mat-icon-button color="accent" (click)="openDialog(especialidad)">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <!-- Botón de eliminar -->
+      <button mat-icon-button color="warn" (click)="eliminarEspecialidad(especialidad.id)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+
+<!-- Mensaje si no hay especialidades -->
+<div *ngIf="especialidades.length === 0" class="mensaje-vacio">
+  No hay especialidades registradas.
+</div>
+
+</div>

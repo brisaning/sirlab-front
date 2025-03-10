@@ -45,6 +45,11 @@ export class AdminComponent {
         title: "Parametrizacion",
         path: "parametrizacion",
         icon: "local_atm"
+      },
+      {
+        title: "Módulo especialidades",
+        path: "modulo-especialidades",
+        icon: "supervised_user_circle"
       }
     ],
     'dashboard': [
