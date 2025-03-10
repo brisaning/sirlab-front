@@ -21,6 +21,7 @@ import { UsersComponent } from './users/users.component';
 import { ParametersTarifasComponent } from './parameters/administracion/parameters-tarifas/parameters-tarifas.component';
 import { ParamterspordiasComponent } from './parameters/administracion/paramterspordias/paramterspordias.component';
 import { ParametrizacionComponent } from './parametrizacion/parametrizacion.component';
+import { ModuloEspecialidadesComponent } from './modulo-especialidades/modulo-especialidades.component';
 
 const routes: Routes = [
   {
@@ -34,6 +35,7 @@ const routes: Routes = [
       { path: 'roles', component: RolesComponent },
       { path: 'parametros', component: ParametersComponent },
       { path: 'parametrizacion', component: ParametrizacionComponent },
+      { path: 'modulo-especialidades', component: ModuloEspecialidadesComponent },
       {
         path: 'parametros-filtros',
         component: ParametersAllComponent,

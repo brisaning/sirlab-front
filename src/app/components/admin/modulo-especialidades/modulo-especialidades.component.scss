@@ -1,0 +1,46 @@
+.mat-mdc-form-field {
+    width: 100%;
+}
+
+.btncolorGreenSirlab {
+    width: 100% !important;
+}
+  
+  /* Botón de agregar */
+  button.mat-raised-button {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    background-color: #1976d2;
+    color: white;
+    font-weight: bold;
+    &:hover {
+      background-color: #1565c0;
+    }
+    mat-icon {
+      margin-right: 8px;
+    }
+  }
+  
+  /* Tabla */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+  
+  th, td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  th {
+    background-color: #f5f5f5;
+    color: #333;
+  }
+  
+  /* Estilos para botones de acciones */
+  .mat-ic{
+    
+  }
