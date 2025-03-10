@@ -28,6 +28,7 @@ import { MiorganizacionComponent } from './miorganizacion/miorganizacion.compone
 import { ConsultarComponent } from './miorganizacion/consultar/consultar.component';
 import { ConsultarAcreditacionComponent } from './acreditacion/consultar/consultar-acreditacion.component';
 import { ConsultarAutorizacionComponent } from './autorizacion/consultar/consultar-autorizacion.component';
+import { ResolverReclamacionesComponent } from './forms/Resolver-reclamaciones/resolver-reclamaciones.component';
 
 @NgModule({
   declarations: [
@@ -51,7 +52,8 @@ import { ConsultarAutorizacionComponent } from './autorizacion/consultar/consult
     MiorganizacionComponent,
     ConsultarComponent,
     ConsultarAcreditacionComponent,
-    ConsultarAutorizacionComponent
+    ConsultarAutorizacionComponent,
+    ResolverReclamacionesComponent
   ],
   imports: [
     CommonModule,

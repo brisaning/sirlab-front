@@ -71,7 +71,8 @@ export class ConsultasComponent {
   actions: actionTable[] = [
     { icon: 'visibility', id: 4, msg: 'Consultar'},
     { icon: 'edit', id: 2, msg: 'Retomar solicitud' },
-    { icon: 'delete', id: 3, msg: 'Eliminar' }
+    { icon: 'delete', id: 3, msg: 'Eliminar' },
+    { icon: 'sms_failed', id: 5, msg: 'Resolver reclamaciones'}
   ];
 
   constructor(
@@ -176,6 +177,8 @@ export class ConsultasComponent {
       } else  {
         this.snackbarService.open('La solicitud ha sido enviada y no puede ser editada.', 'Error', 'error');
       }
+    } else if (actionElement.action === 5) {
+      this.route.navigate(['/dashboardOEC/resolver-reclamaciones/' + id]);
     } else if (Action.delete === actionElement.action) {
       this.openDialogWithTemplate(this.deleteTemplate, '250px', '400px');
     }
@@ -226,5 +229,4 @@ export class ConsultasComponent {
       this.closeDialog();
     })
   }
-
 }
