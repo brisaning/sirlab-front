@@ -182,13 +182,11 @@
             </div>
             <div class="col-6">
                 <mat-form-field appearance="outline">
-                    <mat-label>Experiencia especificada</mat-label>
+                    <mat-label>Experiencia especificada ( Meses )</mat-label>
                     <input matInput type="text" placeholder="Experiencia en recogimiento de requerientos"
                         formControlName="experiencia">
                     <mat-error *ngIf="formActividadPersonal.get('experiencia')?.hasError('required')">Campo
                         requerido</mat-error>
-                    <mat-error *ngIf="formActividadPersonal.get('experiencia')?.hasError('minlength')">El campo debe
-                        tener mínimo 2 caracteres</mat-error>
                     <mat-error *ngIf="formActividadPersonal.get('experiencia')?.hasError('maxlength')">El campo debe
                         tener máximo 50 caracteres</mat-error>
                 </mat-form-field>
