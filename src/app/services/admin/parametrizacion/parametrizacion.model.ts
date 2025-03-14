@@ -10,6 +10,10 @@ export interface SalarioMinimo {
   vigente: boolean;
 }
 
+export interface PeriodicidadContrasena {
+  periodicidad: number;
+}
+
 export interface ParametroGeneralBackend {
   idParametro: number;
   clase: string;

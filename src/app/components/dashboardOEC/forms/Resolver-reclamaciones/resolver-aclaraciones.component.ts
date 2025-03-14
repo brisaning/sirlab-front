@@ -9,10 +9,10 @@ interface Documento {
 
 @Component({
   selector: 'app-consultar-solicitud',
-  templateUrl: './resolver-reclamaciones.component.html',
-  styleUrls: ['./resolver-reclamaciones.component.scss']
+  templateUrl: './resolver-aclaraciones.component.html',
+  styleUrls: ['./resolver-aclaraciones.component.scss']
 })
-export class ResolverReclamacionesComponent implements OnInit {
+export class ResolverAclaracionesComponent implements OnInit {
   displayedColumns: string[] = ['nombreDocumento', 'tipoDocumento', 'acciones'];
   requisitosData = new MatTableDataSource<Documento>([]);
   documentosData = new MatTableDataSource<Documento>([]);

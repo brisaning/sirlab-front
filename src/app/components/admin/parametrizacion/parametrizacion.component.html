@@ -14,7 +14,7 @@
             class="form-control link-input"
             formControlName="termsUrl"
             (click)="openTermsPage($event)"
-            title="Haz clic para ver los términos y condiciones">
+            title="Haz Ctrl+Click para ver los términos y condiciones">
       
           <button type="button" [disabled]="configForm.get('termsUrl')?.invalid" (click)="saveTerms()">
             Guardar
@@ -55,6 +55,21 @@
             Guardar
           </button>
       </div>
+
+      <hr>
+
+      <div class="form-row-a">
+        <label class="form-label-c">PERIODICIDAD RECORDATORIO CONTRASEÑA </label>
+          <input 
+          class="form-control input-periodicidad"
+          formControlName="perContra"
+          placeholder="Ejemplo: 1,15">
+        
+          <button type="button" [disabled]="configForm.get('minimumWage')?.invalid" (click)="saveWage()">
+            Guardar
+          </button>
+      </div>
+
       <div *ngIf="configForm.get('minimumWage')?.invalid && configForm.get('minimumWage')?.touched" class="error-message">
         Por favor ingrese un valor numérico válido.
       </div>
@@ -64,6 +79,5 @@
       <div *ngIf="successMessage" class="success-message" @fadeInOut>
         {{ successMessage }}
       </div>
-      <hr>
   </form>
 </div>
