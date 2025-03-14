@@ -33,6 +33,7 @@ import { ParamterspordiasComponent } from './parameters/administracion/paramters
 import { ParametrizacionComponent } from './parametrizacion/parametrizacion.component';
 import { ModuloEspecialidadesComponent } from './modulo-especialidades/modulo-especialidades.component';
 import { DialogEspecialidadComponent } from './modulo-especialidades/dialog-especialidad.component';
+import { DesistimientoVoluntarioComponent } from './desistimiento-voluntario/desistimiento-voluntario.component';
 
 @NgModule({
   declarations: [
@@ -60,6 +61,7 @@ import { DialogEspecialidadComponent } from './modulo-especialidades/dialog-espe
     ParametrizacionComponent,
     ModuloEspecialidadesComponent,
     DialogEspecialidadComponent,
+    DesistimientoVoluntarioComponent
   ],
   imports: [
     CommonModule,

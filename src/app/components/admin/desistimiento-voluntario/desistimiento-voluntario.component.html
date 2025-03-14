@@ -1,0 +1,56 @@
+<div class="content">
+    <div class="row">
+        <div class="col">
+            <h2 class="title content-Form">Desistimiento Voluntario</h2>
+        </div>
+    </div>
+
+    <form [formGroup]="desistimientoForm">
+        <div class="form-row">
+          <label class="form-label-t">Motivo del Desistimiento</label>
+          <textarea 
+            class="form-control" 
+            formControlName="motivo" 
+            placeholder="Ingrese el motivo del desistimiento" 
+            rows="4">
+          </textarea>
+      </div>
+      <hr>
+      <div style="width: 20%; margin-top: 1%; margin-bottom: 1%;">
+        <label class="form-label">Fecha de Solicitud</label>
+        <mat-card class="demo-inline-calendar-card">
+            <mat-calendar [(selected)]="selected"></mat-calendar>
+          </mat-card>
+      </div>
+        <hr>
+      <div class="form-row">
+          <label class="form-label">Adjuntar Documento</label>
+          <input 
+            type="file" 
+            class="form-control" 
+            formControlName="archivo">
+      </div>
+      
+      <div class="checkbox-container">
+        <label class="checkbox-label">Confirmo que deseo desistir voluntariamente</label>
+        <input 
+          type="checkbox" 
+          class="checkbox" 
+          formControlName="confirmacion">
+      </div>
+      
+        <button type="button" [disabled]="desistimientoForm.invalid" (click)="enviarDesistimiento()">
+            Enviar Solicitud
+        </button>
+    
+      
+      <div *ngIf="errorMessage" class="error-message" @fadeInOut>
+        {{ errorMessage }}
+      </div>
+      <div *ngIf="successMessage" class="success-message" @fadeInOut>
+        {{ successMessage }}
+      </div>
+  </form>
+  
+</div>
+  

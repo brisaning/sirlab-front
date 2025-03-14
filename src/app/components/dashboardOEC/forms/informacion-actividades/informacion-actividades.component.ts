@@ -230,40 +230,37 @@ export class InformacionActividadesComponent implements OnInit {
     });
   }
 
-  addActividadPersonal(){
-
+  addActividadPersonal() {
     if (this.formActividadPersonal.valid) {
-      const fechaFormateada = this.formatFecha();
-      const showFechaAux = fechaFormateada.split('T');
-      const showFecha = showFechaAux[0];
+        const fechaFormateada = this.formatFecha();
+        const showFechaAux = fechaFormateada.split('T');
 
-    const index = this.data.length + 1;
+        const info = {
+            actividad: this.formActividadPersonal.value.actividad,
+            nombres: this.formActividadPersonal.value.nombres,
+            numeroIdentificacion: this.formActividadPersonal.value.numeroIdentificacion,
+            cargo: this.formActividadPersonal.value.cargo,
+            experiencia: this.formActividadPersonal.value.experiencia,
+            formacionAcademica: this.formActividadPersonal.value.formacionAcademica,
+            cursoRelacionado: this.formActividadPersonal.value.cursoRelacionado
+        };
 
-      const info = {
-        actividad: this.formActividadPersonal.value.actividad,
-        nombres: this.formActividadPersonal.value.nombres,
-        numeroIdentificacion: this.formActividadPersonal.value.numeroIdentificacion,
-        cargo : this.formActividadPersonal.value.cargo,
-        experiencia: this.formActividadPersonal.value.experiencia,
-        formacionAcademica : this.formActividadPersonal.value.formacionAcademica,
-        cursoRelacionado: this.formActividadPersonal.value.cursoRelacionado
-      }
+        if (this.actividad == 'crear') {
+            this.data.push(info);
+        } else if (this.actividad == 'editar') {
+            let index = this.elementSelect.index - 1;
+            this.data[index] = info;
+        }
 
-      if (this.actividad == 'crear') {
-        this.data.push(info);
-      } else if(this.actividad == 'editar') {
-        let index =  this.elementSelect.index - 1;
-        this.data[index] = info;
-      }
+        console.log('Datos agregados:', this.data); // Log para depuración
 
-
-      this.cdr.detectChanges();
-      this.tableComp.cargeData();
-      this.closeDialog();
+        this.cdr.detectChanges();
+        this.tableComp.cargeData();
+        this.closeDialog();
+    } else {
+        this.snackbarService.open('Por favor completa todos los campos requeridos', 'Error', 'error');
     }
-
   }
-
 
   formatFecha(){
     const fechaSeleccionada = this.formActividadPersonal.value.fechaAutorizacion;
@@ -331,17 +328,20 @@ export class InformacionActividadesComponent implements OnInit {
   }
 
   clickSiguiente1() {
+    console.log('Valor de inclusionAct:', this.inclusionAct); // Log para depuración
+
     if (this.inclusionAct == '') {
         this.snackbarService.open('Por favor selecciona una opción para continuar', 'Advertencia', 'warning'); 
     } else if (this.inclusionAct == 'Si') {
         this.mostarFormActiPersonal = true;
+        console.log('mostarFormActiPersonal:', this.mostarFormActiPersonal); // Log para depuración
     } else if (this.inclusionAct == 'No') {
-        this.solicitudesSrv.getCurrentStep().subscribe(currentStep => {
+        this.solicitudesSrv.getCurrentStep().subscribe(() => {
             this.solicitudesSrv.setCurrentStep(5);
         });
     }
     this.GuardarPaso1();
-}
+  }
 
   // Segundos botones
   
@@ -362,32 +362,34 @@ export class InformacionActividadesComponent implements OnInit {
     this.GuardarPaso2();
 }
 
-  GuardarPaso1() {
-    this.createArrPersonalData();
-    const fechaActual = new Date();
-    const fechaFormateada = fechaActual.toISOString();
-    
-    /* if (this.data.length > 0) { */
-        let data = {
-            personal: this.arrPersonal,
-            "usuarioCreacion": this.IdUsuario.toString(),
-            "usuarioModificacion": this.IdUsuario.toString()
-        };
+GuardarPaso1() {
+  this.createArrPersonalData();
+  const fechaActual = new Date();
+  const fechaFormateada = fechaActual.toISOString();
+  
+  let data = {
+      personal: this.arrPersonal,
+      "usuarioCreacion": this.IdUsuario.toString(),
+      "usuarioModificacion": this.IdUsuario.toString()
+  };
 
-        this.solicitudesSrv
-            .InsertTalentoHumanoSolicitud(data)
-            .subscribe((data: any) => {
-                if (data.isSuccess) {
-                    alert('Datos guardados exitosamente');
-                    this.solicitudesSrv.setbtnFInalPaso1(true);
-                    this.solicitudesSrv.setFormValidity(true);
-                } else {
-                    this.snackbarService.open('Ha ocurrido un error ' + data.messages, 'Error', 'error');
-                }
-            });
-    /* } else {
-        this.snackbarService.open('Por favor agrega como mínimo un registro', 'Error', 'error');
-    }*/
+  this.solicitudesSrv
+      .InsertTalentoHumanoSolicitud(data)
+      .subscribe({
+          next: (data: any) => {
+              if (data.isSuccess) {
+                  alert('Datos guardados exitosamente');
+                  this.solicitudesSrv.setbtnFInalPaso1(true);
+                  this.solicitudesSrv.setFormValidity(true);
+              } else {
+                  this.snackbarService.open('Ha ocurrido un error: ' + data.messages, 'Error', 'error');
+              }
+          },
+          error: (err: any) => {
+              console.error('Error al guardar los datos:', err);
+              this.snackbarService.open('Ha ocurrido un error: ' + err.message, 'Error', 'error');
+          }
+      });
 }
 
 // Método de guardado para clickSiguiente2

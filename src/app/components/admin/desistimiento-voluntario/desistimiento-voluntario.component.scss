@@ -1,0 +1,101 @@
+.mat-mdc-form-field {
+    width: 100%;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 20px;
+    width: 600px;
+  }
+  
+  .form-label {
+    margin-bottom: 5px;
+    width: 250px;
+  }
+  
+  .form-control {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+  }
+  
+  textarea.form-control {
+    resize: vertical;
+  }
+  
+  .form-control.ng-invalid.ng-touched {
+    border-color: red;
+  }
+  
+  .error-message {
+    color: red;
+    background-color: #f5e8e8;
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 4px;
+  }
+  
+  .success-message {
+    color: #7faa34;
+    background-color: #e8f5e9;
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 4px;
+  }
+  
+  .button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  
+  button {
+    background-color: #cccccc;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: not-allowed;
+    text-transform: uppercase;
+    min-width: 200px;
+    text-align: center;
+  }
+  
+  button:enabled {
+    background-color: #96be53;
+    cursor: pointer;
+  }
+  
+  button:enabled:hover {
+    background-color: #c3da9d;
+  }
+  
+  .checkbox-container {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .checkbox-label {
+    font-size: 12px;
+    margin-right: 10px;
+  }
+  
+  .checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+  }  

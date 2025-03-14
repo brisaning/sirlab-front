@@ -22,6 +22,7 @@ import { ParametersTarifasComponent } from './parameters/administracion/paramete
 import { ParamterspordiasComponent } from './parameters/administracion/paramterspordias/paramterspordias.component';
 import { ParametrizacionComponent } from './parametrizacion/parametrizacion.component';
 import { ModuloEspecialidadesComponent } from './modulo-especialidades/modulo-especialidades.component';
+import { DesistimientoVoluntarioComponent } from './desistimiento-voluntario/desistimiento-voluntario.component';
 
 const routes: Routes = [
   {
@@ -36,6 +37,7 @@ const routes: Routes = [
       { path: 'parametros', component: ParametersComponent },
       { path: 'parametrizacion', component: ParametrizacionComponent },
       { path: 'modulo-especialidades', component: ModuloEspecialidadesComponent },
+      { path: 'desistimiento-voluntario', component: DesistimientoVoluntarioComponent },
       {
         path: 'parametros-filtros',
         component: ParametersAllComponent,
