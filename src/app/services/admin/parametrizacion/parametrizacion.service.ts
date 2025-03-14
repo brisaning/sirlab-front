@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map, Observable, switchMap } from 'rxjs';
 import { environment } from 'src/app/environment/environment';
-import { ParametroGeneralBackend, ResponseModel, SalarioMinimo, TerminosCondiciones } from './parametrizacion.model';
+import { ParametroGeneralBackend, PeriodicidadContrasena, ResponseModel, SalarioMinimo, TerminosCondiciones } from './parametrizacion.model';
 
 @Injectable({
   providedIn: 'root'
@@ -51,7 +51,19 @@ export class ParametrizacionService {
       })
     );
   }
-    
+  
+  getPeriodicidadContrasena(): Observable<PeriodicidadContrasena> {
+    return this.http.get<ResponseModel<ParametroGeneralBackend>>(`${this.apiUrl}ParametroGeneral/GetByParameter?parametro=CAMBIO_CONTRASEÑA`).pipe(
+      map(response => {
+        if (!response.isSuccess || !response.result) {
+          throw new Error("No se pudo obtener la periodicidad del cambio de contraseña.");
+        }
+        return {
+          periodicidad: parseInt(response.result.valor, 10)
+        };
+      })
+    );
+  }
 
   saveTerminosCondiciones(data: TerminosCondiciones): Observable<ResponseModel<ParametroGeneralBackend>> {
     return this.getTerminosCondiciones().pipe(

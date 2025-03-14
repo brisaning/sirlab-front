@@ -44,13 +44,15 @@ export class ParametrizacionComponent {
       termsUrl: ['', [Validators.required, Validators.pattern('https?://.*')]],
       year: ['', Validators.required],
       minimumWage: ['', [Validators.required, Validators.min(0)]],
-      isValid: [false]
+      isValid: [false],
+      perContra: ['', Validators.required]
     });
   }
 
   async ngOnInit() {
     this.loadTerminosCondiciones();
     this.loadSalarioMinimo();
+    this.loadPeriodicidadContrasena();
   }
 
   ngAfterViewInit() {
@@ -124,6 +126,15 @@ export class ParametrizacionComponent {
         this.onYearChange();
     });
   }
+
+  loadPeriodicidadContrasena() {
+    this.parametrizacionService.getPeriodicidadContrasena().subscribe(response => {
+      if (response?.periodicidad) {
+        this.configForm.get('PeriodicidadContrasena')?.setValue(response.periodicidad);
+      }
+    });
+  }
+
 
   saveTerms() {
     if (this.configForm.get('termsUrl')?.valid) {

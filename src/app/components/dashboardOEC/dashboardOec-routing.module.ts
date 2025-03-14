@@ -10,7 +10,7 @@ import { PqrsComponent } from './pqrs/pqrs.component';
 import { NormativasAcreditacionComponent } from './normativas-acreditacion/normativas-acreditacion.component';
 import { NormativasAutorizacionComponent } from './normativas-autorizacion/normativas-autorizacion.component';
 import { MiorganizacionComponent } from './miorganizacion/miorganizacion.component';
-import { ResolverReclamacionesComponent } from './forms/Resolver-reclamaciones/resolver-reclamaciones.component';
+import { ResolverAclaracionesComponent } from './forms/Resolver-reclamaciones/resolver-aclaraciones.component';
 
 const routes: Routes = [
   {
@@ -26,7 +26,7 @@ const routes: Routes = [
       { path: 'normativa-acreditacion', component: NormativasAcreditacionComponent },
       { path: 'normativa-autorizacion', component: NormativasAutorizacionComponent },
       { path: 'miorganizacion', component: MiorganizacionComponent },
-      { path: 'resolver-reclamaciones/:id', component: ResolverReclamacionesComponent },
+      { path: 'resolver-aclaraciones/:id', component: ResolverAclaracionesComponent },
     ],
   },
 ];

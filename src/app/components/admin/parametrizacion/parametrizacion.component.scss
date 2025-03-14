@@ -56,6 +56,12 @@
     align-items: baseline;
   }
 
+  .form-label-c {
+    min-width: 180px;
+    align-items: baseline;
+    margin-right: 30px; 
+  }
+
   .form-control {
     padding: 8px;
     border: 1px solid #ccc;
@@ -184,5 +190,11 @@
     background-color: #cccccc;
     cursor: not-allowed;
   }
+
+  input::placeholder {
+    color: rgba(0, 0, 0, 0.3);
+    font-style: italic; 
+  }
+  
   
    
