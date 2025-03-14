@@ -50,6 +50,11 @@ export class AdminComponent {
         title: "Módulo especialidades",
         path: "modulo-especialidades",
         icon: "supervised_user_circle"
+      },
+      {
+        title: "Desistimiento voluntario",
+        path: "desistimiento-voluntario",
+        icon: "highlight_off"
       }
     ],
     'dashboard': [
