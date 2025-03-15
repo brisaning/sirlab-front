@@ -29,6 +29,7 @@ import { ConsultarComponent } from './miorganizacion/consultar/consultar.compone
 import { ConsultarAcreditacionComponent } from './acreditacion/consultar/consultar-acreditacion.component';
 import { ConsultarAutorizacionComponent } from './autorizacion/consultar/consultar-autorizacion.component';
 import { ResolverAclaracionesComponent } from './forms/Resolver-reclamaciones/resolver-aclaraciones.component';
+import { OnlyDigitDirective } from 'src/app/diectives/only-digit.directive';
 
 @NgModule({
   declarations: [
@@ -53,7 +54,8 @@ import { ResolverAclaracionesComponent } from './forms/Resolver-reclamaciones/re
     ConsultarComponent,
     ConsultarAcreditacionComponent,
     ConsultarAutorizacionComponent,
-    ResolverAclaracionesComponent
+    ResolverAclaracionesComponent,
+    OnlyDigitDirective
   ],
   imports: [
     CommonModule,
@@ -64,7 +66,7 @@ import { ResolverAclaracionesComponent } from './forms/Resolver-reclamaciones/re
     LayoutsModule,
     FormsModule,
     ReactiveFormsModule,
-    SharedModule,
+    SharedModule
   ],
   exports: [
     SimulatorComponent,

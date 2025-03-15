@@ -18,7 +18,7 @@
             <div class="col-6">
                 <mat-form-field appearance="outline">
                     <mat-label>Razón social</mat-label>
-                    <input matInput type="text" placeholder="Nombre" formControlName="razonSocial">
+                    <input matInput type="text" placeholder="Nombre" formControlName="razonSocial" maxlength="50">
                     <mat-error *ngIf="formIdentificacionOrganismo1.get('razonSocial')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="formIdentificacionOrganismo1.get('razonSocial')?.hasError('minlength')">El campo debe tener al menos 4 caracteres</mat-error>
                     <mat-error *ngIf="formIdentificacionOrganismo1.get('razonSocial')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
@@ -29,7 +29,7 @@
                 <mat-form-field appearance="outline">
                     <mat-label>NIT
                         <span mat-raised-button matTooltip="Por favor, digita el NIT de 10 caracteres sin guiones ni espacios."><mat-icon>live_help</mat-icon></span></mat-label>
-                    <input matInput type="text" placeholder="No." formControlName="nit">
+                    <input matInput type="text" placeholder="No." formControlName="nit" maxlength="10" onlyDigitMask>
                     <mat-error *ngIf="formIdentificacionOrganismo1.get('nit')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="formIdentificacionOrganismo1.get('nit')?.hasError('minlength')">El campo debe tener 10 caracteres</mat-error>
                     <mat-error *ngIf="formIdentificacionOrganismo1.get('nit')?.hasError('maxlength')">El campo debe tener 10 caracteres</mat-error>
@@ -150,7 +150,7 @@
             <div class="col-3">
                 <mat-form-field appearance="outline">
                     <mat-label>Campo 1</mat-label>
-                    <input matInput type="text" placeholder="Campo" formControlName="campo5" (blur)="changeForm()">
+                    <input matInput type="text" placeholder="Campo" formControlName="campo5" (blur)="changeForm()" />
                     <mat-error *ngIf="formIdentificacionOrganismo1.get('campo5')?.hasError('maxlength')">El campo debe tener máximo 30 caracteres</mat-error>
                 </mat-form-field>
             </div>
@@ -219,7 +219,7 @@
                     <div class="col-4">
                         <mat-form-field appearance="outline">
                             <mat-label>Extensión</mat-label>
-                            <input matInput type="text" placeholder="Ext" formControlName="ext{{ i }}" />
+                            <input matInput type="text" placeholder="Ext" formControlName="ext{{ i }}" maxlength="5" onlyDigitMask />
                             <mat-error *ngIf="formIdentificacionOrganismo1.get('ext' + i)?.hasError('required')">Campo requerido</mat-error>
                             <mat-error *ngIf="formIdentificacionOrganismo1.get('ext' + i)?.hasError('minlength')">El campo debe tener 1 caracteres</mat-error>
                             <mat-error *ngIf="formIdentificacionOrganismo1.get('ext' + i)?.hasError('maxlength')">El campo debe tener 5 caracteres</mat-error>
