@@ -13,6 +13,8 @@ import { CalendarComponent } from './calendar/calendar.component';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { Base64ToFileComponent } from './base64-to-file/base64-to-file.component';
+import { OnlyDigitsDirective } from './directives/only-digits.directive';
+import { TextOnlyDirective } from './directives/text-only.directive';
 
 @NgModule({
   declarations: [
@@ -24,7 +26,9 @@ import { Base64ToFileComponent } from './base64-to-file/base64-to-file.component
     FiltersComponent,
     FileInputComponent,
     CalendarComponent,
-    Base64ToFileComponent
+    Base64ToFileComponent,
+    OnlyDigitsDirective,
+    TextOnlyDirective
   ],
   imports: [
     CommonModule, 
@@ -42,7 +46,9 @@ import { Base64ToFileComponent } from './base64-to-file/base64-to-file.component
     FiltersComponent, 
     FileInputComponent, 
     CalendarComponent, 
-    Base64ToFileComponent
+    Base64ToFileComponent,
+    OnlyDigitsDirective,
+    TextOnlyDirective
   ],
 })
 export class SharedModule { }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { AuthService } from '../../../services/auth/auth.service';
 import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
 import { ActivatedRoute } from '@angular/router';
@@ -11,11 +11,7 @@ import {
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Item, Cities } from 'src/app/core/models/general.model';
-import { responseRegister } from 'src/app/core/models/auth.model';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
-import { SnackbarComponent } from 'src/app/shared/snackbar/snackbar.component';
-import { ViewChild } from '@angular/core';
-import { ChangeDetectorRef } from '@angular/core';
 import { ParametrizacionService } from 'src/app/services/admin/parametrizacion/parametrizacion.service';
 
 @Component({
@@ -33,12 +29,6 @@ export class RegisterComponent {
 
   emailInit = '';
 
-  @ViewChild(SnackbarComponent)
-  snackbar!: SnackbarComponent;
-  message!: string;
-  actionMessage!: string;
-  panelClass!: string;
-  action: string = '';
   termsUrl: string = ''; 
 
   constructor(
@@ -48,7 +38,6 @@ export class RegisterComponent {
     private fb: FormBuilder,
     private ActiveRouter: ActivatedRoute,
     private snackbarService: SnackbarService,
-    private cdr: ChangeDetectorRef,
     private parametrizacionService: ParametrizacionService,
   ) {
     this.registerForm = this.fb.group({
@@ -68,7 +57,7 @@ export class RegisterComponent {
       email: ['', [Validators.required, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)]],
       authorizemessages: [true, [Validators.requiredTrue]],
       termsandconditions: [true, [Validators.requiredTrue]],
-      termsUrl: [true, [Validators.required, Validators.pattern('https?://.*')]],
+      termsUrl: ['', [Validators.pattern('https?://.*')]],
     });
     this.getParamEmail();
     this.loadTerminosCondiciones();
@@ -127,7 +116,7 @@ export class RegisterComponent {
     const formattedDate = now.toISOString();
 
     if (!this.registerForm.value.termsandconditions) {
-      this.showMsg('Debe aceptar los términos y condiciones para continuar', 'error', 'error');
+      this.snackbarService.open('Debe aceptar los términos y condiciones para continuar', 'error', 'error');
       return;
     }
 
@@ -155,21 +144,12 @@ export class RegisterComponent {
       this.authSvc.register(objRequestRegister).subscribe(
         (data: any)=>{
           if (data['isSuccess']) {
-            alert('Usuario creado exitosamente');
             this.snackbarService.open('Usuario creado exitosamente', 'Correcto', 'success');
             this.route.navigate(['/auth/login'])
           }
         }
         )
     }
-  }
-
-  showMsg(message: string, action: string, panelClass: string) {
-    this.message = message;
-    this.action = action;
-    this.panelClass = panelClass;
-    this.cdr.detectChanges();
-    this.snackbar.openSuccessSnackBar();
   }
 
   loadTerminosCondiciones() {
