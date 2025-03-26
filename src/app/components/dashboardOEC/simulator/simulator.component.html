@@ -60,7 +60,7 @@
           </mat-grid-tile>
           <mat-grid-tile [colspan]="1" [rowspan]="1">
             <mat-form-field class="select-field" *ngIf="selectedOptionTipoSolicitud !== ''">
-              <mat-select disableOptionCentering placeholder="Ubicación OEC" [(value)]="selectedLocation">
+              <mat-select disableOptionCentering placeholder="Ubicación OEC" [(value)]="selectedLocation" (selectionChange)="onLocationChange()">
                 <mat-option value="Fuera de Bogotá">Fuera de Bogotá</mat-option>
                 <mat-option value="Dentro de Bogotá">Dentro de Bogotá</mat-option>
               </mat-select>
@@ -375,81 +375,9 @@
     <div mat-dialog-content style="height: 260px;">
       <table class="table">
         <tbody>
-          <tr>
-            <td>Chia</td>
-            <td>Cundinamarca</td>
-          </tr>
-          <tr>
-            <td>La Calera</td>
-            <td>Cundinamarca</td>
-          </tr>
-          <tr>
-            <td>Choachi</td>
-            <td>Cundinamarca</td>
-          </tr>
-          <tr>
-            <td>Ubaque</td>
-            <td>Cundinamarca</td>
-          </tr>
-          <tr>
-            <td>Sipaque</td>
-            <td>Cundinamarca</td>
-          </tr>
-          <tr>
-            <td>Une</td>
-            <td>Cundinamarca</td>
-          </tr>
-          <tr>
-            <td>Gutiérrez</td>
-            <td>Cundinamarca</td>
-          </tr>
-          <tr>
-            <td>Cota</td>
-            <td>Cundinamarca</td>
-          </tr>
-          <tr>
-            <td>Funza</td>
-            <td>Cundinamarca</td>
-          </tr>
-          <tr>
-            <td>Mosquera</td>
-            <td>Cundinamarca</td>
-          </tr>
-          <tr>
-            <td>Soacha</td>
-            <td>Cundinamarca</td>
-          </tr>
-          <tr>
-            <td>Pasca</td>
-            <td>Cundinamarca</td>
-          </tr>
-          <tr>
-            <td>Arbeláez</td>
-            <td>Cundinamarca</td>
-          </tr>
-          <tr>
-            <td>San Bernardo</td>
-            <td>Cundinamarca</td>
-          </tr>
-          <tr>
-            <td>Cabrera</td>
-            <td>Cundinamarca</td>
-          </tr>
-          <tr>
-            <td>Guamal</td>
-            <td>Meta</td>
-          </tr>
-          <tr>
-            <td>Cubarral</td>
-            <td>Meta</td>
-          </tr>
-          <tr>
-            <td>Uribe</td>
-            <td>Meta</td>
-          </tr>
-          <tr>
-            <td>Colombia</td>
-            <td>Huila</td>
+          <tr *ngFor="let ciudad of ciudadesRadioCero">
+            <td>{{ ciudad.ciudad }}</td>
+            <td>{{ ciudad.departamento }}</td>
           </tr>
         </tbody>
       </table>

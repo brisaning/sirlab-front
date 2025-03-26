@@ -44,6 +44,19 @@ export class SimulatorService {
       );
   }
 
+  getCiudadesRadio() {
+    return this.http
+      .get<responseHttp>(`${this.apiUrl}Ciudad/GetCiudadesRadio`)
+      .pipe(
+        map((dataResult) => {
+          return dataResult.result.map((item) => ({
+            ciudad: item.nombreCiudad,  
+            departamento: item.nombreDepartamento, 
+          }));
+        })
+      );
+  }
+
   setSimuladorPorMatrizAcreditacion(data: any) {
     return this.http
       .post<responseHttp>(`${this.apiUrl}Simulador/porMatrizAcreditacion`, data)
