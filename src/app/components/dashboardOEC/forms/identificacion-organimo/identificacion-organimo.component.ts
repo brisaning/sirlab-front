@@ -239,6 +239,9 @@ export class IdentificacionOrganimoComponent implements OnInit {
       .getIdentificacionOrganismoSolicitud(2, isSol, this.tipoSolicitud)
       .subscribe((data: any) => {
         const labs: any[] = data.result.sedes;
+
+        if(labs == null || labs.length === 0) return;
+
         if (labs.length > 0) {
           for (let i = 0; i < labs.length; i++) {
             const data = labs[i];
@@ -313,6 +316,9 @@ export class IdentificacionOrganimoComponent implements OnInit {
       .getIdentificacionOrganismoSolicitud(2, isSol, this.tipoSolicitud)
       .subscribe((data: any) => {
         const labs: any[] = data.result.sedes;
+
+        if(labs == null || labs.length === 0) return;
+
         if (labs.length > 0) {
           for (let i = 0; i < labs.length; i++) {
             const data = labs[i];
@@ -388,7 +394,9 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
           this.getDataSolicitud();
         } else {
           this.formIdentificacionOrganismo1.reset();
-          this.formIdentificacionOrganismo2[0].reset();
+          if (this.formIdentificacionOrganismo2.length > 0) {
+            this.formIdentificacionOrganismo2[0].reset();
+          }
           this.solicitudesSrv.setStepFinish(1);
         }
       } else { }
