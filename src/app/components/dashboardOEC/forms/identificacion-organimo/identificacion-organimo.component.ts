@@ -30,7 +30,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
   }
   @Input()
   idSolicitud: string = '0';
-  
+
   @Input()
   tipoSolicitud!: number;
 
@@ -115,7 +115,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
   origen: any;
 
-  
+
   dataInitForm2 = {
     laboratorio: '',
     ciudad: '',
@@ -189,7 +189,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       email2: ['', Validators.nullValidator],
       email3: ['', Validators.nullValidator],
       email4: ['', Validators.nullValidator],
-      autorizoEmail : [true, [Validators.requiredTrue]]
+      autorizoEmail: [true, [Validators.requiredTrue]]
     });
   }
 
@@ -214,20 +214,37 @@ export class IdentificacionOrganimoComponent implements OnInit {
       this.getAllActividadbyTipo(2);
       this.getOrganismoTipo();
     }
-    
+
+    this.obtenerOrganizacion();
     this.getDataOrganizacion();
     this.getDepto();
     this.getUserData();
   }
 
- getDataOrganizacion() {
+  obtenerOrganizacion() {
+    const idOec = this.isAuthenticated.result.oec?.idOrganizacion;
+
+    if (!idOec) return;
+
+    this.solicitudesSrv
+      .ObtenerOrganizacionPaso1(idOec)
+      .subscribe(async (data: any) => {
+        if (data !== undefined && data.isSuccess) {
+          this.formIdentificacionOrganismo1.patchValue(data.result.paso1);
+        } else {
+          this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
+        }
+      });
+  }
+
+  getDataOrganizacion() {
     let isSol = parseInt(this.idSolicitud);
     this.solicitudesSrv
       .getIdentificacionOrganismoSolicitud(1, isSol, this.tipoSolicitud)
       .subscribe(async (data: any) => {
         if (data !== undefined) {
           if (data.isSuccess) {
-            
+
 
           }
         } else {
@@ -240,16 +257,16 @@ export class IdentificacionOrganimoComponent implements OnInit {
       .subscribe((data: any) => {
         const labs: any[] = data.result.sedes;
 
-        if(labs == null || labs.length === 0) return;
+        if (labs == null || labs.length === 0) return;
 
         if (labs.length > 0) {
           for (let i = 0; i < labs.length; i++) {
             const data = labs[i];
-            if (i<4) {
-              this.agregarNuevoFormulario2(data, i+1);
+            if (i < 4) {
+              this.agregarNuevoFormulario2(data, i + 1);
             }
           }
-        } else if (labs.length == 0 && this.formIdentificacionOrganismo2.length==0) {
+        } else if (labs.length == 0 && this.formIdentificacionOrganismo2.length == 0) {
           this.agregarNuevoFormulario2(this.dataInitForm2, 5);
         }
       });
@@ -270,7 +287,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       .subscribe(async (data: any) => {
         if (data !== undefined) {
           if (data.isSuccess) {
-            await this.getCities(data.result.departamento, 0, data.result.ciudad, 'consul' );
+            await this.getCities(data.result.departamento, 0, data.result.ciudad, 'consul');
             this.formIdentificacionOrganismo1.patchValue({
               razonSocial: data.result.razonsocial.trim(),
               nit: data.result.nit.trim(),
@@ -317,16 +334,16 @@ export class IdentificacionOrganimoComponent implements OnInit {
       .subscribe((data: any) => {
         const labs: any[] = data.result.sedes;
 
-        if(labs == null || labs.length === 0) return;
+        if (labs == null || labs.length === 0) return;
 
         if (labs.length > 0) {
           for (let i = 0; i < labs.length; i++) {
             const data = labs[i];
-            if (i<4) {
-              this.agregarNuevoFormulario2(data, i+1);
+            if (i < 4) {
+              this.agregarNuevoFormulario2(data, i + 1);
             }
           }
-        } else if (labs.length == 0 && this.formIdentificacionOrganismo2.length==0) {
+        } else if (labs.length == 0 && this.formIdentificacionOrganismo2.length == 0) {
           this.agregarNuevoFormulario2(this.dataInitForm2, 5);
         }
       });
@@ -348,38 +365,38 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
   getcitySelect(idCity: number, list: number) {
     if (list == 0) {
-        this.formIdentificacionOrganismo1.patchValue({
-            ciudad: idCity,
-        });
+      this.formIdentificacionOrganismo1.patchValue({
+        ciudad: idCity,
+      });
     } else if (list == 1) {
-        let posic = list - 1;
-        this.formIdentificacionOrganismo2[posic].patchValue({
-            ciudad: idCity,
-        });
+      let posic = list - 1;
+      this.formIdentificacionOrganismo2[posic].patchValue({
+        ciudad: idCity,
+      });
     }
-}
+  }
 
-async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
+  async getCities(element: any, list: number, ciudadSelect = 0, ori = 'form') {
     let id = ori == 'consul' ? element : element.value;
     return new Promise<void>((resolve, reject) => {
-        this.gnralSrv.getCiudadByDeptoId(id).subscribe((data) => {
-            if (data !== undefined) {
-                // Asegúrate de que cityLists tiene el tamaño suficiente
-                while (this.cityLists.length <= list) {
-                    this.cityLists.push([]);
-                }
+      this.gnralSrv.getCiudadByDeptoId(id).subscribe((data) => {
+        if (data !== undefined) {
+          // Asegúrate de que cityLists tiene el tamaño suficiente
+          while (this.cityLists.length <= list) {
+            this.cityLists.push([]);
+          }
 
-                this.cityLists[list] = data;
-                if (id !== 0) {
-                    this.getcitySelect(ciudadSelect, list);
-                }
-                resolve();
-            } else {
-                reject("La solicitud no fue exitosa");
-            }
-        });
+          this.cityLists[list] = data;
+          if (id !== 0) {
+            this.getcitySelect(ciudadSelect, list);
+          }
+          resolve();
+        } else {
+          reject("La solicitud no fue exitosa");
+        }
+      });
     });
-}
+  }
 
 
   changeAct(element: any) {
@@ -439,7 +456,7 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
   }
   onSubmit() { }
 
-  async agregarNuevoFormulario2(datos: any = '', posci:number) {
+  async agregarNuevoFormulario2(datos: any = '', posci: number) {
     if (this.formIdentificacionOrganismo2.length < 4) {
       // Máximo de 4 formularios
       const nuevoFormulario = this.fb.group({
@@ -487,11 +504,11 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
         email2: ['', Validators.nullValidator],
         email3: ['', Validators.nullValidator],
         email4: ['', Validators.nullValidator],
-        autorizoEmail : [true, [Validators.requiredTrue]]
+        autorizoEmail: [true, [Validators.requiredTrue]]
       });
 
       this.formIdentificacionOrganismo2.push(nuevoFormulario);
-      
+
       await this.getCities(datos.departamento, posci, datos.ciudad, 'consul');
     } else {
       this.snackbarService.open('Solo puede agregar máximo 4 formularios', 'Info', 'info');
@@ -672,36 +689,36 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
   armarDataForm2() {
     const fechaActual = new Date();
     const fechaFormateada = fechaActual.toISOString();
-    this.sedesArr = this.formIdentificacionOrganismo2.map((element:any) => {
-  
-        return {
-          laboratorio: element.value.lab,
-          direccion: element.value.direGn,
-          departamento: element.value.depto,
-          ciudad: element.value.ciudad,
-          telefono: element.value.telefono1,
-          email: element.value.email1,
-          date: fechaFormateada,
-          usuarioCreacion: this.IdUsuario.toString(),
-          direccionParte1: element.value.campo1,
-          direccionParte2: element.value.campo2,
-          direccionParte3: element.value.campo3,
-          direccionParte4: element.value.campo4,
-          direccionParte5: element.value.campo5,
-          direccionParte6: element.value.campo6,
-          direccionParte7: element.value.campo7,
-          direccionParte8: element.value.campo8
-        };
-     
-      
+    this.sedesArr = this.formIdentificacionOrganismo2.map((element: any) => {
+
+      return {
+        laboratorio: element.value.lab,
+        direccion: element.value.direGn,
+        departamento: element.value.depto,
+        ciudad: element.value.ciudad,
+        telefono: element.value.telefono1,
+        email: element.value.email1,
+        date: fechaFormateada,
+        usuarioCreacion: this.IdUsuario.toString(),
+        direccionParte1: element.value.campo1,
+        direccionParte2: element.value.campo2,
+        direccionParte3: element.value.campo3,
+        direccionParte4: element.value.campo4,
+        direccionParte5: element.value.campo5,
+        direccionParte6: element.value.campo6,
+        direccionParte7: element.value.campo7,
+        direccionParte8: element.value.campo8
+      };
+
+
     });
-      this.registerpaso2();
+    this.registerpaso2();
 
   }
 
-/*  } else {
-        this.snackbarService.open('Uno ó más formularios no está(n) diligenciado(s) correctamente y no será(n) guardado(s).','Advertencia','warning');
-      } */
+  /*  } else {
+          this.snackbarService.open('Uno ó más formularios no está(n) diligenciado(s) correctamente y no será(n) guardado(s).','Advertencia','warning');
+        } */
 
   registerpaso1(origen: string) {
     const fechaActual = new Date();
@@ -737,8 +754,8 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
         TipoOrganizacion: this.formIdentificacionOrganismo1.value.typoOrganizacion,
         actividades: [
           { descripcionctividad: this.formIdentificacionOrganismo1.value.actividad1 },
-          { descripcionctividad: this.formIdentificacionOrganismo1.value.actividad1 !== this.formIdentificacionOrganismo1.value.actividad2 ? this.formIdentificacionOrganismo1.value.actividad2 :'' },
-          { descripcionctividad: this.formIdentificacionOrganismo1.value.actividad2 !== this.formIdentificacionOrganismo1.value.actividad3 ? this.formIdentificacionOrganismo1.value.actividad3 :'' }
+          { descripcionctividad: this.formIdentificacionOrganismo1.value.actividad1 !== this.formIdentificacionOrganismo1.value.actividad2 ? this.formIdentificacionOrganismo1.value.actividad2 : '' },
+          { descripcionctividad: this.formIdentificacionOrganismo1.value.actividad2 !== this.formIdentificacionOrganismo1.value.actividad3 ? this.formIdentificacionOrganismo1.value.actividad3 : '' }
         ],
         date: fechaFormateada,
         paso: 1,
@@ -800,8 +817,8 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
       });
 
   }
-  
-  registerPaso3(origen='guardar') {
+
+  registerPaso3(origen = 'guardar') {
     if (this.rutFile && this.camaraComercioFile) {
       const fechaActual = new Date();
       const fechaFormateada = fechaActual.toISOString();
@@ -850,9 +867,9 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
   }
 
   handleFileChange(base64File: string, namefile = '') {
-    if (base64File =='archivonovalido') {
+    if (base64File == 'archivonovalido') {
       this.snackbarService.open('Selecciona un archivo de formato .pdf', 'Error', 'error');
-      base64File ='';
+      base64File = '';
     } else {
       if (namefile == 'rut') {
         this.rutFile = base64File;
@@ -870,11 +887,11 @@ async getCities(element: any, list: number, ciudadSelect = 0, ori='form') {
     } */
   }
 
-  atras(){
-    this.contador=1;
+  atras() {
+    this.contador = 1;
   }
 
-  siguiente(){
+  siguiente() {
     this.registerPaso3('siguiente');
   }
 }
