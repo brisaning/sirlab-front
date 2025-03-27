@@ -171,6 +171,14 @@ export class SolicitudesService {
     );
   }
 
+  ObtenerOrganizacion(idUsuario: number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}Organizacion/GetOrganizacion?idUsuario=${idUsuario}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
   ObtenerOrganizacionPaso1(id: number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}Organizacion/ObtenerOrganizacionPaso1?IdOrganizacion=${id}`).pipe(
       map((dataResult) => {
