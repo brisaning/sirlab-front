@@ -102,6 +102,7 @@ export class SimulatorComponent implements OnInit {
   showTableMatrizAdd: boolean = false;
   showTablesAcred: boolean = false;
   idTipoOrganizacion: number = 0;
+  allowAutoCostUpdate = false;
 
   options_tipo_solicitud: any[] = [
     { value: 'option1', label: 'Acreditación' },
@@ -109,6 +110,7 @@ export class SimulatorComponent implements OnInit {
   ];
 
   options_tipo_org: any[] = [];
+  ciudadesRadioCero: { ciudad: string, departamento: string }[] = [];
 
   constructor(
     private parametersService: ParametersService,
@@ -120,6 +122,14 @@ export class SimulatorComponent implements OnInit {
 
   ngOnInit() {
     this.getAllTipoOrganizaciones();
+    this.getCiudadesRadio(); 
+  
+    this.days.valueChanges.subscribe(() => {
+      if (this.allowAutoCostUpdate) {
+        this.updateCost();
+      }
+    });
+
     this.dataService.getSharedData().subscribe((data) => {
       if (data === '') {
         this.getParameters();
@@ -186,7 +196,22 @@ export class SimulatorComponent implements OnInit {
     })
   }
 
+  getCiudadesRadio() {
+    this.simulatorService.getCiudadesRadio().subscribe(
+      (data) => {
+        this.ciudadesRadioCero = data; 
+      },
+      (error) => {
+        console.error('Error al obtener las ciudades:', error);
+      }
+    );
+  }
+
   onOptionTipoSolicitudChange(event: any) {
+    this.days.reset(); 
+    this.msnErrorDays = '';
+    this.allowAutoCostUpdate = false;
+
     if (event !== 'option1' || event !== 'option2') {
       this.showFondo = true;
       this.showAviso = false;
@@ -198,7 +223,13 @@ export class SimulatorComponent implements OnInit {
   }
 
   onOptionTipoCotizacionChange(event: any) {
-
+    this.allowAutoCostUpdate = false; 
+  
+    if (event !== 'suboption3' && event !== 'suboption5') {
+      this.days.reset();
+      this.cost = 0;
+    }
+  
     if (
       event !== 'suboption3' ||
       event !== 'suboption4' ||
@@ -209,6 +240,7 @@ export class SimulatorComponent implements OnInit {
       this.showTableMatriz = false;
       this.showTablesAcred = false;
     }
+  
     if (event === 'suboption3' || event === 'suboption5') {
       this.selectedOptionTipoCotizacion = event;
       this.showCotizador = true;
@@ -216,6 +248,7 @@ export class SimulatorComponent implements OnInit {
       this.showTablesAcred = false;
       this.showFondo = false;
     }
+  
     if (event === 'suboption4' && this.selectedOptionTipoSolicitud === 'option1') {
       this.getParameters();
       this.selectedOptionTipoCotizacion = event;
@@ -224,6 +257,7 @@ export class SimulatorComponent implements OnInit {
       this.showTableMatriz = true;
       this.showFondo = false;
     }
+  
     if (event === 'suboption4' && this.selectedOptionTipoSolicitud === 'option2') {
       this.getParameters();
       this.selectedOptionTipoCotizacion = event;
@@ -233,7 +267,7 @@ export class SimulatorComponent implements OnInit {
       this.showFondo = false;
     }
   }
-
+  
   handleAction(event: any) {
     if (Action.create === event.action) {
       this.parametersAdd.push(event.element);
@@ -258,16 +292,19 @@ export class SimulatorComponent implements OnInit {
     if (parseInt(this.days.value!) < 2) {
       this.msnErrorDays = '¡Debes digitar un valor númerico mayor a 1!';
       this.cost = 0;
-    } else {
-      this.msnErrorDays = '';
-      this.simulatorService
-        .getXdays(this.days.value, location)
-        .subscribe((response: any) => {
-          if (response.result) {
-            this.cost = response.result.valor;
-          }
-        });
+      return;
     }
+  
+    this.msnErrorDays = '';
+    this.allowAutoCostUpdate = true; 
+  
+    this.simulatorService
+      .getXdays(this.days.value, location)
+      .subscribe((response: any) => {
+        if (response.result) {
+          this.cost = response.result.valor;
+        }
+      });
   }
 
   showModalRadioCero() {
@@ -366,5 +403,26 @@ export class SimulatorComponent implements OnInit {
 
     this.matDialogRef.afterClosed().subscribe((res) => {
     });
+  }
+
+  updateCost() {
+    if (!this.days.value || parseInt(this.days.value) < 2) {
+      this.msnErrorDays = '¡Debes digitar un valor numérico mayor a 1!';
+      this.cost = 0;
+      return;
+    }
+  
+    this.msnErrorDays = '';
+    this.simulatorService
+      .getXdays(this.days.value, this.selectedLocation)
+      .subscribe((response: any) => {
+        if (response.result) {
+          this.cost = response.result.valor; // Obtén el costo dinámicamente desde el backend
+        }
+      });
+  }
+  
+  onLocationChange() {
+    this.updateCost(); // Recalcula el costo cuando cambia la ubicación
   }
 }
