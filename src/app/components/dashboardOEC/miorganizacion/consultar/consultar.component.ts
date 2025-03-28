@@ -1,5 +1,4 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
@@ -11,10 +10,10 @@ import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 export class ConsultarComponent {
 
   @Input()
-  data:any
+  data: any
 
-  idSolicitud:string = '';
-  currentStep =1;
+  idSolicitud: string = '';
+  currentStep = 1;
   isFormValid = false;
   btnFInalPaso1Valid = false;
   textoBtnAtras = 'ATRÁS';
@@ -30,12 +29,10 @@ export class ConsultarComponent {
 
   constructor(
     private solicitudesSrv: SolicitudesService,
-    private snackbarService: SnackbarService,
-    private routeActive: ActivatedRoute,) {
-     
-          this.solicitudesSrv.setIdSolicitud(0);
+    private snackbarService: SnackbarService) {
 
-          this.solicitudesSrv.setTipoSolicitud(3);
+    this.solicitudesSrv.setIdSolicitud(0);
+    this.solicitudesSrv.setTipoSolicitud(3);
   }
 
   ngOnInit() {
@@ -48,19 +45,15 @@ export class ConsultarComponent {
     this.solicitudesSrv.getCurrentStep().subscribe(step => {
       this.currentStep = step;
     });
-    this.getInfoOrganizacion();
   }
 
-  getInfoOrganizacion(){
-  }
-
-  changeTab(idTab:number){
+  changeTab(idTab: number) {
     this.currentStep = idTab;
     this.tabs.forEach(tab => {
       tab.disabled = tab.id > this.currentStep + 1 || tab.id <= this.currentStep - 3;
     });
-    this.textoBtnAtras =  idTab==1? 'CANCELAR' : 'ATRÁS';
-    this.textBtnSiguiente =  idTab==7? 'FINALIZAR' : 'SIGUIENTE';
+    this.textoBtnAtras = idTab == 1 ? 'CANCELAR' : 'ATRÁS';
+    this.textBtnSiguiente = idTab == 7 ? 'FINALIZAR' : 'SIGUIENTE';
   }
 
   atras() {
@@ -68,8 +61,8 @@ export class ConsultarComponent {
       this.currentStep--;
       this.solicitudesSrv.setCurrentStep(this.currentStep);
     }
-    this.textoBtnAtras =  this.currentStep==1? 'CANCELAR' : 'ATRÁS';
-    this.textBtnSiguiente =  this.currentStep==7? 'FINALIZAR' : 'SIGUIENTE';
+    this.textoBtnAtras = this.currentStep == 1 ? 'CANCELAR' : 'ATRÁS';
+    this.textBtnSiguiente = this.currentStep == 7 ? 'FINALIZAR' : 'SIGUIENTE';
   }
 
   siguiente() {
@@ -79,7 +72,7 @@ export class ConsultarComponent {
     } else {
       this.snackbarService.open('por favor diligencia el formulario para continuar', 'Error', 'error');
     }
-    this.textoBtnAtras =  this.currentStep==1? 'CANCELAR' : 'ATRÁS';
-    this.textBtnSiguiente =  this.currentStep==7? 'FINALIZAR' : 'SIGUIENTE';
+    this.textoBtnAtras = this.currentStep == 1 ? 'CANCELAR' : 'ATRÁS';
+    this.textBtnSiguiente = this.currentStep == 7 ? 'FINALIZAR' : 'SIGUIENTE';
   }
 }

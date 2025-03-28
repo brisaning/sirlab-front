@@ -12,8 +12,8 @@ import { authsState } from 'src/app/state/auth/auth.state';
   styleUrls: ['./miorganizacion.component.scss']
 })
 export class MiorganizacionComponent implements OnInit {
-  idSolicitud:string = '';
-  currentStep =1;
+  idSolicitud: string = '';
+  currentStep = 1;
   isFormValid = false;
   btnFInalPaso1Valid = false;
   textoBtnAtras = 'ATRÁS';
@@ -21,9 +21,9 @@ export class MiorganizacionComponent implements OnInit {
   tipoSolicitud = 3;
   stepFinish = 4;
   idOec = 0;
-  paginaSelect='Intro';
+  paginaSelect = 'Intro';
 
-  dataOrg:any;
+  dataOrg: any;
 
   //pasos:  identificacionOrgnismo - representanteLegal -PrevencioConflicto - seleccionMatrice - alcance - TalentoHumano - firmayEnvio
 
@@ -37,10 +37,10 @@ export class MiorganizacionComponent implements OnInit {
     private snackbarService: SnackbarService,
     private store: Store,
     private authSvc: AuthService,) {
-     
-          this.solicitudesSrv.setIdSolicitud(0);
 
-          this.solicitudesSrv.setTipoSolicitud(3);
+    this.solicitudesSrv.setIdSolicitud(0);
+
+    this.solicitudesSrv.setTipoSolicitud(3);
   }
 
   ngOnInit() {
@@ -57,38 +57,36 @@ export class MiorganizacionComponent implements OnInit {
   }
 
   getDataOrganizacion() {
-    
+
     const isAuthenticated = this.store.selectSnapshot(authsState);
     if (isAuthenticated.result?.oec?.idOrganizacion) {
       this.idOec = isAuthenticated.result.oec?.idOrganizacion;
     }
-    
+
+    if (this.idOec === 0) return;
+
     this.paso1_1();
-    
+
   }
 
-  paso1_1(){
-    this.solicitudesSrv
-      .ObtenerOrganizacionPaso1(this.idOec)
-      .subscribe(async (data: any) => {
-        if (data !== undefined) {
-          if (data.isSuccess) {
-            
-            this.dataOrg = data.result;
-          }
-        } else {
-          this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
-        }
-      });
+  paso1_1() {
+    const isAuthenticated = this.store.selectSnapshot(authsState);
+    const userId = isAuthenticated.result?.idUser;
+
+    if (!userId) return;
+
+    this.solicitudesSrv.ObtenerOrganizacion(userId).subscribe((response) => {
+      this.dataOrg = response.result;
+    });
   }
 
-  paso1_2(){
+  paso1_2() {
     this.solicitudesSrv
       .ObtenerOrganizacionPaso2(this.idOec)
       .subscribe(async (data: any) => {
         if (data !== undefined) {
           if (data.isSuccess) {
-            
+
 
           }
         } else {
@@ -97,13 +95,13 @@ export class MiorganizacionComponent implements OnInit {
       });
   }
 
-  changeTab(idTab:number){
+  changeTab(idTab: number) {
     this.currentStep = idTab;
     this.tabs.forEach(tab => {
       tab.disabled = tab.id > this.currentStep + 1 || tab.id <= this.currentStep - 3;
     });
-    this.textoBtnAtras =  idTab==1? 'CANCELAR' : 'ATRÁS';
-    this.textBtnSiguiente =  idTab==7? 'FINALIZAR' : 'SIGUIENTE';
+    this.textoBtnAtras = idTab == 1 ? 'CANCELAR' : 'ATRÁS';
+    this.textBtnSiguiente = idTab == 7 ? 'FINALIZAR' : 'SIGUIENTE';
   }
 
   atras() {
@@ -111,8 +109,8 @@ export class MiorganizacionComponent implements OnInit {
       this.currentStep--;
       this.solicitudesSrv.setCurrentStep(this.currentStep);
     }
-    this.textoBtnAtras =  this.currentStep==1? 'CANCELAR' : 'ATRÁS';
-    this.textBtnSiguiente =  this.currentStep==7? 'FINALIZAR' : 'SIGUIENTE';
+    this.textoBtnAtras = this.currentStep == 1 ? 'CANCELAR' : 'ATRÁS';
+    this.textBtnSiguiente = this.currentStep == 7 ? 'FINALIZAR' : 'SIGUIENTE';
   }
 
   siguiente() {
@@ -122,7 +120,7 @@ export class MiorganizacionComponent implements OnInit {
     } else {
       this.snackbarService.open('por favor diligencia el formulario para continuar', 'Error', 'error');
     }
-    this.textoBtnAtras =  this.currentStep==1? 'CANCELAR' : 'ATRÁS';
-    this.textBtnSiguiente =  this.currentStep==7? 'FINALIZAR' : 'SIGUIENTE';
+    this.textoBtnAtras = this.currentStep == 1 ? 'CANCELAR' : 'ATRÁS';
+    this.textBtnSiguiente = this.currentStep == 7 ? 'FINALIZAR' : 'SIGUIENTE';
   }
 }
