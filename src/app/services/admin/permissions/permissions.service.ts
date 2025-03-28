@@ -9,18 +9,11 @@ import { environment } from 'src/app/environment/environment';
 })
 export class PermissionsService {
 
-
   apiUrl = environment.urlBase;
-  httpOptions = {
-    headers: new HttpHeaders({
-      'Content-Type': 'application/json',
-    }),
-  };
 
   constructor(private http: HttpClient) { }
 
-
-  getPermissions(){
+  getPermissions() {
     return this.http
       .get<responseHttp>(
         `${this.apiUrl}Permisos/GetAllPermisos`
@@ -45,7 +38,7 @@ export class PermissionsService {
   }
 
   registerPermissions(data: any) {//revisar back
-    return this.http.post<any>(`${this.apiUrl}Permisos/InsertPermiso`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<any>(`${this.apiUrl}Permisos/InsertPermiso`, JSON.stringify(data)).pipe(
       map((response) => {
         return response;
       }),
@@ -57,7 +50,7 @@ export class PermissionsService {
   }
 
   editPermissions(data: any) {//revisar back
-    return this.http.post<any>(`${this.apiUrl}Permisos/EditPermiso`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<any>(`${this.apiUrl}Permisos/EditPermiso`, JSON.stringify(data)).pipe(
       map((response) => {
         return response;
       }),
@@ -67,6 +60,5 @@ export class PermissionsService {
       })
     );
   }
-
 }
 

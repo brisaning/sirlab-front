@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, catchError, map, of } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { catchError, map, of } from 'rxjs';
 import { environment } from 'src/app/environment/environment';
 import { ReposeAllCities, ResponseTypeQuejas } from 'src/app/core/models/general.model';
 import { responseHttp } from 'src/app/core/models/admin.model';
@@ -14,12 +14,6 @@ export class GeneralhttpService {
   private apiUrl = environment.urlBase;
   private ApiSolicitud = environment.urlBaseSolicitud
   private apiSolicitudes = environment.urlBaseSolicitud;
-
-  httpOptions = {
-    headers: new HttpHeaders({
-      'Content-Type': 'application/json',
-    }),
-  };
 
   constructor(
     private http: HttpClient,
@@ -147,7 +141,7 @@ export class GeneralhttpService {
   }
 
   InsertQuejas(data: any) {
-    return this.http.post<ResponseTypeQuejas>(`${this.apiSolicitudes}Quejas/InsertarQueja`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<ResponseTypeQuejas>(`${this.apiSolicitudes}Quejas/InsertarQueja`, JSON.stringify(data)).pipe(
       map((response) => {
         return response; // Devuelve la respuesta exitosa
       }),

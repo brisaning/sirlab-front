@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, catchError, map, of, throwError } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { catchError, map, of } from 'rxjs';
 import { ApiResponseAcreditacion } from 'src/app/models/parameters';
 import { environment } from 'src/app/environment/environment';
 import { responseRegister } from 'src/app/core/models/auth.model';
@@ -9,12 +9,8 @@ import { responseHttp } from 'src/app/core/models/admin.model';
   providedIn: 'root',
 })
 export class ParametersService {
+
   private apiUrl = environment.urlBaseAdmin;
-  httpOptions = {
-    headers: new HttpHeaders({
-      'Content-Type': 'application/json',
-    }),
-  };
 
   constructor(private http: HttpClient) { }
 
@@ -457,7 +453,7 @@ export class ParametersService {
   }
 
   DeleteMatrizllena(data: any) {
-    return this.http.put<responseRegister>(`${this.apiUrl}Matriz/DeleteMatrizllena`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.put<responseRegister>(`${this.apiUrl}Matriz/DeleteMatrizllena`, JSON.stringify(data)).pipe(
       map((response) => {
         if (response.isSuccess) {
           return response.result; // Devuelve la respuesta exitosa
@@ -475,7 +471,7 @@ export class ParametersService {
   }
 
   ActiveMatrizllena(data: any) {
-    return this.http.post<responseRegister>(`${this.apiUrl}Matriz/ActiveMatrizllena`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<responseRegister>(`${this.apiUrl}Matriz/ActiveMatrizllena`, JSON.stringify(data)).pipe(
       map((response) => {
         if (response.isSuccess) {
           return response.result; // Devuelve la respuesta exitosa
@@ -493,7 +489,7 @@ export class ParametersService {
   }
 
   insertMatriz(data: any) {
-    return this.http.post<responseRegister>(`${this.apiUrl}Matriz/InsertMatriz`, JSON.stringify(data), this.httpOptions)
+    return this.http.post<responseRegister>(`${this.apiUrl}Matriz/InsertMatriz`, JSON.stringify(data))
       .pipe(
         catchError((error) => {
           console.error('Error en la solicitud:', error);
@@ -503,7 +499,7 @@ export class ParametersService {
   }
 
   InsertComponente(data: any) {
-    return this.http.post<responseRegister>(`${this.apiUrl}Componente/InsertComponente`, JSON.stringify(data), this.httpOptions)
+    return this.http.post<responseRegister>(`${this.apiUrl}Componente/InsertComponente`, JSON.stringify(data))
     .pipe(
       catchError((error) => {
         console.error('Error en la solicitud:', error);
@@ -513,7 +509,7 @@ export class ParametersService {
   }
 
   EditComponente(data: any) {
-    return this.http.put<responseRegister>(`${this.apiUrl}Componente/EditComponente`, JSON.stringify(data), this.httpOptions)
+    return this.http.put<responseRegister>(`${this.apiUrl}Componente/EditComponente`, JSON.stringify(data))
     .pipe(
       catchError((error) => {
         console.error('Error en la solicitud:', error);
@@ -523,7 +519,7 @@ export class ParametersService {
   }
 
   InsertActividad(data: any) {
-    return this.http.post<responseRegister>(`${this.apiUrl}Actividad/InsertActividad`, JSON.stringify(data), this.httpOptions)
+    return this.http.post<responseRegister>(`${this.apiUrl}Actividad/InsertActividad`, JSON.stringify(data))
     .pipe(
       catchError((error) => {
         console.error('Error en la solicitud:', error);
@@ -533,7 +529,7 @@ export class ParametersService {
   }
 
   InsertClaseEquipo(data: any) {
-    return this.http.post<responseRegister>(`${this.apiUrl}ClaseEquipo/InsertClaseEquipo`, JSON.stringify(data), this.httpOptions)
+    return this.http.post<responseRegister>(`${this.apiUrl}ClaseEquipo/InsertClaseEquipo`, JSON.stringify(data))
     .pipe(
       catchError((error) => {
         console.error('Error en la solicitud:', error);
@@ -543,7 +539,7 @@ export class ParametersService {
   }
 
   EditActividad(data: any) {
-    return this.http.put<responseRegister>(`${this.apiUrl}Actividad/EditActividad`, JSON.stringify(data), this.httpOptions)
+    return this.http.put<responseRegister>(`${this.apiUrl}Actividad/EditActividad`, JSON.stringify(data))
     .pipe(
       catchError((error) => {
         console.error('Error en la solicitud:', error);
@@ -553,7 +549,7 @@ export class ParametersService {
   }
 
   EditClaseEquipo(data: any) {
-    return this.http.put<responseRegister>(`${this.apiUrl}ClaseEquipo/EditClaseEquipo`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.put<responseRegister>(`${this.apiUrl}ClaseEquipo/EditClaseEquipo`, JSON.stringify(data)).pipe(
       catchError((error) => {
         console.error('Error en la solicitud:', error);
         throw error;
@@ -562,7 +558,7 @@ export class ParametersService {
   }
 
   InsertGrupo(data: any) {
-    return this.http.post<responseRegister>(`${this.apiUrl}Grupo/InsertGrupo`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<responseRegister>(`${this.apiUrl}Grupo/InsertGrupo`, JSON.stringify(data)).pipe(
       catchError((error) => {
         console.error('Error en la solicitud:', error);
         throw error;
@@ -571,7 +567,7 @@ export class ParametersService {
   }
 
   EditGrupo(data: any) {
-    return this.http.put<responseRegister>(`${this.apiUrl}Grupo/EditGrupo`, JSON.stringify(data), this.httpOptions)
+    return this.http.put<responseRegister>(`${this.apiUrl}Grupo/EditGrupo`, JSON.stringify(data))
     .pipe(
       catchError((error) => {
         console.error('Error en la solicitud:', error);
@@ -581,7 +577,7 @@ export class ParametersService {
   }
 
   InsertVariable(data: any) {
-    return this.http.post<responseRegister>(`${this.apiUrl}Variable/InsertVariable`, JSON.stringify(data), this.httpOptions)
+    return this.http.post<responseRegister>(`${this.apiUrl}Variable/InsertVariable`, JSON.stringify(data))
       .pipe(
         catchError((error) => {
           console.error('Error en la solicitud:', error);
@@ -591,7 +587,7 @@ export class ParametersService {
   }
 
   EditVariable(data: any) {
-    return this.http.put<responseRegister>(`${this.apiUrl}Variable/EditVariable`, JSON.stringify(data), this.httpOptions)
+    return this.http.put<responseRegister>(`${this.apiUrl}Variable/EditVariable`, JSON.stringify(data))
       .pipe(
         catchError((error) => {
           console.error('Error en la solicitud:', error);
@@ -601,7 +597,7 @@ export class ParametersService {
   }
 
   InsertTecnica(data: any) {
-    return this.http.post<responseRegister>(`${this.apiUrl}Tecnica/InsertTecnica`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<responseRegister>(`${this.apiUrl}Tecnica/InsertTecnica`, JSON.stringify(data)).pipe(
       map((response) => {
         if (response) {
           return response; // Devuelve la respuesta exitosa
@@ -618,7 +614,7 @@ export class ParametersService {
   }
 
   EditTecnica(data: any) {
-    return this.http.put<responseRegister>(`${this.apiUrl}Tecnica/EditTecnica`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.put<responseRegister>(`${this.apiUrl}Tecnica/EditTecnica`, JSON.stringify(data)).pipe(
       map((response) => {
         if (response.isSuccess) {
           return response; // Devuelve la respuesta exitosa
@@ -635,7 +631,7 @@ export class ParametersService {
   }
 
   InsertMetodo(data: any) {
-    return this.http.post<responseRegister>(`${this.apiUrl}Metodo/InsertMetodo`, JSON.stringify(data), this.httpOptions)
+    return this.http.post<responseRegister>(`${this.apiUrl}Metodo/InsertMetodo`, JSON.stringify(data))
       .pipe(
         catchError((error) => {
           console.error('Error en la solicitud:', error);
@@ -645,7 +641,7 @@ export class ParametersService {
   }
 
   EditMetodo(data: any) {
-    return this.http.put<responseRegister>(`${this.apiUrl}Metodo/EditMetodo`, JSON.stringify(data), this.httpOptions)
+    return this.http.put<responseRegister>(`${this.apiUrl}Metodo/EditMetodo`, JSON.stringify(data))
       .pipe(
         catchError((error) => {
           console.error('Error en la solicitud:', error);
@@ -655,7 +651,7 @@ export class ParametersService {
   }
 
   EditTarifa(data: any) {
-    return this.http.post<responseRegister>(`${this.apiUrl}Parametros/EditTarifaById`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<responseRegister>(`${this.apiUrl}Parametros/EditTarifaById`, JSON.stringify(data)).pipe(
       map((response) => {
         if (response.isSuccess) {
           return response.result; // Devuelve la respuesta exitosa
@@ -672,7 +668,7 @@ export class ParametersService {
   }
 
   EditParametrosDias(data: any) {
-    return this.http.post<responseRegister>(`${this.apiUrl}Parametros/EditParametroDia`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<responseRegister>(`${this.apiUrl}Parametros/EditParametroDia`, JSON.stringify(data)).pipe(
       map((response) => {
         if (response.isSuccess) {
           return response.result; // Devuelve la respuesta exitosa
@@ -689,7 +685,7 @@ export class ParametersService {
   }
 
   insertComponentesPorMatriz(data: any) {
-    return this.http.post<responseRegister>(`${this.apiUrl}Matriz/ComponentesPorMatriz`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<responseRegister>(`${this.apiUrl}Matriz/ComponentesPorMatriz`, JSON.stringify(data)).pipe(
       map((response) => {
         if (response.isSuccess) {
           return response.result; // Devuelve la respuesta exitosa
@@ -707,7 +703,7 @@ export class ParametersService {
   }
 
   editMatriz(data: any) {
-    return this.http.put<responseRegister>(`${this.apiUrl}Matriz/EditMatriz/`, JSON.stringify(data), this.httpOptions)
+    return this.http.put<responseRegister>(`${this.apiUrl}Matriz/EditMatriz/`, JSON.stringify(data))
       .pipe(
         catchError((error) => {
           console.error('Error en la solicitud:', error);
