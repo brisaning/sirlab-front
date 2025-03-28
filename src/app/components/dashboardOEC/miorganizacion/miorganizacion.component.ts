@@ -70,15 +70,14 @@ export class MiorganizacionComponent implements OnInit {
   }
 
   paso1_1() {
-    this.solicitudesSrv
-      .ObtenerOrganizacionPaso1(this.idOec)
-      .subscribe(async (data: any) => {
-        if (data !== undefined && data.isSuccess) {
-          this.dataOrg = data.result;
-        } else {
-          this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
-        }
-      });
+    const isAuthenticated = this.store.selectSnapshot(authsState);
+    const userId = isAuthenticated.result?.idUser;
+
+    if (!userId) return;
+
+    this.solicitudesSrv.ObtenerOrganizacion(userId).subscribe((response) => {
+      this.dataOrg = response.result;
+    });
   }
 
   paso1_2() {

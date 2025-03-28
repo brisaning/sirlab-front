@@ -154,7 +154,6 @@ export class SolicitudesService {
     );
   }
 
-
   getSolicitudById(id: number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ExisteAcreditacion?IdSolicitudAcreditacion=${id}`).pipe(
       map((dataResult) => {
@@ -173,6 +172,14 @@ export class SolicitudesService {
 
   ObtenerOrganizacion(idUsuario: number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}Organizacion/GetOrganizacion?idUsuario=${idUsuario}`).pipe(
+      map((dataResult) => {
+        return dataResult;
+      })
+    );
+  }
+
+  insertUpdateOrganizacion(organizacion: any) {
+    return this.http.post<ApiResponse>(`${this.apiUrl}Organizacion/PostOrganizacion`, JSON.stringify(organizacion), this.httpOptions).pipe(
       map((dataResult) => {
         return dataResult;
       })

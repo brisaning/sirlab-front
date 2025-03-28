@@ -11,52 +11,166 @@
                     </a>
                 </li>
             </ul>
-
         </div>
+        
         <div class="col-10">
             <div class="main">
-
                 <div class="row">
                     <ng-container *ngIf="currentStep === 1">
-
                         <mat-tab-group>
                             <mat-tab label="Información general">
                                 <div class="content mt-2">
-                                    <mat-list role="list">
-                                        <mat-list-item role="listitem">Razón Social: {{data.paso1.razonsocial}}
-                                        </mat-list-item>
-                                        <mat-list-item role="listitem">NIT: {{data.paso1.nit}} </mat-list-item>
-                                        <mat-list-item role="listitem">Ciudad: {{data.paso1.ciudad}} </mat-list-item>
-                                        <mat-list-item role="listitem">Departamento: {{data.paso1.departamento}}</mat-list-item>
-                                        <mat-list-item role="listitem">Dirección: {{data.paso1.direccion}}</mat-list-item>
-                                        <mat-list-item role="listitem">Teléfonos: </mat-list-item>
-                                        <mat-list-item role="listitem" *ngIf="data.paso1.telefonos[0].numeroTelefono"> {{data.paso1.telefonos[0].numeroTelefono}} + 'Ext: ' {{data.paso1.telefonos[0].ext}} </mat-list-item>
-                                        <mat-list-item role="listitem" *ngIf="data.paso1.telefonos[1].numeroTelefono"> {{data.paso1.telefonos[1].numeroTelefono}} + 'Ext: ' {{data.paso1.telefonos[1].ext}} </mat-list-item>
-                                        <mat-list-item role="listitem" *ngIf="data.paso1.telefonos[2].numeroTelefono"> {{data.paso1.telefonos[2].numeroTelefono}} + 'Ext: ' {{data.paso1.telefonos[2].ext}} </mat-list-item>
-
-                                        <mat-list-item role="listitem">Emails: </mat-list-item>
-                                        <mat-list-item role="listitem"> {{data.paso1.emails[0].descripcionEmail}}
-                                        </mat-list-item>
-                                        <mat-list-item role="listitem"> {{data.paso1.emails[1].descripcionEmail}}
-                                        </mat-list-item>
-                                        <mat-list-item role="listitem"> {{data.paso1.emails[2].descripcionEmail}}
-                                        </mat-list-item>
-                                        <mat-list-item role="listitem"> {{data.paso1.emails[3].descripcionEmail}}
-                                        </mat-list-item>
-
-                                    </mat-list>
+                                    <div class="row py-1">
+                                        <div class="col-12">
+                                            <label class="fs-6 fw-bold">Información general</label>
+                                        </div>
+                                    </div>
+                                    <div class="p-1 row">
+                                        <div class="col-4">
+                                            <span class="fs-6">Razón Social</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <span class="fs-6">{{data.razonSocial}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-1 row">
+                                        <div class="col-4">
+                                            <span class="fs-6">NIT</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <span class="fs-6">{{data.nit}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="py-2 row">
+                                        <div class="col-12">
+                                            <label class="fs-6 fw-bold">Dirección de correspondencia</label>
+                                        </div>
+                                    </div>
+                                    <div class="p-1 row">
+                                        <div class="col-4">
+                                            <span class="fs-6">Dirección</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <span class="fs-6">{{data.direccion}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="py-2 row">
+                                        <div class="col-12">
+                                            <label class="fs-6 fw-bold">Ubicación</label>
+                                        </div>
+                                    </div>
+                                    <div class="p-1 row">
+                                        <div class="col-4">
+                                            <span class="fs-6">Departamento</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <span class="fs-6">{{data.nombreDepto}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-1 row">
+                                        <div class="col-4">
+                                            <span class="fs-6">Ciudad / Municipio</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <span class="fs-6">{{data.nombreCiudad}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="py-2 row">
+                                        <div class="col-12">
+                                            <label class="fs-6 fw-bold">Datos de contacto</label>
+                                        </div>
+                                    </div>
+                                    <div class="p-1 row" *ngFor="let telefono of data.telefonos; let i = index">
+                                        <div class="col-4">
+                                            <span class="fs-6">Número telefónico {{i+1}}</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <span class="fs-6">{{telefono.numeroTelefono}}</span>
+                                            <strong class="fs-6" *ngIf="telefono.ext"> Ext: </strong>
+                                            <span  class="fs-6" *ngIf="telefono.ext">{{telefono.ext}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-1 row" *ngFor="let email of data.emails; let i = index">
+                                        <div class="col-4">
+                                            <span class="fs-6">Correo electrónico {{i+1}}</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <span class="fs-6">{{email}}</span>
+                                        </div>
+                                    </div>
                                 </div>
                             </mat-tab>
                             <mat-tab label="Sedes">
                                 <div class="content mt-2">
-                                    <mat-list role="list">
-                                        <mat-list-item role="listitem">Laboratorio: </mat-list-item>
-                                        <mat-list-item role="listitem">Ciudad: </mat-list-item>
-                                        <mat-list-item role="listitem">Departamento: </mat-list-item>
-                                        <mat-list-item role="listitem">Dirección: </mat-list-item>
-                                        <mat-list-item role="listitem">Teléfonos: </mat-list-item>
-                                        <mat-list-item role="listitem">Emails: </mat-list-item>
-                                    </mat-list>
+                                    <div class="row py-1">
+                                        <div class="col-12">
+                                            <label class="fs-6 fw-bold">Sedes</label>
+                                        </div>
+                                    </div>
+                                    <section *ngFor="let sede of data.sedes; let i = index">
+                                        <div class="row p-1">
+                                            <div class="col-4">
+                                                <span class="fs-6">Laboratorio</span>
+                                            </div>
+                                            <div class="col-6">
+                                                <span class="fs-6">{{sede.laboratorio}}</span>
+                                            </div>
+                                        </div>
+                                        <div class="row p-1">
+                                            <div class="col-4">
+                                                <span class="fs-6">Ciudad</span>
+                                            </div>
+                                            <div class="col-6">
+                                                <span class="fs-6">{{sede.nombreCiudad}}</span>
+                                            </div>
+                                        </div>
+                                        <div class="row p-1">
+                                            <div class="col-4">
+                                                <span class="fs-6">Departamento</span>
+                                            </div>
+                                            <div class="col-6">
+                                                <span class="fs-6">{{sede.nombreDepto}}</span>
+                                            </div>
+                                        </div>
+                                        <div class="py-2 row">
+                                            <div class="col-12">
+                                                <label class="fs-6 fw-bold">Dirección de correspondencia</label>
+                                            </div>
+                                        </div>
+                                        <div class="row p-1">
+                                            <div class="col-4">
+                                                <span class="fs-6">Dirección</span>
+                                            </div>
+                                            <div class="col-6">
+                                                <span class="fs-6">{{sede.direccion}}</span>
+                                            </div>
+                                        </div>
+                                        <div class="py-2 row">
+                                            <div class="col-12">
+                                                <label class="fs-6 fw-bold">Datos de contacto</label>
+                                            </div>
+                                        </div>
+                                        <div class="row p-1">
+                                            <div class="col-4">
+                                                <span class="fs-6">Teléfono</span>
+                                            </div>
+                                            <div class="col-6">
+                                                <span class="fs-6">{{sede.telefono}}</span>
+                                            </div>
+                                        </div>
+                                        <div class="row p-1">
+                                            <div class="col-4">
+                                                <span class="fs-6">Email</span>
+                                            </div>
+                                            <div class="col-6">
+                                                <span class="fs-6">{{sede.email}}</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="row pt-2" *ngIf="(i+1) < data.sedes.length">
+                                            <hr />
+                                        </div>
+                                    </section>
                                 </div>
                             </mat-tab>
                             <mat-tab label="Soporte Documental">
@@ -88,15 +202,13 @@
 
                             </mat-tab>
                         </mat-tab-group>
-
-
                     </ng-container>
-                    <ng-container *ngIf="currentStep === 2">
 
+                    <ng-container *ngIf="currentStep === 2">
                         <mat-tab-group>
                             <mat-tab label="Representante legal">
                                 <div class="content mt-2">
-                                    <mat-list role="list">
+                                    <!-- <mat-list role="list">
                                         <mat-list-item role="listitem">Nombres: {{data.paso1.razonsocial}}
                                         </mat-list-item>
                                         <mat-list-item role="listitem">Tipo de representante: {{data.paso1.nit}}
@@ -108,7 +220,7 @@
                                         <mat-list-item role="listitem">Departamento de residencia: </mat-list-item>
                                         <mat-list-item role="listitem">Ciudad de residencia: </mat-list-item>
                                         <mat-list-item role="listitem">Emails: </mat-list-item>
-                                    </mat-list>
+                                    </mat-list> -->
                                 </div>
                             </mat-tab>
                             <mat-tab label="Soporte Documental">
@@ -130,34 +242,28 @@
                                     <div class="row mt-2">
                                         <div class="col">
                                             <mat-icon>picture_as_pdf</mat-icon>
-                                            <label>Certificado de matricula mercantil de establecimiento de
-                                                comercio</label><br>
+                                            <label>Certificado de matricula mercantil de establecimiento de comercio</label><br>
                                         </div>
                                     </div>
-
-
                                 </div>
-
                             </mat-tab>
                         </mat-tab-group>
-
-
                     </ng-container>
                 </div>
-                <div class="row m-3" *ngIf="btnFInalPaso1Valid">
-                    <div class="col-4">
 
-                    </div>
+                <div class="row m-3" *ngIf="btnFInalPaso1Valid">
+                    <div class="col-4">&nbsp;</div>
                     <div class="col-4" *ngIf="currentStep !== 3">
                         <button mat-stroked-button color="primary" class="btnCancel" (click)="atras()">
-                            {{textoBtnAtras}} </button>
+                            {{textoBtnAtras}}
+                        </button>
                     </div>
                     <div class="col-4" *ngIf="currentStep < 2 ">
                         <button mat-stroked-button color="primary" class="btnSgt" (click)="siguiente()">
-                            {{textBtnSiguiente}} </button>
+                            {{textBtnSiguiente}}
+                        </button>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>

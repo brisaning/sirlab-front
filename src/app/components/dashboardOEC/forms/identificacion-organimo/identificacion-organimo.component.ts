@@ -17,6 +17,7 @@ import { authsState } from 'src/app/state/auth/auth.state';
 import { Store } from '@ngxs/store';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 import { ParametersService } from 'src/app/services/parameters/parameters.service';
+import { catchError, forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-identificacion-organimo',
@@ -114,6 +115,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
   origen: any;
 
   dataInitForm2 = {
+    idSede: 0,
     laboratorio: '',
     ciudad: '',
     departamento: '',
@@ -122,16 +124,16 @@ export class IdentificacionOrganimoComponent implements OnInit {
     email: '',
   }
 
-  
   organizacionForm!: FormGroup;
   organizacion: any;
   ciudades: Cities[] = [];
   maxTelefonos = 3;
   maxEmails = 3;
   maxSedes = 4;
+  maxActividades = 4;
 
   constructor(
-    private solicitudesSrv: SolicitudesService,
+    private solicitudService: SolicitudesService,
     private gnralSrv: GeneralhttpService,
     private store: Store,
     private fb: FormBuilder,
@@ -141,23 +143,20 @@ export class IdentificacionOrganimoComponent implements OnInit {
     private route: Router,
     private routeActive: ActivatedRoute
   ) {
-    
+    if (sessionStorage.getItem('origen') !== null) {
+      this.origen = sessionStorage.getItem('origen');
+    } else {
+      this.origen = 'verSolicitud';
+    }
   }
 
   ngOnInit(): void {
-    this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
-    this.tipoSolicitud = this.solicitudesSrv.getTipoSolicitud();
+    this.idSolicitud = this.solicitudService.getIdSolicitud().toString();
+    this.tipoSolicitud = this.solicitudService.getTipoSolicitud();
+
     this.initOrganizacionForm();
-
-    if (this.tipoSolicitud == 2) {
-      this.getAllActividadbyTipo(2);
-      this.getOrganismoTipo();
-    }
-
-    this.obtenerOrganizacion();
-    this.getDataOrganizacion();
-    this.getDepto();
     this.getUserData();
+    this.loadCatalogs();
   }
 
   initOrganizacionForm(): void {
@@ -184,8 +183,14 @@ export class IdentificacionOrganimoComponent implements OnInit {
     });
 
     // Inicializar con al menos un elemento en cada array
-    this.agregarTelefono();
-    this.agregarEmail();
+    this.agregarTelefonoSede();
+    this.agregarEmailSede();
+
+    if (this.tipoSolicitud == 2) {
+      this.organizacionForm.addControl('tipoOrganizacion', this.fb.control('', Validators.required));
+      this.organizacionForm.addControl('actividades', this.fb.array([]));
+      this.agregarActividadOrganizacion();
+    }
   }
 
   //#region TELEFONOS
@@ -235,12 +240,102 @@ export class IdentificacionOrganimoComponent implements OnInit {
   }
   //#endregion
 
+  //#region ACTIVIDADES
+  get actividadesOrganismo(): FormArray {
+    return this.organizacionForm.get('actividades') as FormArray;
+  }
+
+  crearActividadFormGroup(): FormGroup {
+    return this.fb.group({
+      idActividad: ['', [Validators.required,]]
+    });
+  }
+
+  agregarActividadOrganizacion(): void {
+    if (this.actividadesOrganismo.length < this.maxActividades) {
+      this.actividadesOrganismo.push(this.crearActividadFormGroup());
+    }
+  }
+
+  eliminarActividadOrganizacion(index: number): void {
+    this.actividadesOrganismo.removeAt(index);
+  }
+  //#endregion
+
+  loadCatalogs() {
+    const peticiones = {
+      departamentos: this.gnralSrv.getAllDepartamento(),
+      actividades: this.parametersService.getAllActividadbyTipo(2),
+      tipoOranismos: this.gnralSrv.GetAllTipoOrganizaciones()
+    }
+
+    forkJoin(peticiones).pipe(
+      catchError(error => {
+        this.snackbarService.open('Ha ocurrido un error al cargar la información básica.', 'Error', 'error');
+        return [];
+      })
+    ).subscribe({
+      next: (response) => {
+        let allSuccess = true;
+        if (response.departamentos == null) {
+          this.snackbarService.open('No se pudo consultar la lista de departamentos.', 'Error', 'error');
+          allSuccess = false;
+        } else {
+          this.handleDeptosResponse(response.departamentos);
+        }
+
+        if (response.actividades == null) {
+          this.snackbarService.open('No se pudo consultar la lista de actividades.', 'Error', 'error');
+          allSuccess = false;
+        } else {
+          this.handleActividadesResponse(response.actividades);
+        }
+
+        if (response.tipoOranismos == null) {
+          this.snackbarService.open('No se pudo consultar la lista de tipos de organismos.', 'Error', 'error');
+          allSuccess = false;
+        } else {
+          this.handleTipoOrganizacionResponse(response.tipoOranismos);
+        }
+
+        if (allSuccess) {
+          this.obtenerOrganizacion();
+          this.getDataOrganizacion();
+        }
+      },
+      error: (err) => {
+        this.snackbarService.open(`Error inesperado: ${err}`, 'Error', 'error');
+        console.error('Error detallado:', err);
+      }
+    });
+  }
+
+  handleDeptosResponse(data: any): void {
+    this.deptoList = data;
+    if (this.idSolicitud !== '0') {
+      this.getDataSolicitud();
+    } else {
+      if (this.formIdentificacionOrganismo2.length > 0) {
+        this.formIdentificacionOrganismo2[0].reset();
+      }
+      this.solicitudService.setStepFinish(1);
+    }
+  }
+
+  handleActividadesResponse(data: any): void {
+    this.typeActividad = data;
+  }
+
+  handleTipoOrganizacionResponse(data: any): void {
+    this.tipoOrganiList = data;
+  }
+
   obtenerOrganizacion() {
     const userId = this.isAuthenticated.result?.idUser;
 
     if (!userId) return;
 
-    this.solicitudesSrv.ObtenerOrganizacion(userId).subscribe((response) => {
+    this.solicitudService.ObtenerOrganizacion(userId).subscribe((response) => {
       this.organizacion = response.result;
       console.log(this.organizacion);
       this.fillOrganizacionForm(this.organizacion);
@@ -283,7 +378,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         }
       });
     } else {
-      this.agregarTelefono();
+      this.agregarTelefonoSede();
     }
 
     this.emails.clear();
@@ -294,7 +389,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         }
       });
     } else {
-      this.agregarEmail();
+      this.agregarEmailSede();
     }
 
     if (data.sedes.length > 0) {
@@ -303,6 +398,29 @@ export class IdentificacionOrganimoComponent implements OnInit {
       });
     } else {
       this.addSedeForm(this.dataInitForm2, 5);
+    }
+
+    if (this.tipoSolicitud == 2) {
+
+      this.organizacionForm.patchValue({
+        tipoOrganizacion: data.idTipoOrganizacion
+      });
+
+      this.actividadesOrganismo.clear();
+      if (data.actividades && data.actividades.length > 0) {
+        const hasSelected = data.actividades.some((item: any) => item.actividadSeleccionada);
+        if (hasSelected) {
+          data.actividades.forEach((actividad: any, index: number) => {
+            if (index < this.maxActividades && actividad.actividadSeleccionada) {
+              this.actividadesOrganismo.push(this.fb.group({ idActividad: actividad.idActividad }));
+            }
+          });
+        } else {
+          this.agregarActividadOrganizacion();
+        }
+      } else {
+        this.agregarActividadOrganizacion();
+      }
     }
   }
 
@@ -329,7 +447,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
   getDataOrganizacion() {
     let isSol = parseInt(this.idSolicitud);
 
-    this.solicitudesSrv
+    this.solicitudService
       .getIdentificacionOrganismoSolicitud(3, isSol, this.tipoSolicitud)
       .subscribe((data: any) => {
         this.rutFile = data.result.rut?.name;
@@ -341,7 +459,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
   async getDataSolicitud() {
     let isSol = parseInt(this.idSolicitud);
 
-    this.solicitudesSrv
+    this.solicitudService
       .getIdentificacionOrganismoSolicitud(3, isSol, this.tipoSolicitud)
       .subscribe((data: any) => {
         this.rutFile = data.result.rut?.name;
@@ -366,7 +484,11 @@ export class IdentificacionOrganimoComponent implements OnInit {
   }
 
   async getCities(element: any, list: number, ciudadSelect = 0, ori = 'form') {
+
     let id = ori == 'consul' ? element : element.value;
+
+    if (id === null || id === undefined) return;
+
     return new Promise<void>((resolve, reject) => {
       this.gnralSrv.getCiudadByDeptoId(id).subscribe((data) => {
         if (data !== undefined) {
@@ -388,58 +510,11 @@ export class IdentificacionOrganimoComponent implements OnInit {
   }
 
   changeAct(element: any) {
-    this.solicitudesSrv.setTipotipoOrganismo(element.value);
-  }
-
-  getDepto() {
-    this.gnralSrv.getAllDepartamento().subscribe((data) => {
-      if (data !== undefined) {
-        this.deptoList = data;
-        if (this.idSolicitud !== '0') {
-          this.getDataSolicitud();
-        } else {
-          //this.formIdentificacionOrganismo1.reset();
-          if (this.formIdentificacionOrganismo2.length > 0) {
-            this.formIdentificacionOrganismo2[0].reset();
-          }
-          this.solicitudesSrv.setStepFinish(1);
-        }
-      } else { }
-    });
-  }
-
-  getOrganismoTipo() {
-    this.gnralSrv.GetAllTipoOrganizaciones().subscribe((data) => {
-      if (data !== undefined) {
-        this.tipoOrganiList = data;
-      } else { }
-    });
+    this.solicitudService.setTipotipoOrganismo(element.value);
   }
 
   getUserData() {
     this.IdUsuario = this.isAuthenticated?.result?.idUser;
-  }
-
-  getAllActividad() {
-    this.parametersService.getAllActividad().subscribe((data) => {
-      if (data) {
-        this.typeActividad = data;
-      } else {
-        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
-      }
-    });
-
-  }
-
-  getAllActividadbyTipo(tipo: number) {
-    this.parametersService.getAllActividadbyTipo(tipo).subscribe((data) => {
-      if (data) {
-        this.typeActividad = data;
-      } else {
-        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
-      }
-    });
-
   }
 
   onSubmit() { }
@@ -448,6 +523,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     if (this.formIdentificacionOrganismo2.length < 4) {
       // Máximo de 4 formularios
       const nuevoFormulario = this.fb.group({
+        idSede: [datos.idSede],
         lab: [
           datos.laboratorio || '',
           [
@@ -467,31 +543,14 @@ export class IdentificacionOrganimoComponent implements OnInit {
         campo7: [datos?.direccionAtr7?.trim() || '', Validators.nullValidator],
         campo8: [datos?.direccionAtr8?.trim() || '', Validators.nullValidator],
         direGn: [datos.direccion || '', Validators.nullValidator],
-        telefono1: [datos.telefono ||
-          '',
-        [
+        telefono: [datos.telefono || '', [
           Validators.required,
           Validators.minLength(7),
           Validators.maxLength(12),
           Validators.pattern('^[0-9]*$'),
         ],
         ],
-        telefono2: ['', Validators.nullValidator],
-        telefono3: ['', Validators.nullValidator],
-        ext1: [
-          '',
-          [
-            Validators.minLength(1),
-            Validators.maxLength(5),
-            Validators.pattern('^[0-9]*$'),
-          ],
-        ],
-        ext2: ['', this.extValidators],
-        ext3: ['', this.extValidators],
-        email1: [datos.email || '', this.emailValidators],
-        email2: ['', Validators.nullValidator],
-        email3: ['', Validators.nullValidator],
-        email4: ['', Validators.nullValidator],
+        email: [datos.email || '', this.emailValidators],
         autorizoEmail: [true, [Validators.requiredTrue]]
       });
 
@@ -508,162 +567,107 @@ export class IdentificacionOrganimoComponent implements OnInit {
   }
 
   clickSiguienteAtras(event: any, origen = 'botonesInferiores') {
-    if (event === 'siguiente') {
-      switch (this.contador) {
-        case 0:
-
-          // if (this.origen == 'verSolicitud') {
-          //   this.contador++
-          // }
-
-          if (this.organizacionForm.invalid) {
-            this.snackbarService.open('Por favor válida que el formulario esté correctamente diligenciado.', 'Error', 'error');
-            return;
-          }
-
-          this.contador++;
-
-          if (this.organizacionForm.dirty) {
-            this.registerpaso1(origen);
-            break;
-          }
-          break;
-        case 1:
-          if (this.origen == 'verSolicitud') {
-            this.contador++
-          } else {
-            if (!this.formIdentificacionOrganismo2[0].valid) {
-              this.snackbarService.open('No se guardarán los cambios de formularios no diligenciados correctamente.', 'Advertencia', 'warning');
-              this.contador++
-            } else {
-              this.armarDataForm2();
-            }
-          }
-          break;
-
-        case 2:
-          if (this.rutFile != '' && this.camaraComercioFile != '') {
-            this.registerPaso3();
-          }
-
-          break;
-      }
-    }
     if (event === 'atras' && this.contador > 0) {
       this.contador--;
+      return;
     }
 
     if (event === 'continuar') {
       const data = 'step1_complete';
       this.dataService.setSharedData(data);
+      return;
     }
-  }
 
-  agregarTelefono() {
-    if (this.contadorTelefonoForm1.length < 3) {
-      const nuevoIndice = this.contadorTelefonoForm1.length + 1;
-      const telControlName = `telefono${nuevoIndice}`;
-      const extControlName = `ext${nuevoIndice}`;
+    switch (this.contador) {
+      case 0:
+        if (this.organizacionForm.invalid) {
+          this.snackbarService.open('Por favor válida que el formulario esté correctamente diligenciado.', 'Error', 'error');
+          return;
+        }
 
-      const newTelControl = this.fb.control('', [
-        Validators.minLength(7),
-        Validators.maxLength(12),
-        Validators.pattern('^[0-9]*$'),
-      ]);
-      const newExtControl = this.fb.control('', [
-        Validators.minLength(1),
-        Validators.maxLength(5),
-        Validators.pattern('^[0-9]*$'),
-      ]);
+        if(this.origen === 'verSolicitud') {
+          //this.registerpaso1(origen);
+          if (this.organizacionForm.dirty) {
+            this.registerpaso1(origen);
+          } else {
+            this.contador++;
+          }
+        } else if(this.origen === 'verOrganizacion') {
+          //this.contador++;
+          if (this.organizacionForm.dirty) {
+            this.registerpaso1(origen);
+          } else {
+            this.contador++;
+          }
+        } else {
+          if (this.organizacionForm.dirty) {
+            this.registerpaso1(origen);
+          } else {
+            this.contador++;
+          }
+        }
 
-      // this.formIdentificacionOrganismo1.addControl(
-      //   telControlName,
-      //   newTelControl
-      // );
-      // this.formIdentificacionOrganismo1.addControl(
-      //   extControlName,
-      //   newExtControl
-      // );
-      this.contadorTelefonoForm1.push(nuevoIndice);
+        break;
+      case 1:
+
+        const formsValid = this.formIdentificacionOrganismo2.some((form: FormGroup) => form.valid);
+
+        if (!formsValid) {
+          this.snackbarService.open('No se guardarán los cambios de formularios no diligenciados correctamente.', 'Advertencia', 'warning');
+        }
+
+        if(this.origen === 'verSolicitud') {
+          //this.armarDataForm2();
+          this.contador++;
+        } else if(this.origen === 'verOrganizacion') {
+          // this.insertUpdateOrganizacion()
+          if(this.idSolicitud === '0') {
+            this.contador++;
+          } else {
+            this.armarDataForm2();
+          }
+        } else {
+          this.armarDataForm2();
+        }
+        break;
+      case 2:
+        if (this.rutFile != '' && this.camaraComercioFile != '') {
+          this.registerPaso3();
+        }
+        break;
     }
-  }
-
-  agregarEmail() {
-    if (this.contadorEMailForm1.length < 4) {
-      const nuevoIndice = this.contadorEMailForm1.length + 1;
-      const emailControlName = `email${nuevoIndice}`;
-
-      const newEmailControl = this.fb.control('', [Validators.email]);
-      // this.formIdentificacionOrganismo1.addControl(
-      //   emailControlName,
-      //   newEmailControl
-      // );
-
-      this.contadorEMailForm1.push(nuevoIndice);
-    }
-  }
-
-  agregarActividad() {
-    if (this.contadorActividad.length < 6) {
-      const nuevoIndice = this.contadorActividad.length + 1;
-      const actividadControlName = `actividad${nuevoIndice}`;
-
-      const newActividadControl = this.fb.control('', [Validators.nullValidator]);
-      // this.formIdentificacionOrganismo1.addControl(
-      //   actividadControlName,
-      //   newActividadControl
-      // );
-
-      this.contadorActividad.push(nuevoIndice);
-    }
-  }
-
-  eliminarActividad(index: number) {
-    const actividadControlName = `email${index + 1}`;
-    //this.formIdentificacionOrganismo1.removeControl(actividadControlName);
-    this.contadorActividad = this.contadorActividad.filter(
-      (i) => i !== index + 1
-    );
-  }
-
-  eliminarEmail(index: number) {
-    const emailControlName = `email${index + 1}`;
-    //this.formIdentificacionOrganismo1.removeControl(emailControlName);
-    this.contadorEMailForm1 = this.contadorEMailForm1.filter(
-      (i) => i !== index + 1
-    );
-  }
-
-  eliminarTelefono(index: number) {
-    const formGroup =
-      this.contador === 0
-        ? this.organizacionForm
-        : this.formIdentificacionOrganismo2[1];
-
-    const telefonosArray = formGroup.get('telefonos') as FormArray;
-    telefonosArray.removeAt(index);
   }
 
   changeForm(position = 0) {
-    const campos = [
-      'campo1',
-      'campo2',
-      'campo3',
-      'campo4',
-      'campo5',
-      'campo6',
-      'campo7',
-      'campo8',
-    ];
 
     if (this.contador == 0) {
-      const direGn = campos
+      const campos = [
+        'direccionAtr1',
+        'direccionAtr2',
+        'direccionAtr3',
+        'direccionAtr4',
+        'direccionAtr5',
+        'direccionAtr6',
+        'direccionAtr7',
+        'direccionAtr8',
+      ];
+      const direccion = campos
         .map((campo) => this.organizacionForm.value[campo])
         .filter((valor) => !!valor) // Filtrar valores no nulos o indefinidos
         .join(' ');
 
-      this.organizacionForm.patchValue({ direGn });
+      this.organizacionForm.patchValue({ direccion });
     } else if (this.contador == 1) {
+      const campos = [
+        'campo1',
+        'campo2',
+        'campo3',
+        'campo4',
+        'campo5',
+        'campo6',
+        'campo7',
+        'campo8',
+      ];
       const direGn = campos
         .map(
           (campo) => this.formIdentificacionOrganismo2[position].value[campo]
@@ -680,14 +684,13 @@ export class IdentificacionOrganimoComponent implements OnInit {
     const fechaActual = new Date();
     const fechaFormateada = fechaActual.toISOString();
     this.sedesArr = this.formIdentificacionOrganismo2.map((element: any) => {
-
       return {
         laboratorio: element.value.lab,
         direccion: element.value.direGn,
         departamento: element.value.depto,
         ciudad: element.value.ciudad,
-        telefono: element.value.telefono1,
-        email: element.value.email1,
+        telefono: element.value.telefono,
+        email: element.value.email,
         date: fechaFormateada,
         usuarioCreacion: this.IdUsuario.toString(),
         direccionParte1: element.value.campo1,
@@ -700,8 +703,81 @@ export class IdentificacionOrganimoComponent implements OnInit {
         direccionParte8: element.value.campo8
       };
     });
-    this.registerpaso2();
 
+    this.registerpaso2();
+  }
+
+  bulldOrganizacionRequest(): any {
+    const organizacion = this.organizacionForm.value;
+    const emails = organizacion.emails.map((email: string) => ({ descripcionEmail: email }));
+    const sedes = this.formIdentificacionOrganismo2.map((element: any) => {
+      return {
+        idSede: element.value.idSede,
+        laboratorio: element.value.lab,
+        direccion: element.value.direGn,
+        nombreDepto: '',
+        idDepto: element.value.depto,
+        nombreCiudad: '',
+        idCiudad: element.value.ciudad,
+        telefono: element.value.telefono,
+        email: element.value.email,
+        usuarioCreacion: this.IdUsuario.toString(),
+        direccionAtr1: element.value.campo1,
+        direccionAtr2: element.value.campo2,
+        direccionAtr3: element.value.campo3,
+        direccionAtr4: element.value.campo4,
+        direccionAtr5: element.value.campo5,
+        direccionAtr6: element.value.campo6,
+        direccionAtr7: element.value.campo7,
+        direccionAtr8: element.value.campo8,
+        direccionAtr9: '',
+      };
+    });
+
+    let actividades = this.organizacion.actividades.map((actividad: any) => ({ idActividad: actividad.idActividad }));
+
+    if (this.tipoSolicitud == 2) {
+      actividades = organizacion.actividades.map((actividad: any) => ({ idActividad: actividad.idActividad }));
+    }
+
+    let objOrganizacion = {
+      idOrganizacion: this.organizacion.idOrganizacion,
+      idTipoOrganizacion: this.organizacion.idTipoOrganizacion,
+      nombreTipoOrganizacion: '',
+      razonsocial: organizacion.razonSocial,
+      nit: organizacion.nit,
+      direccionAtr1: organizacion.direccionAtr1.trim(),
+      direccionAtr2: organizacion.direccionAtr2.trim(),
+      direccionAtr3: organizacion.direccionAtr3.trim(),
+      direccionAtr4: organizacion.direccionAtr4.trim(),
+      direccionAtr5: organizacion.direccionAtr5?.trim(),
+      direccionAtr6: organizacion.direccionAtr6?.trim(),
+      direccionAtr7: organizacion.direccionAtr7?.trim(),
+      direccionAtr8: organizacion.direccionAtr8?.trim(),
+      direccionAtr9: '',
+      direccion: organizacion.direccion,
+      nombreDepto: '',
+      idDepto: organizacion.idDepto,
+      nombreCiudad: '',
+      idCiudad: organizacion.idCiudad,
+      telefonos: organizacion.telefonos,
+      emails: emails,
+      sedes: sedes,
+      actividades: actividades,
+      soportes: [],
+      idUsuario: this.IdUsuario,
+    }
+
+    return objOrganizacion;
+  }
+
+  insertUpdateOrganizacion() {
+    const dataOrg = this.bulldOrganizacionRequest();
+    this.solicitudService.insertUpdateOrganizacion(dataOrg).subscribe((response: any) => {
+      if (response.IsSuccess) {
+        this.snackbarService.open('Los datos de la organización se han guardado correctamente. ', 'Correcto', 'success');
+      }
+    });
   }
 
   registerpaso1(origen: string) {
@@ -709,7 +785,13 @@ export class IdentificacionOrganimoComponent implements OnInit {
     const fechaFormateada = fechaActual.toISOString();
     const organizacion = this.organizacionForm.value;
     const emails = organizacion.emails.map((email: string) => ({ descripcionEmail: email }));
-    
+
+    let actividades = this.organizacion.actividades.map((actividad: any) => ({ idActividad: actividad.idActividad }));
+
+    if (this.tipoSolicitud == 2) {
+      actividades = organizacion.actividades.map((actividad: any) => ({ idActividad: actividad.idActividad }));
+    }
+
     let dataEnv = {
       paso1: {
         idSolicitud: this.idSolicitud,
@@ -729,13 +811,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
         ciudad: organizacion.idCiudad,
         telefonos: organizacion.telefonos,
         emails: emails,
-        TipoOrganizacion: this.organizacionForm.value.tipoOrganizacion ?? 0,
-        actividades: [],
-        // actividades: [
-        //   { descripcionctividad: this.formIdentificacionOrganismo1.value.actividad1 },
-        //   { descripcionctividad: this.formIdentificacionOrganismo1.value.actividad1 !== this.formIdentificacionOrganismo1.value.actividad2 ? this.formIdentificacionOrganismo1.value.actividad2 : '' },
-        //   { descripcionctividad: this.formIdentificacionOrganismo1.value.actividad2 !== this.formIdentificacionOrganismo1.value.actividad3 ? this.formIdentificacionOrganismo1.value.actividad3 : '' }
-        // ],
+        TipoOrganizacion: organizacion.tipoOrganizacion ?? 0,
+        actividades: actividades,
         date: fechaFormateada,
         paso: 1,
         pasoDescipcion: 'identificacionOrganismo',
@@ -746,13 +823,13 @@ export class IdentificacionOrganimoComponent implements OnInit {
       paso3: null,
     };
 
-    this.solicitudesSrv
+    this.solicitudService
       .InsertIdentificacionOrganismoSolicitud(dataEnv)
       .subscribe((data: any) => {
         if (data.isSuccess) {
           this.snackbarService.open('La solicitud ha sido creada exitosamente, puede continuar diligenciando el registro. ', 'Correcto', 'success');
           this.idSolicitud = data.result.idSolicitudAutorizacion;
-          this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
+          this.solicitudService.setIdSolicitud(parseInt(this.idSolicitud));
           if (origen == 'botonesInferiores') {
             this.contador++;
 
@@ -784,7 +861,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       paso3: null,
     };
 
-    this.solicitudesSrv
+    this.solicitudService
       .InsertIdentificacionOrganismoSolicitud(data)
       .subscribe((data: any) => {
         if (data.isSuccess) {
@@ -794,7 +871,6 @@ export class IdentificacionOrganimoComponent implements OnInit {
           this.snackbarService.open(data.messages, 'Error', 'error');
         }
       });
-
   }
 
   registerPaso3(origen = 'guardar') {
@@ -828,13 +904,13 @@ export class IdentificacionOrganimoComponent implements OnInit {
         },
       };
 
-      this.solicitudesSrv
+      this.solicitudService
         .InsertIdentificacionOrganismoSolicitud(data)
         .subscribe((data: any) => {
           if (data.isSuccess) {
             this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
             if (origen == 'siguiente') {
-              this.solicitudesSrv.setCurrentStep(2);
+              this.solicitudService.setCurrentStep(2);
             }
           } else {
             this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
@@ -872,5 +948,9 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
   siguiente() {
     this.registerPaso3('siguiente');
+  }
+
+  ngOnDestroy() {
+    sessionStorage.removeItem('origen');
   }
 }

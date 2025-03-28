@@ -128,4 +128,9 @@ export class MenuUserComponent implements OnInit{
     this.authSvc.logout();
     this.router.navigate(['/auth/login']);
   }
+
+  verOrganizacion() {
+    sessionStorage.setItem('origen', 'verOrganizacion');
+    this.router.navigate(['/dashboardOEC/miorganizacion']);
+  }
 }
