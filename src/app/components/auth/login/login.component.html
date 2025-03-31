@@ -17,8 +17,7 @@
                             <mat-label>Correo</mat-label>
                             <input matInput type="email" formControlName="email" maxlength="100" placeholder="mail@ejemplo.com">
                             <mat-error *ngIf="loginForm.get('email')?.hasError('required')">Campo requerido</mat-error>
-                            <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Correo electrónico
-                                inválido</mat-error>
+                            <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Correo electrónico inválido</mat-error>
                         </mat-form-field>
                     </p>
 

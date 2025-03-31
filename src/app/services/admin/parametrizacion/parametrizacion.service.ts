@@ -13,6 +13,17 @@ export class ParametrizacionService {
 
   constructor(private http: HttpClient) {}
 
+  getParameter(code: string): Observable<any> {
+    return this.http.get<ResponseModel<ParametroGeneralBackend>>(`${this.apiUrl}ParametroGeneral/GetByParameter?parametro=${code}`).pipe(
+      map(response => {
+        if (!response.isSuccess || !response.result) {
+          throw new Error("No se pudo obtener el parámentro de sistema.");
+        }
+        return response.result;
+      })
+    );
+  }
+
   getTerminosCondiciones(): Observable<TerminosCondiciones> {
     return this.http.get<ResponseModel<ParametroGeneralBackend>>(`${this.apiUrl}ParametroGeneral/GetByParameter?parametro=URL_TERMINOS`).pipe(
       map(response => {

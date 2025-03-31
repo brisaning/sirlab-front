@@ -37,6 +37,7 @@ import { MiperfilComponent } from './components/miperfil/miperfil.component';
 import { ConfirmDialogComponent } from './services/auth/confirmDialog.component';
 import { MatDialogModule } from '@angular/material/dialog';
 import { HttpHeadersInterceptor } from './core/interceptors/http-headers.interceptor';
+import { RecaptchaModule } from 'ng-recaptcha';
 
 @NgModule({
     declarations: [
@@ -85,7 +86,8 @@ import { HttpHeadersInterceptor } from './core/interceptors/http-headers.interce
         }),
         RouterModule.forRoot([]),
         dashboardOecModule,
-        MatDialogModule
+        MatDialogModule,
+        RecaptchaModule
     ]
 })
 export class AppModule { }
