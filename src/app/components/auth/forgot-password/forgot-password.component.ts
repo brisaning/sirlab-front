@@ -20,7 +20,7 @@ export class ForgotPasswordComponent implements OnInit {
 
   loginForm: FormGroup;
   captchaResolved: boolean = false;
-  recaptchaSiteKey: string = '';
+  recaptchaSiteKey: string = '6Ld1FAMrAAAAADvpc31XnCXw0_5u6vBEZ0Uw0l3b';
 
   constructor(
     private authSvc: AuthService,
@@ -53,6 +53,7 @@ export class ForgotPasswordComponent implements OnInit {
 
   onSubmit() {
     if (this.loginForm.invalid) {
+      this.snackbarService.open('Complete el formulario y la validación del reCAPTCHA', 'Error', 'error');
       return;
     }
 

@@ -14,6 +14,8 @@ import {
   talentoHumano,
   conflictosInteres
 } from 'src/app/core/models/solicitudes';
+import { Organizacion, SedesOrganizacion, SoporteOrganizacion } from 'src/app/models/organizacion.interface';
+import { Solicitud } from 'src/app/models/solicitud.interface';
 
 @Injectable({
   providedIn: 'root'
@@ -166,13 +168,67 @@ export class SolicitudesService {
     );
   }
 
-  insertUpdateOrganizacion(organizacion: any) {
-    return this.http.post<ApiResponse>(`${this.apiUrl}Organizacion/PostOrganizacion`, JSON.stringify(organizacion)).pipe(
+  ObtenerRepresentanteOrganizacion(idOrganizacion: number) {
+    return this.http.get<ApiResponse>(`${this.apiUrl}Representante/ObtenerRepresentanteOrganizacion?IdOrganizacion=${idOrganizacion}`).pipe(
       map((dataResult) => {
         return dataResult;
       })
     );
   }
+
+  insertUpdateOrganizacion(organizacion: Organizacion) {
+    return this.http.post<ApiResponse>(`${this.apiUrl}Organizacion/PostOrganizacion`, JSON.stringify(organizacion)).pipe(
+      map((response) => {
+        return response;
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        return of(false);
+      })
+    );
+  }
+
+  insertUpdateSedes(sedes: SedesOrganizacion) {
+    return this.http.post<ApiResponse>(`${this.apiUrl}Organizacion/PostOrganizacionSedes`, JSON.stringify(sedes)).pipe(
+      map((response) => {
+        return response;
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        return of(false);
+      })
+    );
+  }
+
+  insertUpdateSoporte(soporte: SoporteOrganizacion) {
+    return this.http.post<ApiResponse>(`${this.apiUrl}Organizacion/PostOrganizacionAdjuntos`, JSON.stringify(soporte)).pipe(
+      map((response) => {
+        return response;
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        return of(false);
+      })
+    );
+  }
+
+  InsertUpdateSolicitud(data: Solicitud) {
+    return this.http.post<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/InsertSolicitud`, JSON.stringify(data)).pipe(
+      map(response => {
+        return response;
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        return of(false);
+      })
+    );
+  }
+
+
+
+
+
+
 
   ObtenerOrganizacionPaso1(id: number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}Organizacion/ObtenerOrganizacionPaso1?IdOrganizacion=${id}`).pipe(
@@ -392,21 +448,14 @@ export class SolicitudesService {
     );
   }
 
-
   InsertRepresentanteLegalSolicitud(data:any){
     return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAutorizacion/InsertSolicitudRepresentante`, JSON.stringify(data)).pipe(
       map((response) => {
-        if (response.isSuccess) {
-          return response; // Devuelve la respuesta exitosa
-        } else {
-          return of(false);
-        }
-
+        return response;
       }),
       catchError((error) => {
         console.error('Error en la solicitud:', error);
-        // Puedes manejar el error aquí si es necesario
-        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+        return of(false);
       })
     );
   }

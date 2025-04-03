@@ -1,12 +1,14 @@
 import { Component, Input, OnInit } from '@angular/core';
 import {
+  FormArray,
   FormBuilder,
   FormGroup,
   Validators,
 } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngxs/store';
-import { Cities, Item } from 'src/app/core/models/general.model';
+import { Cities } from 'src/app/core/models/general.model';
+import { SoporteOrganizacion } from 'src/app/models/organizacion.interface';
 import { DataService } from 'src/app/services/common/data.service';
 import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
@@ -19,17 +21,21 @@ import { authsState } from 'src/app/state/auth/auth.state';
   styleUrls: ['./representante-legal.component.scss'],
 })
 export class RepresentanteLegalComponent implements OnInit {
-  @Input()
-  idSolicitud!: string;
 
-  formRepresentanteLegal: FormGroup;
-  contadorEMailForm1: number[] = [1];
-  cityList: Cities[] = [];
-  deptoList: Cities[] = [];
+  @Input() idSolicitud!: string;
+  @Input() tipoSolicitud!: number;
 
-  cityList2: Cities[] = [];
-  deptoList2: Cities[] = [];
   idRepresentante = 0;
+  representante: any;
+  formRepresentanteLegal!: FormGroup;
+  contadorEMailForm1: number[] = [1];
+
+
+  departamentos: Cities[] = [];
+  ciudadesExpedicion: Cities[] = [];
+  departamentosExpedicion: Cities[] = [];
+  ciudadesResidencia: Cities[] = [];
+  departamentosResidencia: Cities[] = [];
 
   tipoRepresentante = [
     {
@@ -50,13 +56,15 @@ export class RepresentanteLegalComponent implements OnInit {
   certificadoNombramiento = '';
   contador = 0;
 
+  idOrganizacion = 0;
   isAuthenticated = this.store.selectSnapshot(authsState);
   rolUser = '';
   IdUsuario = '';
   tipoRespresentanteSelect = 0;
-  @Input()
-  tipoSolicitud!: number;
   origen: any;
+  maxEmails = 4;
+  soportesRepresentante: SoporteOrganizacion[] = [];
+  documentosRepresentante: any;
 
   constructor(
     private solicitudesSrv: SolicitudesService,
@@ -67,21 +75,8 @@ export class RepresentanteLegalComponent implements OnInit {
     private snackbarService: SnackbarService,
     private routeActive: ActivatedRoute
   ) {
-    this.formRepresentanteLegal = this.fb.group({
-      name: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(50), this.noSpecialCharsValidator()]],
-      idTipoRepresentante: ['', [Validators.required]],
-      identificationNumber: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(10), Validators.pattern('^[0-9]*$'), ]],
-      deptoExpidition: ['', Validators.required],
-      ciudadExpidition: ['', Validators.required],
-      deptoResidencia: ['', Validators.required],
-      ciudadResidencia: ['', Validators.required],
-      email1: ['', [Validators.required, Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)]],
-      email2: ['', Validators.nullValidator],
-      email3: ['', Validators.nullValidator],
-      email4: ['', Validators.nullValidator],
-      autorizoEmail: [true, [Validators.requiredTrue]]
-    });
-  }
+    this.idOrganizacion = this.isAuthenticated.result?.oec?.idOrganizacion;
+   }
 
   noSpecialCharsValidator() {
     return (control: { value: string; }) => {
@@ -92,10 +87,13 @@ export class RepresentanteLegalComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.getDepto();
     this.solicitudesSrv.setbtnFInalPaso1(false);
     this.solicitudesSrv.setFormValidity(false);
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
+    this.initRepresentanteForm();
+
+    this.getDepto();
+
     this.getUserData();
     this.routeActive.paramMap.subscribe((params) => {
       this.origen = params.get('origen');
@@ -103,7 +101,6 @@ export class RepresentanteLegalComponent implements OnInit {
         this.formRepresentanteLegal.disable();
       }
     });
-    this.getDataSolicitud();
     this.solicitudesSrv.getStepFinish().subscribe(step => {
       if (step < 2) {
         this.solicitudesSrv.setStepFinish(2);
@@ -111,49 +108,104 @@ export class RepresentanteLegalComponent implements OnInit {
     });
   }
 
-  getUserData() {
-    this.IdUsuario = this.isAuthenticated?.result?.idUser;
+  initRepresentanteForm() {
+    this.formRepresentanteLegal = this.fb.group({
+      name: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(50), this.noSpecialCharsValidator()]],
+      idTipoRepresentante: ['', [Validators.required]],
+      identificationNumber: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(10)]],
+      deptoExpidition: ['', Validators.required],
+      ciudadExpidition: ['', Validators.required],
+      deptoResidencia: ['', Validators.required],
+      ciudadResidencia: ['', Validators.required],
+      autorizoEmail: [true, [Validators.requiredTrue]],
+      emails: this.fb.array([])
+    });
+
+    this.agregarEmailRepresentante()
   }
 
-  getDataSolicitud() {
-    let isSol = parseInt(this.idSolicitud);
-    this.solicitudesSrv
-      .getRepresentante(isSol, this.tipoSolicitud)
-      .subscribe((data: any) => {
-        if (data !== undefined) {
-          this.getCities(data.result.idDepartamentoExpedicion, '2', data.result.idMunicipioExpedicion);
-          
-          this.getCities2(data.result.idDepartamentoResidencia, '2', data.result.idMunicipioResidencia);
-          this.idRepresentante = data.result.idRepresentante;
-          this.formRepresentanteLegal.patchValue({
-            name: data.result.nombreCompleto,
-            identificationNumber: data.result.numeroDocumento,
-            idTipoRepresentante: data.result.idTipoRepresentante,
-            email1: data.result?.email[0].descripcionEmail,
-          })
+  //#region EMAILS
+  get emails(): FormArray {
+    return this.formRepresentanteLegal.get('emails') as FormArray;
+  }
 
-          const emails = data.result?.email || [];
+  crearEmailFormControl() {
+    return this.fb.control('', [Validators.required, Validators.email]);
+  }
 
-          for (let i = 1; i < emails.length; i++) {
-            if (emails[i].descripcionEmail !== '') {
-              this.agregarEmail();
-              this.formRepresentanteLegal.patchValue({
-                [`email${i + 1}`]: emails[i].descripcionEmail
-              });
-            }
-          } 
+  agregarEmailRepresentante(): void {
+    if (this.emails.length < this.maxEmails) {
+      this.emails.push(this.crearEmailFormControl());
+    }
+  }
+
+  eliminarEmailRepresentante(index: number): void {
+    this.emails.removeAt(index);
+  }
+  //#endregion
+
+
+  getDepto() {
+    this.gnralSrv.getAllDepartamento().subscribe((data) => {
+
+      if (data === undefined) {
+        this.snackbarService.open('No se pudo consultar la lista de departamentos.', 'Error', 'error');
+        return;
+      }
+
+      this.departamentos = data;
+      this.ObtenerRepresentante();
+    });
+  }
+
+  ObtenerRepresentante() {
+
+    const idOrganizacion = this.isAuthenticated.result?.oec?.idOrganizacion;
+
+    if (!idOrganizacion) return;
+
+    this.solicitudesSrv.ObtenerRepresentanteOrganizacion(idOrganizacion).subscribe((resp: any) => {
+
+      if (!resp.isSuccess) {
+        this.snackbarService.open(resp.messages, 'Error', 'error');
+        return;
+      }
+
+      this.representante = resp.result;
+      this.fillRepresentanteForm(this.representante);
+      console.log(this.representante);
+    });
+  }
+
+  fillRepresentanteForm(data: any): void {
+    this.initRepresentanteForm();
+    this.idRepresentante = data.idRepresentante;
+
+    this.formRepresentanteLegal.patchValue({
+      name: data.nombreCompleto,
+      idTipoRepresentante: data.idTipoRepresentante,
+      identificationNumber: data.numeroDocumento,
+      autorizoEmail: true,
+    });
+
+    this.emails.clear();
+    if (data.email && data.email.length > 0) {
+      data.email.forEach((email: any, index: number) => {
+        if (index < this.maxEmails) {
+          this.emails.push(this.fb.control(email.descripcionEmail, [Validators.required, Validators.email]));
         }
       });
+    } else {
+      this.agregarEmailRepresentante();
+    }
 
-    this.solicitudesSrv
-      .getDocRepresentante(isSol, this.tipoSolicitud)
-      .subscribe((data: any) => {
-        if (data !== undefined) {
-          this.docTitular = data.result?.documentoTitular?.name
-          this.docSuplente = data.result?.documentoSuplente?.name
-          this.certificadoNombramiento = data.result?.documentoNombremiento?.name
-        }
-      });
+    this.getCities(data.idDepartamentoExpedicion, '2', data.idMunicipioExpedicion);
+
+    this.getCities2(data.idDepartamentoResidencia, '2', data.idMunicipioResidencia);
+  }
+
+  getUserData() {
+    this.IdUsuario = this.isAuthenticated?.result?.idUser;
   }
 
   onSubmit() { }
@@ -178,21 +230,21 @@ export class RepresentanteLegalComponent implements OnInit {
     );
   }
 
-  async getCities(element: any, origen='1', ciudad='0') {
-    let IdDpep = origen=='1' ? element.value : element;
+  async getCities(element: any, origen = '1', ciudad = '0') {
+    let IdDpep = origen == '1' ? element.value : element;
     return new Promise<void>((resolve, reject) => {
       this.gnralSrv.getCiudadByDeptoId(IdDpep).subscribe((data) => {
         if (data !== undefined) {
-          this.cityList = data;
-          if (origen=='2') {
+          this.ciudadesExpedicion = data;
+          if (origen == '2') {
             this.formRepresentanteLegal.patchValue({
               deptoExpidition: element,
               ciudadExpidition: ciudad,
             });
           } else {
             this.formRepresentanteLegal.patchValue({
-              ciudadExpidition: this.cityList[0].idCiudad,
-            }); 
+              ciudadExpidition: this.ciudadesExpedicion[0].idCiudad,
+            });
           }
           resolve();
         } else {
@@ -203,21 +255,21 @@ export class RepresentanteLegalComponent implements OnInit {
     });
   }
 
-  getCities2(element: any, origen='1', ciudad='0') {
-    let IdDpep = origen=='1' ? element.value : element;
+  getCities2(element: any, origen = '1', ciudad = '0') {
+    let IdDpep = origen == '1' ? element.value : element;
     return new Promise<void>((resolve, reject) => {
       this.gnralSrv.getCiudadByDeptoId(IdDpep).subscribe((data) => {
         if (data !== undefined) {
-          this.cityList2 = data;
-          if (origen=='2') {
+          this.ciudadesResidencia = data;
+          if (origen == '2') {
             this.formRepresentanteLegal.patchValue({
               deptoResidencia: element,
               ciudadResidencia: ciudad,
             });
-          }else {
+          } else {
             this.formRepresentanteLegal.patchValue({
-              ciudadResidencia: this.cityList2[0].idCiudad,
-            }); 
+              ciudadResidencia: this.ciudadesResidencia[0].idCiudad,
+            });
           }
           resolve();
         } else {
@@ -228,26 +280,26 @@ export class RepresentanteLegalComponent implements OnInit {
     });
   }
 
-  getDepto() {
-    this.gnralSrv.getAllDepartamento().subscribe((data) => {
-      if (data !== undefined) {
-        this.deptoList = data;
-        this.deptoList2 = data;
-      } else {
-      }
-    });
-  }
 
   formChange(event: any) {
+
     if (event === 'siguiente') {
-    
-      if (this.contador === 0 && this.formRepresentanteLegal.valid) {
-        this.registerPaso1();
-      } else if (this.contador === 0 && !this.formRepresentanteLegal.valid) {
+
+      if (this.formRepresentanteLegal.invalid) {
         this.snackbarService.open('Pr favor valida la información del formulario', 'Error', 'error');
+        return;
       }
+
+      if (this.contador === 0) {
+        if (this.formRepresentanteLegal.touched) {
+          this.registerPaso1();
+        } else {
+          this.contador++;
+        }
+      }
+
       if (this.contador === 1) {
-        this.ultimoPaso=true;
+        this.ultimoPaso = true;
         this.registerPaso2();
       }
     }
@@ -269,29 +321,28 @@ export class RepresentanteLegalComponent implements OnInit {
   registerPaso1() {
     const fechaActual = new Date();
     const fechaFormateada = fechaActual.toISOString();
+    const emails = this.formRepresentanteLegal.value.emails.map((email: string) => email);
     let data = {
       idSolicitud: this.idSolicitud,
-      IdTipoSolicitud: this.tipoSolicitud,
+      idTipoSolicitud: this.tipoSolicitud,
       representante: {
         idRepresentante: this.idRepresentante,
         nombreCompleto: this.formRepresentanteLegal.value.name,
-        idTipoRepresentante:this.formRepresentanteLegal.value.idTipoRepresentante,
+        idTipoRepresentante: this.formRepresentanteLegal.value.idTipoRepresentante,
         numeroDocumento: this.formRepresentanteLegal.value.identificationNumber,
         idDepartamentoExpedicion: this.formRepresentanteLegal.value.deptoExpidition,
         idMunicipioExpedicion: this.formRepresentanteLegal.value.ciudadExpidition,
         idDepartamentoResidencia: this.formRepresentanteLegal.value.deptoResidencia,
         idMunicipioResidencia: this.formRepresentanteLegal.value.ciudadResidencia,
-        idOrganizacion: this.formRepresentanteLegal.value.idOrganizacion,
+        idOrganizacion: this.idOrganizacion,
         fechaCreacion: fechaFormateada,
         usuarioCreacion: this.IdUsuario.toString(),
         fechaModificacion: fechaFormateada,
         usuarioModificacion: this.IdUsuario.toString(),
-        emails:[this.formRepresentanteLegal.value.email1, this.formRepresentanteLegal.value.email2, this.formRepresentanteLegal.value.email3, this.formRepresentanteLegal.value.email4]
+        emails: emails
       },
       representanteDocumentacion: null
     };
-
-
 
     this.solicitudesSrv
       .InsertRepresentanteLegalSolicitud(data)
@@ -355,44 +406,70 @@ export class RepresentanteLegalComponent implements OnInit {
           this.solicitudesSrv.setCurrentStep(3);
         } else {
           this.snackbarService.open('Ha ocurrido un error ' + data.messages, 'Error', 'error');
-          this.ultimoPaso=false;
+          this.ultimoPaso = false;
         }
       });
   }
 
-  handleFileChange(base64File: string, namefile = '') {
-    if (base64File =='archivonovalido') {
+  insertSoporte(soporte: SoporteOrganizacion) {
+    this.solicitudesSrv.insertUpdateSoporte(soporte).subscribe((response: any) => {
+      if (!response.isSuccess) {
+        this.snackbarService.open(response.messages, 'Error', 'error');
+        return;
+      }
+
+      this.snackbarService.open('El documento ha sido guardado correctamente. ', 'Correcto', 'success');
+    });
+  }
+
+  addFile(base64File: string, fileName: string): void {
+
+    if (base64File == 'archivonovalido') {
       this.snackbarService.open('Selecciona un archivo de formato .pdf', 'Error', 'error');
-      base64File ='';
-    } else {
-      if (namefile == 'docTitular') {
-        this.docTitular = base64File;
-      } else if (namefile == 'docSuplente') {
-        this.docSuplente = base64File;
-      }
-      if (namefile == 'certificadoNombramiento') {
-        this.certificadoNombramiento = base64File;
-      }
-
-      if (
-        this.docTitular != '' &&
-        this.docSuplente != '' &&
-        this.certificadoNombramiento != ''
-      ) {
-        /*  this.solicitudesSrv.setFormValidity(true);
-        this.solicitudesSrv.setbtnFInalPaso1(true); */
-      }
+      base64File = '';
+      return;
     }
+
+    let tipoArchivo = '';
+
+    switch (fileName) {
+      case 'docTitular':
+        tipoArchivo = 'Doc_Titular';
+        break;
+      case 'docSuplente':
+        tipoArchivo = 'Doc_Suplente';
+        break;
+      case 'certificadoNombramiento':
+        tipoArchivo = 'Doc_Nombramiento';
+        break;
+    }
+
+    this.soportesRepresentante = this.soportesRepresentante.filter(element => element.tipoArchivo !== tipoArchivo);
+
+    const nombreArchivo = `${tipoArchivo}_REP_${this.idRepresentante}`;
+    const soporte: SoporteOrganizacion = {
+      name: '',
+      idOrganizacion: this.idOrganizacion,
+      soporte: 2,
+      idUsuario: Number(this.IdUsuario),
+      tipoArchivo: tipoArchivo,
+      nombreArchivo: nombreArchivo,
+      extension: 'pdf',
+      base64: base64File
+    }
+
+    this.soportesRepresentante.push(soporte);
+
+    this.insertSoporte(soporte);
   }
 
-  atras(){
-    this.contador=0;
+  atras() {
+    this.contador = 0;
   }
 
-  ultimoPaso=false;
-  siguiente(){
+  ultimoPaso = false;
+  siguiente() {
     this.ultimoPaso = true;
     this.registerPaso2();
   }
-
 }

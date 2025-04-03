@@ -7,7 +7,6 @@ import {
   FormGroup,
   FormBuilder,
   Validators,
-  FormControl,
   FormArray,
 } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -18,6 +17,10 @@ import { Store } from '@ngxs/store';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 import { ParametersService } from 'src/app/services/parameters/parameters.service';
 import { catchError, forkJoin } from 'rxjs';
+import { Step } from 'src/app/core/const/steps';
+import { Actividad, Organizacion, SedeOrganizacion, SedesOrganizacion, SoporteOrganizacion } from 'src/app/models/organizacion.interface';
+import { LoginAction } from 'src/app/state/auth/auth.actions';
+import { Solicitud } from 'src/app/models/solicitud.interface';
 
 @Component({
   selector: 'app-identificacion-organimo',
@@ -25,7 +28,7 @@ import { catchError, forkJoin } from 'rxjs';
   styleUrls: ['./identificacion-organimo.component.scss'],
 })
 export class IdentificacionOrganimoComponent implements OnInit {
-  formulariosDinamicos2: any;
+  
   rangeArray(arg0: number): any {
     throw new Error('Method not implemented.');
   }
@@ -35,10 +38,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
   @Input()
   tipoSolicitud!: number;
 
-  contador = 0;
-
-  formIdentificacionOrganismo2: FormGroup[] = [];
-  typeDocumentList: Item[] = [];
+  sedesForms: FormGroup[] = [];
   cityList: Cities[] = [];
   deptoList: Cities[] = [];
 
@@ -49,17 +49,11 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
   cityLists = [this.cityList, this.cityList1, this.cityList2, this.cityList3, this.cityList4];
 
-
-  contadorEMailForm1: number[] = [1];
-  contadorTelefonoForm1: number[] = [1];
-  contadorActividad: number[] = [1];
-
   rutFile = '';
   camaraComercioFile = '';
   certificadoMatriculaFile = '';
 
   isAuthenticated = this.store.selectSnapshot(authsState);
-  rolUser = '';
   IdUsuario = '';
 
   componentDireccion = [
@@ -92,29 +86,12 @@ export class IdentificacionOrganimoComponent implements OnInit {
     Validators.maxLength(50),
   ];
 
-  numericValidators = [
-    ...this.commonValidators,
-    Validators.pattern('^[0-9]*$'),
-  ];
-
   emailValidators = [Validators.email, Validators.pattern(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,}$/)];
 
-  phoneValidators = [
-    ...this.commonValidators,
-    Validators.minLength(7),
-    Validators.maxLength(10),
-    Validators.pattern('^[0-9]*$'),
-  ];
-
-  extValidators = [
-    Validators.minLength(1),
-    Validators.maxLength(5),
-    Validators.pattern('^[0-9]*$'),
-  ];
-
+  contador = 0;
   origen: any;
 
-  dataInitForm2 = {
+  sedeInitForm = {
     idSede: 0,
     laboratorio: '',
     ciudad: '',
@@ -128,9 +105,14 @@ export class IdentificacionOrganimoComponent implements OnInit {
   organizacion: any;
   ciudades: Cities[] = [];
   maxTelefonos = 3;
-  maxEmails = 3;
+  maxEmails = 8;
   maxSedes = 4;
   maxActividades = 4;
+  idOrganizacion = 0;
+  soportesOrganizacion: SoporteOrganizacion[] = [];
+  orgRutFileName = '';
+  orgCamaraFileName = '';
+  orgMatriculaFileName = '';
 
   constructor(
     private solicitudService: SolicitudesService,
@@ -315,8 +297,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
     if (this.idSolicitud !== '0') {
       this.getDataSolicitud();
     } else {
-      if (this.formIdentificacionOrganismo2.length > 0) {
-        this.formIdentificacionOrganismo2[0].reset();
+      if (this.sedesForms.length > 0) {
+        this.sedesForms[0].reset();
       }
       this.solicitudService.setStepFinish(1);
     }
@@ -337,7 +319,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
     this.solicitudService.ObtenerOrganizacion(userId).subscribe((response) => {
       this.organizacion = response.result;
-      console.log(this.organizacion);
+      this.idOrganizacion = this.organizacion.idOrganizacion;
+      this.soportesOrganizacion = this.organizacion.soportes;
       this.fillOrganizacionForm(this.organizacion);
     });
   }
@@ -397,7 +380,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         this.addSedeForm(sede, (indice + 1));
       });
     } else {
-      this.addSedeForm(this.dataInitForm2, 5);
+      this.addSedeForm(this.sedeInitForm, 5);
     }
 
     if (this.tipoSolicitud == 2) {
@@ -469,15 +452,15 @@ export class IdentificacionOrganimoComponent implements OnInit {
   }
 
   eliminarFormulario2(index: number) {
-    if (this.formIdentificacionOrganismo2.length > 1) {
-      this.formIdentificacionOrganismo2.splice(index, 1);
+    if (this.sedesForms.length > 1) {
+      this.sedesForms.splice(index, 1);
     }
   }
 
   getcitySelect(idCity: number, list: number) {
     if (list == 1) {
       let posic = list - 1;
-      this.formIdentificacionOrganismo2[posic].patchValue({
+      this.sedesForms[posic].patchValue({
         ciudad: idCity,
       });
     }
@@ -520,8 +503,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
   onSubmit() { }
 
   async addSedeForm(datos: any = '', posci: number) {
-    if (this.formIdentificacionOrganismo2.length < 4) {
-      // Máximo de 4 formularios
+    if (this.sedesForms.length < 4) {
       const nuevoFormulario = this.fb.group({
         idSede: [datos.idSede],
         lab: [
@@ -554,7 +536,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         autorizoEmail: [true, [Validators.requiredTrue]]
       });
 
-      this.formIdentificacionOrganismo2.push(nuevoFormulario);
+      this.sedesForms.push(nuevoFormulario);
 
       await this.getCities(datos.idDepto, posci, datos.idCiudad, 'consul');
     } else {
@@ -579,61 +561,68 @@ export class IdentificacionOrganimoComponent implements OnInit {
     }
 
     switch (this.contador) {
-      case 0:
+      case Step.Step0:
         if (this.organizacionForm.invalid) {
           this.snackbarService.open('Por favor válida que el formulario esté correctamente diligenciado.', 'Error', 'error');
           return;
         }
 
-        if(this.origen === 'verSolicitud') {
-          //this.registerpaso1(origen);
+        if (this.origen === 'verSolicitud') {
           if (this.organizacionForm.dirty) {
-            this.registerpaso1(origen);
+            this.insertOrganizacion();
           } else {
             this.contador++;
           }
         } else if(this.origen === 'verOrganizacion') {
-          //this.contador++;
           if (this.organizacionForm.dirty) {
-            this.registerpaso1(origen);
+            this.insertOrganizacion();
           } else {
             this.contador++;
           }
         } else {
           if (this.organizacionForm.dirty) {
-            this.registerpaso1(origen);
+            this.insertOrganizacion();
           } else {
             this.contador++;
           }
         }
+        //this.route.navigate([`/dashboardOEC/acreditacion/editarSolicitud/10`]);
 
         break;
-      case 1:
+      case Step.Step1:
 
-        const formsValid = this.formIdentificacionOrganismo2.some((form: FormGroup) => form.valid);
+        const formsValid = this.sedesForms.some((form: FormGroup) => form.valid);
+        const formsTouched = this.sedesForms.some((form: FormGroup) => form.touched);
 
         if (!formsValid) {
           this.snackbarService.open('No se guardarán los cambios de formularios no diligenciados correctamente.', 'Advertencia', 'warning');
+          return;
         }
 
         if(this.origen === 'verSolicitud') {
-          //this.armarDataForm2();
           this.contador++;
-        } else if(this.origen === 'verOrganizacion') {
-          // this.insertUpdateOrganizacion()
-          if(this.idSolicitud === '0') {
-            this.contador++;
+          return;
+        }
+        
+        if (this.origen === 'verOrganizacion') {
+          if (formsTouched) {
+            this.insertSedes();
           } else {
-            this.armarDataForm2();
+            this.contador++;
           }
         } else {
-          this.armarDataForm2();
+          if (formsTouched) {
+            this.insertSedes();
+          } else {
+            this.contador++;
+          }
         }
+        
         break;
-      case 2:
-        if (this.rutFile != '' && this.camaraComercioFile != '') {
-          this.registerPaso3();
-        }
+      case Step.Step2:
+        // if (this.rutFile != '' && this.camaraComercioFile != '') {
+        //   this.registerPaso3();
+        // }
         break;
     }
   }
@@ -670,58 +659,90 @@ export class IdentificacionOrganimoComponent implements OnInit {
       ];
       const direGn = campos
         .map(
-          (campo) => this.formIdentificacionOrganismo2[position].value[campo]
+          (campo) => this.sedesForms[position].value[campo]
         )
         .filter((valor) => !!valor) // Filtrar valores no nulos o indefinidos
         .join(' ');
 
-      this.formIdentificacionOrganismo2[position].patchValue({ direGn });
+      this.sedesForms[position].patchValue({ direGn });
     }
   }
 
-  sedesArr: any = [];
-  armarDataForm2() {
-    const fechaActual = new Date();
-    const fechaFormateada = fechaActual.toISOString();
-    this.sedesArr = this.formIdentificacionOrganismo2.map((element: any) => {
-      return {
-        laboratorio: element.value.lab,
-        direccion: element.value.direGn,
-        departamento: element.value.depto,
-        ciudad: element.value.ciudad,
-        telefono: element.value.telefono,
-        email: element.value.email,
-        date: fechaFormateada,
-        usuarioCreacion: this.IdUsuario.toString(),
-        direccionParte1: element.value.campo1,
-        direccionParte2: element.value.campo2,
-        direccionParte3: element.value.campo3,
-        direccionParte4: element.value.campo4,
-        direccionParte5: element.value.campo5,
-        direccionParte6: element.value.campo6,
-        direccionParte7: element.value.campo7,
-        direccionParte8: element.value.campo8
-      };
-    });
+  buildOrganizacionRequest(): Organizacion {
 
-    this.registerpaso2();
+    const organizacionForm = this.organizacionForm.value;
+    const emails = organizacionForm.emails.map((email: string) => email);
+    let actividades = this.organizacion.actividades;
+
+    if (this.tipoSolicitud == 2) {
+      actividades = organizacionForm.actividades.map(
+        (actividad: Actividad) => ({ 
+          idActividad: actividad.idActividad,
+          idMatriz: 0,
+          idComponent: 0,
+          descripcion: '',
+          actividadSeleccionada: true
+        })
+      );
+    }
+
+    const organizacion: Organizacion = {
+      idOrganizacion: this.organizacion.idOrganizacion,
+      idTipoOrganizacion: this.organizacion.idTipoOrganizacion,
+      idUsuario: Number(this.IdUsuario),
+      nombreTipoOrganizacion: '',
+      razonSocial: organizacionForm.razonSocial,
+      nit: organizacionForm.nit,
+      idCiudad: organizacionForm.idCiudad,
+      nombreCiudad: '',
+      idDepto: organizacionForm.idDepto,
+      nombreDepto: '',
+      direccion: organizacionForm.direccion,
+      direccionAtr1: organizacionForm.direccionAtr1.trim(),
+      direccionAtr2: organizacionForm.direccionAtr2.trim(),
+      direccionAtr3: organizacionForm.direccionAtr3.trim(),
+      direccionAtr4: organizacionForm.direccionAtr4.trim(),
+      direccionAtr5: organizacionForm.direccionAtr5?.trim(),
+      direccionAtr6: organizacionForm.direccionAtr6?.trim(),
+      direccionAtr7: organizacionForm.direccionAtr7?.trim(),
+      direccionAtr8: organizacionForm.direccionAtr8?.trim(),
+      direccionAtr9: '',
+      actividades: actividades,
+      telefonos: organizacionForm.telefonos,
+      emails: emails
+    }
+
+    return organizacion;
   }
 
-  bulldOrganizacionRequest(): any {
-    const organizacion = this.organizacionForm.value;
-    const emails = organizacion.emails.map((email: string) => ({ descripcionEmail: email }));
-    const sedes = this.formIdentificacionOrganismo2.map((element: any) => {
+  insertOrganizacion(): void {
+    const organizacion: Organizacion = this.buildOrganizacionRequest();
+    this.solicitudService.insertUpdateOrganizacion(organizacion).subscribe((response: any) => {
+      if (!response.isSuccess) {
+        this.snackbarService.open(response.messages, 'Error', 'error');
+        return;
+      }
+
+      const sessionObj = this.isAuthenticated;
+      sessionObj.result.oec.idOrganizacion = response.result.idOrganizacion;
+      this.store.dispatch(new LoginAction(sessionObj));
+
+      this.contador++;
+      this.snackbarService.open('Los datos de la organización se han guardado correctamente. ', 'Correcto', 'success');
+    });
+  }
+
+  buildSedesRequest(): SedesOrganizacion {
+    
+    const sedes: SedeOrganizacion[] = this.sedesForms.map((element: any) => {
       return {
-        idSede: element.value.idSede,
+        idSede: Number(element.value.idSede),
         laboratorio: element.value.lab,
-        direccion: element.value.direGn,
-        nombreDepto: '',
-        idDepto: element.value.depto,
+        idCiudad: Number(element.value.ciudad),
         nombreCiudad: '',
-        idCiudad: element.value.ciudad,
-        telefono: element.value.telefono,
-        email: element.value.email,
-        usuarioCreacion: this.IdUsuario.toString(),
+        idDepto: Number(element.value.depto),
+        nombreDepto: '',
+        direccion: element.value.direGn,
         direccionAtr1: element.value.campo1,
         direccionAtr2: element.value.campo2,
         direccionAtr3: element.value.campo3,
@@ -731,146 +752,42 @@ export class IdentificacionOrganimoComponent implements OnInit {
         direccionAtr7: element.value.campo7,
         direccionAtr8: element.value.campo8,
         direccionAtr9: '',
+        telefono: element.value.telefono,
+        email: element.value.email
       };
     });
 
-    let actividades = this.organizacion.actividades.map((actividad: any) => ({ idActividad: actividad.idActividad }));
+    const sedeRequest: SedesOrganizacion = {
+      idOrganizacion: this.idOrganizacion,
+      idUsuario: Number(this.IdUsuario),
+      sedes: sedes
+    };
 
-    if (this.tipoSolicitud == 2) {
-      actividades = organizacion.actividades.map((actividad: any) => ({ idActividad: actividad.idActividad }));
-    }
-
-    let objOrganizacion = {
-      idOrganizacion: this.organizacion.idOrganizacion,
-      idTipoOrganizacion: this.organizacion.idTipoOrganizacion,
-      nombreTipoOrganizacion: '',
-      razonsocial: organizacion.razonSocial,
-      nit: organizacion.nit,
-      direccionAtr1: organizacion.direccionAtr1.trim(),
-      direccionAtr2: organizacion.direccionAtr2.trim(),
-      direccionAtr3: organizacion.direccionAtr3.trim(),
-      direccionAtr4: organizacion.direccionAtr4.trim(),
-      direccionAtr5: organizacion.direccionAtr5?.trim(),
-      direccionAtr6: organizacion.direccionAtr6?.trim(),
-      direccionAtr7: organizacion.direccionAtr7?.trim(),
-      direccionAtr8: organizacion.direccionAtr8?.trim(),
-      direccionAtr9: '',
-      direccion: organizacion.direccion,
-      nombreDepto: '',
-      idDepto: organizacion.idDepto,
-      nombreCiudad: '',
-      idCiudad: organizacion.idCiudad,
-      telefonos: organizacion.telefonos,
-      emails: emails,
-      sedes: sedes,
-      actividades: actividades,
-      soportes: [],
-      idUsuario: this.IdUsuario,
-    }
-
-    return objOrganizacion;
+    return sedeRequest;
   }
 
-  insertUpdateOrganizacion() {
-    const dataOrg = this.bulldOrganizacionRequest();
-    this.solicitudService.insertUpdateOrganizacion(dataOrg).subscribe((response: any) => {
-      if (response.IsSuccess) {
-        this.snackbarService.open('Los datos de la organización se han guardado correctamente. ', 'Correcto', 'success');
+  insertSedes() {
+    const sedeRequest: SedesOrganizacion = this.buildSedesRequest();
+    this.solicitudService.insertUpdateSedes(sedeRequest).subscribe((response: any) => {
+      if (!response.isSuccess) {
+        this.snackbarService.open(response.messages, 'Error', 'error');
+        return;
       }
+
+      this.contador++;
+      this.snackbarService.open('Los datos de las sedes se han guardado correctamente. ', 'Correcto', 'success');
     });
   }
 
-  registerpaso1(origen: string) {
-    const fechaActual = new Date();
-    const fechaFormateada = fechaActual.toISOString();
-    const organizacion = this.organizacionForm.value;
-    const emails = organizacion.emails.map((email: string) => ({ descripcionEmail: email }));
+  insertSoporte(soporte: SoporteOrganizacion) {
+    this.solicitudService.insertUpdateSoporte(soporte).subscribe((response: any) => {
+      if (!response.isSuccess) {
+        this.snackbarService.open(response.messages, 'Error', 'error');
+        return;
+      }
 
-    let actividades = this.organizacion.actividades.map((actividad: any) => ({ idActividad: actividad.idActividad }));
-
-    if (this.tipoSolicitud == 2) {
-      actividades = organizacion.actividades.map((actividad: any) => ({ idActividad: actividad.idActividad }));
-    }
-
-    let dataEnv = {
-      paso1: {
-        idSolicitud: this.idSolicitud,
-        tipoSolicitud: this.tipoSolicitud.toString(),
-        razonsocial: organizacion.razonSocial,
-        nit: organizacion.nit,
-        direccionParte1: organizacion.direccionAtr1.trim(),
-        direccionParte2: organizacion.direccionAtr2.trim(),
-        direccionParte3: organizacion.direccionAtr3.trim(),
-        direccionParte4: organizacion.direccionAtr4.trim(),
-        direccionParte5: organizacion.direccionAtr5?.trim(),
-        direccionParte6: organizacion.direccionAtr6?.trim(),
-        direccionParte7: organizacion.direccionAtr7?.trim(),
-        direccionParte8: organizacion.direccionAtr8?.trim(),
-        direccion: organizacion.direccion,
-        departamento: organizacion.idDepto,
-        ciudad: organizacion.idCiudad,
-        telefonos: organizacion.telefonos,
-        emails: emails,
-        TipoOrganizacion: organizacion.tipoOrganizacion ?? 0,
-        actividades: actividades,
-        date: fechaFormateada,
-        paso: 1,
-        pasoDescipcion: 'identificacionOrganismo',
-        updateDate: fechaFormateada,
-        usuarioCreacion: this.IdUsuario.toString(),
-      },
-      paso2: null,
-      paso3: null,
-    };
-
-    this.solicitudService
-      .InsertIdentificacionOrganismoSolicitud(dataEnv)
-      .subscribe((data: any) => {
-        if (data.isSuccess) {
-          this.snackbarService.open('La solicitud ha sido creada exitosamente, puede continuar diligenciando el registro. ', 'Correcto', 'success');
-          this.idSolicitud = data.result.idSolicitudAutorizacion;
-          this.solicitudService.setIdSolicitud(parseInt(this.idSolicitud));
-          if (origen == 'botonesInferiores') {
-            this.contador++;
-
-            if (dataEnv.paso1.idSolicitud == '0') {
-              let tipo = this.tipoSolicitud == 1 ? 'acreditacion' : 'autorizacion';
-              this.route.navigate([`/dashboardOEC/${tipo}/editarSolicitud/${this.idSolicitud}`]);
-              this.addSedeForm(this.dataInitForm2, 5);
-            }
-          }
-        } else {
-          this.snackbarService.open(data.messages, 'Error', 'error');
-        }
-      });
-  }
-
-  registerpaso2() {
-    const fechaActual = new Date();
-    const fechaFormateada = fechaActual.toISOString();
-    let data = {
-      paso1: null,
-      paso2: {
-        idSolicitud: this.idSolicitud,
-        tipoSolicitud: this.tipoSolicitud.toString(),
-        sedes: this.sedesArr,
-        date: fechaFormateada,
-        paso: 0,
-        pasoDescipcion: 'identificacionOrganismo',
-      },
-      paso3: null,
-    };
-
-    this.solicitudService
-      .InsertIdentificacionOrganismoSolicitud(data)
-      .subscribe((data: any) => {
-        if (data.isSuccess) {
-          this.snackbarService.open('Proceso realizado exitosamente', 'Correcto', 'success');
-          this.contador++;
-        } else {
-          this.snackbarService.open(data.messages, 'Error', 'error');
-        }
-      });
+      this.snackbarService.open('El documento ha sido guardado correctamente. ', 'Correcto', 'success');
+    });
   }
 
   registerPaso3(origen = 'guardar') {
@@ -921,25 +838,73 @@ export class IdentificacionOrganimoComponent implements OnInit {
     }
   }
 
-  handleFileChange(base64File: string, namefile = '') {
+  addFile(base64File: string, fileName: string): void {
+
     if (base64File == 'archivonovalido') {
       this.snackbarService.open('Selecciona un archivo de formato .pdf', 'Error', 'error');
       base64File = '';
-    } else {
-      if (namefile == 'rut') {
-        this.rutFile = base64File;
-      } else if (namefile == 'camara') {
-        this.camaraComercioFile = base64File;
-      }
-      if (namefile == 'certificado') {
-        this.certificadoMatriculaFile = base64File;
-      }
+      return;
     }
-    /*
-    if (this.rutFile != '' && this.camaraComercioFile != '') {
-      this.solicitudesSrv.setFormValidity(true);
-      this.solicitudesSrv.setbtnFInalPaso1(true);
-    } */
+
+    let tipoArchivo = '';
+
+    switch (fileName) {
+      case 'rut':
+        tipoArchivo = 'RUT';
+        this.orgRutFileName = `${tipoArchivo}_ORG_${this.idOrganizacion}`;
+        break;
+      case 'camara':
+        tipoArchivo = 'CAMARA_COMERCIO';
+        this.orgCamaraFileName = `${tipoArchivo}_ORG_${this.idOrganizacion}`;
+        break;
+      case 'certificado':
+        tipoArchivo = 'MATRICULA';
+        this.orgMatriculaFileName = `${tipoArchivo}_ORG_${this.idOrganizacion}`;
+        break;
+    }
+    
+    this.soportesOrganizacion = this.soportesOrganizacion.filter(element => element.tipoArchivo !== tipoArchivo);
+
+    const nombreArchivo = `${tipoArchivo}_ORG_${this.idOrganizacion}`;
+    const soporte: SoporteOrganizacion = {
+      name: '',
+      idOrganizacion: this.idOrganizacion,
+      soporte: 1,
+      idUsuario: Number(this.IdUsuario),
+      tipoArchivo: tipoArchivo,
+      nombreArchivo: nombreArchivo,
+      extension: 'pdf',
+      base64: base64File
+    }
+
+    this.soportesOrganizacion.push(soporte);
+
+    this.insertSoporte(soporte);
+  }
+
+  insertUpdateSolicitud() {
+    const solicitud: Solicitud = {
+      idSolicitud: Number(this.idSolicitud),
+      idOrganizacion: this.idOrganizacion,
+      idUsuario: Number(this.IdUsuario),
+      tipoSolicitud: this.tipoSolicitud
+    };
+
+    this.solicitudService.InsertUpdateSolicitud(solicitud).subscribe((response: any) => {
+      if (!response.isSuccess) {
+        this.snackbarService.open(response.messages, 'Error', 'error');
+        return;
+      }
+
+      this.snackbarService.open('La solicitud se ha creado correctamente. ', 'Correcto', 'success');
+      this.solicitudService.setCurrentStep(2);
+
+      if (this.idSolicitud === '0') {
+        this.idSolicitud = response.result.idSolicitud.toString();
+        let tipo = this.tipoSolicitud == 1 ? 'acreditacion' : 'autorizacion';
+        this.route.navigate([`/dashboardOEC/${tipo}/editarSolicitud/${this.idSolicitud}`]);
+      }
+    });
   }
 
   atras() {
@@ -947,7 +912,26 @@ export class IdentificacionOrganimoComponent implements OnInit {
   }
 
   siguiente() {
-    this.registerPaso3('siguiente');
+    
+    const existeRut = this.soportesOrganizacion.some(obj => obj.tipoArchivo === 'RUT');
+    const existeCamara = this.soportesOrganizacion.some(obj => obj.tipoArchivo === 'CAMARA_COMERCIO');
+    
+    if (!existeRut || !existeCamara) {
+      this.snackbarService.open('Debe adjuntar los documentos RUT y CÁMARA de COMERCIO.', 'Error', 'error');
+      return;
+    }
+
+    if (this.tipoSolicitud === 3) {
+      this.solicitudService.setCurrentStep(2);
+      return;
+    }
+
+    if(this.idSolicitud === '0') {
+      this.insertUpdateSolicitud();
+      return;
+    }
+
+    this.solicitudService.setCurrentStep(2);
   }
 
   ngOnDestroy() {

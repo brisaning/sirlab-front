@@ -178,28 +178,24 @@
                                     <div class="row mt-2">
                                         <div class="col">
                                             <mat-icon>picture_as_pdf</mat-icon>
-                                            <label>RUT</label><br>
+                                            <label>RUT</label>
                                         </div>
                                     </div>
 
                                     <div class="row mt-2">
                                         <div class="col">
                                             <mat-icon>picture_as_pdf</mat-icon>
-                                            <label>Cámara y comercio / certificado de representación legal</label><br>
+                                            <label>Cámara y comercio / certificado de representación legal</label>
                                         </div>
                                     </div>
 
                                     <div class="row mt-2">
                                         <div class="col">
                                             <mat-icon>picture_as_pdf</mat-icon>
-                                            <label>Certificado de matricula mercantil de establecimiento de
-                                                comercio</label><br>
+                                            <label>Certificado de matricula mercantil de establecimiento de comercio</label>
                                         </div>
                                     </div>
-
-
                                 </div>
-
                             </mat-tab>
                         </mat-tab-group>
                     </ng-container>
@@ -208,19 +204,59 @@
                         <mat-tab-group>
                             <mat-tab label="Representante legal">
                                 <div class="content mt-2">
-                                    <!-- <mat-list role="list">
-                                        <mat-list-item role="listitem">Nombres: {{data.paso1.razonsocial}}
-                                        </mat-list-item>
-                                        <mat-list-item role="listitem">Tipo de representante: {{data.paso1.nit}}
-                                        </mat-list-item>
-                                        <mat-list-item role="listitem">Número de identificación: {{data.paso1.ciudad}}
-                                        </mat-list-item>
-                                        <mat-list-item role="listitem">Departamento de expedición: </mat-list-item>
-                                        <mat-list-item role="listitem">Ciudad de expedición: </mat-list-item>
-                                        <mat-list-item role="listitem">Departamento de residencia: </mat-list-item>
-                                        <mat-list-item role="listitem">Ciudad de residencia: </mat-list-item>
-                                        <mat-list-item role="listitem">Emails: </mat-list-item>
-                                    </mat-list> -->
+                                    <div class="row py-1">
+                                        <div class="col-12">
+                                            <label class="fs-6 fw-bold">Información general</label>
+                                        </div>
+                                    </div>
+                                    <div class="p-1 row">
+                                        <div class="col-4">
+                                            <span class="fs-6">Nombre completo</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <span class="fs-6">{{representante.nombreCompleto}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-1 row">
+                                        <div class="col-4">
+                                            <span class="fs-6">Tipo de representante</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <span class="fs-6">{{tipoRepresentante}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-1 row">
+                                        <div class="col-4">
+                                            <span class="fs-6">Numero de identificación</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <span class="fs-6">{{representante.numeroDocumento}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-1 row">
+                                        <div class="col-4">
+                                            <span class="fs-6">Lugar de expedición</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <span class="fs-6">{{representante.municipioExpedicion}}, {{representante.departamentoExpedicion}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-1 row">
+                                        <div class="col-4">
+                                            <span class="fs-6">Ciudad / Municipio</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <span class="fs-6">{{representante.municipioResidencia}}, {{representante.departamentoResidencia}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-1 row" *ngFor="let email of representante.email; let i = index">
+                                        <div class="col-4">
+                                            <span class="fs-6">Correo electrónico {{i+1}}</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <span class="fs-6">{{email.descripcionEmail}}</span>
+                                        </div>
+                                    </div>
                                 </div>
                             </mat-tab>
                             <mat-tab label="Soporte Documental">
@@ -228,21 +264,24 @@
                                     <div class="row mt-2">
                                         <div class="col">
                                             <mat-icon>picture_as_pdf</mat-icon>
-                                            <label>RUT</label><br>
+                                            <label>RUT</label>
+                                            <br>
                                         </div>
                                     </div>
 
                                     <div class="row mt-2">
                                         <div class="col">
                                             <mat-icon>picture_as_pdf</mat-icon>
-                                            <label>Cámara y comercio / certificado de representación legal</label><br>
+                                            <label>Cámara y comercio / certificado de representación legal</label>
+                                            <br>
                                         </div>
                                     </div>
 
                                     <div class="row mt-2">
                                         <div class="col">
                                             <mat-icon>picture_as_pdf</mat-icon>
-                                            <label>Certificado de matricula mercantil de establecimiento de comercio</label><br>
+                                            <label>Certificado de matricula mercantil de establecimiento de comercio</label>
+                                            <br>
                                         </div>
                                     </div>
                                 </div>

@@ -10,8 +10,9 @@ import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 export class ConsultarComponent {
 
   @Input()
-  data: any
+  data: any;
 
+  representante: any;
   idSolicitud: string = '';
   currentStep = 1;
   isFormValid = false;
@@ -26,6 +27,23 @@ export class ConsultarComponent {
     { id: 1, label: 'Identificación organismo de evaluación de la conformidad', disabled: false },
     { id: 2, label: 'Represente legal/ suplente o apoderado', disabled: true }
   ];
+
+  tiposRepresentante = [
+    {
+      id: 1,
+      name: 'Principal Titular',
+    },
+    {
+      id: 2,
+      name: 'Suplente',
+    },
+    {
+      id: 3,
+      name: 'Apoderado',
+    },
+  ];
+
+  tipoRepresentante: string = '';
 
   constructor(
     private solicitudesSrv: SolicitudesService,
@@ -44,6 +62,25 @@ export class ConsultarComponent {
     });
     this.solicitudesSrv.getCurrentStep().subscribe(step => {
       this.currentStep = step;
+    });
+
+    this.ObtenerRepresentanteOrganizacion();
+  }
+
+  ObtenerRepresentanteOrganizacion() {
+    if(this.data.idOrganizacion === 0) {
+      return;
+    }
+
+    this.solicitudesSrv.ObtenerRepresentanteOrganizacion(this.data.idOrganizacion).subscribe((resp: any) => {
+      console.log(resp);
+      if (!resp.isSuccess) {
+        this.snackbarService.open(resp.messages, 'Error', 'error');
+        return;
+      }
+
+      this.representante = resp.result;
+      this.tipoRepresentante = this.tiposRepresentante.find(x => x.id === this.representante.idTipoRepresentante)?.name ?? '';
     });
   }
 
