@@ -62,6 +62,11 @@ export class LoginComponent implements OnInit {
             return;
           }
 
+          else if (data.result.cambioPassword) {
+            this.route.navigate(['/updatePassword']);
+            return;
+          }
+
           if (this.loginForm.value.rememberMe) {
             const token = 'P4sw0rd*123';
             const now = new Date();

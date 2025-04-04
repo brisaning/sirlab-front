@@ -1,6 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { Store } from '@ngxs/store';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
+import { authsState } from 'src/app/state/auth/auth.state';
 
 @Component({
   selector: 'app-consultar',
@@ -47,7 +49,8 @@ export class ConsultarComponent {
 
   constructor(
     private solicitudesSrv: SolicitudesService,
-    private snackbarService: SnackbarService) {
+    private snackbarService: SnackbarService,
+    private store: Store) {
 
     this.solicitudesSrv.setIdSolicitud(0);
     this.solicitudesSrv.setTipoSolicitud(3);
@@ -64,11 +67,23 @@ export class ConsultarComponent {
       this.currentStep = step;
     });
 
+    this.obtenerOrganizacion();
     this.ObtenerRepresentanteOrganizacion();
   }
 
+  obtenerOrganizacion() {
+    const isAuthenticated = this.store.selectSnapshot(authsState);
+    const userId = isAuthenticated.result?.idUser;
+
+    if (!userId) return;
+
+    this.solicitudesSrv.ObtenerOrganizacion(userId).subscribe((response) => {
+      this.data = response.result;
+    });
+  }
+
   ObtenerRepresentanteOrganizacion() {
-    if(this.data.idOrganizacion === 0) {
+    if (this.data.idOrganizacion === 0) {
       return;
     }
 
