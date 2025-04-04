@@ -18,7 +18,7 @@ export class PreregisterComponent implements OnInit {
   toppingList: string[] = ['Cedula de Ciudadanía', 'Cedula de Extrangería', 'Pasaporte', 'Nit'];
 
   captchaResolved: boolean = false;
-  recaptchaSiteKey: string = '6Le6IgkrAAAAACgQrusUfp-_wnqXY6TovMqw_9c_';
+  recaptchaSiteKey: string = '';
 
   constructor(
     private authSvc: AuthService,
