@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, catchError, map, of, throwError } from 'rxjs';
-import { permiResponse, responseHttp, responseRolesResult } from 'src/app/core/models/admin.model';
+import { catchError, map, of } from 'rxjs';
+import { permiResponse, responseHttp } from 'src/app/core/models/admin.model';
 import { environment } from 'src/app/environment/environment';
 import { responseRegister } from 'src/app/core/models/auth.model';
 
@@ -18,9 +18,7 @@ export class RolesService {
 
   apiUrl = environment.urlBase;
 
-  constructor(private http: HttpClient) {
-  }
-
+  constructor(private http: HttpClient) { }
 
   getRoles(){
     return this.http
@@ -213,5 +211,4 @@ export class RolesService {
       })
     );
   }
-
 }

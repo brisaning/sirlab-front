@@ -1,7 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngxs/store';
-import { AuthService } from 'src/app/services/auth/auth.service';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 import { authsState } from 'src/app/state/auth/auth.state';
@@ -35,8 +33,7 @@ export class MiorganizacionComponent implements OnInit {
   constructor(
     private solicitudesSrv: SolicitudesService,
     private snackbarService: SnackbarService,
-    private store: Store,
-    private authSvc: AuthService,) {
+    private store: Store) {
 
     this.solicitudesSrv.setIdSolicitud(0);
 

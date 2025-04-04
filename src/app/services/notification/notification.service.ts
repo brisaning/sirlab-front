@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
-import { Notification, NotificationResponse } from 'src/app/core/models/general.model';
+import { NotificationResponse } from 'src/app/core/models/general.model';
 import { Message } from 'src/app/core/models/general.model';
 import { environment } from 'src/app/environment/environment';
 
@@ -10,13 +10,9 @@ import { environment } from 'src/app/environment/environment';
 })
 export class NotificationService {
 
-  constructor(private http: HttpClient){}
+  constructor(private http: HttpClient) { }
+
   private apiUrl = environment.urlBaseAdmin;
-  httpOptions = {
-    headers: new HttpHeaders({
-      'Content-Type': 'application/json',
-    }),
-  };
 
   private messages: Message[] = [];
 

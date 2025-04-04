@@ -10,14 +10,8 @@ import { environment } from 'src/app/environment/environment';
 export class ModulesService {
 
   apiUrl = environment.urlBase;
-  httpOptions = {
-    headers: new HttpHeaders({
-      'Content-Type': 'application/json',
-    }),
-  };
 
   constructor(private http: HttpClient) { }
-
 
   GetAllModulos(){
     return this.http
@@ -33,7 +27,7 @@ export class ModulesService {
 
 
   registerModule(data: any) {//revisar back
-    return this.http.post<any>(`${this.apiUrl}Permisos/InsertModulo`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<any>(`${this.apiUrl}Permisos/InsertModulo`, JSON.stringify(data)).pipe(
       map((response) => {
         return response;
       }),
@@ -45,7 +39,7 @@ export class ModulesService {
   }
 
   editModule(data: any) {//revisar back
-    return this.http.post<any>(`${this.apiUrl}Permisos/EditModulo`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<any>(`${this.apiUrl}Permisos/EditModulo`, JSON.stringify(data)).pipe(
       map((response) => {
         return response;
       }),

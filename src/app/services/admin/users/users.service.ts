@@ -1,10 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, catchError, map, of, throwError } from 'rxjs';
+import { catchError, map, of } from 'rxjs';
 import {
   responseHttp,
-  responseRolesResult,
-  responsegetAllUser,
 } from 'src/app/core/models/admin.model';
 import { environment } from 'src/app/environment/environment';
 import { responseRegister } from 'src/app/core/models/auth.model';
@@ -13,16 +11,10 @@ import { responseRegister } from 'src/app/core/models/auth.model';
   providedIn: 'root',
 })
 export class UsersService {
+
   apiUrl = environment.urlBase;
 
-  httpOptions = {
-    headers: new HttpHeaders({
-      'Content-Type': 'application/json',
-    }),
-  };
-
-  constructor(private http: HttpClient) {
-  }
+  constructor(private http: HttpClient) { }
 
   GetAllUser() {
     return this.http
@@ -39,8 +31,7 @@ export class UsersService {
     return this.http
       .post<any>(
         `${this.apiUrl}Usuarios/InsertRol`,
-        JSON.stringify(data),
-        this.httpOptions
+        JSON.stringify(data)
       )
       .pipe(
         map((response) => {
@@ -58,12 +49,12 @@ export class UsersService {
     let data = {
       usuario:id
     }
+
     //revisar back
     return this.http
       .post<any>(
         `${this.apiUrl}Usuarios/ActivateUser `,
-        JSON.stringify(data),
-        this.httpOptions
+        JSON.stringify(data)
       )
       .pipe(
         map((response) => {
@@ -77,7 +68,7 @@ export class UsersService {
   }
 
   AddRolUser(data: any) {
-    return this.http.post<responseRegister>(`${this.apiUrl}Rol/InsertUsuarioRol`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<responseRegister>(`${this.apiUrl}Rol/InsertUsuarioRol`, JSON.stringify(data)).pipe(
       map((response) => {
         return response; // Devuelve la respuesta exitosa
       }),
@@ -98,6 +89,4 @@ export class UsersService {
         })
       );
   }
-
-
 }

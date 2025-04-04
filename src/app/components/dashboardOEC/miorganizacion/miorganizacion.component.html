@@ -3,48 +3,48 @@
         <h1>Mi organización</h1>
         <button mat-button color="primary" class="btncolorGreenSirlab"
             (click)="paginaSelect = paginaSelect == 'Consultar' ? 'Editar' : 'Consultar' ">
-            <mat-icon>{{paginaSelect == 'Consultar' ? 'edit' : 'visibility'}} </mat-icon> 
-                {{paginaSelect == 'Consultar' ? 'Actualizar datos de mi organización' : 'Consultar'}}  
-        </button> 
+            <mat-icon>{{paginaSelect == 'Consultar' ? 'edit' : 'visibility'}} </mat-icon>
+            {{paginaSelect == 'Consultar' ? 'Actualizar datos de mi organización' : 'Consultar'}}
+        </button>
     </div>
 </div>
 
 <div class="content" *ngIf="paginaSelect == 'Intro'">
     <div class="d-flex align-items-center justify-content-center vh-100">
-        <div style="max-width: 450px"  class="text-center mx-auto">
-          <!-- Imagen -->
-          <img  src="../../../../assets/img/miOrganización.jpg" alt="Imagen" class="img-fluid mb-3" />
-      
+        <div style="max-width: 450px" class="text-center mx-auto">
+            <!-- Imagen -->
+            <img src="../../../../assets/img/miOrganización.jpg" alt="Imagen" class="img-fluid mb-3" />
+
             <!-- Párrafo -->
-            <p>"¡Bienvenido! Registre los detalles de su organización para acceder a una experiencia personalizada. Proporcione información clave, como el nombre de su organización, sedes, representante y ubicación, para que podamos adaptar nuestros servicios a sus necesidades. Juntos, podemos construir un mejor futuro para su organización. 
+            <p>"¡Bienvenido! Registre los detalles de su organización para acceder a una experiencia personalizada.
+                Proporcione información clave, como el nombre de su organización, sedes, representante y ubicación, para
+                que podamos adaptar nuestros servicios a sus necesidades. Juntos, podemos construir un mejor futuro para
+                su organización.
                 Comencemos registrando su información.</p>
-            
+
             <p class="mt-3">
                 <button mat-button color="primary" (click)="paginaSelect='Consultar'">Comenzar</button>
             </p>
         </div>
-      </div>
-      
+    </div>
 </div>
 
 
 <div class="content" *ngIf="paginaSelect == 'Editar'">
-    
     <div class="row">
         <div class="col-2">
             <!-- <span class="ico" *ngIf="currentStep==1">1</span><span class="ico" *ngIf="currentStep==1" style="background-color: green !important;">✔</span>     -->
             <ul class="list-group">
-                <li *ngFor="let tab of tabs; let i = index" [class.list-group-item]="true" [class.active]="tab.id === currentStep" [ngClass]="{'disabled': i >= stepFinish}">
+                <li *ngFor="let tab of tabs; let i = index" [class.list-group-item]="true"
+                    [class.active]="tab.id === currentStep" [ngClass]="{'disabled': i >= stepFinish}">
                     <a (click)="changeTab(tab.id)" routerLinkActive="active-link">
                         <span class="ico">{{ tab.id }}</span> {{ tab.label }}
                     </a>
                 </li>
             </ul>
-
         </div>
         <div class="col-10">
             <div class="main">
-
                 <div class="row">
                     <ng-container *ngIf="currentStep === 1">
                         <app-identificacion-organimo [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-identificacion-organimo>
@@ -54,9 +54,7 @@
                     </ng-container>
                 </div>
                 <div class="row m-3" *ngIf="btnFInalPaso1Valid">
-                    <div class="col-4">
-
-                    </div>
+                    <div class="col-4">&nbsp;</div>
                     <div class="col-4" *ngIf="currentStep !== 3">
                         <button mat-stroked-button color="primary" class="btnCancel" (click)="atras()"> {{textoBtnAtras}} </button>
                     </div>
@@ -64,7 +62,6 @@
                         <button mat-stroked-button color="primary" class="btnSgt" (click)="siguiente()"> {{textBtnSiguiente}} </button>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>

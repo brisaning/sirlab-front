@@ -36,6 +36,8 @@ import { InactivityTimerInterceptor } from './core/interceptors/authtentications
 import { MiperfilComponent } from './components/miperfil/miperfil.component';
 import { ConfirmDialogComponent } from './services/auth/confirmDialog.component';
 import { MatDialogModule } from '@angular/material/dialog';
+import { HttpHeadersInterceptor } from './core/interceptors/http-headers.interceptor';
+import { RecaptchaModule } from 'ng-recaptcha';
 
 @NgModule({
     declarations: [
@@ -50,13 +52,18 @@ import { MatDialogModule } from '@angular/material/dialog';
     providers: [
         CurrencyPipe,
         { provide: LocationStrategy, useClass: HashLocationStrategy },
-         SnackbarService,
-         {
+        SnackbarService,
+        {
+            provide: HTTP_INTERCEPTORS,
+            useClass: HttpHeadersInterceptor,
+            multi: true,
+        },
+        {
             provide: HTTP_INTERCEPTORS,
             useClass: InactivityTimerInterceptor,
             multi: true,
-          },
-        ],
+        },
+    ],
     bootstrap: [AppComponent],
     imports: [
         BrowserModule,
@@ -79,7 +86,8 @@ import { MatDialogModule } from '@angular/material/dialog';
         }),
         RouterModule.forRoot([]),
         dashboardOecModule,
-        MatDialogModule
+        MatDialogModule,
+        RecaptchaModule
     ]
 })
 export class AppModule { }

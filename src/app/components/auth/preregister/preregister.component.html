@@ -1,7 +1,7 @@
 <div class="row contentLogin">
     <div class="col ">
         <div class="divLogo">
-            <a routerLink="/"><img class="imgLogoSirlab" src="../../../../assets/img/logo_sirlab.webp" alt=""></a>
+            <img class="imgLogoSirlab" routerLink="/" src="../../../../assets/img/logo_sirlab.webp" alt="">
             <h3 class="titleSirlab">Sistema de Información de Acreditación de Laboratorios</h3>
             <button mat-stroked-button color="primary" class="btnOutl" routerLink="/auth/login">Iniciar sesión</button>
         </div>
@@ -20,10 +20,20 @@
                             <mat-error *ngIf="preregisterForm.get('email')?.hasError('email')">Correo electrónico inválido</mat-error>
                         </mat-form-field>
                     </p>
-                    <button mat-stroked-button class="btncolorGreenSirlab" type="submit">Iniciar Sesión</button>
+                     <!-- reCAPTCHA -->
+                     <section class="mb-4">
+                        <re-captcha [siteKey]="recaptchaSiteKey" (resolved)="onCaptchaResolved($event)"></re-captcha>
+                        <div>
+                            <mat-error *ngIf="preregisterForm.get('recaptcha')?.hasError('required')">
+                                Debe completar el reCAPTCHA
+                            </mat-error>
+                        </div>
+                    </section>
+                    <button mat-stroked-button class="btncolorGreenSirlab" type="submit">Continuar</button>
                 </form>
-
-                <a routerLink="/auth/ForgotPassword">¿Olvidate tu contraseña?</a>
+                <div class="mt-2">
+                    <a routerLink="/auth/ForgotPassword">¿Olvidaste tu contraseña?</a>
+                </div>
             </div>
         </div>
     </div>

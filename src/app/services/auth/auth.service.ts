@@ -21,12 +21,6 @@ import { NavigationEnd, Router } from '@angular/router';
 })
 export class AuthService {
 
-  httpOptions = {
-    headers: new HttpHeaders({
-      'Content-Type': 'application/json',
-    }),
-  };
-
   public auth: Observable<AuthStateModel>;
   apiUrl = environment.urlBase;
 
@@ -81,7 +75,7 @@ export class AuthService {
     
     const data = { user:email, password:password };
 
-    return this.http.post<reponseAuth>(`${this.apiUrl}Usuarios/Autentication`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<reponseAuth>(`${this.apiUrl}Usuarios/Autentication`, JSON.stringify(data)).pipe(
       map((result) => {
         if (result.isSuccess || result.messages == 'El usuario no esta activo') {
           this.saveStorageUser(result); 
@@ -179,7 +173,7 @@ export class AuthService {
   }
 
   register(data: any) {
-    return this.http.post<responseRegister>(`${this.apiUrl}Usuarios/Insertusuario`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<responseRegister>(`${this.apiUrl}Usuarios/Insertusuario`, JSON.stringify(data)).pipe(
       map((response) => {
         return response;
       }),
@@ -210,7 +204,7 @@ export class AuthService {
       idUser: data.idUsuario
     }
 
-  return this.http.post<reponseAuth>(`${this.apiUrl}Usuarios/ChangePassword`, JSON.stringify(dataSend), this.httpOptions).pipe(
+  return this.http.post<reponseAuth>(`${this.apiUrl}Usuarios/ChangePassword`, JSON.stringify(dataSend)).pipe(
     map((result) => {
       if (result.isSuccess) {
        this.store.dispatch(new UpdateActivateAction(1));
@@ -225,7 +219,7 @@ export class AuthService {
   }
 
   editUser(data: any) {
-    return this.http.post<responseRegister>(`${this.apiUrl}Usuarios/Editusuario`, JSON.stringify(data), this.httpOptions).pipe(
+    return this.http.post<responseRegister>(`${this.apiUrl}Usuarios/Editusuario`, JSON.stringify(data)).pipe(
       map((response) => {
         return response;
       }),
