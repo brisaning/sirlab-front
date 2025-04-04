@@ -2,9 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../../services/auth/auth.service';
 import { FormGroup, FormBuilder, Validators, FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
-import { responseUserResult } from 'src/app/core/models/admin.model';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 import { ParametrizacionService } from 'src/app/services/admin/parametrizacion/parametrizacion.service';
+
 @Component({
   selector: 'app-preregister',
   templateUrl: './preregister.component.html',
@@ -18,7 +18,7 @@ export class PreregisterComponent implements OnInit {
   toppingList: string[] = ['Cedula de Ciudadanía', 'Cedula de Extrangería', 'Pasaporte', 'Nit'];
 
   captchaResolved: boolean = false;
-  recaptchaSiteKey: string = '6Ld1FAMrAAAAADvpc31XnCXw0_5u6vBEZ0Uw0l3b';
+  recaptchaSiteKey: string = '6Le6IgkrAAAAACgQrusUfp-_wnqXY6TovMqw_9c_';
 
   constructor(
     private authSvc: AuthService,
@@ -40,7 +40,6 @@ export class PreregisterComponent implements OnInit {
   getCaptchaSiteKey() {
     const paramCode = 'CAPTCHA_SITE_KEY';
     this.parameterService.getParameter(paramCode).subscribe((response: any) => {
-      debugger;
       this.recaptchaSiteKey = response.valor;
     });
   }

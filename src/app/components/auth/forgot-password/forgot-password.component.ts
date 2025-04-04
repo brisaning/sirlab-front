@@ -20,7 +20,7 @@ export class ForgotPasswordComponent implements OnInit {
 
   loginForm: FormGroup;
   captchaResolved: boolean = false;
-  recaptchaSiteKey: string = '6Ld1FAMrAAAAADvpc31XnCXw0_5u6vBEZ0Uw0l3b';
+  recaptchaSiteKey: string = '6Le6IgkrAAAAACgQrusUfp-_wnqXY6TovMqw_9c_';
 
   constructor(
     private authSvc: AuthService,

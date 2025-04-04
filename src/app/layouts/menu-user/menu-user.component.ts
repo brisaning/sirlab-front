@@ -9,6 +9,7 @@ import { elementAt } from 'rxjs';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
+import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 
 @Component({
   selector: 'app-menu-user',
@@ -39,7 +40,8 @@ export class MenuUserComponent implements OnInit{
     private router: Router,
     private authSvc: AuthService,
     private dialogService: DialogService,
-    private notificationService: NotificationService
+    private notificationService: NotificationService,
+    private solicitudService: SolicitudesService,
   ) {
     const isAuthenticated = this.store.selectSnapshot(authsState);
 
@@ -131,6 +133,7 @@ export class MenuUserComponent implements OnInit{
 
   verOrganizacion() {
     sessionStorage.setItem('origen', 'verOrganizacion');
+    this.solicitudService.setCurrentStep(1);
     this.router.navigate(['/dashboardOEC/miorganizacion']);
   }
 }

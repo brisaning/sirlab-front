@@ -92,7 +92,9 @@
                 <div class="col-12">
                     <h5>Correo electrónico</h5>
                     <p>
-                        <mat-checkbox color='primary' checked="checked" formControlName="autorizoEmail">Autorizo que las comunicaciones resultantes del proceso sean enviados al (los) siguiente(s) correo(s):</mat-checkbox>
+                        <mat-checkbox color='primary' checked="checked" formControlName="autorizoEmail">
+                            Autorizo que las resoluciones resultantes del proceso sean notificadas al (los) siguiente(s) correo(s):
+                        </mat-checkbox>
                         <mat-error *ngIf="formRepresentanteLegal.get('autorizoEmail')?.hasError('required')">Campo requerido</mat-error>    
                     </p>
                 </div>
@@ -149,7 +151,6 @@
                         <label>Documento de Identificación del Titular</label><br>
                     </div>
                     <div class="col-6" *ngIf="origen != 'verSolicitud'">
-                        <!-- <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'docTitular')"></app-file-input> -->
                         <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="addFile($event, 'docTitular')"></app-file-input>
                     </div>
                     <div class="col-6" *ngIf="origen == 'verSolicitud'">
@@ -163,7 +164,6 @@
                         <label>Documento de Identidad suplente o apoderado</label><br>
                     </div>
                     <div class="col-6" *ngIf="origen != 'verSolicitud'">
-                        <!-- <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'docSuplente')"></app-file-input> -->
                         <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="addFile($event, 'docSuplente')"></app-file-input>
                     </div>
                     <div class="col-6" *ngIf="origen == 'verSolicitud'">
@@ -177,7 +177,6 @@
                         <label>Documento que certifique su nombramiento a poder</label><br>
                     </div>
                     <div class="col-6" *ngIf="origen != 'verSolicitud'">
-                        <!-- <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'certificadoNombramiento')"></app-file-input> -->
                         <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="addFile($event, 'certificadoNombramiento')"></app-file-input>
                     </div>
                     <div class="col-6" *ngIf="origen == 'verSolicitud'">

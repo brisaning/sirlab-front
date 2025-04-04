@@ -307,8 +307,7 @@
                 <h4>Correo electrónico</h4>
                 <p>
                     <mat-checkbox color='primary' checked="checked" formControlName="autorizoEmail">
-                        Autorizo que las comunicaciones resultantes del proceso sean enviados al (los) siguiente(s)
-                        correo(s):
+                        Autorizo que las resoluciones resultantes del proceso sean notificadas al (los) siguiente(s) correo(s):
                     </mat-checkbox>
                     <mat-error *ngIf="organizacionForm.get('autorizoEmail')?.hasError('required')">
                         Campo requerido

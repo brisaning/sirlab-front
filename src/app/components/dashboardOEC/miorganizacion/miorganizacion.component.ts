@@ -74,7 +74,6 @@ export class MiorganizacionComponent implements OnInit {
 
     this.solicitudesSrv.ObtenerOrganizacion(userId).subscribe((response) => {
       this.dataOrg = response.result;
-      console.log(response.result)
     });
   }
 

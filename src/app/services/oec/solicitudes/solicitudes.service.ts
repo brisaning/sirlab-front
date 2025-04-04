@@ -16,6 +16,7 @@ import {
 } from 'src/app/core/models/solicitudes';
 import { Organizacion, SedesOrganizacion, SoporteOrganizacion } from 'src/app/models/organizacion.interface';
 import { Solicitud } from 'src/app/models/solicitud.interface';
+import { Representante } from 'src/app/models/representante.interface';
 
 @Injectable({
   providedIn: 'root'
@@ -214,6 +215,18 @@ export class SolicitudesService {
 
   InsertUpdateSolicitud(data: Solicitud) {
     return this.http.post<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/InsertSolicitud`, JSON.stringify(data)).pipe(
+      map(response => {
+        return response;
+      }),
+      catchError((error) => {
+        console.error('Error en la solicitud:', error);
+        return of(false);
+      })
+    );
+  }
+
+  insertUpdateRepresentante(representante: Representante) {
+    return this.http.post<ApiResponse>(`${this.apiUrl}Representante/InsertRepresentante`, JSON.stringify(representante)).pipe(
       map(response => {
         return response;
       }),

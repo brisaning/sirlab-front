@@ -73,7 +73,6 @@ export class ConsultarComponent {
     }
 
     this.solicitudesSrv.ObtenerRepresentanteOrganizacion(this.data.idOrganizacion).subscribe((resp: any) => {
-      console.log(resp);
       if (!resp.isSuccess) {
         this.snackbarService.open(resp.messages, 'Error', 'error');
         return;
