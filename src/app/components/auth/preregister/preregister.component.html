@@ -21,7 +21,7 @@
                         </mat-form-field>
                     </p>
                      <!-- reCAPTCHA -->
-                     <section class="mb-4">
+                     <section class="mb-4" *ngIf="recaptchaSiteKey !== ''">
                         <re-captcha [siteKey]="recaptchaSiteKey" (resolved)="onCaptchaResolved($event)"></re-captcha>
                         <div>
                             <mat-error *ngIf="preregisterForm.get('recaptcha')?.hasError('required')">

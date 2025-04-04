@@ -130,6 +130,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
     } else {
       this.origen = 'verSolicitud';
     }
+
+    // console.log(this.isAuthenticated);
   }
 
   ngOnInit(): void {
@@ -322,6 +324,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       this.idOrganizacion = this.organizacion.idOrganizacion;
       this.soportesOrganizacion = this.organizacion.soportes;
       this.fillOrganizacionForm(this.organizacion);
+      console.log(this.organizacion);
     });
   }
 
@@ -733,7 +736,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
   }
 
   buildSedesRequest(): SedesOrganizacion {
-    
+    debugger;
     const sedes: SedeOrganizacion[] = this.sedesForms.map((element: any) => {
       return {
         idSede: Number(element.value.idSede),
@@ -776,6 +779,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
       this.contador++;
       this.snackbarService.open('Los datos de las sedes se han guardado correctamente. ', 'Correcto', 'success');
+      this.sedesForms = [];
+      this.obtenerOrganizacion();
     });
   }
 
@@ -787,6 +792,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       }
 
       this.snackbarService.open('El documento ha sido guardado correctamente. ', 'Correcto', 'success');
+      this.obtenerOrganizacion();
     });
   }
 
