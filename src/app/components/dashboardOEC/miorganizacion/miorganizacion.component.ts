@@ -20,6 +20,8 @@ export class MiorganizacionComponent implements OnInit {
   stepFinish = 4;
   idOec = 0;
   paginaSelect = 'Intro';
+  descripcionBoton = '';
+  icon = '';
 
   dataOrg: any;
 
@@ -36,7 +38,6 @@ export class MiorganizacionComponent implements OnInit {
     private store: Store) {
 
     this.solicitudesSrv.setIdSolicitud(0);
-
     this.solicitudesSrv.setTipoSolicitud(3);
   }
 
@@ -54,16 +55,22 @@ export class MiorganizacionComponent implements OnInit {
   }
 
   getDataOrganizacion() {
-
     const isAuthenticated = this.store.selectSnapshot(authsState);
     if (isAuthenticated.result?.oec?.idOrganizacion) {
       this.idOec = isAuthenticated.result.oec?.idOrganizacion;
     }
 
-    if (this.idOec === 0) return;
+    if (this.idOec === 0) {
+      //this.paginaSelect = 'Editar';
+      this.descripcionBoton = 'Registrar datos de mi organización';
+      this.icon = 'add';
+      return;
+    } 
 
+    this.descripcionBoton = 'Actualizar datos de mi organización';
+    this.paginaSelect = 'Consultar';
+    this.icon = 'edit';
     this.paso1_1();
-
   }
 
   paso1_1() {
@@ -119,5 +126,30 @@ export class MiorganizacionComponent implements OnInit {
     }
     this.textoBtnAtras = this.currentStep == 1 ? 'CANCELAR' : 'ATRÁS';
     this.textBtnSiguiente = this.currentStep == 7 ? 'FINALIZAR' : 'SIGUIENTE';
+  }
+
+  loadView() {
+    if (this.idOec === 0) {
+      this.paginaSelect = 'Editar';
+      return;
+    }
+
+    if (this.paginaSelect === 'Consultar') {
+      this.paginaSelect = 'Editar';
+      this.descripcionBoton = 'Consultar';
+      this.icon = 'visibility';
+    } else if (this.paginaSelect === 'Editar') {
+      this.paginaSelect = 'Consultar';
+      this.descripcionBoton = 'Actualizar datos de mi organización';
+      this.icon = 'edit';
+    }
+  }
+
+  updateIcon(update: number): void {
+    if (update) {
+      this.idOec = update;
+      this.descripcionBoton = 'Consultar';
+      this.icon = 'visibility';
+    }
   }
 }

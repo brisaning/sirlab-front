@@ -2,9 +2,9 @@
     <div class="col title" style="display: table; height: 96px;">
         <h1>Mi organización</h1>
         <button mat-button color="primary" class="btncolorGreenSirlab"
-            (click)="paginaSelect = paginaSelect == 'Consultar' ? 'Editar' : 'Consultar' ">
-            <mat-icon>{{paginaSelect == 'Consultar' ? 'edit' : 'visibility'}} </mat-icon>
-            {{paginaSelect == 'Consultar' ? 'Actualizar datos de mi organización' : 'Consultar'}}
+            (click)="loadView()">
+            <mat-icon>{{icon}}</mat-icon>
+            {{descripcionBoton}}
         </button>
     </div>
 </div>
@@ -47,7 +47,7 @@
             <div class="main">
                 <div class="row">
                     <ng-container *ngIf="currentStep === 1">
-                        <app-identificacion-organimo [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-identificacion-organimo>
+                        <app-identificacion-organimo [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud" (changeIcon)="updateIcon($event)"></app-identificacion-organimo>
                     </ng-container>
                     <ng-container *ngIf="currentStep === 2">
                         <app-representante-legal [idSolicitud]="idSolicitud" [tipoSolicitud]="tipoSolicitud"></app-representante-legal>
