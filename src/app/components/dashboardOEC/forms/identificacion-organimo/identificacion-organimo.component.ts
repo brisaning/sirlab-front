@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.service';
 import { ActivatedRoute } from '@angular/router';
 import { DataService } from 'src/app/services/common/data.service';
@@ -10,7 +10,7 @@ import {
   FormArray,
 } from '@angular/forms';
 import { Router } from '@angular/router';
-import { Item, Cities, Actividades } from 'src/app/core/models/general.model';
+import { Cities, Actividades } from 'src/app/core/models/general.model';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { authsState } from 'src/app/state/auth/auth.state';
 import { Store } from '@ngxs/store';
@@ -32,11 +32,9 @@ export class IdentificacionOrganimoComponent implements OnInit {
   rangeArray(arg0: number): any {
     throw new Error('Method not implemented.');
   }
-  @Input()
-  idSolicitud: string = '0';
-
-  @Input()
-  tipoSolicitud!: number;
+  @Input() idSolicitud: string = '0';
+  @Input() tipoSolicitud!: number;
+  @Output() changeIcon = new EventEmitter<number>();
 
   sedesForms: FormGroup[] = [];
   cityList: Cities[] = [];
@@ -131,7 +129,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       this.origen = 'verSolicitud';
     }
 
-    // console.log(this.isAuthenticated);
+    console.log(this.isAuthenticated);
   }
 
   ngOnInit(): void {
@@ -324,7 +322,6 @@ export class IdentificacionOrganimoComponent implements OnInit {
       this.idOrganizacion = this.organizacion.idOrganizacion;
       this.soportesOrganizacion = this.organizacion.soportes;
       this.fillOrganizacionForm(this.organizacion);
-      console.log(this.organizacion);
     });
   }
 
@@ -603,7 +600,11 @@ export class IdentificacionOrganimoComponent implements OnInit {
         }
 
         if(this.origen === 'verSolicitud') {
-          this.contador++;
+          if (formsTouched) {
+            this.insertSedes();
+          } else {
+            this.contador++;
+          }
           return;
         }
         
@@ -728,15 +729,18 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
       const sessionObj = this.isAuthenticated;
       sessionObj.result.oec.idOrganizacion = response.result.idOrganizacion;
+
+      this.idOrganizacion = response.result.idOrganizacion;
       this.store.dispatch(new LoginAction(sessionObj));
+      this.changeIcon.emit(this.idOrganizacion);
 
       this.contador++;
       this.snackbarService.open('Los datos de la organización se han guardado correctamente. ', 'Correcto', 'success');
+      this.obtenerOrganizacion();
     });
   }
 
   buildSedesRequest(): SedesOrganizacion {
-    debugger;
     const sedes: SedeOrganizacion[] = this.sedesForms.map((element: any) => {
       return {
         idSede: Number(element.value.idSede),
