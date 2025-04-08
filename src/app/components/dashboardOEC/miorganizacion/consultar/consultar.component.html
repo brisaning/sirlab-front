@@ -107,69 +107,74 @@
                                             <label class="fs-6 fw-bold">Sedes</label>
                                         </div>
                                     </div>
-                                    <section *ngFor="let sede of data.sedes; let i = index">
-                                        <div class="row p-1">
-                                            <div class="col-4">
-                                                <span class="fs-6">Laboratorio</span>
+                                    <section *ngIf="data.sedes.length > 0">
+                                        <div *ngFor="let sede of data.sedes; let i = index">
+                                            <div class="row p-1">
+                                                <div class="col-4">
+                                                    <span class="fs-6">Laboratorio</span>
+                                                </div>
+                                                <div class="col-6">
+                                                    <span class="fs-6">{{sede.laboratorio}}</span>
+                                                </div>
                                             </div>
-                                            <div class="col-6">
-                                                <span class="fs-6">{{sede.laboratorio}}</span>
+                                            <div class="row p-1">
+                                                <div class="col-4">
+                                                    <span class="fs-6">Ciudad</span>
+                                                </div>
+                                                <div class="col-6">
+                                                    <span class="fs-6">{{sede.nombreCiudad}}</span>
+                                                </div>
+                                            </div>
+                                            <div class="row p-1">
+                                                <div class="col-4">
+                                                    <span class="fs-6">Departamento</span>
+                                                </div>
+                                                <div class="col-6">
+                                                    <span class="fs-6">{{sede.nombreDepto}}</span>
+                                                </div>
+                                            </div>
+                                            <div class="py-2 row">
+                                                <div class="col-12">
+                                                    <label class="fs-6 fw-bold">Dirección de correspondencia</label>
+                                                </div>
+                                            </div>
+                                            <div class="row p-1">
+                                                <div class="col-4">
+                                                    <span class="fs-6">Dirección</span>
+                                                </div>
+                                                <div class="col-6">
+                                                    <span class="fs-6">{{sede.direccion}}</span>
+                                                </div>
+                                            </div>
+                                            <div class="py-2 row">
+                                                <div class="col-12">
+                                                    <label class="fs-6 fw-bold">Datos de contacto</label>
+                                                </div>
+                                            </div>
+                                            <div class="row p-1">
+                                                <div class="col-4">
+                                                    <span class="fs-6">Teléfono</span>
+                                                </div>
+                                                <div class="col-6">
+                                                    <span class="fs-6">{{sede.telefono}}</span>
+                                                </div>
+                                            </div>
+                                            <div class="row p-1">
+                                                <div class="col-4">
+                                                    <span class="fs-6">Email</span>
+                                                </div>
+                                                <div class="col-6">
+                                                    <span class="fs-6">{{sede.email}}</span>
+                                                </div>
+                                            </div>
+    
+                                            <div class="row pt-2" *ngIf="(i+1) < data.sedes.length">
+                                                <hr />
                                             </div>
                                         </div>
-                                        <div class="row p-1">
-                                            <div class="col-4">
-                                                <span class="fs-6">Ciudad</span>
-                                            </div>
-                                            <div class="col-6">
-                                                <span class="fs-6">{{sede.nombreCiudad}}</span>
-                                            </div>
-                                        </div>
-                                        <div class="row p-1">
-                                            <div class="col-4">
-                                                <span class="fs-6">Departamento</span>
-                                            </div>
-                                            <div class="col-6">
-                                                <span class="fs-6">{{sede.nombreDepto}}</span>
-                                            </div>
-                                        </div>
-                                        <div class="py-2 row">
-                                            <div class="col-12">
-                                                <label class="fs-6 fw-bold">Dirección de correspondencia</label>
-                                            </div>
-                                        </div>
-                                        <div class="row p-1">
-                                            <div class="col-4">
-                                                <span class="fs-6">Dirección</span>
-                                            </div>
-                                            <div class="col-6">
-                                                <span class="fs-6">{{sede.direccion}}</span>
-                                            </div>
-                                        </div>
-                                        <div class="py-2 row">
-                                            <div class="col-12">
-                                                <label class="fs-6 fw-bold">Datos de contacto</label>
-                                            </div>
-                                        </div>
-                                        <div class="row p-1">
-                                            <div class="col-4">
-                                                <span class="fs-6">Teléfono</span>
-                                            </div>
-                                            <div class="col-6">
-                                                <span class="fs-6">{{sede.telefono}}</span>
-                                            </div>
-                                        </div>
-                                        <div class="row p-1">
-                                            <div class="col-4">
-                                                <span class="fs-6">Email</span>
-                                            </div>
-                                            <div class="col-6">
-                                                <span class="fs-6">{{sede.email}}</span>
-                                            </div>
-                                        </div>
-
-                                        <div class="row pt-2" *ngIf="(i+1) < data.sedes.length">
-                                            <hr />
-                                        </div>
+                                    </section>
+                                    <section *ngIf="data.sedes.length === 0">
+                                        <p>No se ha registrado información de sedes de la organización.</p>
                                     </section>
                                 </div>
                             </mat-tab>

@@ -7,6 +7,7 @@ import {
 } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngxs/store';
+import { Step } from 'src/app/core/const/steps';
 import { Cities } from 'src/app/core/models/general.model';
 import { SoporteOrganizacion } from 'src/app/models/organizacion.interface';
 import { Email, Representante } from 'src/app/models/representante.interface';
@@ -66,6 +67,7 @@ export class RepresentanteLegalComponent implements OnInit {
   maxEmails = 4;
   soportesRepresentante: SoporteOrganizacion[] = [];
   documentosRepresentante: any;
+  ultimoPaso = false;
 
   constructor(
     private solicitudService: SolicitudesService,
@@ -168,13 +170,19 @@ export class RepresentanteLegalComponent implements OnInit {
       this.fillRepresentanteForm(this.representante);
 
       if (this.representante.documentos.hasOwnProperty('documentoNombremiento')) {
-        this.soportesRepresentante.push(this.agregarSoporte(this.representante.documentos.documentoNombremiento));
+        if (this.representante.documentos.documentoNombremiento != null) {
+          this.soportesRepresentante.push(this.agregarSoporte(this.representante.documentos.documentoNombremiento));
+        }
       }
       if (this.representante.documentos.hasOwnProperty('documentoSuplente')) {
-        this.soportesRepresentante.push(this.agregarSoporte(this.representante.documentos.documentoSuplente));
+        if (this.representante.documentos.documentoSuplente != null) {
+          this.soportesRepresentante.push(this.agregarSoporte(this.representante.documentos.documentoSuplente));
+        }
       }
       if (this.representante.documentos.hasOwnProperty('documentoTitular')) {
-        this.soportesRepresentante.push(this.agregarSoporte(this.representante.documentos.documentoTitular));
+        if (this.representante.documentos.documentoTitular != null) {
+          this.soportesRepresentante.push(this.agregarSoporte(this.representante.documentos.documentoTitular));
+        }
       }
     });
   }
@@ -184,6 +192,8 @@ export class RepresentanteLegalComponent implements OnInit {
   }
 
   agregarSoporte(soporte: any): any {
+    if (soporte == null) return;
+
     soporte.idOrganizacion = this.idOrganizacion;
     soporte.soporte = 2;
     soporte.idUsuario = Number(this.IdUsuario);
@@ -275,37 +285,32 @@ export class RepresentanteLegalComponent implements OnInit {
   }
 
   formChange(event: any) {
+
     if (event === 'siguiente') {
 
-      if (this.formRepresentanteLegal.invalid) {
-        this.snackbarService.open('Por favor valida la información del formulario', 'Error', 'error');
-        return;
-      }
+      switch (this.contador) {
+        case Step.Step0:
 
-      if (this.contador === 0) {
-        if (this.formRepresentanteLegal.touched) {
-          this.insertRepresentante();
-        } else {
-          this.contador++;
-        }
-      }
+          if (this.formRepresentanteLegal.invalid) {
+            this.snackbarService.open('Por favor valida la información del formulario', 'Error', 'error');
+            return;
+          }
 
-      if (this.origen == null) return;
+          if (this.formRepresentanteLegal.touched) {
+            this.insertRepresentante();
+          } else {
+            this.contador++;
+          }
 
-      if (this.contador === 1) {
-        const representanteForm = this.formRepresentanteLegal.value;
-        const existeDocTitular = this.soportesRepresentante.some(obj => obj.tipoArchivo === 'Doc_Titular');
-        const existeDocSuplente = this.soportesRepresentante.some(obj => obj.tipoArchivo === 'Doc_Suplente');
-        const existeDocNombramiento = this.soportesRepresentante.some(obj => obj.tipoArchivo === 'Doc_Nombramiento');
+          if (Number(this.idSolicitud) === 0) {
+            this.ultimoPaso = true;
+          } else {
+            this.ultimoPaso = false;
+          }
 
-        if (existeDocTitular && representanteForm.tipoRepresentante == 1) {
-          this.ultimoPaso = true;
-        } else if ( existeDocSuplente && existeDocNombramiento && representanteForm.tipoRepresentante !== 1 ) {
-          this.ultimoPaso = true;
-        } else {
-          this.snackbarService.open('Por favor subir los documentos correspondientes', 'Error', 'error');
-          this.ultimoPaso = false;
-        }
+          break;
+        case Step.Step1:
+          break;
       }
     }
     if (event === 'atras') {
@@ -409,14 +414,31 @@ export class RepresentanteLegalComponent implements OnInit {
     this.insertSoporte(soporte);
   }
 
+  validFiles() {
+    const representanteForm = this.formRepresentanteLegal.value;
+    const existeDocTitular = this.soportesRepresentante.some(obj => obj.tipoArchivo === 'Doc_Titular');
+    const existeDocSuplente = this.soportesRepresentante.some(obj => obj.tipoArchivo === 'Doc_Suplente');
+    const existeDocNombramiento = this.soportesRepresentante.some(obj => obj.tipoArchivo === 'Doc_Nombramiento');
+
+    if (existeDocTitular && representanteForm.idTipoRepresentante == 1) {
+      return true;
+    } else if ( existeDocSuplente && existeDocNombramiento && representanteForm.idTipoRepresentante !== 1 ) {
+      return true;
+    } else {
+      this.snackbarService.open('Por favor subir los documentos correspondientes', 'Error', 'error');
+      return false;
+    }
+  }
+
   atras() {
     this.contador = 0;
   }
 
-  ultimoPaso = false;
   siguiente() {
-    if (this.ultimoPaso) {
-      this.solicitudService.setCurrentStep(3);
-    }
+    if (this.ultimoPaso) return;
+
+    if (!this.validFiles()) return;
+
+    this.solicitudService.setCurrentStep(3);
   }
 }

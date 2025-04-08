@@ -7,4 +7,11 @@ import { Component } from '@angular/core';
 })
 export class VerCotizadorComponent {
   tap='cotizador';
+
+  constructor( ) { }
+
+  verOrganizacion() {
+    sessionStorage.setItem('origen', 'verOrganizacion');
+    this.tap = 'miorganizacion';
+  }
 }

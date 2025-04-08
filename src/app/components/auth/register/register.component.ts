@@ -41,8 +41,8 @@ export class RegisterComponent {
     private parametrizacionService: ParametrizacionService,
   ) {
     this.registerForm = this.fb.group({
-      name:  ['', [Validators.required, Validators.minLength(4),  Validators.maxLength(50), this.noSpecialCharsValidator()]],
-      lastname:  ['', [Validators.required, Validators.minLength(4),  Validators.maxLength(50), this.noSpecialCharsValidator()]],
+      name:  ['', [Validators.required, Validators.minLength(4),  Validators.maxLength(100)]],
+      lastname:  ['', [Validators.required, Validators.minLength(4),  Validators.maxLength(100)]],
       typeDocument: ['', Validators.required],
       numdDocumento: [
         '',
@@ -63,15 +63,6 @@ export class RegisterComponent {
     this.loadTerminosCondiciones();
   }
 
-  noSpecialCharsValidator() {
-    return (control: { value: string; }) => {
-      const regex = /^[a-zA-Z\s]+$/;
-      const isValid = regex.test(control.value);
-
-      return isValid ? null : { invalidChars: true };
-    };
-  }
-
   getParamEmail(){
     this.ActiveRouter.queryParams.subscribe(params => {
       this.emailInit = params['email'];
@@ -82,9 +73,7 @@ export class RegisterComponent {
       } else {
         this.route.navigate(['/auth/preregister']);
       }
-
     });
-
   }
 
   ngOnInit() {

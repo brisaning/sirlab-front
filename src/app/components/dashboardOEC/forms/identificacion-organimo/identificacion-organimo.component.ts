@@ -568,12 +568,11 @@ export class IdentificacionOrganimoComponent implements OnInit {
         }
 
         if (this.origen === 'verSolicitud') {
-          if (this.organizacionForm.dirty) {
-            this.insertOrganizacion();
-          } else {
-            this.contador++;
-          }
-        } else if(this.origen === 'verOrganizacion') {
+          this.contador++;
+          return;
+        }
+
+        if (this.origen === 'verOrganizacion') {
           if (this.organizacionForm.dirty) {
             this.insertOrganizacion();
           } else {
@@ -586,7 +585,6 @@ export class IdentificacionOrganimoComponent implements OnInit {
             this.contador++;
           }
         }
-        //this.route.navigate([`/dashboardOEC/acreditacion/editarSolicitud/10`]);
 
         break;
       case Step.Step1:
@@ -599,12 +597,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
           return;
         }
 
-        if(this.origen === 'verSolicitud') {
-          if (formsTouched) {
-            this.insertSedes();
-          } else {
-            this.contador++;
-          }
+        if (this.origen === 'verSolicitud') {
+          this.contador++;
           return;
         }
         
