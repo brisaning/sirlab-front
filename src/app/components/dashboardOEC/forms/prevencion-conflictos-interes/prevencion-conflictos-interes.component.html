@@ -40,11 +40,10 @@
                             <div class="col-6">
                                 <mat-form-field appearance="outline">
                                     <mat-label>Representante legal</mat-label>
-                                    <input matInput type="text" placeholder="Nombre" formControlName="nombre">
+                                    <input matInput type="text" placeholder="Nombre" formControlName="nombre" maxlength="50" onlyText />
                                     <mat-error *ngIf="formulario.get('nombre')?.hasError('required')">Campo requerido</mat-error>
                                     <mat-error *ngIf="formulario.get('nombre')?.hasError('minlength')">Debe tener mínimo 6 caracteres</mat-error>
                                     <mat-error *ngIf="formulario.get('nombre')?.hasError('maxlength')">Debe tener máximo 50 caracteres</mat-error>
-                                    <mat-error *ngIf="formulario.get('nombre')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                                 </mat-form-field>
                             </div>
                             <div class="col-6">
@@ -61,11 +60,10 @@
                             <div class="col-6">
                                 <mat-form-field appearance="outline">
                                     <mat-label>Nombre asesor/consultor</mat-label>
-                                    <input matInput type="text" placeholder="Nombre" formControlName="nombreAsesor">
+                                    <input matInput type="text" placeholder="Nombre" formControlName="nombreAsesor"  maxlength="50" onlyText />
                                     <mat-error *ngIf="formulario.get('nombreAsesor')?.hasError('required')">Campo requerido</mat-error>
                                     <mat-error *ngIf="formulario.get('nombreAsesor')?.hasError('minlength')">Debe tener mínimo 6 caracteres</mat-error>
                                     <mat-error *ngIf="formulario.get('nombreAsesor')?.hasError('maxlength')">Debe tener máximo 50 caracteres</mat-error>
-                                    <mat-error *ngIf="formulario.get('nombreAsesor')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                                 </mat-form-field>
                             </div>
 
@@ -121,11 +119,10 @@
                                     <div class="col-6">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Representante legal</mat-label>
-                                            <input matInput type="text" placeholder="Nombre" formControlName="nombre2" (blur)="changeForm()">
+                                            <input matInput type="text" placeholder="Nombre" formControlName="nombre2" (blur)="changeForm()" maxlength="50" onlyText />
                                             <mat-error *ngIf="formulario2.get('nombre2')?.hasError('required')">Campo requerido</mat-error>
                                             <mat-error *ngIf="formulario2.get('nombre2')?.hasError('minlength')">Debe tener mínimo 6 caracteres</mat-error>
                                             <mat-error *ngIf="formulario2.get('nombre2')?.hasError('maxlength')">Debe tener máximo 50 caracteres</mat-error>
-                                            <mat-error *ngIf="formulario2.get('nombre2')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                                         </mat-form-field>
                                     </div>
                                     <div class="col-6">
@@ -142,11 +139,10 @@
                                     <div class="col-6">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Nombre asesor/consultor</mat-label>
-                                            <input matInput type="text" placeholder="Nombre asesor/consultor" formControlName="nombreAsesor2" (blur)="changeForm()">
+                                            <input matInput type="text" placeholder="Nombre asesor/consultor" formControlName="nombreAsesor2" (blur)="changeForm()"  maxlength="50" onlyText />
                                             <mat-error *ngIf="formulario2.get('nombreAsesor2')?.hasError('required')">Campo requerido</mat-error>
                                             <mat-error *ngIf="formulario2.get('nombreAsesor2')?.hasError('minlength')">Debe tener mínimo 6 caracteres</mat-error>
                                             <mat-error *ngIf="formulario2.get('nombreAsesor2')?.hasError('maxlength')">Debe tener máximo 50 caracteres</mat-error>
-                                            <mat-error *ngIf="formulario2.get('nombreAsesor2')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
                                         </mat-form-field>
                                     </div>
 
@@ -168,12 +164,10 @@
                         <span class="textoSecundario">máximo 4 veces</span>
                     </div>
                 </div>
-
-
             </div>
         </div>
 
-        <div class="col-12">
+        <div class="col-12 mt-4">
             <div class="row">
                 <div class="col-6">
                     <button mat-stroked-button color="primary" class="btnCancel" (click)="atras()">ATRÁS</button>
@@ -183,8 +177,5 @@
                 </div>
             </div>
         </div>
-   
-    
-
     </div>
 </div>

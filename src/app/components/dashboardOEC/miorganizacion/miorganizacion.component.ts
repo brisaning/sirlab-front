@@ -61,7 +61,6 @@ export class MiorganizacionComponent implements OnInit {
     }
 
     if (this.idOec === 0) {
-      //this.paginaSelect = 'Editar';
       this.descripcionBoton = 'Registrar datos de mi organización';
       this.icon = 'add';
       return;

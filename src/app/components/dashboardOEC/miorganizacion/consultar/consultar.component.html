@@ -203,7 +203,7 @@
                     <ng-container *ngIf="currentStep === 2">
                         <mat-tab-group>
                             <mat-tab label="Representante legal">
-                                <div class="content mt-2">
+                                <div class="content mt-2" *ngIf="representante.idRepresentante > 0">
                                     <div class="row py-1">
                                         <div class="col-12">
                                             <label class="fs-6 fw-bold">Información general</label>
@@ -258,6 +258,9 @@
                                         </div>
                                     </div>
                                 </div>
+                                <section class="content mt-2" *ngIf="representante.idRepresentante === 0">
+                                    <p>No se ha registrado información del representante</p>
+                                </section>
                             </mat-tab>
                             <mat-tab label="Soporte Documental">
                                 <div class="content">

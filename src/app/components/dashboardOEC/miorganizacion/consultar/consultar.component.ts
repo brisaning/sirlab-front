@@ -11,9 +11,9 @@ import { authsState } from 'src/app/state/auth/auth.state';
 })
 export class ConsultarComponent {
 
-  @Input()
-  data: any;
-
+  @Input() data: any;
+  
+  organizacion: any;
   representante: any;
   idSolicitud: string = '';
   currentStep = 1;
@@ -68,7 +68,6 @@ export class ConsultarComponent {
     });
 
     this.obtenerOrganizacion();
-    this.ObtenerRepresentanteOrganizacion();
   }
 
   obtenerOrganizacion() {
@@ -79,6 +78,7 @@ export class ConsultarComponent {
 
     this.solicitudesSrv.ObtenerOrganizacion(userId).subscribe((response) => {
       this.data = response.result;
+      this.ObtenerRepresentanteOrganizacion();
     });
   }
 
@@ -94,6 +94,7 @@ export class ConsultarComponent {
       }
 
       this.representante = resp.result;
+      console.log(this.representante);
       this.tipoRepresentante = this.tiposRepresentante.find(x => x.id === this.representante.idTipoRepresentante)?.name ?? '';
     });
   }
