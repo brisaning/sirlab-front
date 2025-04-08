@@ -275,7 +275,6 @@ export class RepresentanteLegalComponent implements OnInit {
   }
 
   formChange(event: any) {
-
     if (event === 'siguiente') {
 
       if (this.formRepresentanteLegal.invalid) {
