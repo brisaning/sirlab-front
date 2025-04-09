@@ -281,6 +281,8 @@ export class PrevencionConflictosInteresComponent implements OnInit {
       if (!consultoriaFormsValid) {
         this.snackbarService.open('Revise que la información de los formularios de servicios de consultoría/asesoría esté correctamente diligenciada.', 'Error', 'error');
         isValidForm = false;
+      } else {
+        isValidForm = true;
       }
     }
 
@@ -295,6 +297,8 @@ export class PrevencionConflictosInteresComponent implements OnInit {
       if (!auditoriaFormsValid) {
         this.snackbarService.open('Revise que la información de los formularios de servicios de auditoría interna del Sistema de Gestión esté correctamente diligenciada.', 'Error', 'error');
         isValidForm = false;
+      } else {
+        isValidForm = true;
       }
     }
 
