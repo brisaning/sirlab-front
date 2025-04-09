@@ -58,7 +58,6 @@ export class LoginComponent implements OnInit {
       next: (data: any) => {
         this.isLoading = false;
         if (data.messages == "Proceso realizado exitosamente.") {
-
           if (this.loginForm.value.rememberMe) {
             const token = 'P4sw0rd*123';
             const now = new Date();

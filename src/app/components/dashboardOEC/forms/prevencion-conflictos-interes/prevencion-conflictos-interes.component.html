@@ -27,7 +27,7 @@
         <div class="row" *ngIf="servcioConsultoriaSelect.name=='Si'">
             <div class="col-12">
                 <h3 class="title">De ser positiva su respuesta por favor indique la información siguiente desde tres años atrás</h3>
-                <div *ngFor="let formulario of formulariosDinamicos; let i = index">
+                <div *ngFor="let formulario of consultoriaForms; let i = index">
                     <div class="row">
                         <div class="col">
                             <h3 style="float: left;">Empresa auditora {{ i + 1 }}</h3>
@@ -56,7 +56,7 @@
                                 </mat-form-field>
                             </div>
                         </div>
-                        <div class="row">
+                        <div class="row mt-3 mb-2">
                             <div class="col-6">
                                 <mat-form-field appearance="outline">
                                     <mat-label>Nombre asesor/consultor</mat-label>
@@ -73,6 +73,7 @@
                                     <input matInput [matDatepicker]="picker" formControlName="fechaRadicado">
                                     <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
                                     <mat-datepicker #picker></mat-datepicker>
+                                    <mat-error *ngIf="formulario.get('fechaRadicado')?.hasError('required')">Campo requerido</mat-error>
                                 </mat-form-field>
                             </div>
                         </div>
@@ -106,7 +107,7 @@
                 <div class="row" *ngIf="auditoriaInternaSelect.name=='Si'">
                     <div class="col-12">
                         <h3 class="title">De ser positiva su respuesta por favor indique la información siguiente desde tres años atrás</h3>
-                        <div *ngFor="let formulario2 of formulariosDinamicos2; let i = index">
+                        <div *ngFor="let formulario2 of auditoriaForms; let i = index">
                             <div class="row">
                                 <div class="col">
                                     <h3 style="float: left;">Empresa auditora {{ i + 1 }}</h3>
@@ -135,7 +136,7 @@
                                         </mat-form-field>
                                     </div>
                                 </div>
-                                <div class="row">
+                                <div class="row mt-3 mb-2">
                                     <div class="col-6">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Nombre asesor/consultor</mat-label>

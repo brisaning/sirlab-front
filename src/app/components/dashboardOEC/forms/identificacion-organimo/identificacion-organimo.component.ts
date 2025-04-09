@@ -589,7 +589,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         break;
       case Step.Step1:
 
-        const formsValid = this.sedesForms.some((form: FormGroup) => form.valid);
+        const formsValid = this.sedesForms.every((form: FormGroup) => form.valid);
         const formsTouched = this.sedesForms.some((form: FormGroup) => form.touched);
 
         if (!formsValid) {

@@ -75,29 +75,29 @@ export class UpdatepasswordComponent {
     }
   }
 
-  validatePassword(){
-    if (this.updatePasswordForm.value.NewPassword === this.updatePasswordForm.value.RepetNewPassword ) {
+  validatePassword() {
+    if (this.updatePasswordForm.value.NewPassword === this.updatePasswordForm.value.RepetNewPassword) {
       this.coincidirPassword = true;
     } else {
       this.coincidirPassword = false;
     }
   }
 
-  changeViewPassword(itemSelect:number){
+  changeViewPassword(itemSelect: number) {
     switch (itemSelect) {
       case 1:
-        this.viewPass1 = this.viewPass1? false: true;
+        this.viewPass1 = this.viewPass1 ? false : true;
         break;
 
       case 2:
-        this.viewPass2 = this.viewPass2? false: true;
+        this.viewPass2 = this.viewPass2 ? false : true;
         break;
-    
+
       case 3:
-        this.viewPass3 = this.viewPass3? false: true;
+        this.viewPass3 = this.viewPass3 ? false : true;
         break;
     }
-    
+
   }
 
 
@@ -123,16 +123,16 @@ export class UpdatepasswordComponent {
 
     if (this.updatePasswordForm.valid) {
 
-       this.authSvc
-          .changePasswor_firstLogin(objRequestRegister)
-          .subscribe((data: any) => {
-            if (data['isSuccess']) {
-              this.snackbarService.open('Tu clave se ha actualizado exitosamente', 'Correcto', 'success');
-              this.router.navigate(['/auth/login/']);
-            } else {
-              this.snackbarService.open(data.messages, 'Error', 'error');
-            }
-          });
+      this.authSvc
+        .changePasswor_firstLogin(objRequestRegister)
+        .subscribe((data: any) => {
+          if (data['isSuccess']) {
+            this.snackbarService.open('Tu clave se ha actualizado exitosamente', 'Correcto', 'success');
+            this.router.navigate(['/auth/login/']);
+          } else {
+            this.snackbarService.open(data.messages, 'Error', 'error');
+          }
+        });
 
     }
   }
