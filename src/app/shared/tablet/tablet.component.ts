@@ -104,4 +104,9 @@ export class TabletComponent implements OnInit, AfterViewInit, OnChanges {
    }
 
   }
+
+  isDateField(field: string): boolean {
+    return ['fechaAutorizacion', 'fecha'].includes(field);
+  }
+  
 }

@@ -55,6 +55,7 @@ export class TalentoHumanoComponent implements OnInit {
   elementSelect:any = {};
   formTalentoHumano: FormGroup;
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
+  originalData: any[] = [];
 
   @Input()
   tipoSolicitud!: number;
@@ -83,8 +84,22 @@ export class TalentoHumanoComponent implements OnInit {
 
   origen:any;
   ngOnInit(): void {
+    const cachedData = localStorage.getItem('talentoHumanoData');
+    if (cachedData) {
+      try {
+        const parsed = JSON.parse(cachedData);
+        this.data = parsed;
+        this.tableComp?.cargeData();
+      } catch (e) {
+        console.warn('Error al cargar talentoHumanoData desde localStorage', e);
+        localStorage.removeItem('talentoHumanoData');
+        this.getDataSolicitud(); 
+      }
+    } else {
+      this.getDataSolicitud(); 
+    }
+
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
-    this.getDataSolicitud();
     this.routeActive.paramMap.subscribe((params) => {
       this.origen= params.get('origen');
       if (this.origen == 'verSolicitud') {
@@ -106,6 +121,7 @@ export class TalentoHumanoComponent implements OnInit {
       .subscribe((data: any) => {
         if (data !== undefined) {
           this.data = data.result;
+          this.originalData = JSON.parse(JSON.stringify(data.result)); 
         } else {
 
         }
@@ -113,30 +129,56 @@ export class TalentoHumanoComponent implements OnInit {
   }
 
   handleAction(actionElement: any) {
-     this.elementSelect= actionElement.element;
-     this.idTalento = this.elementSelect.index;
+    this.elementSelect = actionElement.element;
+    this.idTalento = this.elementSelect.index;
+  
     if (Action.read === actionElement.action) {
+      let fechaISO = actionElement.element.fechaAutorizacion 
+                     || actionElement.element.fechaConFormato 
+                     || actionElement.element.fecha;
+    
+      let fechaFormateada = '';
+      if (fechaISO) {
+        const fechaObj = new Date(fechaISO);
+        const year = fechaObj.getFullYear();
+        const month = String(fechaObj.getMonth() + 1).padStart(2, '0');
+        const day = String(fechaObj.getDate()).padStart(2, '0');
+        fechaFormateada = `${year}-${month}-${day}`;
+      } else {
+        fechaFormateada = 'Fecha no disponible';
+      }
+    
       this.name = 'Talento Humano';
-      this.descr = 'Nombre: ' + actionElement.element.nombre + 'Cargo: ' +  actionElement.element.cargoAutorizado + 'Fecha autorización: ' + actionElement.element.fechaSinformato;
+      this.descr = 'Nombre: ' + actionElement.element.nombre +
+                   ' | Cargo: ' + actionElement.element.cargoAutorizado +
+                   ' | Fecha autorización: ' + fechaFormateada;
+    
+      this.actividad = 'ver';  
       this.openDialogCustom(this.name, this.descr);
-      this.actividad=='ver';
-    }  else if (Action.update === actionElement.action) {
-      const fechaSeleccionada = new Date(actionElement.element.fechaConFormato.replace("Z", ""));
+    } else if (Action.update === actionElement.action) {
+      let fechaSeleccionada: Date;
+      if (actionElement.element.fechaConFormato) {
+        fechaSeleccionada = new Date(actionElement.element.fechaConFormato.replace("Z", ""));
+      } else if (actionElement.element.fechaSinformato) {
+        fechaSeleccionada = new Date(actionElement.element.fechaSinformato);
+      } else {
+        fechaSeleccionada = new Date();
+      }
+  
       this.formTalentoHumano.patchValue({
         nombre: actionElement.element.nombre,
         cargo: actionElement.element.cargoAutorizado,
         fechaAutorizacion: fechaSeleccionada
       });
-      this.actividad='editar';
-    this.openDialogWithTemplate(this.createTalentoHumanoTemplate, '500px', '600px');
-
-    }  else if (Action.delete === actionElement.action) {
-      this.actividad='eliminar';
-        this.openDialogWithTemplate(this.deleteHumanoTemplate, '300px', '600px');
+      this.actividad = 'editar';
+      this.openDialogWithTemplate(this.createTalentoHumanoTemplate, '500px', '600px');
+      
+    } else if (Action.delete === actionElement.action) {
+      this.actividad = 'eliminar';
+      this.openDialogWithTemplate(this.deleteHumanoTemplate, '300px', '600px');
     }
-
-
   }
+  
 
   openDialogCustom(name: string, descr: string) {
     this.dialogService
@@ -188,7 +230,7 @@ export class TalentoHumanoComponent implements OnInit {
         cargoAutorizado: this.formTalentoHumano.value.cargo,
         fecha: showFecha,
         fechaConFormato: fechaFormateada,
-        fechaSinformato: this.formTalentoHumano.value.fechaAutorizacion,
+        fechaSinformato: new Date(this.formTalentoHumano.value.fechaAutorizacion),
         index: index,
         fechaAutorizacion: fechaFormateada
       }
@@ -199,8 +241,9 @@ export class TalentoHumanoComponent implements OnInit {
         info.index = this.idTalento;
         const indexToUpdate = this.data.findIndex((item) => item.index === info.index);
         this.data[indexToUpdate] = info;
-      }
+      }  
 
+      localStorage.setItem('talentoHumanoData', JSON.stringify(this.data));
       this.cdr.detectChanges();
       this.tableComp.cargeData();
       this.closeDialog();
@@ -217,7 +260,7 @@ export class TalentoHumanoComponent implements OnInit {
     const day = fechaObjeto.getDate();
     const formattedMonth = month < 10 ? `0${month}` : month;
     const formattedDay = day < 10 ? `0${day}` : day;
-    const fechaFormateada = `${year}-${formattedMonth}-${formattedDay}T00:00:00.000Z`;
+    const fechaFormateada = `${year}-${formattedMonth}-${formattedDay}`;
 
    return (fechaFormateada);
 
@@ -226,6 +269,7 @@ export class TalentoHumanoComponent implements OnInit {
   eliminarTalentoHumano() {
     let index = this.idTalento;
     this.data.splice(index, 1);
+    localStorage.setItem('talentoHumanoData', JSON.stringify(this.data));
     this.cdr.detectChanges();
     this.tableComp.cargeData();
 
@@ -240,11 +284,23 @@ export class TalentoHumanoComponent implements OnInit {
   arrPersonal: any = [];
   createArrPersonalData() {
     this.arrPersonal = this.data.map((element) => {
+      let fechaAutorizacion = '';
+      try {
+        const fechaValida = new Date(element.fechaSinformato);
+        if (!isNaN(fechaValida.getTime())) {
+          fechaAutorizacion = fechaValida.toISOString();
+        } else {
+          throw new Error('Fecha inválida');
+        }
+      } catch {
+        fechaAutorizacion = '';
+      }
+  
       return {
         idPersonal: 0,
-        idSolicitud:  this.idSolicitud,
-        cargoAutorizado: element.cargoAutorizado  ,
-        fechaAutorizacion: element.fechaConFormato,
+        idSolicitud: this.idSolicitud,
+        cargoAutorizado: element.cargoAutorizado,
+        fechaAutorizacion: fechaAutorizacion,
         nombre: element.nombre,
         usuarioCreacion: this.IdUsuario.toString(),
         usuarioModificacion: this.IdUsuario.toString(),
@@ -253,31 +309,48 @@ export class TalentoHumanoComponent implements OnInit {
       };
     });
   }
+  
 
-  GuardarTalentoHumano(){
-    this.createArrPersonalData();
-    const fechaActual = new Date();
-    const fechaFormateada = fechaActual.toISOString();
-    if (this.data.length>0) {
-      let data = {
-        personal: this.arrPersonal,
-        "usuarioCreacion": this.IdUsuario.toString(),
-        "usuarioModificacion": this.IdUsuario.toString()
-      }
-      this.solicitudesSrv
-        .InsertTalentoHumanoSolicitud(data)
-        .subscribe((data: any) => {
-          if (data.isSuccess) {
-            this.snackbarService.open('Registro guardado correctamente', 'Correcto', 'success');
-            this.solicitudesSrv.setCurrentStep(7);
-          } else {
-            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
-          }
-        });
-    } else {
+  GuardarTalentoHumano() {
+    if (this.data.length === 0) {
       this.snackbarService.open('Por favor selecciona por lo menos un personal de talento humano.', 'Error', 'error');
+      return;
     }
-
+  
+    const cached = localStorage.getItem('talentoHumanoData');
+    const currentData = cached ? JSON.parse(cached) : this.data;
+  
+    const current = JSON.stringify(currentData);
+    const original = JSON.stringify(this.originalData);
+  
+    if (current === original) {
+      this.snackbarService.open('No se detectaron cambios. Registro guardado correctamente.', 'Correcto', 'success');
+      this.solicitudesSrv.setCurrentStep(7);
+      return;
+    }
+  
+    this.data = currentData;
+  
+    this.createArrPersonalData();
+  
+    const data = {
+      personal: this.arrPersonal,
+      usuarioCreacion: this.IdUsuario.toString(),
+      usuarioModificacion: this.IdUsuario.toString()
+    };
+  
+    this.solicitudesSrv
+      .InsertTalentoHumanoSolicitud(data)
+      .subscribe((data: any) => {
+        if (data.isSuccess) {
+          this.snackbarService.open('Registro guardado correctamente', 'Correcto', 'success');
+          this.solicitudesSrv.setCurrentStep(7);
+          localStorage.removeItem('talentoHumanoData');
+          this.originalData = JSON.parse(JSON.stringify(this.data)); 
+        } else {
+          this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
+        }
+      });
   }
 
   atras(){

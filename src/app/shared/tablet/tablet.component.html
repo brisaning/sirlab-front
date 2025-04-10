@@ -5,8 +5,13 @@
                 {{ header.name }}
             </th>
             <td mat-cell *matCellDef="let element">
-                {{ element[header.descripcion] }}
-            </td>
+                <ng-container *ngIf="isDateField(header.descripcion); else defaultCell">
+                  {{ element[header.descripcion] | date: 'yyyy-MM-dd' }}
+                </ng-container>
+                <ng-template #defaultCell>
+                  {{ element[header.descripcion] }}
+                </ng-template>
+              </td>              
         </ng-container>
 
         <ng-container matColumnDef="action">
