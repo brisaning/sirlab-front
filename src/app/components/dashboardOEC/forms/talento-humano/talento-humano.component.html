@@ -49,20 +49,20 @@
         <p>
             <mat-form-field appearance="outline">
                 <mat-label>Nombres</mat-label>
-                <input matInput type="text" placeholder="Nombres" formControlName="nombre">
+                <input matInput type="text" placeholder="Nombres" formControlName="nombre" maxlength="60" />
                 <mat-error *ngIf="formTalentoHumano.get('nombre')?.hasError('required')">Campo requerido</mat-error>
                 <mat-error *ngIf="formTalentoHumano.get('nombre')?.hasError('minlength')">El campo debe tener mínimo 6 caracteres</mat-error>
-                <mat-error *ngIf="formTalentoHumano.get('nombre')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+                <mat-error *ngIf="formTalentoHumano.get('nombre')?.hasError('maxlength')">El campo debe tener máximo 60 caracteres</mat-error>
             </mat-form-field>
         </p>
 
         <p>
             <mat-form-field appearance="outline">
                 <mat-label>Cargo</mat-label>
-                <input matInput type="text" placeholder="Cargo" formControlName="cargo">
+                <input matInput type="text" placeholder="Cargo" formControlName="cargo" maxlength="100" />
                 <mat-error *ngIf="formTalentoHumano.get('cargo')?.hasError('required')">Campo requerido</mat-error>
                 <mat-error *ngIf="formTalentoHumano.get('cargo')?.hasError('minlength')">El campo debe tener mínimo 6 caracteres</mat-error>
-                <mat-error *ngIf="formTalentoHumano.get('cargo')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+                <mat-error *ngIf="formTalentoHumano.get('cargo')?.hasError('maxlength')">El campo debe tener máximo 100 caracteres</mat-error>
             </mat-form-field>
         </p>
 
@@ -76,8 +76,10 @@
             </mat-form-field>
         </p>
 
-        <button mat-stroked-button (click)="closeDialog()" class="ml-3">Cancelar</button>
-        <button mat-stroked-button (click)="addTalentoHumano()">Agregar</button>
+        <div mat-dialog-actions>
+            <button mat-stroked-button (click)="closeDialog()" class="ml-3">Cancelar</button>
+            <button mat-raised-button color="primary" (click)="addTalentoHumano()">Agregar</button>
+        </div>
     </form>
 </ng-template>
 

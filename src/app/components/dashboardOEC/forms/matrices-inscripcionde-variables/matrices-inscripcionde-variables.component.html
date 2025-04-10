@@ -21,11 +21,13 @@
         </div>
         <div style="max-width: 100%; overflow: auto;">
             <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
-            <app-tablet [data]="parameters" [headers]="headers" [actions]="actions"
-                (actionClicked)="showModal($event)"></app-tablet>    
+            <app-tablet 
+                [data]="parameters" 
+                [headers]="headers" 
+                [actions]="actions"
+                (actionClicked)="showModal($event)">
+            </app-tablet>    
         </div>
-        
-
     </div>
 </div>
 
@@ -87,15 +89,15 @@
         </div>
     </div>
 </div>
-<ng-template #modalCantidad>
+
+<ng-template #modalCantidad class="overflow-hidden">
     <p mat-dialog-title class="label-modal">
-        <mat-icon style="color: #0062A9">
-            post_add</mat-icon>&nbsp; Agregar Variable
+        <mat-icon style="color: #0062A9">post_add</mat-icon>&nbsp; Agregar Variable
     </p>
-    <div mat-dialog-content>
+    <div mat-dialog-content class="overflow-hidden">
         <form [formGroup]="inscripcionVariablesForm" class="row">
             <div class="col-12">
-                <mat-form-field appearance="outline">
+                <mat-form-field appearance="outline" class="w-100">
                     <mat-label>Tipo de solicitud</mat-label>
                     <mat-select disableOptionCentering formControlName="tipoSolicitud" placeholder="Tipo de solicitud"
                         [(ngModel)]="selectedOptionTipoSolicitud">
@@ -103,26 +105,25 @@
                             [disabled]="option.value == disable">{{ option.label }}
                         </mat-option>
                     </mat-select>
-                    <mat-error *ngIf="inscripcionVariablesForm.get('tipoSolicitud')?.hasError('required')">Campo
-                        requerido</mat-error>
+                    <mat-error *ngIf="inscripcionVariablesForm.get('tipoSolicitud')?.hasError('required')">
+                        Campo requerido
+                    </mat-error>
                 </mat-form-field>
             </div>
             <div class="col-12">
-                <mat-form-field appearance="outline">
+                <mat-form-field appearance="outline" class="w-100">
                     <mat-label>Versión del método</mat-label>
-                    <input matInput formControlName="versionMetodo" placeholder="Versión del método">
-                    <mat-error *ngIf="inscripcionVariablesForm.get('versionMetodo')?.hasError('required')">Campo
-                        requerido</mat-error>
+                    <input matInput formControlName="versionMetodo" placeholder="Versión del método" maxlength="20" />
+                    <mat-error *ngIf="inscripcionVariablesForm.get('versionMetodo')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="inscripcionVariablesForm.get('versionMetodo')?.hasError('minlength')">El campo debe tener mínimo 3 caracteres</mat-error>
                     <mat-error *ngIf="inscripcionVariablesForm.get('versionMetodo')?.hasError('maxlength')">El campo debe tener máximo 20 caracteres</mat-error>
                 </mat-form-field>
             </div>
             <div class="col-12">
-                <mat-form-field appearance="outline">
+                <mat-form-field appearance="outline" class="w-100">
                     <mat-label>Intervalo de trabajo</mat-label>
-                    <input matInput formControlName="interTrabajo" placeholder="Intervalo de trabajo">
-                    <mat-error *ngIf="inscripcionVariablesForm.get('interTrabajo')?.hasError('required')">Campo
-                        requerido</mat-error>
+                    <input matInput formControlName="interTrabajo" placeholder="Intervalo de trabajo" maxlength="20" />
+                    <mat-error *ngIf="inscripcionVariablesForm.get('interTrabajo')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="inscripcionVariablesForm.get('interTrabajo')?.hasError('minlength')">El campo debe tener mínimo 3 caracteres</mat-error>
                     <mat-error *ngIf="inscripcionVariablesForm.get('interTrabajo')?.hasError('maxlength')">El campo debe tener máximo 20 caracteres</mat-error>
                 </mat-form-field>
@@ -131,10 +132,10 @@
         </form>
     </div>
     <div mat-dialog-actions>
-        <button mat-stroked-button color="primary" mat-dialog-close>
+        <button mat-stroked-button color="primary" mat-dialog-close (click)="cancelVariableForm()">
             CANCELAR
         </button>
-        <button mat-raised-button color="primary" mat-dialog-close (click)="addElements()">
+        <button mat-raised-button color="primary" (click)="addElements()">
             AGREGAR
         </button>
     </div>

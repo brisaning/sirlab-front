@@ -71,7 +71,8 @@
 <div class="row" *ngIf="contador==1">
     <h3>Personal operario/s y jefe/s autorizados</h3>
     <p>A continuación, le invitamos a registrar al personal operativo y a los jefes autorizados que serán objeto de evaluación. Por favor, proporcione de manera detallada toda la información requerida, asegurándose de completar los campos de manera precisa.
-        Recuerde que es esencial incluir al menos un jefe y un operario en este registro.</p>
+        Recuerde que es esencial incluir al menos un jefe y un operario en este registro.
+    </p>
 
     <div class="row">
         <div class="col-3 m-3">
@@ -139,16 +140,16 @@
             <div class="col-6">
                 <mat-form-field appearance="outline">
                     <mat-label>Marca del equipo</mat-label>
-                    <input matInput type="text" placeholder="Marca equipo" formControlName="marcaEquipo">
+                    <input matInput type="text" placeholder="Marca equipo" formControlName="marcaEquipo" maxlength="100" />
                     <mat-error *ngIf="formActividadPersonal.get('marcaEquipo')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="formActividadPersonal.get('marcaEquipo')?.hasError('minlength')">El campo debe tener mínimo 3 caracteres</mat-error>
-                    <mat-error *ngIf="formActividadPersonal.get('marcaEquipo')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
+                    <mat-error *ngIf="formActividadPersonal.get('marcaEquipo')?.hasError('maxlength')">El campo debe tener máximo 100 caracteres</mat-error>
                 </mat-form-field>
             </div>
             <div class="col-6">
                 <mat-form-field appearance="outline">
                     <mat-label>No. de serie</mat-label>
-                    <input matInput type="text" placeholder="No. serie" formControlName="noSerie" />
+                    <input matInput type="text" placeholder="No. serie" formControlName="noSerie" maxlength="100" />
                     <mat-error *ngIf="formActividadPersonal.get('noSerie')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="formActividadPersonal.get('noSerie')?.hasError('minlength')">El campo debe tener mínimo 3 caracteres</mat-error>
                     <mat-error *ngIf="formActividadPersonal.get('noSerie')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
@@ -160,7 +161,7 @@
             <div class="col-6">
                 <mat-form-field appearance="outline">
                     <mat-label>Marca del banco</mat-label>
-                    <input matInput type="text" placeholder="Marca banco" formControlName="marcaBanco">
+                    <input matInput type="text" placeholder="Marca banco" formControlName="marcaBanco" maxlength="100" />
                     <mat-error *ngIf="formActividadPersonal.get('marcaBanco')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="formActividadPersonal.get('marcaBanco')?.hasError('minlength')">El campo debe tener mínimo 3 caracteres</mat-error>
                     <mat-error *ngIf="formActividadPersonal.get('marcaBanco')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
@@ -169,7 +170,7 @@
             <div class="col-6">
                 <mat-form-field appearance="outline">
                     <mat-label>No. serie banco</mat-label>
-                    <input matInput type="text" placeholder="No. serie banco" formControlName="noSerieBanco">
+                    <input matInput type="text" placeholder="No. serie banco" formControlName="noSerieBanco" maxlength="100" />
                     <mat-error *ngIf="formActividadPersonal.get('noSerieBanco')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="formActividadPersonal.get('noSerieBanco')?.hasError('minlength')">El campo debe tener mínimo 3 caracteres</mat-error>
                     <mat-error *ngIf="formActividadPersonal.get('noSerieBanco')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
@@ -294,10 +295,7 @@
 
 <ng-template #viewActividadPersonal>
 
-    <h1>
-        Actividad equipo
-    </h1>
-
+    <h1>Actividad Equipo</h1>
     <mat-list role="list">
         <mat-list-item role="listitem">actividad    : {{elementSelect.actividad}} </mat-list-item>
         <mat-list-item role="listitem">equipo    : {{elementSelect.equipo}} </mat-list-item>
@@ -337,30 +335,28 @@
             <div class="col-12">
                 <mat-form-field appearance="outline">
                     <mat-label>Nombre completo</mat-label>
-                    <input matInput type="text" placeholder="Nombre completo" formControlName="nombres">
+                    <input matInput type="text" placeholder="Nombre completo" formControlName="nombres" maxlength="100" onlyText />
                     <mat-error *ngIf="formActividadPersonal1.get('nombres')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="formActividadPersonal1.get('nombres')?.hasError('minlength')">El campo debe tener mínimo 3 caracteres</mat-error>
-                    <mat-error *ngIf="formActividadPersonal1.get('nombres')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
-                    <mat-error *ngIf="formActividadPersonal1.get('nombres')?.hasError('invalidChars')">Solo se permiten letras</mat-error>
+                    <mat-error *ngIf="formActividadPersonal1.get('nombres')?.hasError('maxlength')">El campo debe tener máximo 100 caracteres</mat-error>
                 </mat-form-field>
             </div>
         </div>
 
-        <div class="row">
+        <div class="row mt-2">
             <div class="col-6">
                 <mat-form-field appearance="outline">
                     <mat-label>Número de identificación</mat-label>
-                    <input matInput type="text" placeholder="No. identificación" formControlName="numeroIdentificacion">
+                    <input matInput type="text" placeholder="No. identificación" formControlName="numeroIdentificacion" maxlength="10" onlyDigits />
                     <mat-error *ngIf="formActividadPersonal1.get('numeroIdentificacion')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="formActividadPersonal1.get('numeroIdentificacion')?.hasError('minlength')">El campo debe tener 7 caracteres</mat-error>
                     <mat-error *ngIf="formActividadPersonal1.get('numeroIdentificacion')?.hasError('maxlength')">El campo debe tener 10 caracteres</mat-error>
-                    <mat-error *ngIf="formActividadPersonal1.get('numeroIdentificacion')?.hasError('pattern')">Debe contener solo números</mat-error>
                 </mat-form-field>
             </div>
             <div class="col-6">
                 <mat-form-field appearance="outline">
                     <mat-label>Cargo</mat-label>
-                    <input matInput type="text" placeholder="Auxiliar administrativo" formControlName="cargo" />
+                    <input matInput type="text" placeholder="Auxiliar administrativo" formControlName="cargo" maxlength="50" />
                     <mat-error *ngIf="formActividadPersonal1.get('cargo')?.hasError('required')">Campo requerido</mat-error>
                     <mat-error *ngIf="formActividadPersonal1.get('cargo')?.hasError('minlength')">El campo debe tener mínimo 3 caracteres</mat-error>
                     <mat-error *ngIf="formActividadPersonal1.get('cargo')?.hasError('maxlength')">El campo debe tener máximo 50 caracteres</mat-error>
@@ -368,7 +364,7 @@
             </div>
         </div>
 
-        <div class="row">
+        <div class="row mt-2">
             <div class="col-6">
                 <mat-form-field appearance="outline">
                     <mat-label>Formación académica</mat-label>
@@ -388,7 +384,7 @@
             </div>
         </div>
 
-        <div class="row">
+        <div class="row mt-2">
             <h3>Curso relacionado*</h3>
             <div class="col-12">
                 <mat-form-field appearance="outline">

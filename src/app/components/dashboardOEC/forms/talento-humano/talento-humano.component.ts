@@ -72,8 +72,8 @@ export class TalentoHumanoComponent implements OnInit {
     private dateAdapter: DateAdapter<Date>,
   ) {
     this.formTalentoHumano = this.fb.group({
-      nombre: ['', [  Validators.required,  Validators.minLength(6), Validators.maxLength(50) ]],
-      cargo:  ['', [  Validators.required,  Validators.minLength(6), Validators.maxLength(50)]],
+      nombre: ['', [  Validators.required,  Validators.minLength(6), Validators.maxLength(60) ]],
+      cargo:  ['', [  Validators.required,  Validators.minLength(6), Validators.maxLength(100)]],
       fechaAutorizacion : ['', [  Validators.required, ]]
     });
     this.getUserData();
@@ -152,7 +152,7 @@ export class TalentoHumanoComponent implements OnInit {
   showFormTalentoHumano(){
     this.formTalentoHumano.reset();
     this.actividad='crear';
-    this.openDialogWithTemplate(this.createTalentoHumanoTemplate, '500px', '600px');
+    this.openDialogWithTemplate(this.createTalentoHumanoTemplate, '450px', '600px');
   }
 
   openDialogWithTemplate(
@@ -205,7 +205,6 @@ export class TalentoHumanoComponent implements OnInit {
       this.tableComp.cargeData();
       this.closeDialog();
     }
-
   }
 
 

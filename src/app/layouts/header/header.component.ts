@@ -17,8 +17,7 @@ export class HeaderComponent {
   constructor(
     private solicitudesSrv: SolicitudesService,
     private store: Store,
-    private router: Router,
-    private authSvc: AuthService
+    private router: Router
   ) {
     const isAuthenticated = this.store.selectSnapshot(authsState);
     let rols = isAuthenticated.result?.rols;
@@ -31,7 +30,6 @@ export class HeaderComponent {
       if (adminObjects.length > 0) {
         this.isAdmin = true;
       }
-
     }
   }
 
@@ -42,11 +40,13 @@ export class HeaderComponent {
     this.solicitudesSrv.setIdSolicitud(0);
     this.solicitudesSrv.setCurrentStep(1);
     this.solicitudesSrv.setStepFinish(1);
+
     if (item=='acreditacion') {
+      sessionStorage.setItem('origen', 'crearSolicitud');
       this.router.navigate(['/dashboardOEC/acreditacion/crearSolicitud/0']);
     } else if (item=='autorizacion') {
+      sessionStorage.setItem('origen', 'crearSolicitud');
       this.router.navigate(['/dashboardOEC/autorizacion/crearSolicitud/0']);
     }
   }
-
 }
