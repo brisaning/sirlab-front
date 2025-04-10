@@ -108,7 +108,7 @@ export class FirmayEnvioComponent implements OnInit {
 
   descargarPDF() {
     let id = parseInt(this.idSolicitud);
-    this.solicitudesSrv.getDescargaArchivo(15).subscribe((data: any) => {
+    this.solicitudesSrv.getDescargaArchivo(id).subscribe((data: any) => {
       let base64String = data.result.base64;
       const byteCharacters = atob(base64String);
       const byteNumbers = new Array(byteCharacters.length);
