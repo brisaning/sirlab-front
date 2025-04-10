@@ -128,8 +128,6 @@ export class IdentificacionOrganimoComponent implements OnInit {
     } else {
       this.origen = 'verSolicitud';
     }
-
-    console.log(this.isAuthenticated);
   }
 
   ngOnInit(): void {
@@ -376,10 +374,12 @@ export class IdentificacionOrganimoComponent implements OnInit {
     }
 
     if (data.sedes.length > 0) {
+      this.sedesForms = [];
       data.sedes.forEach((sede: any, indice: number) => {
         this.addSedeForm(sede, (indice + 1));
       });
     } else {
+      this.sedesForms = [];
       this.addSedeForm(this.sedeInitForm, 5);
     }
 
@@ -671,6 +671,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     const organizacionForm = this.organizacionForm.value;
     const emails = organizacionForm.emails.map((email: string) => email);
     let actividades = this.organizacion.actividades;
+    let tipoOrganizacion = this.organizacion.idTipoOrganizacion;
 
     if (this.tipoSolicitud == 2) {
       actividades = organizacionForm.actividades.map(
@@ -682,11 +683,13 @@ export class IdentificacionOrganimoComponent implements OnInit {
           actividadSeleccionada: true
         })
       );
+
+      tipoOrganizacion = Number(organizacionForm.tipoOrganizacion);
     }
 
     const organizacion: Organizacion = {
       idOrganizacion: this.organizacion.idOrganizacion,
-      idTipoOrganizacion: this.organizacion.idTipoOrganizacion,
+      idTipoOrganizacion: tipoOrganizacion,
       idUsuario: Number(this.IdUsuario),
       nombreTipoOrganizacion: '',
       razonSocial: organizacionForm.razonSocial,

@@ -174,7 +174,9 @@
                                         </div>
                                     </section>
                                     <section *ngIf="data.sedes.length === 0">
-                                        <p>No se ha registrado información de sedes de la organización.</p>
+                                        <div class="alert alert-warning" role="alert">
+                                            <span><mat-icon id="iconInfo">info</mat-icon> <i>No se ha registrado información de sedes de la organización.</i></span>
+                                        </div>
                                     </section>
                                 </div>
                             </mat-tab>
@@ -264,7 +266,9 @@
                                     </div>
                                 </div>
                                 <section class="content mt-2" *ngIf="representante.idRepresentante === 0">
-                                    <p>No se ha registrado información del representante</p>
+                                    <div class="alert alert-warning" role="alert">
+                                        <span><mat-icon id="iconInfo">info</mat-icon> <i>No se ha registrado información del representante.</i></span>
+                                    </div>
                                 </section>
                             </mat-tab>
                             <mat-tab label="Soporte Documental">

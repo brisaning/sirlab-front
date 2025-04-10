@@ -28,6 +28,9 @@ export class MatricesInscripciondeVariablesComponent {
 
   @Input()
   idSolicitud!: string;
+  
+  @Input()
+  tipoSolicitud!: number;
 
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
@@ -35,7 +38,7 @@ export class MatricesInscripciondeVariablesComponent {
   @ViewChild('modalCantidad', { static: true })
   modalCantidadTemplate!: TemplateRef<any>;
 
-  
+
   inscripcionVariablesForm: FormGroup;
 
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
@@ -77,26 +80,24 @@ export class MatricesInscripciondeVariablesComponent {
 
   isLoading: boolean = false;
   origen: any;
-  
+
   isAuthenticated = this.store.selectSnapshot(authsState);
   IdUsuario = '';
-  @Input()
-  tipoSolicitud!: number;
 
   constructor(
     private parametersService: ParametersService,
     private snackbarService: SnackbarService,
     private dialogService: DialogService,
     private dataService: DataService,
-    private store: Store,   
+    private store: Store,
     private fb: FormBuilder,
     private solicitudesSrv: SolicitudesService,
     private routeActive: ActivatedRoute
   ) {
     this.inscripcionVariablesForm = this.fb.group({
       tipoSolicitud: ['', [Validators.required]],
-      versionMetodo: ['', [Validators.required, Validators.minLength(3),  Validators.maxLength(20)]],
-      interTrabajo: ['', [Validators.required, Validators.minLength(3),  Validators.maxLength(20)]],
+      versionMetodo: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(20)]],
+      interTrabajo: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(20)]],
     });
   }
 
@@ -119,14 +120,11 @@ export class MatricesInscripciondeVariablesComponent {
     });
     this.IdUsuario = this.isAuthenticated?.result?.idUser;
     this.solicitudesSrv.setFormValidity(false);
-      this.solicitudesSrv.setbtnFInalPaso1(false);
-      this.dataService.getSharedData().subscribe(
-        data=> {
-          debugger;
-         this.parameters = data;
-          
-        }
-      )
+    this.solicitudesSrv.setbtnFInalPaso1(false);
+    this.dataService.getSharedData().subscribe(data => {
+      this.parameters = data;
+    }
+    );
   }
 
   getParameters() {
@@ -196,7 +194,6 @@ export class MatricesInscripciondeVariablesComponent {
     this.showFondo = false;
   }
 
-
   handleAction(event: any) {
     if (Action.create === event.action) {
       this.parametersAdd.push(event.element);
@@ -222,23 +219,32 @@ export class MatricesInscripciondeVariablesComponent {
 
   showModal(e: any) {
     this.elementSolicitud = e.element;
-    this.openDialogWithTemplate(this.modalCantidadTemplate, '416px', '420px');
+    this.openDialogWithTemplate(this.modalCantidadTemplate, '430px', '420px');
   }
 
   addElements() {
-    debugger;
-    this.elementSolicitud.verMetodo = this.inscripcionVariablesForm.value.versionMetodo;
-    this.elementSolicitud.versionMetodo = this.inscripcionVariablesForm.value.versionMetodo;
-    this.elementSolicitud.interTrabajo = this.inscripcionVariablesForm.value.interTrabajo;
-    this.elementSolicitud.intervaloTrabajo = this.inscripcionVariablesForm.value.interTrabajo;
+    this.inscripcionVariablesForm.markAllAsTouched();
+    this.inscripcionVariablesForm.updateValueAndValidity();
+
+    if (this.inscripcionVariablesForm.invalid) return;
+
+    const variableForm = this.inscripcionVariablesForm.value;
+    this.elementSolicitud.verMetodo = variableForm.versionMetodo;
+    this.elementSolicitud.versionMetodo = variableForm.versionMetodo;
+    this.elementSolicitud.interTrabajo = variableForm.interTrabajo;
+    this.elementSolicitud.intervaloTrabajo = variableForm.interTrabajo;
     this.elementSolicitud.idTipoSolicitud = this.tipoSolicitud;
     this.elementSolicitud.index = this.elementsSolicitud.length + 1;
     this.elementsSolicitud.push(this.elementSolicitud);
     this.showTableMatrizAdd = true;
     this.elementSolicitud = null;
+    this.inscripcionVariablesForm.reset();
+    this.matDialogRef.close();
   }
-  
-  
+
+  cancelVariableForm() {
+    this.inscripcionVariablesForm.reset();
+  }
 
   deleteItem(item: any) {
     let index = item.index - 1;
@@ -253,7 +259,8 @@ export class MatricesInscripciondeVariablesComponent {
     this.matDialogRef = this.dialogService.openDialogTemplate(
       { template: templateSelect },
       height,
-      width
+      width,
+      true
     );
 
     this.matDialogRef.afterClosed().subscribe((res) => {
@@ -262,13 +269,11 @@ export class MatricesInscripciondeVariablesComponent {
 
   // Método para insertar matriz
   InsertMatriz() {
-
     const datos = {
       idSolicitud: this.idSolicitud,
       IdTipoSolicitud: this.tipoSolicitud,
       usuarioCreacion: this.IdUsuario.toString(),
       detalle: this.elementsSolicitud,
-
     }
 
     this.solicitudesSrv
@@ -287,9 +292,7 @@ export class MatricesInscripciondeVariablesComponent {
     this.InsertMatriz();
   }
 
-  atras(){
+  atras() {
     this.solicitudesSrv.setCurrentStep(3);
   }
-
-
 }

@@ -17,9 +17,9 @@ export class DialogService {
     return this.matDialog.open(DialogCustomComponent, {data});
   }
 
-  openDialogTemplate(data: DialogTemplateData, height='540px', width= '400px' ){
+  openDialogTemplate(data: DialogTemplateData, height='540px', width= '400px', disableClose = false ){
     return this.matDialog.open(DialogCustomWithTemplateComponent, {data,  height: height,
-    width: width})
+    width: width, disableClose: disableClose})
   }
 
   closeDialog(dialogRef: MatDialogRef<any>) {
