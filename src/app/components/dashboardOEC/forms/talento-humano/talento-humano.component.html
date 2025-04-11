@@ -8,9 +8,9 @@
 </div>
 <div class="row">
     <div class="col-12">
-        <h5>
+        <h4>
             Talento humano (personal a evalular)
-        </h5>
+        </h4>
         <p>
             Ingrese con detalle la información del personal que será evaluado. Asegúrese de proporcionar todos los datos requeridos de manera exhaustiva y precisa, con un registro mínimo de al menos una persona. Esto permitirá llevar a cabo un proceso eficaz.
         </p>
@@ -30,7 +30,7 @@
     <app-tablet [data]="data" [headers]="header" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>
 </div>
 
-<div class="row">
+<div class="row mt-4">
     <div class="col-12">
         <div class="row">
             <div class="col-6">
@@ -89,6 +89,8 @@
         ¿Está seguro que desea eliminar este talento humano?
     </h1>
 
-    <button mat-stroked-button (click)="closeDialog()" class="ml-3">Cancelar</button>
-    <button mat-stroked-button (click)="eliminarTalentoHumano()">Eliminar</button>
+    <div mat-dialog-actions>
+        <button mat-stroked-button (click)="closeDialog()" class="ml-3">Cancelar</button>
+        <button mat-raised-button color="primary" (click)="eliminarTalentoHumano()">Eliminar</button>
+    </div>
 </ng-template>

@@ -589,6 +589,11 @@ export class IdentificacionOrganimoComponent implements OnInit {
         break;
       case Step.Step1:
 
+        this.sedesForms.forEach((form: FormGroup) => {
+          form.markAllAsTouched();
+          form.updateValueAndValidity();
+        });
+
         const formsValid = this.sedesForms.every((form: FormGroup) => form.valid);
         const formsTouched = this.sedesForms.some((form: FormGroup) => form.touched);
 

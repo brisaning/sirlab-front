@@ -394,7 +394,6 @@ GuardarPaso1() {
 
 // Método de guardado para clickSiguiente2
 GuardarPaso2() {
-    debugger;
     if (this.contador == 0 && this.data.length > 0) {
         this.snackbarService.open('Correcto', 'Correcto', 'success');
         this.contador = 1;
