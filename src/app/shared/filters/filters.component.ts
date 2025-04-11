@@ -43,7 +43,20 @@ export class FiltersComponent {
   getAllMatriz(acreditacionAutorizacion = 1) {
     this.parametersService.getAllMatriz(acreditacionAutorizacion).subscribe((response: any) => {
       if (response.result) {
-        this.options_matriz = response.result;
+        this.options_matriz = [{ idMatriz: '', descripcion: 'Seleccione..' }, ...response.result];
+        this.selectedMatriz = '';
+        this.options_componente = [{ idComponente: '', descripcion: 'Seleccione..' }];
+        this.selectedComponent = '';
+        this.options_actividad = [{ idActividad: '', descripcion: 'Seleccione..' }];
+        this.selectedActividad = '';
+        this.options_grupo = [{ idGrupo: '', descripcion: 'Seleccione..' }];
+        this.selectedGrupo = '';
+        this.options_variable = [{ idVariable: '', descripcion: 'Seleccione..' }];
+        this.selectedVariable = '';
+        this.options_tecnica = [{ idTecnica: '', descripcion: 'Seleccione..' }];
+        this.selectedTecnica = '';
+        this.options_metodo = [{ idMetodo: '', descripcion: 'Seleccione..' }];
+        this.selectedMetodo = '';
       }
     });
   }
@@ -181,24 +194,9 @@ export class FiltersComponent {
     this.getParametrosByCriterio(this.selectedMatriz, this.selectedComponent, this.selectedActividad, this.selectedGrupo, this.selectedVariable, this.selectedTecnica, this.selectedMetodo);
   }
 
-  cleanFilters() {
-    this.options_componente = [];
-    this.options_componente = [{ idComponente: '', descripcion: 'Seleccione..' }];
-    this.options_actividad = [];
-    this.options_actividad = [{ idActividad: '', descripcion: 'Seleccione..' }];
-    this.options_grupo = [];
-    this.options_grupo = [{ idGrupo: '', descripcion: 'Seleccione..' }];
-    this.options_variable = [];
-    this.options_variable = [{ idVariable: '', descripcion: 'Seleccione..' }];
-    this.options_metodo = [];
-    this.options_metodo = [{ idMetodo: '', descripcion: 'Seleccione..' }];
-    this.options_tecnica = [];
-    this.options_tecnica = [{ idTecnica: '', descripcion: 'Seleccione..' }];
-    this.options_matriz = [];
-    this.options_matriz = [{ idMatriz: '', descripcion: 'Seleccione..' }];
+  cleanFilters() {  
     this.getAllMatriz();
     const data = '';
     this.dataService.setSharedData(data);
   }
-
 }
