@@ -4,6 +4,7 @@ import { MatDialogRef } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { environment } from 'src/app/environment/environment';
+import { FirmaSolicitud } from 'src/app/models/firma.interface';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
@@ -49,19 +50,10 @@ export class FirmayEnvioComponent implements OnInit {
     private routeActive: ActivatedRoute
   ) {
     this.responsableForm = this.fb.group({
-      responsable: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(30), this.noSpecialCharsValidator() ]],
-      cargo: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(30), this.noSpecialCharsValidator() ]],
+      responsable: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(60)]],
+      cargo: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(100)]],
     });
     this.getUserData();
-  }
-
-  noSpecialCharsValidator() {
-    return (control: { value: string; }) => {
-      const regex = /^[a-zA-Z\s]+$/;
-      const isValid = regex.test(control.value);
-
-      return isValid ? null : { invalidChars: true };
-    };
   }
 
   origen: any;
@@ -107,8 +99,20 @@ export class FirmayEnvioComponent implements OnInit {
   }
 
   descargarPDF() {
-    let id = parseInt(this.idSolicitud);
-    this.solicitudesSrv.getDescargaArchivo(id).subscribe((data: any) => {
+
+    if (this.responsableForm.invalid) {
+      this.responsableForm.markAllAsTouched();
+      this.snackbarService.open('Ingrese el responsable y el cargo', 'Error', 'error');
+      return;
+    }
+
+    const firmaRequest: FirmaSolicitud = {
+      idSolicitud: Number(this.idSolicitud),
+      responsable: this.responsableForm.value.responsable,
+      cargo: this.responsableForm.value.cargo
+    }
+
+    this.solicitudesSrv.getDescargaArchivo(firmaRequest).subscribe((data: any) => {
       let base64String = data.result.base64;
       const byteCharacters = atob(base64String);
       const byteNumbers = new Array(byteCharacters.length);
@@ -116,18 +120,11 @@ export class FirmayEnvioComponent implements OnInit {
         byteNumbers[i] = byteCharacters.charCodeAt(i);
       }
       const byteArray = new Uint8Array(byteNumbers);
-
-
       const blob = new Blob([byteArray], { type: 'application/pdf' });
-
-
       const blobUrl = URL.createObjectURL(blob);
-
       window.open(blobUrl, '_blank');
-
       this.generoPdf = true;
     });
-
   }
 
   handleFileChange(base64File: string, namefile = '') {
@@ -139,7 +136,6 @@ export class FirmayEnvioComponent implements OnInit {
         this.documentoSolicituAcreditacion = base64File;
       }
     }
-    
   }
 
   enviar(confirmado: string = "No") {
@@ -177,8 +173,6 @@ export class FirmayEnvioComponent implements OnInit {
         this.snackbarService.open('Por favor llena los campos del formulario y descarga el formato con su firma correspondiente', 'Error', 'error');
       }
     }
-
-
   }
 
   closeDialog() {
@@ -187,7 +181,7 @@ export class FirmayEnvioComponent implements OnInit {
 
   openDialogWithTemplate(
     templateSelect: TemplateRef<any>,
-    height = '540px',
+    height = '290px',
     width = '400px'
   ) {
     this.matDialogRef = this.dialogService.openDialogTemplate(

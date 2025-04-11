@@ -167,7 +167,10 @@ export class MatricesInscripciondeVariablesComponent {
       .GetMatrizLaboratorio(isSol, 1)
       .subscribe((data: any) => {
         if (data !== undefined) {
-          this.elementsSolicitud = data.result;
+          this.elementsSolicitud = data.result.map((variable: any) => ({
+            ...variable,
+            tipoSolicitud: this.tipoSolicitud == 1 ? 'Acreditación' : 'Autorización'
+          }));
         }
       });
   }
@@ -234,6 +237,7 @@ export class MatricesInscripciondeVariablesComponent {
     this.elementSolicitud.interTrabajo = variableForm.interTrabajo;
     this.elementSolicitud.intervaloTrabajo = variableForm.interTrabajo;
     this.elementSolicitud.idTipoSolicitud = this.tipoSolicitud;
+    this.elementSolicitud.tipoSolicitud = this.tipoSolicitud == 1 ? 'Acreditación' : 'Autorización';
     this.elementSolicitud.index = this.elementsSolicitud.length + 1;
     this.elementsSolicitud.push(this.elementSolicitud);
     this.showTableMatrizAdd = true;

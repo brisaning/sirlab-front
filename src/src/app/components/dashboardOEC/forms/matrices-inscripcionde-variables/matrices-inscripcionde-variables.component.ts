@@ -254,7 +254,6 @@ export class MatricesInscripciondeVariablesComponent {
 
   // Método para insertar matriz
   InsertMatriz() {
-    debugger;
     const datos = {
       idSolicitud: this.idSolicitud,
       IdTipoSolicitud: this.tipoSolicitud,

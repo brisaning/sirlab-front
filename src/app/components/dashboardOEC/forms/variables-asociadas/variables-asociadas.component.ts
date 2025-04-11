@@ -540,7 +540,6 @@ export class VariablesAsociadasComponent {
   }
 
   GuardarPaso() {
-    debugger;
     if (this.contador == 0 && this.data.length > 0) {
       this.snackbarService.open('Correcto', 'Correcto', 'success');
       this.contador = 1;
@@ -559,9 +558,7 @@ export class VariablesAsociadasComponent {
       this.solicitudesSrv
         .InsertActividadPersonalSolicitud(data)
         .subscribe((data: any) => {
-          debugger;
           if (data.isSuccess) {
-            debugger;
             this.snackbarService.open('Datos guardados correctamente', 'Correcto', 'success');
            
           } else {

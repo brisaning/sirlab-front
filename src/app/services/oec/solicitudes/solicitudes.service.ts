@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable, Subject, catchError, map, of } from 'rxjs';
 import { environment } from 'src/app/environment/environment';
 
@@ -17,6 +17,7 @@ import {
 import { Organizacion, SedesOrganizacion, SoporteOrganizacion } from 'src/app/models/organizacion.interface';
 import { Solicitud } from 'src/app/models/solicitud.interface';
 import { Representante } from 'src/app/models/representante.interface';
+import { FirmaSolicitud } from 'src/app/models/firma.interface';
 
 @Injectable({
   providedIn: 'root'
@@ -237,12 +238,6 @@ export class SolicitudesService {
     );
   }
 
-
-
-
-
-
-
   ObtenerOrganizacionPaso1(id: number) {
     return this.http.get<ApiResponse>(`${this.apiUrl}Organizacion/ObtenerOrganizacionPaso1?IdOrganizacion=${id}`).pipe(
       map((dataResult) => {
@@ -275,10 +270,14 @@ export class SolicitudesService {
     );
   }
 
-  getDescargaArchivo(id:number){
-    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/DescargaArchivo?IdSolicitud=${id}`).pipe(
-      map((dataResult) => {
-        return dataResult;
+  getDescargaArchivo(firma: FirmaSolicitud) {
+    return this.http.post<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/DescargaArchivo`, JSON.stringify(firma)).pipe(
+      map(response => {
+        return response;
+      }),
+      catchError((error) => {
+        console.error('Error interno generando el documento:', error);
+        return of(false);
       })
     );
   }

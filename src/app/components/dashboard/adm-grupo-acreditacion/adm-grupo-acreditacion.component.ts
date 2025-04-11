@@ -268,7 +268,6 @@ export class AdmGrupoAcreditacionComponent {
       this.parameterService.insertExperto(datos).subscribe(
         (respuesta: any) => {
           if (respuesta.messages == 'Proceso realizado éxitosamente.') {
-            debugger;
             this.resetData();
             this.getAllExpertos();
             this.showMsg(respuesta.messages, 'info', 'info');
@@ -283,7 +282,6 @@ export class AdmGrupoAcreditacionComponent {
     }
 
     if (accion === 'edit') {
-      debugger;
       datos.experto.idExpertos = this.idExperto;
       this.parameterService.editExpertoVariable(datos).subscribe(
         (respuesta: any) => {

@@ -196,11 +196,11 @@ export class PrevencionConflictosInteresComponent implements OnInit {
       // Máximo de 4 formularios
       const nuevoFormulario = this.fb.group({
         nombre: [datos.nombreRepresentante || '',
-          [Validators.required, Validators.minLength(6), Validators.maxLength(50)]
+        [Validators.required, Validators.minLength(6), Validators.maxLength(50)]
         ],
         tipoRepresentante: [datos.idTipoPersona || '', Validators.required],
         nombreAsesor: [datos.nombreAsesor || '',
-          [Validators.required, Validators.minLength(6), Validators.maxLength(50)]
+        [Validators.required, Validators.minLength(6), Validators.maxLength(50)]
         ],
         fechaRadicado: [datos.fechaFinalInforme || '', Validators.required]
       });
@@ -245,17 +245,48 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     }
   }
 
-
   enviarPeticion(evento: string) {
+    let consultoriaValid = true;
+    let consultoriaTouched = false;
+
+    let auditoriaValid = true;
+    let auditoriaTouched = false;
+
+    if (this.consultoriaForms.length > 0) {
+      consultoriaValid = this.consultoriaForms.every((form: FormGroup) => form.valid);
+      consultoriaTouched = this.consultoriaForms.some((form: FormGroup) => form.touched);
+    }
+
+    if (this.auditoriaForms.length > 0) {
+      auditoriaValid = this.auditoriaForms.every((form: FormGroup) => form.valid);
+      auditoriaTouched = this.auditoriaForms.some((form: FormGroup) => form.touched);
+    }
+    
     if (this.servcioConsultoriaSelect.name == 'No' && this.auditoriaInternaSelect.name == 'No') {
       this.registerData(evento);
-    } else if (
-      this.servcioConsultoriaSelect.name == 'No' && this.auditoriaForms[0].valid && this.auditoriaInternaSelect.name == 'Si') {
-      this.registerData(evento);
-    } else if (this.servcioConsultoriaSelect.name == 'Si' && this.consultoriaForms[0].valid && this.auditoriaInternaSelect.name == 'No') {
-      this.registerData(evento);
-    } else if (this.servcioConsultoriaSelect.name == 'Si' && this.consultoriaForms[0].valid && this.auditoriaInternaSelect.name == 'Si' && this.auditoriaForms[0].valid) {
-      this.registerData(evento);
+    } else if (this.servcioConsultoriaSelect.name == 'No' && this.auditoriaInternaSelect.name == 'Si') {
+
+      if (auditoriaValid && !auditoriaTouched) {
+        this.solicitudesSrv.setCurrentStep(4);
+      } else {
+        this.registerData(evento);
+      }
+
+    } else if (this.servcioConsultoriaSelect.name == 'Si' && this.auditoriaInternaSelect.name == 'No') {
+
+      if (consultoriaValid && !consultoriaTouched) {
+        this.solicitudesSrv.setCurrentStep(4);
+      } else {
+        this.registerData(evento);
+      }
+
+    } else if (this.servcioConsultoriaSelect.name == 'Si' && this.auditoriaInternaSelect.name == 'Si') {
+
+      if ((auditoriaValid && consultoriaValid) && (!auditoriaTouched && !consultoriaTouched)) {
+        this.solicitudesSrv.setCurrentStep(4);
+      } else {
+        this.registerData(evento);
+      }
     } else {
       this.solicitudesSrv.setFormValidity(false);
       this.snackbarService.open('Por favor ingresa los datos del servcio correspondiente.', 'Error', 'error');
@@ -267,7 +298,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
     let isValidForm = false;
 
     if (this.servcioConsultoriaSelect.name == 'No' && this.auditoriaInternaSelect.name == 'No') {
-      isValidForm = true;
+      return true;
     }
 
     if (this.servcioConsultoriaSelect.name == 'Si') {
@@ -280,7 +311,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
       const consultoriaFormsValid = this.consultoriaForms.every((form: FormGroup) => form.valid);
       if (!consultoriaFormsValid) {
         this.snackbarService.open('Revise que la información de los formularios de servicios de consultoría/asesoría esté correctamente diligenciada.', 'Error', 'error');
-        isValidForm = false;
+        return false;
       } else {
         isValidForm = true;
       }
@@ -296,7 +327,7 @@ export class PrevencionConflictosInteresComponent implements OnInit {
       const auditoriaFormsValid = this.auditoriaForms.every((form: FormGroup) => form.valid);
       if (!auditoriaFormsValid) {
         this.snackbarService.open('Revise que la información de los formularios de servicios de auditoría interna del Sistema de Gestión esté correctamente diligenciada.', 'Error', 'error');
-        isValidForm = false;
+        return false;
       } else {
         isValidForm = true;
       }
@@ -324,8 +355,6 @@ export class PrevencionConflictosInteresComponent implements OnInit {
           usuarioCreacion: this.IdUsuario.toString(),
         }
       });
-
-      valid = true;
     }
 
     let dataAuditoriaInternaSelect: any = [];
@@ -339,29 +368,25 @@ export class PrevencionConflictosInteresComponent implements OnInit {
           usuarioCreacion: this.IdUsuario.toString(),
         }
       });
-
-      valid = true;
     }
 
-    if (valid) {
-      let data = {
-        idSolicitud: this.idSolicitud,
-        asesoresGestion: dataServcioConsultoriaSelect,
-        asesoresAuditoria: dataAuditoriaInternaSelect,
-      };
+    let data = {
+      idSolicitud: this.idSolicitud,
+      asesoresGestion: dataServcioConsultoriaSelect,
+      asesoresAuditoria: dataAuditoriaInternaSelect,
+    };
 
-      this.solicitudesSrv.InsertconflictosInteresSolicitud(data)
-        .subscribe((data: any) => {
-          if (data.isSuccess) {
-            this.snackbarService.open(data.messages, 'Correcto', 'success');
-            if (evento == 'siguiente') {
-              this.solicitudesSrv.setCurrentStep(4);
-            }
-          } else {
-            this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
+    this.solicitudesSrv.InsertconflictosInteresSolicitud(data)
+      .subscribe((data: any) => {
+        if (data.isSuccess) {
+          this.snackbarService.open(data.messages, 'Correcto', 'success');
+          if (evento == 'siguiente') {
+            this.solicitudesSrv.setCurrentStep(4);
           }
-        });
-    }
+        } else {
+          this.snackbarService.open('Ha ocurrido un error por favor intenta más tarde', 'Error', 'error');
+        }
+      });
   }
 
   onSubmit() { }
@@ -373,5 +398,4 @@ export class PrevencionConflictosInteresComponent implements OnInit {
   siguiente() {
     this.solicitudesSrv.setCurrentStep(4);
   }
-
 }

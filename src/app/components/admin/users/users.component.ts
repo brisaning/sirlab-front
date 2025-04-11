@@ -458,7 +458,6 @@ export class UsersComponent {
       (this.action == 'Editar' && this.userForm.valid) ||
       this.action == 'UpdatePassword'
     ) {
-      debugger;
       this.authSvc.editUser(objRequestRegister).subscribe((data: any) => {
         if (data['isSuccess']) {
           this.getAllUser();

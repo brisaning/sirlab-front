@@ -171,11 +171,11 @@ export class TalentoHumanoComponent implements OnInit {
         fechaAutorizacion: fechaSeleccionada
       });
       this.actividad = 'editar';
-      this.openDialogWithTemplate(this.createTalentoHumanoTemplate, '500px', '600px');
+      this.openDialogWithTemplate(this.createTalentoHumanoTemplate, '440px', '600px');
       
     } else if (Action.delete === actionElement.action) {
       this.actividad = 'eliminar';
-      this.openDialogWithTemplate(this.deleteHumanoTemplate, '300px', '600px');
+      this.openDialogWithTemplate(this.deleteHumanoTemplate, '200px', '600px');
     }
   }
   
@@ -194,7 +194,7 @@ export class TalentoHumanoComponent implements OnInit {
   showFormTalentoHumano(){
     this.formTalentoHumano.reset();
     this.actividad='crear';
-    this.openDialogWithTemplate(this.createTalentoHumanoTemplate, '450px', '600px');
+    this.openDialogWithTemplate(this.createTalentoHumanoTemplate, '440px', '600px');
   }
 
   openDialogWithTemplate(
@@ -323,7 +323,6 @@ export class TalentoHumanoComponent implements OnInit {
     const original = JSON.stringify(this.originalData);
   
     if (current === original) {
-      this.snackbarService.open('No se detectaron cambios. Registro guardado correctamente.', 'Correcto', 'success');
       this.solicitudesSrv.setCurrentStep(7);
       return;
     }
@@ -364,4 +363,7 @@ export class TalentoHumanoComponent implements OnInit {
     this.dialogService.closeDialog(this.matDialogRef);
   }
 
+  ngOnDestroy() {
+    localStorage.removeItem('talentoHumanoData');
+  }
 }

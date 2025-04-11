@@ -15,7 +15,6 @@ export class AlcanceComponent implements OnInit {
   @Input()
   idSolicitud!: string;
 
-
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
 
