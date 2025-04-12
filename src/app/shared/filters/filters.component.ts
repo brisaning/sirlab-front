@@ -92,6 +92,7 @@ export class FiltersComponent {
         this.options_tecnica = [{ idTecnica: '', descripcion: 'Seleccione..' }];
         this.selectedTecnica = '';
         this.options_metodo = [{ idMetodo: '', descripcion: 'Seleccione..' }];
+        this.selectedMetodo = '';
       }
     });
   }
