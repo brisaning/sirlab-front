@@ -1,6 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { ParametersService } from 'src/app/services/parameters/parameters.service';
 import { DataService } from 'src/app/services/common/data.service';
+import { ApiResponseAcreditacion, ParametroAcreditacion } from 'src/app/models/parameters';
+
+const ELEMENT_DATA: ParametroAcreditacion[] = [];
 
 @Component({
   selector: 'app-filters',
@@ -8,6 +11,9 @@ import { DataService } from 'src/app/services/common/data.service';
   styleUrls: ['./filters.component.scss']
 })
 export class FiltersComponent {
+
+  @Input()
+  tipoSolicitud!: number;
 
   seletedParametro : number = 1;
   selectedMatriz: string = '';
@@ -25,6 +31,10 @@ export class FiltersComponent {
   options_grupo: any[] = [{ idGrupo: '', descripcion: 'Seleccione..' }];
   options_variable: any[] = [{ idVariable: '', descripcion: 'Seleccione..' }];
   options_metodo: any[] = [{ idMetodo: '', descripcion: 'Seleccione..' }];
+  
+  parameters = ELEMENT_DATA;
+  selectedLocation = '';
+  isLoading: boolean = false;
 
   constructor(
     private parametersService: ParametersService,
@@ -41,6 +51,32 @@ export class FiltersComponent {
   }
 
   getAllMatriz(acreditacionAutorizacion = 1) {
+    this.parametersService.getAllParametros().subscribe((response: ApiResponseAcreditacion) => {
+      if (response.result.items) {
+        this.parameters = response.result.items.map((element) => ({
+          idParametrosAcreditacion: element.idParametrosAcreditacion,
+          idMatriz: element.idMatriz,
+          matrizDescripcion: element.matrizDescripcion,
+          idComponente: element.idComponente,
+          componenteDescripcion: element.componenteDescripcion,
+          idActividad: element.idActividad,
+          actividadDescripcion: element.actividadDescripcion,
+          idGrupo: element.idGrupo,
+          grupoDescripcion: element.grupoDescripcion,
+          idVariable: element.idVariable,
+          variableDescripcion: element.variableDescripcion,
+          idTecnica: element.idTecnica,
+          tecnicaDescripcion: element.tecnicaDescripcion,
+          idMetodo: element.idMetodo,
+          metodoDescripcion: element.metodoDescripcion,
+          tipoLugar: this.selectedLocation,
+          idTipoSolicitud: this.tipoSolicitud,
+          intervaloTrabajo: element.intervaloTrabajo,
+          versionMetodo: element.versionMetodo,
+          tipoSolicitud: this.tipoSolicitud == 1 ? 'Acreditación' : 'Autorización'
+        }));
+      }
+    });
     this.parametersService.getAllMatriz(acreditacionAutorizacion).subscribe((response: any) => {
       if (response.result) {
         this.options_matriz = [{ idMatriz: '', descripcion: 'Seleccione..' }, ...response.result];
@@ -56,7 +92,6 @@ export class FiltersComponent {
         this.options_tecnica = [{ idTecnica: '', descripcion: 'Seleccione..' }];
         this.selectedTecnica = '';
         this.options_metodo = [{ idMetodo: '', descripcion: 'Seleccione..' }];
-        this.selectedMetodo = '';
       }
     });
   }
@@ -128,6 +163,19 @@ export class FiltersComponent {
 
   onOptionMatrizChange(event: any) {
     this.selectedMatriz = event;
+    this.selectedComponent = '';
+    this.selectedActividad = '';
+    this.selectedGrupo = '';
+    this.selectedVariable = '';
+    this.selectedTecnica = '';
+    this.selectedMetodo = '';
+
+    this.options_componente = [{ idComponente: '', descripcion: 'Seleccione..' }];
+    this.options_actividad = [{ idActividad: '', descripcion: 'Seleccione..' }];
+    this.options_grupo = [{ idGrupo: '', descripcion: 'Seleccione..' }];
+    this.options_variable = [{ idVariable: '', descripcion: 'Seleccione..' }];
+    this.options_tecnica = [{ idTecnica: '', descripcion: 'Seleccione..' }];
+    this.options_metodo = [{ idMetodo: '', descripcion: 'Seleccione..' }];
     this.getComponentesPorMatriz(this.seletedParametro, this.selectedMatriz);
   }
 
@@ -195,8 +243,8 @@ export class FiltersComponent {
   }
 
   cleanFilters() {  
-    this.getAllMatriz();
-    const data = '';
-    this.dataService.setSharedData(data);
+  this.parametersService.getAllParametros();
+  this.getAllMatriz();
+  this.dataService.setSharedData(this.parameters);
   }
 }
