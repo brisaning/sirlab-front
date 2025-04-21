@@ -476,17 +476,19 @@ export class VariablesAsociadasComponent {
 
 
 
-  addActividadEquipo() {
+  async addActividadEquipo() {
 
-    if (this.formActividadPersonal.valid) {
 
+    if (!this.formActividadPersonal.valid) {
+      return;
+    }
       let data: any = {
         idSolicitud: this.idSolicitud,
         IdTipoSolicitud: this.tipoSolicitud,
         idActividad: this.formActividadPersonal.value.actividad,
         actividad: this.formActividadPersonal.value.actividadName,
-        equipo: this.formActividadPersonal.value.equipo,
-        idClaseEquipo: this.formActividadPersonal.value.equipoName,
+        equipo: this.formActividadPersonal.value.equipoName,
+        idClaseEquipo: this.formActividadPersonal.value.equipo,
         marcaEquipo: this.formActividadPersonal.value.marcaEquipo,
         numeroSerie: this.formActividadPersonal.value.noSerie,
         marcaBanco: this.formActividadPersonal.value.marcaBanco,
@@ -501,26 +503,20 @@ export class VariablesAsociadasComponent {
         cartaProveedor: this.formActividadPersonal.value.carta_proveedor,
         usuarioCreacion: this.IdUsuario.toString(),
       }
-
-      this.data.push(data);
+      
+      
+      
+      let serviceAnswer = await this.guardarRegistroActividad(data);
+      if(this.actividad === "editar" && serviceAnswer){
+        let index = this.data.findIndex(d => d === this.elementSelect);
+        this.data[index] = data;
+      }
+      if(this.actividad === "crear" && serviceAnswer){
+        this.data.push(data);
+      }
       this.tableComp.cargeData();
-      /* 
-      this.solicitudesSrv
-        .InsertRegistroActividadEquipos(data)
-        .subscribe((data: any) => {
-          if (data.isSuccess) {
-            this.snackbarService.open('Registro guardado correctamente.', 'Correcto', 'success');
-          } else {
-            this.snackbarService.open('Ha ocurrido u error, por favor intenta más tarde', 'Error', 'error');
-          }
-          
-         
-        }); */
       this.formActividadPersonal.reset();
       this.closeDialog();
-    }
-
-
   }
 
   clickAtras() {
@@ -576,6 +572,23 @@ export class VariablesAsociadasComponent {
 
   closeDialog() {
     this.dialogService.closeDialog(this.matDialogRef);
+  }
+
+  async guardarRegistroActividad(data: any): Promise<boolean> {
+    try {
+      const response: any = await this.solicitudesSrv.InsertRegistroActividadEquipos(data).toPromise();
+      if (response.isSuccess) {
+        this.snackbarService.open('Registro guardado correctamente.', 'Correcto', 'success');
+        return true;
+      } else {
+        this.snackbarService.open('Ha ocurrido un error, por favor intenta más tarde', 'Error', 'error');
+        return false;
+      }
+    } catch (error) {
+      this.snackbarService.open('Error de conexión, por favor intenta más tarde', 'Error', 'error');
+      console.error(error);
+      return false;
+    }
   }
 
   handleFileChange(base64File: string, namefile = '') {
