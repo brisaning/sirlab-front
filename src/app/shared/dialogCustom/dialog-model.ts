@@ -6,5 +6,6 @@ export interface DialogModel {
 }
 
 export interface DialogTemplateData {
-  template:TemplateRef<any>
+  template:TemplateRef<any>;
+  context?: any; // 👈 Agrega esta línea
 }

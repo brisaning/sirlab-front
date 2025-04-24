@@ -16,6 +16,7 @@ import { take } from 'rxjs/operators';
 import { el } from '@fullcalendar/core/internal-common';
 import { RFC_2822 } from 'moment';
 import { normalizePassiveListenerOptions } from '@angular/cdk/platform';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-variables-asociadas',
@@ -25,6 +26,11 @@ import { normalizePassiveListenerOptions } from '@angular/cdk/platform';
 
 
 export class VariablesAsociadasComponent {
+  openedDocType: 'academico' | 'experiencia' | 'curso' | null = null;
+  safePdfUrl: SafeResourceUrl | null = null;
+  showIframe = false;
+  @Input() template!: TemplateRef<any>;
+  @Input() context?: any;
 
   @Input()
   idSolicitud!: string;
@@ -49,6 +55,9 @@ export class VariablesAsociadasComponent {
 
   @ViewChild('deleteActividadPersonal1', { static: true })
   deleteHumanoTemplate1!: TemplateRef<any>;
+
+  @ViewChild('viewActividadPersonal1', { static: true })
+  viewActividadPersonalTemplate1!: TemplateRef<any>;
 
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
@@ -141,7 +150,8 @@ export class VariablesAsociadasComponent {
     private solicitudesSrv: SolicitudesService,
     private gnralSrv: GeneralhttpService,
     private snackbarService: SnackbarService,
-    private parametersService: ParametersService
+    private parametersService: ParametersService,
+    private sanitizer: DomSanitizer
   ) {
     this.formActividadPersonal = this.fb.group({
       actividad: ['', [Validators.required]],
@@ -346,7 +356,49 @@ export class VariablesAsociadasComponent {
 
   }
 
+
+  openPDF(base64: string, docType: 'academico' | 'experiencia' | 'curso') {
+    const pdfData = 'data:application/pdf;base64,' + base64;
+    this.safePdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(pdfData);
+    this.openedDocType = docType;
+  }
+
+  closePDF() {
+    this.openedDocType = null;
+    this.safePdfUrl = null;
+  }
+
   handleAction2(actionElement: any) {
+    this.elementSelect = actionElement.element;
+    if (Action.read === actionElement.action) {
+      this.name = 'Personal';
+      this.descr = 'Detalles del personal';
+      this.openDialogWithTemplate(this.viewActividadPersonalTemplate1, '600px', '600px');
+      this.actividad == 'ver';
+    } else if (Action.update === actionElement.action) {
+      this.formActividadPersonal1.patchValue({
+        nombres: this.elementSelect.nombres,
+        numeroIdentificacion: this.elementSelect.numeroIdentificacion,
+        cargo: this.elementSelect.cargo,
+        experiencia: this.elementSelect.experiencia,
+        IdFormacionAcademica: this.elementSelect.formacionAcademica,
+        cursoRelacionado: this.elementSelect.cursoRelacionado,
+        soporte_acdemico: this.elementSelect.soporte_acdemico,
+        soporte_experiencia: this.elementSelect.soporte_experiencia,
+        soporte_curso: this.elementSelect.soporte_curso,
+        Descripcion: this.elementSelect.nombres,
+        usuarioCreacion: '',
+        usuarioModificacion: '',
+        idSolicitud: this.idSolicitud,
+        idActividad: 0,
+      });
+      this.actividad = 'editar';
+      this.openDialogWithTemplate(this.createActividadPersonalTemplate1, '800px', '80%');
+
+    } else if (Action.delete === actionElement.action) {
+      this.actividad = 'eliminar';
+      this.openDialogWithTemplate(this.deleteHumanoTemplate1, '300px', '600px');
+    }
   }
 
   openDialogCustom(name: string, descr: string) {
@@ -378,7 +430,9 @@ export class VariablesAsociadasComponent {
     width = '400px'
   ) {
     this.matDialogRef = this.dialogService.openDialogTemplate(
-      { template: templateSelect },
+      { template: templateSelect,
+        context: this
+      },
       height,
       width
     );
@@ -387,8 +441,7 @@ export class VariablesAsociadasComponent {
     });
   }
 
-
-  addActividadPersonal() {
+  async addActividadPersonal() {
     if (this.formActividadPersonal1.valid) {
       const fechaFormateada = this.formatFecha();
       const showFechaAux = fechaFormateada.split('T');
@@ -414,27 +467,18 @@ export class VariablesAsociadasComponent {
 
       }
 
-
+      
       if (this.actividad == 'crear') {
-        this.solicitudesSrv
-          .InsertActividadPersonalSolicitud(info)
-          .subscribe((data: any) => {
-            if (data.isSuccess) {
-              this.snackbarService.open('Datos guardados correctamente', 'Correcto', 'success');
-              this.dataPersonal.push(info);
-              this.cdr.detectChanges();
-              this.tableComp.cargeData();
-              // this.solicitudesSrv.setCurrentStep(4);
-            } else {
-              this.snackbarService.open(data.message, 'Error', 'error');
-            }
-          });
+        let serviceAnswer = await this.guardarRegistroPersonal(info);
+        if (serviceAnswer) {
+          this.dataPersonal.push(info);
+        } else {
+          this.snackbarService.open('Error al guardar el registro', 'Error', 'error');
+        }
       }
 
-
-
       if (this.actividad == 'editar') {
-        let index = this.elementSelect.index - 1;
+        let index = this.dataPersonal.findIndex(d => d === this.elementSelect);
         this.dataPersonal[index] = info;
       }
 
@@ -470,11 +514,24 @@ export class VariablesAsociadasComponent {
 
   }
 
+  eliminarActividadPersonal1() {
+    let index = this.elementSelect.index - 1;
+    this.dataPersonal.splice(index, 1);
+    this.cdr.detectChanges();
+    this.tableComp.cargeData();
+
+    this.closeDialog();
+
+  }
+
   getUserData() {
     this.IdUsuario = this.isAuthenticated?.result?.idUser;
   }
 
-
+  getFormacionDescripcion(id: number): string {
+    const found = this.formacionAcademica.find(x => x.id === id);
+    return found ? found.descripcion : 'N/A';
+  }
 
   async addActividadEquipo() {
 
@@ -577,6 +634,23 @@ export class VariablesAsociadasComponent {
   async guardarRegistroActividad(data: any): Promise<boolean> {
     try {
       const response: any = await this.solicitudesSrv.InsertRegistroActividadEquipos(data).toPromise();
+      if (response.isSuccess) {
+        this.snackbarService.open('Registro guardado correctamente.', 'Correcto', 'success');
+        return true;
+      } else {
+        this.snackbarService.open('Ha ocurrido un error, por favor intenta más tarde', 'Error', 'error');
+        return false;
+      }
+    } catch (error) {
+      this.snackbarService.open('Error de conexión, por favor intenta más tarde', 'Error', 'error');
+      console.error(error);
+      return false;
+    }
+  }
+
+  async guardarRegistroPersonal(data: any): Promise<boolean> {
+    try {
+      const response: any = await this.solicitudesSrv.InsertActividadPersonalSolicitud(data).toPromise();
       if (response.isSuccess) {
         this.snackbarService.open('Registro guardado correctamente.', 'Correcto', 'success');
         return true;
