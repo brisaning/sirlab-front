@@ -321,10 +321,8 @@ export class InformacionActividadesComponent implements OnInit {
   }
 
   // Primeros botones 
-  clickAtras1(){
-    this.solicitudesSrv.getCurrentStep().subscribe(currentStep => {
-      this.solicitudesSrv.setCurrentStep(3);
-    });
+  clickAtras1() {
+    this.solicitudesSrv.setCurrentStep(3);
   }
 
   clickSiguiente1() {
@@ -336,9 +334,7 @@ export class InformacionActividadesComponent implements OnInit {
         this.mostarFormActiPersonal = true;
         console.log('mostarFormActiPersonal:', this.mostarFormActiPersonal); // Log para depuración
     } else if (this.inclusionAct == 'No') {
-        this.solicitudesSrv.getCurrentStep().subscribe(() => {
-            this.solicitudesSrv.setCurrentStep(5);
-        });
+      this.solicitudesSrv.setCurrentStep(5);
     }
     this.GuardarPaso1();
   }

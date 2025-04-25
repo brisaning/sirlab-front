@@ -4,7 +4,7 @@ import { Subscription } from 'rxjs';
 import { DataService } from 'src/app/services/common/data.service';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
-
+import { distinctUntilChanged } from 'rxjs/operators';
 
 @Component({
   selector: 'app-autorizacion',
@@ -64,31 +64,38 @@ export class AutorizacionComponent {
     this.solicitudesSrv.getbtnFInalPaso1().subscribe(validity => {
       this.btnFInalPaso1Valid = validity;
     });
-    this.solicitudesSrv.getCurrentStep().subscribe(step => {
-      this.currentStep = step;
+    this.solicitudesSrv.getStepFinish().subscribe(step => {
+      this.stepFinish = step;
     });
-
-    this.currentStepSubscription = this.solicitudesSrv.getCurrentStep().subscribe(step => {
-      this.currentStep = step;
-      // Puedes realizar acciones adicionales aquí cuando el valor cambie, si es necesario
-    });
+    this.currentStepSubscription = this.solicitudesSrv.getCurrentStep()
+      .pipe(distinctUntilChanged())
+      .subscribe((step: number) => {
+        this.currentStep = step;
+      });
   }
 
-  getSolicitudById(){
-   if (this.idSolicitud && this.idSolicitud!== '0' ) {
-    let idSol = parseInt(this.idSolicitud);
-    this.solicitudesSrv.getSolicitudById_Auto(idSol).subscribe((solicitud : any)=> {
-      if (solicitud.result.existe){
-        this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
-        let paso = this.eliminarDecimalesYConvertirAString(solicitud.result.paso)
-        this.currentStep = paso;
-        this.solicitudesSrv.setCurrentStep(this.currentStep);
-      } else {
-        this.snackbarService.open('Ha ocurrido un error la solcitud no existe', 'Error', 'error');
+  async getSolicitudById() {
+    if (this.idSolicitud && this.idSolicitud !== '0') {
+      const idSol = parseInt(this.idSolicitud);
+  
+      try {
+        const solicitud: any = await this.solicitudesSrv.getSolicitudById_Auto(idSol).toPromise();
+  
+        if (solicitud.result.existe) {
+          this.solicitudesSrv.setIdSolicitud(idSol);
+  
+          const paso = this.eliminarDecimalesYConvertirAString(solicitud.result.paso);
+          this.currentStep = paso;
+          this.solicitudesSrv.setCurrentStep(this.currentStep);
+        } else {
+          this.snackbarService.open('Ha ocurrido un error, la solicitud no existe', 'Error', 'error');
+        }
+  
+      } catch (error) {
+        console.error('Error fetching solicitud:', error);
+        this.snackbarService.open('Error al obtener la solicitud', 'Error', 'error');
       }
-    });
-   }
-
+    }
   }
 
   eliminarDecimalesYConvertirAString(numero: number): number {

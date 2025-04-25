@@ -73,7 +73,9 @@ export class SolicitudesService {
   }
 
   setCurrentStep(step: number) {
-    this.currentStep.next(step);
+    if (this.currentStep.getValue() !== step) {
+      this.currentStep.next(step);
+    }
   }
 
   setFormValidity(valid: boolean) {
@@ -155,7 +157,7 @@ export class SolicitudesService {
   }
 
   getSolicitudById_Auto(id: number) {
-    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/ExisteAutorizacion?IdSolicitudAcreditacion=${id}`).pipe(
+    return this.http.get<ApiResponse>(`${this.apiUrl}SolicitudAutorizacion/ExisteAutorizacion?IdSolicitudAcreditacion=${id}`).pipe(
       map((dataResult) => {
         return dataResult;
       })

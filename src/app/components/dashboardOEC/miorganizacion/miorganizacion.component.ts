@@ -3,6 +3,7 @@ import { Store } from '@ngxs/store';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 import { authsState } from 'src/app/state/auth/auth.state';
+import { distinctUntilChanged } from 'rxjs/operators';
 
 @Component({
   selector: 'app-miorganizacion',
@@ -48,7 +49,9 @@ export class MiorganizacionComponent implements OnInit {
     this.solicitudesSrv.getbtnFInalPaso1().subscribe(validity => {
       this.btnFInalPaso1Valid = validity;
     });
-    this.solicitudesSrv.getCurrentStep().subscribe(step => {
+    this.solicitudesSrv.getCurrentStep()
+    .pipe(distinctUntilChanged())
+    .subscribe(step => {
       this.currentStep = step;
     });
     this.getDataOrganizacion();

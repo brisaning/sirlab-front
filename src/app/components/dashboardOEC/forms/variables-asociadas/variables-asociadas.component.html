@@ -320,46 +320,6 @@
       <mat-list-item role="listitem">Formación académica: {{getFormacionDescripcion(elementSelect.formacionAcademica)}}</mat-list-item>
       <mat-list-item role="listitem">Experiencia (Meses): {{elementSelect.experiencia}}</mat-list-item>
       <mat-list-item role="listitem">Curso relacionado: {{elementSelect.cursoRelacionado}}</mat-list-item>
-  
-      <h3>Soporte Documental</h3>
-      <mat-list-item role="listitem">
-        Documento soporte académico:
-        <button *ngIf="elementSelect.soporte_acdemico"
-                (click)="openPDF(elementSelect.soporte_acdemico, 'academico')">
-          Ver PDF
-        </button>
-      
-        <div *ngIf="openedDocType === 'academico'">
-          <iframe [src]="safePdfUrl" width="100%" height="600px" style="border: none;"></iframe>
-          <button (click)="closePDF()">Cerrar PDF</button>
-        </div>
-      </mat-list-item>
-      
-      <mat-list-item role="listitem">
-        Documento soporte experiencia:
-        <button *ngIf="elementSelect.soporte_experiencia"
-                (click)="openPDF(elementSelect.soporte_experiencia, 'experiencia')">
-          Ver PDF
-        </button>
-      
-        <div *ngIf="openedDocType === 'experiencia'">
-          <iframe [src]="safePdfUrl" width="100%" height="600px" style="border: none;"></iframe>
-          <button (click)="closePDF()">Cerrar PDF</button>
-        </div>
-      </mat-list-item>
-      
-      <mat-list-item role="listitem">
-        Documento soporte curso:
-        <button *ngIf="elementSelect.soporte_curso"
-                (click)="openPDF(elementSelect.soporte_curso, 'curso')">
-          Ver PDF
-        </button>
-      
-        <div *ngIf="openedDocType === 'curso'">
-          <iframe [src]="safePdfUrl" width="100%" height="600px" style="border: none;"></iframe>
-          <button (click)="closePDF()">Cerrar PDF</button>
-        </div>
-      </mat-list-item>
     </mat-list>
   
     <button mat-stroked-button (click)="closeDialog()" class="ml-3">Cerrar</button>

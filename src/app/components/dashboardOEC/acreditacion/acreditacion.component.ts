@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
+import { distinctUntilChanged } from 'rxjs/operators';
 
 @Component({
   selector: 'app-acreditacion',
@@ -57,7 +58,9 @@ export class AcreditacionComponent {
     this.solicitudesSrv.getbtnFInalPaso1().subscribe(validity => {
       this.btnFInalPaso1Valid = validity;
     });
-    this.solicitudesSrv.getCurrentStep().subscribe(step => {
+    this.solicitudesSrv.getCurrentStep()
+    .pipe(distinctUntilChanged())
+    .subscribe(step => {
       this.currentStep = step;
     });
     this.solicitudesSrv.getStepFinish().subscribe(step => {
