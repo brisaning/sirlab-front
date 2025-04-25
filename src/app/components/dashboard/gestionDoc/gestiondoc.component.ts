@@ -20,6 +20,7 @@ import { SnackbarComponent } from 'src/app/shared/snackbar/snackbar.component';
 import { responseDate, responseHttp } from 'src/app/core/models/admin.model';
 import { FormControl } from '@angular/forms';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
+import { Organizacion } from 'src/app/models/organizacion.interface';
 
 const ELEMENT_DATA: Solicitud[] = [];
 const ELEMENT_DATA_DOCS: Documentos[] = [];
@@ -32,7 +33,7 @@ const ELEMENT_DATA_DOCS: Documentos[] = [];
 })
 export class GestiondocComponent {
   AuthUserState = this.store.selectSnapshot(authsState);
-  dataOrg: any[] = [];
+  dataOrg!: Organizacion;
   dataSolicitudAc: any[] = [];
   dataSolicitudAu: any[] = [];
   idUser = 0;

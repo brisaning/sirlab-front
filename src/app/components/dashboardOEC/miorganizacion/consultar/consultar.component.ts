@@ -4,15 +4,19 @@ import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 import { authsState } from 'src/app/state/auth/auth.state';
 import { distinctUntilChanged } from 'rxjs/operators';
+import { firstValueFrom } from 'rxjs';
+import { Organizacion } from 'src/app/models/organizacion.interface';
+import { ApiResponse } from 'src/app/core/models/solicitudes';
 
 @Component({
   selector: 'app-consultar',
   templateUrl: './consultar.component.html',
   styleUrls: ['./consultar.component.scss']
 })
+
 export class ConsultarComponent {
 
-  @Input() data: any;
+  @Input() data!: Organizacion;
   
   organizacion: any;
   representante: any;
@@ -73,16 +77,21 @@ export class ConsultarComponent {
     this.obtenerOrganizacion();
   }
 
-  obtenerOrganizacion() {
+  async obtenerOrganizacion() {
     const isAuthenticated = this.store.selectSnapshot(authsState);
     const userId = isAuthenticated.result?.idUser;
-
+  
     if (!userId) return;
-
-    this.solicitudesSrv.ObtenerOrganizacion(userId).subscribe((response) => {
-      this.data = response.result;
+  
+    try {
+      const response = await firstValueFrom(this.solicitudesSrv.ObtenerOrganizacion(userId)) as ApiResponse;
+  
+      const datos= response.result;
+      this.data= datos as Organizacion;
       this.ObtenerRepresentanteOrganizacion();
-    });
+    } catch (error) {
+      console.error('Error fetching organization data:', error);
+    }
   }
 
   ObtenerRepresentanteOrganizacion() {

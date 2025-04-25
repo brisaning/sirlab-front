@@ -39,6 +39,8 @@ export interface Organizacion {
     actividades: Actividad[];
     telefonos: Telefono[];
     emails: string[];
+    sedes: SedeOrganizacion[];
+    
 }
 
 export interface SedeOrganizacion {

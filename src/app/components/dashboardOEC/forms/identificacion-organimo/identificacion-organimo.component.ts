@@ -137,6 +137,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     this.initOrganizacionForm();
     this.getUserData();
     this.loadCatalogs();
+    this.obtenerOrganizacion();
   }
 
   initOrganizacionForm(): void {
@@ -243,53 +244,74 @@ export class IdentificacionOrganimoComponent implements OnInit {
   //#endregion
 
   loadCatalogs() {
-    const peticiones = {
-      departamentos: this.gnralSrv.getAllDepartamento(),
-      actividades: this.parametersService.getAllActividadbyTipo(2),
-      tipoOranismos: this.gnralSrv.GetAllTipoOrganizaciones()
-    }
-
-    forkJoin(peticiones).pipe(
+    this.loadDepartamentos();
+    this.loadActividades();
+    this.loadTipoOrganismos();
+  }
+  
+  loadDepartamentos() {
+    this.gnralSrv.getAllDepartamento().pipe(
       catchError(error => {
-        this.snackbarService.open('Ha ocurrido un error al cargar la información básica.', 'Error', 'error');
+        this.snackbarService.open('Ha ocurrido un error al cargar la lista de departamentos.', 'Error', 'error');
         return [];
       })
     ).subscribe({
       next: (response) => {
-        let allSuccess = true;
-        if (response.departamentos == null) {
+        if (response == null) {
           this.snackbarService.open('No se pudo consultar la lista de departamentos.', 'Error', 'error');
-          allSuccess = false;
         } else {
-          this.handleDeptosResponse(response.departamentos);
-        }
-
-        if (response.actividades == null) {
-          this.snackbarService.open('No se pudo consultar la lista de actividades.', 'Error', 'error');
-          allSuccess = false;
-        } else {
-          this.handleActividadesResponse(response.actividades);
-        }
-
-        if (response.tipoOranismos == null) {
-          this.snackbarService.open('No se pudo consultar la lista de tipos de organismos.', 'Error', 'error');
-          allSuccess = false;
-        } else {
-          this.handleTipoOrganizacionResponse(response.tipoOranismos);
-        }
-
-        if (allSuccess) {
-          this.obtenerOrganizacion();
-          this.getDataOrganizacion();
+          this.handleDeptosResponse(response);
         }
       },
       error: (err) => {
-        this.snackbarService.open(`Error inesperado: ${err}`, 'Error', 'error');
+        this.snackbarService.open(`Error inesperado al cargar departamentos: ${err}`, 'Error', 'error');
         console.error('Error detallado:', err);
       }
     });
   }
-
+  
+  loadActividades() {
+    this.parametersService.getAllActividadbyTipo(2).pipe(
+      catchError(error => {
+        this.snackbarService.open('Ha ocurrido un error al cargar la lista de actividades.', 'Error', 'error');
+        return [];
+      })
+    ).subscribe({
+      next: (response) => {
+        if (response == null) {
+          this.snackbarService.open('No se pudo consultar la lista de actividades.', 'Error', 'error');
+        } else {
+          this.handleActividadesResponse(response);
+        }
+      },
+      error: (err) => {
+        this.snackbarService.open(`Error inesperado al cargar actividades: ${err}`, 'Error', 'error');
+        console.error('Error detallado:', err);
+      }
+    });
+  }
+  
+  loadTipoOrganismos() {
+    this.gnralSrv.GetAllTipoOrganizaciones().pipe(
+      catchError(error => {
+        this.snackbarService.open('Ha ocurrido un error al cargar la lista de tipos de organismos.', 'Error', 'error');
+        return [];
+      })
+    ).subscribe({
+      next: (response) => {
+        if (response == null) {
+          this.snackbarService.open('No se pudo consultar la lista de tipos de organismos.', 'Error', 'error');
+        } else {
+          this.handleTipoOrganizacionResponse(response);
+        }
+      },
+      error: (err) => {
+        this.snackbarService.open(`Error inesperado al cargar tipos de organismos: ${err}`, 'Error', 'error');
+        console.error('Error detallado:', err);
+      }
+    });
+  }
+  
   handleDeptosResponse(data: any): void {
     this.deptoList = data;
     if (this.idSolicitud !== '0') {
@@ -301,11 +323,11 @@ export class IdentificacionOrganimoComponent implements OnInit {
       this.solicitudService.setStepFinish(1);
     }
   }
-
+  
   handleActividadesResponse(data: any): void {
     this.typeActividad = data;
   }
-
+  
   handleTipoOrganizacionResponse(data: any): void {
     this.tipoOrganiList = data;
   }
@@ -715,7 +737,8 @@ export class IdentificacionOrganimoComponent implements OnInit {
       direccionAtr9: '',
       actividades: actividades,
       telefonos: organizacionForm.telefonos,
-      emails: emails
+      emails: emails,
+      sedes: []
     }
 
     return organizacion;

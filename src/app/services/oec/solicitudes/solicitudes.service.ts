@@ -73,9 +73,7 @@ export class SolicitudesService {
   }
 
   setCurrentStep(step: number) {
-    if (this.currentStep.getValue() !== step) {
-      this.currentStep.next(step);
-    }
+    this.currentStep.next(step);
   }
 
   setFormValidity(valid: boolean) {
