@@ -48,13 +48,13 @@
                         <mat-icon class="icon-display">picture_as_pdf</mat-icon>
                         <div class="pdf-info">
                             <p class="title"><b>Documento Solicitud de acreditación</b></p>
-                            <p class="filename">{{data.firma.documentoSolicitud}}</p>
+                            <p class="filename"></p>
                         </div>
                     </div>
-                    <a href={{data.firma.documentoSolicitud}} target="_blank" class="link-pdf">
-                        <button mat-stroked-button color="primary" id="download-btn">DESCARGAR
-                            DOCUMENTO<mat-icon>upload_file</mat-icon></button>
-                    </a>
+                    <button mat-stroked-button color="primary" (click)="downloadBase64File()">
+                      DESCARGAR DOCUMENTO
+                      <mat-icon>upload_file</mat-icon>
+                    </button>
                 </div>
             </mat-tab>
         </mat-tab-group>
