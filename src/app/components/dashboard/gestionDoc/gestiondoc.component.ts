@@ -404,10 +404,19 @@ export class GestiondocComponent {
 
   handleAction(event: any) {
     if (Action.see == event.action || Action.download == event.action) {
-      const pdfUrl = event.element.camino;
-      window.open(pdfUrl, '_blank');
-      let indiceAReemplazar = this.documentosdeOECTable.indexOf(event.element);
+      const base64Pdf = event.element.docBase64; // assuming this is a base64 string of a PDF
+      const pdfData = `data:application/pdf;base64,${base64Pdf}`;
 
+      // Open in new tab
+      const newTab = window.open();
+      if (newTab) {
+        newTab.document.write(
+          `<iframe width="100%" height="100%" src="${pdfData}" frameborder="0" allowfullscreen></iframe>`
+        );
+        newTab.document.title = "PDF Viewer";
+      }
+
+      let indiceAReemplazar = this.documentosdeOECTable.indexOf(event.element);
       if (indiceAReemplazar !== -1) {
         event.element.hecho = 1;
         this.documentosdeOECTable.splice(indiceAReemplazar, 1, event.element);
