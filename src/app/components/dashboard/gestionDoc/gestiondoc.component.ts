@@ -21,6 +21,7 @@ import { responseDate, responseHttp } from 'src/app/core/models/admin.model';
 import { FormControl } from '@angular/forms';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { Organizacion } from 'src/app/models/organizacion.interface';
+import { firstValueFrom } from 'rxjs';
 
 const ELEMENT_DATA: Solicitud[] = [];
 const ELEMENT_DATA_DOCS: Documentos[] = [];
@@ -311,18 +312,22 @@ export class GestiondocComponent {
       });
   }
 
-  paso1_1() {
-    this.solicitudesSrv
-      .ObtenerOrganizacionPaso1(this.idorganizacion)
-      .subscribe(async (data: any) => {
-        if (data !== undefined) {
-          if (data.isSuccess) {
-            this.dataOrg = data.result;
-          }
-        } else {
-          this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
+  async paso1_1() {
+    try {
+      const data: any = await firstValueFrom(
+        this.solicitudesSrv.ObtenerOrganizacionPaso1(this.idorganizacion)
+      );
+  
+      if (data !== undefined) {
+        if (data.isSuccess) {
+          this.dataOrg = data.result;
         }
-      });
+      } else {
+        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
+      }
+    } catch (error) {
+      this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
+    }
   }
 
   getSolicitudbyGestion(IdFlujoTrabajo: any, IdSolicitud: any, IdConfiguracionFlujo: any) {
@@ -555,8 +560,9 @@ export class GestiondocComponent {
     );
   }
 
-  openModalVerDatosOec() {
-    this.paso1_1();
+  async openModalVerDatosOec() {
+    await this.paso1_1();
+    this.cdr.detectChanges();
     this.openDialogWithTemplate(this.modalDatosOecTemplate, '980px', '1020px');
   }
 

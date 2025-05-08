@@ -17,7 +17,7 @@ import { ApiResponse } from 'src/app/core/models/solicitudes';
 export class ConsultarComponent {
 
   @Input() data!: Organizacion;
-  
+  @Input() newData!: any;
   organizacion: any;
   representante: any;
   idSolicitud: string = '';
@@ -109,6 +109,32 @@ export class ConsultarComponent {
       console.log(this.representante);
       this.tipoRepresentante = this.tiposRepresentante.find(x => x.id === this.representante.idTipoRepresentante)?.name ?? '';
     });
+  }
+
+  downloadBase64File(base64: string) {
+    if(!this.newData){
+      return;
+    }
+  
+    const byteCharacters = atob(base64);
+    const byteNumbers = new Array(byteCharacters.length);
+  
+    for (let i = 0; i < byteCharacters.length; i++) {
+      byteNumbers[i] = byteCharacters.charCodeAt(i);
+    }
+  
+    const byteArray = new Uint8Array(byteNumbers);
+    const blob = new Blob([byteArray], { type: "application/pdf" });
+  
+    // Create download link
+    const blobUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = blobUrl;
+    a.download = 'solicitud-acreditacion.pdf'; // Set desired file name
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(blobUrl);
   }
 
   changeTab(idTab: number) {

@@ -30,7 +30,7 @@
                                             <span class="fs-6">Razón Social</span>
                                         </div>
                                         <div class="col-6">
-                                            <span class="fs-6">{{data.razonSocial}}</span>
+                                            <span class="fs-6">{{data.razonSocial == "" ? newData.paso1.razonsocial: data.razonSocial}}</span>
                                         </div>
                                     </div>
                                     <div class="p-1 row">
@@ -38,7 +38,7 @@
                                             <span class="fs-6">NIT</span>
                                         </div>
                                         <div class="col-6">
-                                            <span class="fs-6">{{data.nit}}</span>
+                                            <span class="fs-6">{{data.nit == "" ? newData.paso1.nit : data.nit}}</span>
                                         </div>
                                     </div>
                                     <div class="py-2 row">
@@ -51,7 +51,7 @@
                                             <span class="fs-6">Dirección</span>
                                         </div>
                                         <div class="col-6">
-                                            <span class="fs-6">{{data.direccion}}</span>
+                                            <span class="fs-6">{{data.direccion == "" ? newData.paso1.direccion : data.direccion}}</span>
                                         </div>
                                     </div>
                                     <div class="py-2 row">
@@ -64,7 +64,7 @@
                                             <span class="fs-6">Departamento</span>
                                         </div>
                                         <div class="col-6">
-                                            <span class="fs-6">{{data.nombreDepto}}</span>
+                                            <span class="fs-6">{{data.nombreDepto == "" || !data.nombreDepto ? newData.paso1.departamentoName : data.nombreDepto}}</span>
                                         </div>
                                     </div>
                                     <div class="p-1 row">
@@ -72,7 +72,7 @@
                                             <span class="fs-6">Ciudad / Municipio</span>
                                         </div>
                                         <div class="col-6">
-                                            <span class="fs-6">{{data.nombreCiudad}}</span>
+                                            <span class="fs-6">{{data.nombreCiudad == "" || !data.nombreCiudad  ? newData.paso1.ciudadName : data.nombreCiudad }}</span>
                                         </div>
                                     </div>
                                     <div class="py-2 row">
@@ -90,14 +90,34 @@
                                             <span  class="fs-6" *ngIf="telefono.ext">{{telefono.ext}}</span>
                                         </div>
                                     </div>
-                                    <div class="p-1 row" *ngFor="let email of data.emails; let i = index">
-                                        <div class="col-4">
-                                            <span class="fs-6">Correo electrónico {{i+1}}</span>
-                                        </div>
-                                        <div class="col-6">
-                                            <span class="fs-6">{{email}}</span>
-                                        </div>
-                                    </div>
+                                    <ng-container *ngIf="newData?.paso1?.telefonos">
+                                        <div class="p-1 row" *ngFor="let telefono of newData.paso1.telefonos; let i = index">
+                                            <ng-container *ngIf="telefono.numeroTelefono">
+                                              <div class="col-4">
+                                                <span class="fs-6">Número telefónico {{ i + 1 }}</span>
+                                              </div>
+                                              <div class="col-6">
+                                                <span class="fs-6">{{ telefono.numeroTelefono }}</span>
+                                                <strong class="fs-6" *ngIf="telefono.ext"> Ext: </strong>
+                                                <span class="fs-6" *ngIf="telefono.ext">{{ telefono.ext }}</span>
+                                              </div>
+                                            </ng-container>
+                                          </div>
+                                      </ng-container>
+                                    
+                                      <ng-container *ngIf="newData?.paso1?.emails">
+                                        <div class="p-1 row" *ngFor="let email of newData.paso1.emails; let i = index">
+                                            <ng-container *ngIf="email.descripcionEmail">
+                                              <div class="col-4">
+                                                <span class="fs-6">Correo electrónico {{ i + 1 }}</span>
+                                              </div>
+                                              <div class="col-6">
+                                                <span class="fs-6">{{ email.descripcionEmail }}</span>
+                                              </div>
+                                            </ng-container>
+                                          </div>
+                                      </ng-container>
+                                      
                                 </div>
                             </mat-tab>
                             <mat-tab label="Sedes">
@@ -107,6 +127,81 @@
                                             <label class="fs-6 fw-bold">Sedes</label>
                                         </div>
                                     </div>
+                                    <section *ngIf="newData?.paso2?.sedes?.length > 0">
+                                        <div *ngFor="let sede of newData.paso2.sedes; let i = index">
+                                          <div class="row p-1">
+                                            <div class="col-4">
+                                              <span class="fs-6">Laboratorio</span>
+                                            </div>
+                                            <div class="col-6">
+                                              <span class="fs-6">{{ sede.laboratorio }}</span>
+                                            </div>
+                                          </div>
+                                          <div class="row p-1">
+                                            <div class="col-4">
+                                              <span class="fs-6">Ciudad</span>
+                                            </div>
+                                            <div class="col-6">
+                                              <span class="fs-6">{{ sede.ciudadName }}</span>
+                                            </div>
+                                          </div>
+                                          <div class="row p-1">
+                                            <div class="col-4">
+                                              <span class="fs-6">Departamento</span>
+                                            </div>
+                                            <div class="col-6">
+                                              <span class="fs-6">{{ sede.departamentoName }}</span>
+                                            </div>
+                                          </div>
+                                      
+                                          <div class="py-2 row">
+                                            <div class="col-12">
+                                              <label class="fs-6 fw-bold">Dirección de correspondencia</label>
+                                            </div>
+                                          </div>
+                                          <div class="row p-1">
+                                            <div class="col-4">
+                                              <span class="fs-6">Dirección</span>
+                                            </div>
+                                            <div class="col-6">
+                                              <span class="fs-6">{{ sede.direccion }}</span>
+                                            </div>
+                                          </div>
+                                      
+                                          <div class="py-2 row">
+                                            <div class="col-12">
+                                              <label class="fs-6 fw-bold">Datos de contacto</label>
+                                            </div>
+                                          </div>
+                                          <div class="row p-1">
+                                            <div class="col-4">
+                                              <span class="fs-6">Teléfono</span>
+                                            </div>
+                                            <div class="col-6">
+                                              <span class="fs-6">{{ sede.telefono }}</span>
+                                            </div>
+                                          </div>
+                                          <div class="row p-1">
+                                            <div class="col-4">
+                                              <span class="fs-6">Email</span>
+                                            </div>
+                                            <div class="col-6">
+                                              <span class="fs-6">{{ sede.email }}</span>
+                                            </div>
+                                          </div>
+                                      
+                                          <div class="row pt-2" *ngIf="(i + 1) < newData.paso2.sedes.length">
+                                            <hr />
+                                          </div>
+                                        </div>
+                                      </section>
+                                      
+                                      <section *ngIf="newData?.paso2?.sedes?.length === 0">
+                                        <div class="alert alert-warning" role="alert">
+                                          <span><mat-icon id="iconInfo">info</mat-icon> <i>No se ha registrado información de sedes de la organización.</i></span>
+                                        </div>
+                                      </section>
+                                      
                                     <section *ngIf="data.sedes.length > 0">
                                         <div *ngFor="let sede of data.sedes; let i = index">
                                             <div class="row p-1">
@@ -173,7 +268,7 @@
                                             </div>
                                         </div>
                                     </section>
-                                    <section *ngIf="data.sedes.length === 0">
+                                    <section *ngIf="data.sedes.length === 0 && !newData">
                                         <div class="alert alert-warning" role="alert">
                                             <span><mat-icon id="iconInfo">info</mat-icon> <i>No se ha registrado información de sedes de la organización.</i></span>
                                         </div>
@@ -181,29 +276,71 @@
                                 </div>
                             </mat-tab>
                             <mat-tab label="Soporte Documental">
-                                <div class="content">
-                                    <div class="row mt-2">
-                                        <div class="col">
-                                            <mat-icon>picture_as_pdf</mat-icon>
-                                            <label>RUT</label>
-                                        </div>
+                                <div class="content" *ngIf="newData?.paso3">
+                                  <div class="row mt-2 align-items-center">
+                                    <div class="col-auto">
+                                      <mat-icon>picture_as_pdf</mat-icon>
                                     </div>
-
-                                    <div class="row mt-2">
-                                        <div class="col">
-                                            <mat-icon>picture_as_pdf</mat-icon>
-                                            <label>Cámara y comercio / certificado de representación legal</label>
-                                        </div>
+                                    <div class="col">
+                                      <label>RUT</label>
                                     </div>
-
-                                    <div class="row mt-2">
-                                        <div class="col">
-                                            <mat-icon>picture_as_pdf</mat-icon>
-                                            <label>Certificado de matricula mercantil de establecimiento de comercio</label>
-                                        </div>
+                                    <div class="col-auto">
+                                      <button
+                                        mat-button
+                                        color="primary"
+                                        (click)="downloadBase64File(newData.paso3.rut.base64)"
+                                        [disabled]="!newData.paso3.rut.base64"
+                                      >
+                                        Descargar
+                                      </button>
                                     </div>
+                                  </div>
+                              
+                                  <div class="row mt-2 align-items-center">
+                                    <div class="col-auto">
+                                      <mat-icon>picture_as_pdf</mat-icon>
+                                    </div>
+                                    <div class="col">
+                                      <label>Cámara y comercio / certificado de representación legal</label>
+                                    </div>
+                                    <div class="col-auto">
+                                      <button
+                                        mat-button
+                                        color="primary"
+                                        (click)="downloadBase64File(newData.paso3.camaraComercio.base64)"
+                                        [disabled]="!newData.paso3.camaraComercio.base64"
+                                      >
+                                        Descargar
+                                      </button>
+                                    </div>
+                                  </div>
+                              
+                                  <div class="row mt-2 align-items-center">
+                                    <div class="col-auto">
+                                      <mat-icon>picture_as_pdf</mat-icon>
+                                    </div>
+                                    <div class="col">
+                                      <label>Certificado de matrícula mercantil de establecimiento de comercio</label>
+                                    </div>
+                                    <div class="col-auto">
+                                      <button
+                                        mat-button
+                                        color="primary"
+                                        (click)="downloadBase64File(newData.paso3.matriculaMercantil.base64)"
+                                        [disabled]="!newData.paso3.matriculaMercantil.base64"
+                                      >
+                                        Descargar
+                                      </button>
+                                    </div>
+                                  </div>
                                 </div>
-                            </mat-tab>
+                              
+                                <div *ngIf="!newData?.paso3" class="mt-3">
+                                  <div class="alert alert-warning" role="alert">
+                                    <mat-icon>info</mat-icon> <i>Información documental no disponible.</i>
+                                  </div>
+                                </div>
+                              </mat-tab>                              
                         </mat-tab-group>
                     </ng-container>
 
