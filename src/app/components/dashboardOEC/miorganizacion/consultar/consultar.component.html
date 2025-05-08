@@ -347,7 +347,7 @@
                     <ng-container *ngIf="currentStep === 2">
                         <mat-tab-group>
                             <mat-tab label="Representante legal">
-                                <div class="content mt-2" *ngIf="representante.idRepresentante > 0">
+                                <div class="content mt-2" *ngIf="repreData.idRepresentante > 0">
                                     <div class="row py-1">
                                         <div class="col-12">
                                             <label class="fs-6 fw-bold">Información general</label>
@@ -358,7 +358,7 @@
                                             <span class="fs-6">Nombre completo</span>
                                         </div>
                                         <div class="col-6">
-                                            <span class="fs-6">{{representante.nombreCompleto}}</span>
+                                            <span class="fs-6">{{repreData.nombreCompleto}}</span>
                                         </div>
                                     </div>
                                     <div class="p-1 row">
@@ -366,7 +366,7 @@
                                             <span class="fs-6">Tipo de representante</span>
                                         </div>
                                         <div class="col-6">
-                                            <span class="fs-6">{{tipoRepresentante}}</span>
+                                            <span class="fs-6">{{repreData.tipoRepresentante}}</span>
                                         </div>
                                     </div>
                                     <div class="p-1 row">
@@ -374,7 +374,7 @@
                                             <span class="fs-6">Numero de identificación</span>
                                         </div>
                                         <div class="col-6">
-                                            <span class="fs-6">{{representante.numeroDocumento}}</span>
+                                            <span class="fs-6">{{repreData.numeroDocumento}}</span>
                                         </div>
                                     </div>
                                     <div class="p-1 row">
@@ -382,7 +382,7 @@
                                             <span class="fs-6">Lugar de expedición</span>
                                         </div>
                                         <div class="col-6">
-                                            <span class="fs-6">{{representante.municipioExpedicion}}, {{representante.departamentoExpedicion}}</span>
+                                            <span class="fs-6">{{repreData.municipioExpedicion}}, {{repreData.departamentoExpedicion}}</span>
                                         </div>
                                     </div>
                                     <div class="p-1 row">
@@ -390,51 +390,88 @@
                                             <span class="fs-6">Ciudad / Municipio</span>
                                         </div>
                                         <div class="col-6">
-                                            <span class="fs-6">{{representante.municipioResidencia}}, {{representante.departamentoResidencia}}</span>
+                                            <span class="fs-6">{{repreData.municipioResidencia}}, {{repreData.departamentoResidencia}}</span>
                                         </div>
                                     </div>
-                                    <div class="p-1 row" *ngFor="let email of representante.email; let i = index">
+                                    <section *ngIf="repreData && repreData.emails && repreData.emails.length > 0">
+                                      <div class="p-1 row" *ngFor="let email of repreData.emails; let i = index">
                                         <div class="col-4">
-                                            <span class="fs-6">Correo electrónico {{i+1}}</span>
+                                          <span class="fs-6">Correo electrónico {{ i + 1 }}</span>
                                         </div>
                                         <div class="col-6">
-                                            <span class="fs-6">{{email.descripcionEmail}}</span>
+                                          <span class="fs-6">{{ email.descripcionEmail }}</span>
                                         </div>
-                                    </div>
+                                      </div>
+                                    </section>
+                                    
+                                    <section *ngIf="repreData && (!repreData.emails || repreData.emails.length === 0)">
+                                      <div class="alert alert-warning" role="alert">
+                                        <span><mat-icon id="iconInfo">info</mat-icon> <i>No se ha registrado información de correos electrónicos del representante.</i></span>
+                                      </div>
+                                    </section>
+                                      
                                 </div>
-                                <section class="content mt-2" *ngIf="representante.idRepresentante === 0">
+                                <section class="content mt-2" *ngIf="repreData.idRepresentante === 0">
                                     <div class="alert alert-warning" role="alert">
                                         <span><mat-icon id="iconInfo">info</mat-icon> <i>No se ha registrado información del representante.</i></span>
                                     </div>
                                 </section>
                             </mat-tab>
                             <mat-tab label="Soporte Documental">
-                                <div class="content">
-                                    <div class="row mt-2">
-                                        <div class="col">
-                                            <mat-icon>picture_as_pdf</mat-icon>
-                                            <label>RUT</label>
-                                            <br>
-                                        </div>
+                                <div class="content" *ngIf="repreData && repreData.documentos">
+                                  <div class="row mt-2">
+                                    <div class="col">
+                                      <mat-icon>picture_as_pdf</mat-icon>
+                                      <label>RUT</label>
+                                      <br />
+                                      <button
+                                        mat-flat-button
+                                        color="primary"
+                                        (click)="downloadBase64File(repreData.documentos.documentoTitular.base64)"
+                                        [disabled]="!repreData.documentos.documentoTitular?.base64"
+                                      >
+                                        Descargar {{ repreData.documentos.documentoTitular.name }}
+                                      </button>
                                     </div>
-
-                                    <div class="row mt-2">
-                                        <div class="col">
-                                            <mat-icon>picture_as_pdf</mat-icon>
-                                            <label>Cámara y comercio / certificado de representación legal</label>
-                                            <br>
-                                        </div>
+                                  </div>
+                              
+                                  <div class="row mt-2">
+                                    <div class="col">
+                                      <mat-icon>picture_as_pdf</mat-icon>
+                                      <label>Cámara y comercio / certificado de representación legal</label>
+                                      <br />
+                                      <button
+                                        mat-flat-button
+                                        color="primary"
+                                        (click)="downloadBase64File(repreData.documentos.documentoSuplente.base64)"
+                                        [disabled]="!repreData.documentos.documentoSuplente?.base64"
+                                      >
+                                        Descargar {{ repreData.documentos.documentoSuplente.name }}
+                                      </button>
                                     </div>
-
-                                    <div class="row mt-2">
-                                        <div class="col">
-                                            <mat-icon>picture_as_pdf</mat-icon>
-                                            <label>Certificado de matricula mercantil de establecimiento de comercio</label>
-                                            <br>
-                                        </div>
+                                  </div>
+                              
+                                  <div class="row mt-2">
+                                    <div class="col">
+                                      <mat-icon>picture_as_pdf</mat-icon>
+                                      <label>Certificado de matrícula mercantil de establecimiento de comercio</label>
+                                      <br />
+                                      <button
+                                        mat-flat-button
+                                        color="primary"
+                                        (click)="downloadBase64File(repreData.documentos.documentoNombremiento.base64)"
+                                        [disabled]="!repreData.documentos.documentoNombremiento?.base64"
+                                      >
+                                        Descargar {{ repreData.documentos.documentoNombremiento.name }}
+                                      </button>
                                     </div>
+                                  </div>
                                 </div>
-                            </mat-tab>
+                              
+                                <div class="alert alert-warning mt-2" *ngIf="!repreData || !repreData.documentos">
+                                  <mat-icon>info</mat-icon> <i>Documentos del representante no disponibles.</i>
+                                </div>
+                              </mat-tab>                              
                         </mat-tab-group>
                     </ng-container>
                 </div>

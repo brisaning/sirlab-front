@@ -18,6 +18,7 @@ export class ConsultarComponent {
 
   @Input() data!: Organizacion;
   @Input() newData!: any;
+  @Input() repreData!: any;
   organizacion: any;
   representante: any;
   idSolicitud: string = '';

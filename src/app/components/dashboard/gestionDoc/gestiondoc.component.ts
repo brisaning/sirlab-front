@@ -35,6 +35,7 @@ const ELEMENT_DATA_DOCS: Documentos[] = [];
 export class GestiondocComponent {
   AuthUserState = this.store.selectSnapshot(authsState);
   dataOrg!: Organizacion;
+  repreDatos!: any;
   dataSolicitudAc: any[] = [];
   dataSolicitudAu: any[] = [];
   idUser = 0;
@@ -330,6 +331,29 @@ export class GestiondocComponent {
     }
   }
 
+  async  ObtenerRepresentanteOrganizacion() {
+    if (this.idorganizacion === 0) {
+      return;
+    }
+
+    try {
+      const resp: any = await firstValueFrom(
+        this.solicitudesSrv.ObtenerRepresentanteOrganizacion(this.idorganizacion)
+      );
+  
+      if (!resp.isSuccess) {
+        this.snackbarService.open(resp.messages, 'Error', 'error');
+        return;
+      }
+  
+      this.repreDatos = resp.result;
+      console.log(this.repreDatos);
+    } catch (error) {
+      console.error('Error al obtener representante:', error);
+      this.snackbarService.open('Error al obtener representante', 'Error', 'error');
+    }
+  }
+
   getSolicitudbyGestion(IdFlujoTrabajo: any, IdSolicitud: any, IdConfiguracionFlujo: any) {
     this.docManagementService
       .getSolicitudbyGestion(IdFlujoTrabajo, IdSolicitud, IdConfiguracionFlujo)
@@ -562,6 +586,7 @@ export class GestiondocComponent {
 
   async openModalVerDatosOec() {
     await this.paso1_1();
+    await this.ObtenerRepresentanteOrganizacion();
     this.cdr.detectChanges();
     this.openDialogWithTemplate(this.modalDatosOecTemplate, '980px', '1020px');
   }
