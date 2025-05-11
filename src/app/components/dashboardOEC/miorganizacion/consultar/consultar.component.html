@@ -80,16 +80,7 @@
                                             <label class="fs-6 fw-bold">Datos de contacto</label>
                                         </div>
                                     </div>
-                                    <div class="p-1 row" *ngFor="let telefono of data.telefonos; let i = index">
-                                        <div class="col-4">
-                                            <span class="fs-6">Número telefónico {{i+1}}</span>
-                                        </div>
-                                        <div class="col-6">
-                                            <span class="fs-6">{{telefono.numeroTelefono}}</span>
-                                            <strong class="fs-6" *ngIf="telefono.ext"> Ext: </strong>
-                                            <span  class="fs-6" *ngIf="telefono.ext">{{telefono.ext}}</span>
-                                        </div>
-                                    </div>
+                                    
                                     <ng-container *ngIf="newData?.paso1?.telefonos">
                                         <div class="p-1 row" *ngFor="let telefono of newData.paso1.telefonos; let i = index">
                                             <ng-container *ngIf="telefono.numeroTelefono">

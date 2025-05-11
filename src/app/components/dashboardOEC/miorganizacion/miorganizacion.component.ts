@@ -4,6 +4,7 @@ import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 import { authsState } from 'src/app/state/auth/auth.state';
 import { distinctUntilChanged } from 'rxjs/operators';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-miorganizacion',
@@ -25,7 +26,8 @@ export class MiorganizacionComponent implements OnInit {
   icon = '';
 
   dataOrg: any;
-
+  newData: any;
+  repreDatos!: any;
   //pasos:  identificacionOrgnismo - representanteLegal -PrevencioConflicto - seleccionMatrice - alcance - TalentoHumano - firmayEnvio
 
   tabs: { id: number, label: string, disabled: boolean }[] = [
@@ -75,17 +77,41 @@ export class MiorganizacionComponent implements OnInit {
     this.paso1_1();
   }
 
-  paso1_1() {
-    const isAuthenticated = this.store.selectSnapshot(authsState);
-    const userId = isAuthenticated.result?.idUser;
+  async paso1_1() {
+  const isAuthenticated = this.store.selectSnapshot(authsState);
+  const userId = isAuthenticated.result?.idUser;
 
-    if (!userId) return;
+  if (!userId) return;
 
-    this.solicitudesSrv.ObtenerOrganizacion(userId).subscribe((response) => {
-      this.dataOrg = response.result;
-    });
+  try {
+    const orgResponse = await firstValueFrom(this.solicitudesSrv.ObtenerOrganizacion(userId));
+    this.dataOrg = orgResponse.result;
+    await this.ObtenerRepresentanteOrganizacion();
+    const paso1Response = await firstValueFrom(this.solicitudesSrv.ObtenerOrganizacionPaso1(this.dataOrg.idOrganizacion));
+    this.newData = paso1Response.result;
+  } catch (error) {
+    console.error('Error loading data:', error);
   }
+}
 
+async  ObtenerRepresentanteOrganizacion() {
+  try {
+    const resp: any = await firstValueFrom(
+      this.solicitudesSrv.ObtenerRepresentanteOrganizacion(this.dataOrg.idOrganizacion)
+    );
+
+    if (!resp.isSuccess) {
+      this.snackbarService.open(resp.messages, 'Error', 'error');
+      return;
+    }
+
+    this.repreDatos = resp.result;
+    console.log(this.repreDatos);
+  } catch (error) {
+    console.error('Error al obtener representante:', error);
+    this.snackbarService.open('Error al obtener representante', 'Error', 'error');
+  }
+}
   paso1_2() {
     this.solicitudesSrv
       .ObtenerOrganizacionPaso2(this.idOec)
