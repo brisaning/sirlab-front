@@ -179,7 +179,15 @@ export class InformacionActividadesComponent implements OnInit {
      this.elementSelect= actionElement.element;
     if (Action.read === actionElement.action) {
       this.name = 'Talento Humano';
-      this.descr = 'Nombre: ' + actionElement.element.nombre + 'Cargo: ' +  actionElement.element.cargo + 'Fecha autorización: ' + actionElement.element.fechaSinformato;
+      this.descr = `
+        Actividad: ${actionElement.element.actividad} |
+        Nombre: ${actionElement.element.nombres} |
+        Identificación: ${actionElement.element.numeroIdentificacion} |
+        Cargo: ${actionElement.element.cargo} |
+        Experiencia: ${actionElement.element.experiencia} |
+        Formación Académica: ${actionElement.element.formacionAcademica} |
+        Curso Relacionado: ${actionElement.element.cursoRelacionado}
+      `;
       this.openDialogCustom(this.name, this.descr);
       this.actividad=='ver';
     }  else if (Action.update === actionElement.action) {
@@ -242,7 +250,7 @@ export class InformacionActividadesComponent implements OnInit {
             cargo: this.formActividadPersonal.value.cargo,
             experiencia: this.formActividadPersonal.value.experiencia,
             formacionAcademica: this.formActividadPersonal.value.formacionAcademica,
-            cursoRelacionado: this.formActividadPersonal.value.cursoRelacionado
+            cursoRelacionado: this.formActividadPersonal.value.cursoRelacionado,
         };
 
         if (this.actividad == 'crear') {
