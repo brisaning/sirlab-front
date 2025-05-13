@@ -238,36 +238,63 @@ export class InformacionActividadesComponent implements OnInit {
     });
   }
 
-  addActividadPersonal() {
-    if (this.formActividadPersonal.valid) {
-        const fechaFormateada = this.formatFecha();
-        const showFechaAux = fechaFormateada.split('T');
-
-        const info = {
-            actividad: this.formActividadPersonal.value.actividad,
-            nombres: this.formActividadPersonal.value.nombres,
-            numeroIdentificacion: this.formActividadPersonal.value.numeroIdentificacion,
-            cargo: this.formActividadPersonal.value.cargo,
-            experiencia: this.formActividadPersonal.value.experiencia,
-            formacionAcademica: this.formActividadPersonal.value.formacionAcademica,
-            cursoRelacionado: this.formActividadPersonal.value.cursoRelacionado,
-        };
-
-        if (this.actividad == 'crear') {
-            this.data.push(info);
-        } else if (this.actividad == 'editar') {
-            let index = this.elementSelect.index - 1;
-            this.data[index] = info;
-        }
-
-        console.log('Datos agregados:', this.data); // Log para depuración
-
-        this.cdr.detectChanges();
-        this.tableComp.cargeData();
-        this.closeDialog();
-    } else {
-        this.snackbarService.open('Por favor completa todos los campos requeridos', 'Error', 'error');
+  async guardarRegistroPersonal(data: any): Promise<boolean> {
+    try {
+      const response: any = await this.solicitudesSrv.InsertActividadPersonalSolicitud(data).toPromise();
+      if (response.isSuccess) {
+        this.snackbarService.open('Registro guardado correctamente.', 'Correcto', 'success');
+        return true;
+      } else {
+        this.snackbarService.open('Error al guardar.', 'Error', 'error');
+        return false;
+      }
+    } catch (error) {
+      this.snackbarService.open('Error de conexión.', 'Error', 'error');
+      return false;
     }
+  }
+
+
+  async addActividadPersonal() {
+    if (!this.formActividadPersonal.valid) return;
+
+    const fechaFormateada = this.formatFecha();
+    const showFecha = fechaFormateada.split('T')[0];
+    
+
+    let info = {
+      nombres: this.formActividadPersonal.value.nombres,
+      numeroIdentificacion: this.formActividadPersonal.value.numeroIdentificacion,
+      cargo: this.formActividadPersonal.value.cargo,
+      experiencia: this.formActividadPersonal.value.experiencia,
+      IdFormacionAcademica: this.formActividadPersonal.value.formacionAcademica,
+      cursoRelacionado: this.formActividadPersonal.value.cursoRelacionado,
+      soporteAcademico: this.formActividadPersonal.value.soporte_acdemico,
+      soporteExperiencia: this.formActividadPersonal.value.soporte_experiencia,
+      soporteCurso: this.formActividadPersonal.value.soporte_curso,
+      usuarioCreacion: this.IdUsuario.toString(),
+      usuarioModificacion: this.IdUsuario.toString(),
+      idSolicitud: this.idSolicitud,
+      idActividad: this.formActividadPersonal.value.actividad,
+      ActividadPersonal: true,
+
+        // campos extra para visualización (el back los ignora)
+      actividad: this.typeActividad.find(a => a.idActividad === this.formActividadPersonal.value.actividad)?.descripcion || '',
+      formacionAcademica: this.formacionAcademica.find(f => f.id === this.formActividadPersonal.value.formacionAcademica)?.descripcion || '',
+    };
+
+    let serviceAnswer = await this.guardarRegistroPersonal(info);
+
+    if (this.actividad === 'editar' && serviceAnswer) {
+      let index = this.data.findIndex(d => d === this.elementSelect);
+      this.data[index] = info;
+    } else if (this.actividad === 'crear' && serviceAnswer) {
+      this.data.push(info);
+    }
+
+    this.cdr.detectChanges();
+    this.tableComp.cargeData();
+    this.closeDialog();
   }
 
   formatFecha(){
