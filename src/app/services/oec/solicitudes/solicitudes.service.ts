@@ -270,17 +270,18 @@ export class SolicitudesService {
     );
   }
 
-  getDescargaArchivo(firma: FirmaSolicitud) {
-    return this.http.post<ApiResponse>(`${this.apiUrl}SolicitudAcreditacion/DescargaArchivo`, JSON.stringify(firma)).pipe(
-      map(response => {
-        return response;
-      }),
+  getDescargaArchivo(firma: FirmaSolicitud, tipoSolicitud: number) {
+    const endpoint = tipoSolicitud === 2 ? 'SolicitudAutorizacion' : 'SolicitudAcreditacion';
+
+    return this.http.post<ApiResponse>(`${this.apiUrl}${endpoint}/DescargaArchivo`, JSON.stringify(firma)).pipe(
+      map(response => response),
       catchError((error) => {
         console.error('Error interno generando el documento:', error);
         return of(false);
       })
     );
   }
+
 
   getSolicitud(id:string = '0') {
     return this.http.get<ApiResponse>(`${this.apiUrl}/SolicitudAcreditacion`).pipe(
@@ -653,20 +654,21 @@ export class SolicitudesService {
     );
   }
 
-  InsertFirmaYenvioSolicitud(data:any){
-    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAcreditacion/EnvioSolicitudAcreditacion`, JSON.stringify(data)).pipe(
+  InsertFirmaYenvioSolicitud(data: any, tipoSolicitud: number) {
+    const endpointBase = tipoSolicitud === 2 ? 'SolicitudAutorizacion' : 'SolicitudAcreditacion';
+    const metodo = tipoSolicitud === 2 ? 'EnvioSolicitudAutorizacion' : 'EnvioSolicitudAcreditacion';
+
+    return this.http.post<responseRegister>(`${this.apiUrl}${endpointBase}/${metodo}`, JSON.stringify(data)).pipe(
       map((response) => {
         if (response.isSuccess) {
-        return response; // Devuelve la respuesta exitosa
+          return response;
         } else {
           return of(false);
         }
-
       }),
       catchError((error) => {
         console.error('Error en la solicitud:', error);
-        // Puedes manejar el error aquí si es necesario
-        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+        return of(false);
       })
     );
   }
@@ -714,5 +716,17 @@ export class SolicitudesService {
         return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
       })
     );
+  }
+
+  getAlcanceAutorizacion(idSolicitud: number) {
+    return this.http
+      .get<any>(`${this.apiUrl}SolicitudAutorizacion/GetAlcanceSolAut?IdSolicitud=${idSolicitud}`)
+      .pipe(
+        map((res) => res.result),
+        catchError((error) => {
+          console.error(error);
+          return of(undefined);
+        })
+      );
   }
 }

@@ -74,7 +74,7 @@
             <mat-icon>picture_as_pdf</mat-icon>
         </div>
         <div class="col-4">
-            <label>Documento Solicitud de acreditación</label><br>
+            <label>Documento Solicitud de {{ tipoSolicitud === 2 ? 'autorización' : 'acreditación' }}</label><br>
         </div>
         <div class="col-6" *ngIf="origen != 'verSolicitud'">
             <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="handleFileChange($event, 'documentoSolicituAcreditacion')"></app-file-input>
@@ -120,7 +120,7 @@
 </div>
 
 <ng-template #delete>
-    <h1 mat-dialog-title>¿Está Esta Seguro que desea enviar la solicitud?</h1>
+    <h1 mat-dialog-title>¿Está seguro que desea enviar la solicitud?</h1>
     <div mat-dialog-content> Tenga en cuenta que una vez enviada la solicitud, esta ya no podrá ser modificada. </div>
     <div mat-dialog-actions>
         <button mat-button mat-dialog-close>Cerrar</button>

@@ -112,7 +112,7 @@ export class FirmayEnvioComponent implements OnInit {
       cargo: this.responsableForm.value.cargo
     }
 
-    this.solicitudesSrv.getDescargaArchivo(firmaRequest).subscribe((data: any) => {
+    this.solicitudesSrv.getDescargaArchivo(firmaRequest, this.tipoSolicitud).subscribe((data: any) => {
       let base64String = data.result.base64;
       const byteCharacters = atob(base64String);
       const byteNumbers = new Array(byteCharacters.length);
@@ -121,8 +121,10 @@ export class FirmayEnvioComponent implements OnInit {
       }
       const byteArray = new Uint8Array(byteNumbers);
       const blob = new Blob([byteArray], { type: 'application/pdf' });
-      const blobUrl = URL.createObjectURL(blob);
-      window.open(blobUrl, '_blank');
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `Solicitud-${this.tipoSolicitud === 2 ? 'Autorizacion' : 'Acreditacion'}.pdf`;
+      link.click();
       this.generoPdf = true;
     });
   }
@@ -155,7 +157,7 @@ export class FirmayEnvioComponent implements OnInit {
         }
 
         this.solicitudesSrv
-          .InsertFirmaYenvioSolicitud(data)
+          .InsertFirmaYenvioSolicitud(data, this.tipoSolicitud)
           .subscribe((data: any) => {
             if (data.isSuccess) {
               this.snackbarService.open('Registro creado correctamente', 'Correcto', 'success');
