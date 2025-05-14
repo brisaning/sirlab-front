@@ -33,16 +33,19 @@ export class InformacionActividadesComponent implements OnInit {
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
   
+  dataVariables: any[] = [];
+  dataPersonal: any[] = [];
 
-  header: headerTable[] = [
-    { name: 'actividad', descripcion: 'actividad' },
-    { name: 'Nombres', descripcion: 'nombres' },
-    { name: 'NumeroIdentificacion autorizado', descripcion: 'numeroIdentificacion' },
+  headersActividadesPersonal: headerTable[] = [
+    { name: 'Actividad', descripcion: 'matrizDescripcion' },
+    { name: 'Nombres', descripcion: 'nombre' },
+    { name: 'Número Identificación Autorizado', descripcion: 'identificacion' },
     { name: 'Cargo', descripcion: 'cargo' },
     { name: 'Experiencia', descripcion: 'experiencia' },
-    { name: 'Formacion Academíca', descripcion: 'formacionAcademica' },
-    { name: 'Curso Relacionado', descripcion: 'cursoRelacionado' },
+    { name: 'Formación Académica', descripcion: 'formacionAcademica' },
+    { name: 'Curso Relacionado', descripcion: 'documentacion' },
   ];
+  
 
   data: any[] = [];
   tipoActividadOrg = 0;
@@ -126,7 +129,28 @@ export class InformacionActividadesComponent implements OnInit {
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
     this.tipoActividadOrg = this.solicitudesSrv.getTipotipoOrganismo();
     this.mostarFormActiPersonal = this.tipoActividadOrg==1 ? true: false;
+    this.getAlcanceAutorizacion(); 
   }
+
+  getAlcanceAutorizacion() {
+  this.solicitudesSrv
+    .getAlcanceAutorizacion(parseInt(this.idSolicitud))
+    .subscribe((response) => {
+      if (response) {
+        this.data = response.actividadPersonal.map((p: any) => ({
+          matrizDescripcion: p.nombreActividad,
+          nombre: p.nombres,
+          identificacion: p.identificacion,
+          cargo: p.cargo,
+          experiencia: p.experiencia,
+          formacionAcademica: p.formacionAcademica,
+          documentacion: p.curso
+        }));
+
+         this.tableComp.cargeData();
+      }
+    });
+  } 
 
     getAllActividad() {
     this.parametersService.getAllActividadbyTipo(2).subscribe((data) => {
@@ -180,13 +204,13 @@ export class InformacionActividadesComponent implements OnInit {
     if (Action.read === actionElement.action) {
       this.name = 'Talento Humano';
       this.descr = `
-        Actividad: ${actionElement.element.actividad} |
-        Nombre: ${actionElement.element.nombres} |
-        Identificación: ${actionElement.element.numeroIdentificacion} |
+        Actividad: ${actionElement.element.matrizDescripcion} |
+        Nombre: ${actionElement.element.nombre} |
+        Identificación: ${actionElement.element.identificacion} |
         Cargo: ${actionElement.element.cargo} |
         Experiencia: ${actionElement.element.experiencia} |
         Formación Académica: ${actionElement.element.formacionAcademica} |
-        Curso Relacionado: ${actionElement.element.cursoRelacionado}
+        Curso Relacionado: ${actionElement.element.documentacion}
       `;
       this.openDialogCustom(this.name, this.descr);
       this.actividad=='ver';
