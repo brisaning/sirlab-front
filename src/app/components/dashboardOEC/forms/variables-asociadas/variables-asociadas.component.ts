@@ -13,7 +13,7 @@ import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.ser
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 import { ParametersService } from 'src/app/services/parameters/parameters.service';
 import { take } from 'rxjs/operators';
-import { el } from '@fullcalendar/core/internal-common';
+import { co, el } from '@fullcalendar/core/internal-common';
 import { RFC_2822 } from 'moment';
 import { normalizePassiveListenerOptions } from '@angular/cdk/platform';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -62,24 +62,24 @@ export class VariablesAsociadasComponent {
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
 
-  header: headerTable[] = [
+  headersVariables: headerTable[] = [
     { name: 'Actividad', descripcion: 'actividad' },
     { name: 'Equipo', descripcion: 'equipo' },
     { name: 'Marca Equipo', descripcion: 'marcaEquipo' },
-    { name: 'No. Serie', descripcion: 'noSerie' },
-    { name: 'MarcaBanco', descripcion: 'marcaBanco' },
-    { name: 'No. Serie Banco', descripcion: 'noSerieBanco' },
-    { name: 'Software Aplicacion', descripcion: 'softwareAplicacion' }
+    { name: 'No. Serie', descripcion: 'numSerieEquipo' },
+    { name: 'Marca Banco', descripcion: 'marcaBanco' },
+    { name: 'No. Serie Banco', descripcion: 'numSerieBanco' },
+    { name: 'Software Aplicacion', descripcion: 'software' },
   ];
 
-  header2: headerTable[] = [
-    { name: 'Nombres', descripcion: 'nombres' },
-    { name: 'Identificación', descripcion: 'numeroIdentificacion' },
+  headersPersonal: headerTable[] = [
+    { name: 'Nombres', descripcion: 'nombre' },
+    { name: 'Identificación', descripcion: 'identificacion' },
     { name: 'Cargo', descripcion: 'cargo' },
     { name: 'Experiencia', descripcion: 'experiencia' },
-    { name: 'Formación academica', descripcion: 'formacionAcademica' },
-    { name: 'Curso relacionado', descripcion: 'cursoRelacionado' }
-  ];
+    { name: 'Formación Académica', descripcion: 'formacionAcademica' },
+    { name: 'Curso Relacionado', descripcion: 'documentacion' },
+  ];  
 
   metodo = 'El método se mostrara después de seleccionar el tipo de actividad a autorizar';
 
@@ -197,11 +197,41 @@ export class VariablesAsociadasComponent {
   }
 
   ngOnInit(): void {
-    this.getDepto();
-    this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
-    this.getAllActividadbyTipo();
     this.solicitudesSrv.setbtnFInalPaso1(false);
     this.solicitudesSrv.setFormValidity(false);
+    this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();  
+    this.getAlcanceAutorizacion(); 
+    this.getDepto();
+    this.getAllActividadbyTipo();    
+  }
+
+  getAlcanceAutorizacion() {
+  this.solicitudesSrv
+    .getAlcanceAutorizacion(parseInt(this.idSolicitud))
+    .subscribe((response) => {
+      if (response) {
+        this.data = response.variables.map((v: any) => ({
+          actividad: v.actividad,
+          equipo: v.equipo,
+          marcaEquipo: v.marcaEquipo,
+          numSerieEquipo: v.numSerieEquipo,
+          marcaBanco: v.marcaBanco,
+          numSerieBanco: v.numSerieBanco,
+          software: v.software
+        }));
+
+        this.dataPersonal = response.personal.map((p: any) => ({
+          nombre: p.nombres,
+          identificacion: p.identificacion,
+          cargo: p.cargo,
+          experiencia: p.experiencia,
+          formacionAcademica: p.formacionAcademica,
+          documentacion: p.curso
+        }));
+
+         this.tableComp.cargeData();
+      }
+    });
   }
 
   getAllActividad() {

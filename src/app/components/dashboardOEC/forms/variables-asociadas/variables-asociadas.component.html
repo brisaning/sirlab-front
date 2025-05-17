@@ -52,7 +52,7 @@
         </div>
 
         <div class="row mb-3">
-            <app-tablet [data]="data" [headers]="header" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>
+            <app-tablet [data]="data" [headers]="headersVariables" [actions]="actions" (actionClicked)="handleAction($event)"></app-tablet>
         </div>
 
 
@@ -84,7 +84,7 @@
     </div>
 
     <div class="row">
-        <app-tablet [data]="dataPersonal" [headers]="header2" [actions]="actions2" (actionClicked)="handleAction2($event)"></app-tablet>
+        <app-tablet [data]="dataPersonal" [headers]="headersPersonal" [actions]="actions2" (actionClicked)="handleAction2($event)"></app-tablet>
     </div>
 
     <div class="row">
@@ -297,15 +297,13 @@
 
     <h1>Actividad Equipo</h1>
     <mat-list role="list">
-        <mat-list-item role="listitem">actividad    : {{elementSelect.actividad}} </mat-list-item>
-        <mat-list-item role="listitem">equipo    : {{elementSelect.equipo}} </mat-list-item>
-        <mat-list-item role="listitem">marcaEquipo    : {{elementSelect.marcaEquipo}} </mat-list-item>
-        <mat-list-item role="listitem">numeroSerie    : {{elementSelect.numeroSerie}} </mat-list-item>
-        <mat-list-item role="listitem">marcaBanco    : {{elementSelect.marcaBanco}} </mat-list-item>
-        <mat-list-item role="listitem">serieBanco    : {{elementSelect.serieBanco}} </mat-list-item>
-        <mat-list-item role="listitem">softwareAplicacion    : {{elementSelect.softwareAplicacion}} </mat-list-item>
-        <mat-list-item role="listitem">proveedorSoftware    : {{elementSelect.proveedorSoftware}} </mat-list-item>
-        <mat-list-item role="listitem">sede    : {{elementSelect.sede}} </mat-list-item>
+        <mat-list-item role="listitem">Actividad: {{elementSelect.actividad}} </mat-list-item>
+        <mat-list-item role="listitem">Equipo: {{elementSelect.equipo}} </mat-list-item>
+        <mat-list-item role="listitem">Marca Equipo: {{elementSelect.marcaEquipo}} </mat-list-item>
+        <mat-list-item role="listitem">Numero Serie: {{elementSelect.numSerieEquipo}} </mat-list-item>
+        <mat-list-item role="listitem">Marca Banco: {{elementSelect.marcaBanco}} </mat-list-item>
+        <mat-list-item role="listitem">Serie Banco: {{elementSelect.numSerieBanco}} </mat-list-item>
+        <mat-list-item role="listitem">Software Aplicacion: {{elementSelect.software}} </mat-list-item>
       </mat-list>
 
     <button mat-stroked-button (click)="closeDialog()" class="ml-3">Cerrar</button>
@@ -314,12 +312,12 @@
 <ng-template #viewActividadPersonal1>
     <h1>Información Registrada</h1>
     <mat-list role="list">
-      <mat-list-item role="listitem">Nombre completo: {{elementSelect.nombres}}</mat-list-item>
-      <mat-list-item role="listitem">Número de identificación: {{elementSelect.numeroIdentificacion}}</mat-list-item>
+      <mat-list-item role="listitem">Nombre completo: {{elementSelect.nombre}}</mat-list-item>
+      <mat-list-item role="listitem">Número de identificación: {{elementSelect.identificacion}}</mat-list-item>
       <mat-list-item role="listitem">Cargo: {{elementSelect.cargo}}</mat-list-item>
-      <mat-list-item role="listitem">Formación académica: {{getFormacionDescripcion(elementSelect.formacionAcademica)}}</mat-list-item>
+      <mat-list-item role="listitem">Formación académica: {{elementSelect.formacionAcademica}}</mat-list-item>
       <mat-list-item role="listitem">Experiencia (Meses): {{elementSelect.experiencia}}</mat-list-item>
-      <mat-list-item role="listitem">Curso relacionado: {{elementSelect.cursoRelacionado}}</mat-list-item>
+      <mat-list-item role="listitem">Curso relacionado: {{elementSelect.documentacion}}</mat-list-item>
     </mat-list>
   
     <button mat-stroked-button (click)="closeDialog()" class="ml-3">Cerrar</button>

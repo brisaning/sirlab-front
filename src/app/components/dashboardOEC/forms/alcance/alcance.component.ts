@@ -33,33 +33,32 @@ export class AlcanceComponent implements OnInit {
   // Alcance Autorizacion
 
   headersVariables: headerTable[] = [
-    { name: 'MATRIZ', descripcion: 'matrizDescripcion' },
-    { name: 'COMPONENTE', descripcion: 'componenteDescripcion' },
-    { name: 'ACTIVIDAD', descripcion: 'actividadDescripcion' },
-    { name: 'MÉTODO', descripcion: 'metodoDescripcion' },
-    { name: 'CLASE DE EQUIPO', descripcion: 'claseEquipo' },
-    { name: 'MARCA DEL EQUIPO', descripcion: 'marcaEquipo' },
-    { name: 'NO. SERIE', descripcion: 'numeroSerie' },
-    { name: 'MARCA DEL BANCO', descripcion: 'marcaBanco' },
-    { name: 'UBICACIÓN/SEDE', descripcion: 'ubicacionSede' },
-    { name: 'DOCUMENTACIÓN', descripcion: 'documentacion' },
+    { name: 'Actividad', descripcion: 'actividad' },
+    { name: 'Equipo', descripcion: 'equipo' },
+    { name: 'Marca Equipo', descripcion: 'marcaEquipo' },
+    { name: 'No. Serie', descripcion: 'numSerieEquipo' },
+    { name: 'Marca Banco', descripcion: 'marcaBanco' },
+    { name: 'No. Serie Banco', descripcion: 'numSerieBanco' },
+    { name: 'Software Aplicacion', descripcion: 'software' },
   ];
 
   headersPersonal: headerTable[] = [
-    { name: 'NOMBRE', descripcion: 'nombre' },
-    { name: 'IDENTIFICACIÓN', descripcion: 'identificacion' },
-    { name: 'CARGO', descripcion: 'cargo' },
-    { name: 'DOCUMENTACIÓN', descripcion: 'documentacion' },
+    { name: 'Nombres', descripcion: 'nombre' },
+    { name: 'Identificación', descripcion: 'identificacion' },
+    { name: 'Cargo', descripcion: 'cargo' },
+    { name: 'Experiencia', descripcion: 'experiencia' },
+    { name: 'Formación Académica', descripcion: 'formacionAcademica' },
+    { name: 'Curso Relacionado', descripcion: 'documentacion' },
   ];
 
   headersActividadesPersonal: headerTable[] = [
-    { name: 'MATRIZ', descripcion: 'matrizDescripcion' },
-    { name: 'COMPONENTE', descripcion: 'componenteDescripcion' },
-    { name: 'ACTIVIDAD', descripcion: 'actividadDescripcion' },
-    { name: 'NOMBRE', descripcion: 'nombre' },
-    { name: 'IDENTIFICACIÓN', descripcion: 'identificacion' },
-    { name: 'CARGO', descripcion: 'cargo' },
-    { name: 'DOCUMENTACIÓN', descripcion: 'documentacion' },
+    { name: 'Actividad', descripcion: 'matrizDescripcion' },
+    { name: 'Nombres', descripcion: 'nombre' },
+    { name: 'Número Identificación Autorizado', descripcion: 'identificacion' },
+    { name: 'Cargo', descripcion: 'cargo' },
+    { name: 'Experiencia', descripcion: 'experiencia' },
+    { name: 'Formación Académica', descripcion: 'formacionAcademica' },
+    { name: 'Curso Relacionado', descripcion: 'documentacion' },
   ];
 
   dataVariables: any[] = [];
@@ -156,41 +155,40 @@ export class AlcanceComponent implements OnInit {
   }
 
   getAlcanceAutorizacion() {
-    this.solicitudesSrv
-      .getAlcanceAutorizacion(parseInt(this.idSolicitud))
-      .subscribe((response) => {
-        if (response) {
-          this.dataVariables = response.variables.map((v: any) => ({
-            matrizDescripcion: v.actividad,
-            componenteDescripcion: '',
-            actividadDescripcion: '',
-            metodoDescripcion: '',
-            claseEquipo: v.equipo,
-            marcaEquipo: v.marcaEquipo,
-            numeroSerie: v.numSerieEquipo,
-            marcaBanco: v.marcaBanco,
-            ubicacionSede: v.numSerieBanco,
-            documentacion: v.software,
-          }));
+  this.solicitudesSrv
+    .getAlcanceAutorizacion(parseInt(this.idSolicitud))
+    .subscribe((response) => {
+      if (response) {
+        this.dataVariables = response.variables.map((v: any) => ({
+          actividad: v.actividad,
+          equipo: v.equipo,
+          marcaEquipo: v.marcaEquipo,
+          numSerieEquipo: v.numSerieEquipo,
+          marcaBanco: v.marcaBanco,
+          numSerieBanco: v.numSerieBanco,
+          software: v.software
+        }));
 
-          this.dataPersonal = response.personal.map((p: any) => ({
-            nombre: p.nombres,
-            identificacion: p.identificacion,
-            cargo: p.cargo,
-            documentacion: p.curso,
-          }));
+        this.dataPersonal = response.personal.map((p: any) => ({
+          nombre: p.nombres,
+          identificacion: p.identificacion,
+          cargo: p.cargo,
+          experiencia: p.experiencia,
+          formacionAcademica: p.formacionAcademica,
+          documentacion: p.curso
+        }));
 
-          this.dataActividadesPersonal = response.personal.map((p: any) => ({
-            matrizDescripcion: '',
-            componenteDescripcion: '',
-            actividadDescripcion: '',
-            nombre: p.nombres,
-            identificacion: p.identificacion,
-            cargo: p.cargo,
-            documentacion: p.formacionAcademica,
-          }));
-        }
-      });
+        this.dataActividadesPersonal = response.actividadPersonal.map((p: any) => ({
+          matrizDescripcion: p.nombreActividad,
+          nombre: p.nombres,
+          identificacion: p.identificacion,
+          cargo: p.cargo,
+          experiencia: p.experiencia,
+          formacionAcademica: p.formacionAcademica,
+          documentacion: p.curso
+        }));
+      }
+    });
   }
   
   clearSearch() {
