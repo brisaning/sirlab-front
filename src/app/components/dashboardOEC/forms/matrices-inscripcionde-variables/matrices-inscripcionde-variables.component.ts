@@ -153,7 +153,8 @@ export class MatricesInscripciondeVariablesComponent {
               idTipoSolicitud: this.tipoSolicitud,
               intervaloTrabajo: element.intervaloTrabajo,
               versionMetodo: element.versionMetodo,
-              tipoSolicitud: this.tipoSolicitud == 1 ? 'Acreditación' : 'Autorización'
+              tipoSolicitud: this.tipoSolicitud == 1 ? 'Acreditación' : 'Autorización',
+              equivalencia: element.equivalencia
             };
           });
           this.isLoading = true;
