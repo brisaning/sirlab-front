@@ -66,19 +66,19 @@ export class VariablesAsociadasComponent {
     { name: 'Actividad', descripcion: 'actividad' },
     { name: 'Equipo', descripcion: 'equipo' },
     { name: 'Marca Equipo', descripcion: 'marcaEquipo' },
-    { name: 'No. Serie', descripcion: 'numSerieEquipo' },
+    { name: 'No. Serie', descripcion: 'numeroSerie' },
     { name: 'Marca Banco', descripcion: 'marcaBanco' },
-    { name: 'No. Serie Banco', descripcion: 'numSerieBanco' },
-    { name: 'Software Aplicacion', descripcion: 'software' },
+    { name: 'No. Serie Banco', descripcion: 'serieBanco' },
+    { name: 'Software Aplicacion', descripcion: 'softwareAplicacion' },
   ];
 
   headersPersonal: headerTable[] = [
-    { name: 'Nombres', descripcion: 'nombre' },
-    { name: 'Identificación', descripcion: 'identificacion' },
+    { name: 'Nombres', descripcion: 'nombres' },
+    { name: 'Identificación', descripcion: 'numeroIdentificacion' },
     { name: 'Cargo', descripcion: 'cargo' },
     { name: 'Experiencia', descripcion: 'experiencia' },
-    { name: 'Formación Académica', descripcion: 'formacionAcademica' },
-    { name: 'Curso Relacionado', descripcion: 'documentacion' },
+    { name: 'Formación Académica', descripcion: 'IdFormacionAcademica' },
+    { name: 'Curso Relacionado', descripcion: 'cursoRelacionado' },
   ];  
 
   metodo = 'El método se mostrara después de seleccionar el tipo de actividad a autorizar';

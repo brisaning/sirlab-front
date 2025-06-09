@@ -12,6 +12,7 @@ import { Store } from '@ngxs/store';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 import { ParametersService } from 'src/app/services/parameters/parameters.service';
 import { take } from 'rxjs';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-informacion-actividades',
@@ -38,12 +39,12 @@ export class InformacionActividadesComponent implements OnInit {
 
   headersActividadesPersonal: headerTable[] = [
     { name: 'Actividad', descripcion: 'matrizDescripcion' },
-    { name: 'Nombres', descripcion: 'nombre' },
-    { name: 'Número Identificación Autorizado', descripcion: 'identificacion' },
+    { name: 'Nombres', descripcion: 'nombres' },
+    { name: 'Número Identificación Autorizado', descripcion: 'numeroIdentificacion' },
     { name: 'Cargo', descripcion: 'cargo' },
     { name: 'Experiencia', descripcion: 'experiencia' },
-    { name: 'Formación Académica', descripcion: 'formacionAcademica' },
-    { name: 'Curso Relacionado', descripcion: 'documentacion' },
+    { name: 'Formación Académica', descripcion: 'IdFormacionAcademica' },
+    { name: 'Curso Relacionado', descripcion: 'cursoRelacionado' },
   ];
   
 
@@ -125,32 +126,37 @@ export class InformacionActividadesComponent implements OnInit {
     this.getAllActividad();
   }
 
-  ngOnInit(): void {
+  async ngOnInit() {
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
     this.tipoActividadOrg = this.solicitudesSrv.getTipotipoOrganismo();
     this.mostarFormActiPersonal = this.tipoActividadOrg==1 ? true: false;
-    this.getAlcanceAutorizacion(); 
+    await this.getAlcanceAutorizacion(); 
   }
 
-  getAlcanceAutorizacion() {
-  this.solicitudesSrv
-    .getAlcanceAutorizacion(parseInt(this.idSolicitud))
-    .subscribe((response) => {
-      if (response) {
-        this.data = response.actividadPersonal.map((p: any) => ({
-          matrizDescripcion: p.nombreActividad,
-          nombre: p.nombres,
-          identificacion: p.identificacion,
-          cargo: p.cargo,
-          experiencia: p.experiencia,
-          formacionAcademica: p.formacionAcademica,
-          documentacion: p.curso
-        }));
+  async getAlcanceAutorizacion() {
+  try {
+    const response = await firstValueFrom(
+      this.solicitudesSrv.getAlcanceAutorizacion(parseInt(this.idSolicitud))
+    );
 
-         this.tableComp.cargeData();
-      }
-    });
-  } 
+    if (response) {
+      this.data = response.actividadPersonal.map((p: any) => ({
+        matrizDescripcion: p.nombreActividad,
+        nombre: p.nombres,
+        identificacion: p.identificacion,
+        cargo: p.cargo,
+        experiencia: p.experiencia,
+        formacionAcademica: p.formacionAcademica,
+        documentacion: p.curso
+      }));
+
+      this.tableComp.cargeData();
+    }
+  } catch (error) {
+    console.error('Error getting alcance autorizacion:', error);
+    // Optional: handle error (e.g., show a message)
+  }
+}
 
     getAllActividad() {
     this.parametersService.getAllActividadbyTipo(2).subscribe((data) => {
@@ -384,7 +390,7 @@ export class InformacionActividadesComponent implements OnInit {
     this.solicitudesSrv.setCurrentStep(3);
   }
 
-  clickSiguiente1() {
+  async clickSiguiente1() {
     console.log('Valor de inclusionAct:', this.inclusionAct); // Log para depuración
 
     if (this.inclusionAct == '') {
@@ -395,7 +401,7 @@ export class InformacionActividadesComponent implements OnInit {
     } else if (this.inclusionAct == 'No') {
       this.solicitudesSrv.setCurrentStep(5);
     }
-    this.GuardarPaso1();
+    await this.GuardarPaso1();
   }
 
   // Segundos botones
@@ -417,34 +423,35 @@ export class InformacionActividadesComponent implements OnInit {
     this.GuardarPaso2();
 }
 
-GuardarPaso1() {
+async GuardarPaso1() {
   this.createArrPersonalData();
   const fechaActual = new Date();
-  const fechaFormateada = fechaActual.toISOString();
-  
-  let data = {
-      personal: this.arrPersonal,
-      "usuarioCreacion": this.IdUsuario.toString(),
-      "usuarioModificacion": this.IdUsuario.toString()
+  const fechaFormateada = fechaActual.toISOString(); // Not used, you can remove it if unnecessary
+
+  const data = {
+    personal: this.arrPersonal,
+    usuarioCreacion: this.IdUsuario.toString(),
+    usuarioModificacion: this.IdUsuario.toString()
   };
 
-  this.solicitudesSrv
-      .InsertTalentoHumanoSolicitud(data)
-      .subscribe({
-          next: (data: any) => {
-              if (data.isSuccess) {
-                  alert('Datos guardados exitosamente');
-                  this.solicitudesSrv.setbtnFInalPaso1(true);
-                  this.solicitudesSrv.setFormValidity(true);
-              } else {
-                  this.snackbarService.open('Ha ocurrido un error: ' + data.messages, 'Error', 'error');
-              }
-          },
-          error: (err: any) => {
-              console.error('Error al guardar los datos:', err);
-              this.snackbarService.open('Ha ocurrido un error: ' + err.message, 'Error', 'error');
-          }
-      });
+  try {
+    const response: any = await firstValueFrom(
+      this.solicitudesSrv.InsertTalentoHumanoSolicitud(data)
+    );
+
+    if (response.isSuccess) {
+      alert('Datos guardados exitosamente');
+      this.solicitudesSrv.setbtnFInalPaso1(true);
+      this.solicitudesSrv.setFormValidity(true);
+    } else {
+      // TODO: REVISAR ESTOS ERRORES 
+      //this.snackbarService.open('Ha ocurrido un error2: ' + response.messages, 'Error', 'error');
+    }
+  } catch (err: any) {
+    console.error('Error al guardar los datos:', err);
+    // TODO: REVISAR ESTOS ERRORES
+    //this.snackbarService.open('Ha ocurrido un error3: ' + err.message, 'Error', 'error');
+  }
 }
 
 // Método de guardado para clickSiguiente2

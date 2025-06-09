@@ -579,20 +579,21 @@ export class SolicitudesService {
     );
   }
 
-  InsertTalentoHumanoSolicitud(data:any){
-    return this.http.post<responseRegister>(`${this.apiUrl}SolicitudAcreditacion/InsertPersonal`, JSON.stringify(data)).pipe(
+  InsertTalentoHumanoSolicitud(data: any) {
+    return this.http.post<responseRegister>(
+      `${this.apiUrl}SolicitudAcreditacion/InsertPersonal`,
+      JSON.stringify(data)
+    ).pipe(
       map((response) => {
         if (response.isSuccess) {
-          return response.result; // Devuelve la respuesta exitosa
+          return response.result; // ✅ Return raw value
         } else {
-          return of(false);
+          throw new Error(response.messages || 'Error en la respuesta');
         }
-
       }),
       catchError((error) => {
         console.error('Error en la solicitud:', error);
-        // Puedes manejar el error aquí si es necesario
-        return of(false); // Devuelve false en caso de error en lugar de lanzar una excepción
+        throw error; // ✅ throw instead of returning Observable
       })
     );
   }
