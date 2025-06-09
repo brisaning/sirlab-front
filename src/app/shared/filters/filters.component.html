@@ -1,82 +1,107 @@
 <div id="divBtnCotizarMatriz">
-    <button mat-raised-button id="btnFiltroMatriz" (click)="onClickFilter($event)">
-        <mat-icon>filter_alt</mat-icon> FILTRAR BÚSQUEDA
-    </button>
+  <button mat-raised-button id="btnFiltroMatriz" (click)="onClickFilter($event)">
+    <mat-icon>filter_alt</mat-icon> FILTRAR BÚSQUEDA
+  </button>
 </div>
+
 <div class="div-filtros" *ngIf="showFilters">
-    <mat-grid-list cols="5" rowHeight="50px">
-        <mat-grid-tile [colspan]="1" [rowspan]="1">
-            <mat-form-field class="select-field">
-                <mat-select disableOptionCentering placeholder="Matriz" [(ngModel)]="selectedMatriz"
-                    (ngModelChange)="onOptionMatrizChange($event)" (click)="onOptionMatrizChange($event)">
-                    <mat-option *ngFor="let option of options_matriz" value="{{ option.idMatriz }}">{{
-                        option.descripcion }}</mat-option>
-                </mat-select>
-            </mat-form-field>
-        </mat-grid-tile>
-        <mat-grid-tile [colspan]="1" [rowspan]="1">
-            <mat-form-field class="select-field">
-                <mat-select disableOptionCentering placeholder="Componente" [(ngModel)]="selectedComponent"
-                    (ngModelChange)="onOptionComponentChange($event)" (click)="onOptionComponentChange($event)">
-                    <mat-option *ngFor="let option of options_componente" value="{{ option.idComponente }}">{{
-                        option.descripcion }}</mat-option>
-                </mat-select>
-            </mat-form-field>
-        </mat-grid-tile>
-        <mat-grid-tile [colspan]="1" [rowspan]="1">
-            <mat-form-field class="select-field">
-                <mat-select disableOptionCentering placeholder="Actividad" [(ngModel)]="selectedActividad"
-                    (ngModelChange)="onOptionActividadChange($event)" (click)="onOptionActividadChange($event)">
-                    <mat-option *ngFor="let option of options_actividad"
-                        value="{{ option.idActividad }}">{{option.descripcion}}</mat-option>
-                </mat-select>
-            </mat-form-field>
-        </mat-grid-tile>
-        <mat-grid-tile [colspan]="1" [rowspan]="1">
-            <mat-form-field class="select-field">
-                <mat-select disableOptionCentering placeholder="Grupo" [(ngModel)]="selectedGrupo"
-                    (ngModelChange)="onOptionGrupoChange($event)" (click)="onOptionGrupoChange($event)">
-                    <mat-option *ngFor="let option of options_grupo"
-                        value="{{ option.idGrupo }}">{{option.descripcion}}</mat-option>
-                </mat-select>
-            </mat-form-field>
-        </mat-grid-tile>
-        <mat-grid-tile [colspan]="1" [rowspan]="1">
-            <mat-form-field class="select-field">
-                <mat-select disableOptionCentering placeholder="Variable" [(ngModel)]="selectedVariable"
-                    (ngModelChange)="onOptionVariableChange($event)" (click)="onOptionVariableChange($event)">
-                    <mat-option *ngFor="let option of options_variable"
-                        value="{{ option.idVariable }}">{{option.descripcion}}</mat-option>
-                </mat-select>
-            </mat-form-field>
-        </mat-grid-tile>
-        <mat-grid-tile [colspan]="1" [rowspan]="2">
-            <mat-form-field class="select-field">
-                <mat-select disableOptionCentering placeholder="Técnica" [(ngModel)]="selectedTecnica"
-                    (ngModelChange)="onOptionTecnicaChange($event)" (click)="onOptionTecnicaChange($event)">
-                    <mat-option *ngFor="let option of options_tecnica"
-                        value="{{ option.idTecnica }}">{{option.descripcion}}</mat-option>
-                </mat-select>
-            </mat-form-field>
-        </mat-grid-tile>
-        <mat-grid-tile [colspan]="1" [rowspan]="2">
-            <mat-form-field class="select-field">
-                <mat-select disableOptionCentering placeholder="Método" [(ngModel)]="selectedMetodo"
-                    (ngModelChange)="onOptionMetodoChange($event)" (click)="onOptionMetodoChange($event)">
-                    <mat-option *ngFor="let option of options_metodo"
-                        value="{{ option.idMetodo }}">{{option.descripcion}}</mat-option>
-                </mat-select>
-            </mat-form-field>
-        </mat-grid-tile>
-        <mat-grid-tile [colspan]="1" [rowspan]="2"> </mat-grid-tile>
-        <mat-grid-tile [colspan]="1" [rowspan]="2"> </mat-grid-tile>
-        <mat-grid-tile [colspan]="1" [rowspan]="2">
-            <button mat-raised-button color="primary" id="btnLimpiar" (click)="cleanFilters()">
-                Limpiar
-            </button>
-            <button mat-raised-button color="primary" id="btnBuscar" (click)="onClickBuscar()">
-                Buscar
-            </button>
-        </mat-grid-tile>
-    </mat-grid-list>
+  <mat-grid-list cols="5" rowHeight="50px">
+    <!-- MATRIZ -->
+    <mat-grid-tile [colspan]="1" [rowspan]="1">
+      <mat-form-field class="select-field">
+        <mat-select disableOptionCentering placeholder="Matriz" [(ngModel)]="selectedMatriz"
+          (ngModelChange)="onOptionMatrizChange($event)">
+          <mat-option *ngFor="let option of options_matriz" [value]="option.idMatriz">
+            {{ option.descripcion }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </mat-grid-tile>
+
+    <!-- COMPONENTE -->
+    <mat-grid-tile [colspan]="1" [rowspan]="1">
+      <mat-form-field class="select-field">
+        <mat-select disableOptionCentering placeholder="Componente" [(ngModel)]="selectedComponent"
+          (ngModelChange)="onOptionComponentChange($event)">
+          <mat-option *ngFor="let option of options_componente" [value]="option.idComponente">
+            {{ option.descripcion }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </mat-grid-tile>
+
+    <!-- ACTIVIDAD -->
+    <mat-grid-tile [colspan]="1" [rowspan]="1">
+      <mat-form-field class="select-field">
+        <mat-select disableOptionCentering placeholder="Actividad" [(ngModel)]="selectedActividad"
+          (ngModelChange)="onOptionActividadChange($event)">
+          <mat-option *ngFor="let option of options_actividad" [value]="option.idActividad">
+            {{ option.descripcion }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </mat-grid-tile>
+
+    <!-- GRUPO -->
+    <mat-grid-tile [colspan]="1" [rowspan]="1">
+      <mat-form-field class="select-field">
+        <mat-select disableOptionCentering placeholder="Grupo" [(ngModel)]="selectedGrupo"
+          (ngModelChange)="onOptionGrupoChange($event)">
+          <mat-option *ngFor="let option of options_grupo" [value]="option.idGrupo">
+            {{ option.descripcion }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </mat-grid-tile>
+
+    <!-- VARIABLE -->
+    <mat-grid-tile [colspan]="1" [rowspan]="1">
+      <mat-form-field class="select-field">
+        <mat-select disableOptionCentering placeholder="Variable" [(ngModel)]="selectedVariable"
+          (ngModelChange)="onOptionVariableChange($event)">
+          <mat-option *ngFor="let option of options_variable" [value]="option.idVariable">
+            {{ option.descripcion }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </mat-grid-tile>
+
+    <!-- TÉCNICA -->
+    <mat-grid-tile [colspan]="1" [rowspan]="2">
+      <mat-form-field class="select-field">
+        <mat-select disableOptionCentering placeholder="Técnica" [(ngModel)]="selectedTecnica"
+          (ngModelChange)="onOptionTecnicaChange($event)">
+          <mat-option *ngFor="let option of options_tecnica" [value]="option.idTecnica">
+            {{ option.descripcion }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </mat-grid-tile>
+
+    <!-- MÉTODO -->
+    <mat-grid-tile [colspan]="1" [rowspan]="2">
+      <mat-form-field class="select-field">
+        <mat-select disableOptionCentering placeholder="Método" [(ngModel)]="selectedMetodo"
+          (ngModelChange)="onOptionMetodoChange($event)">
+          <mat-option *ngFor="let option of options_metodo" [value]="option.idMetodo">
+            {{ option.descripcion }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </mat-grid-tile>
+
+    <!-- ESPACIOS VACÍOS -->
+    <mat-grid-tile [colspan]="1" [rowspan]="2"> </mat-grid-tile>
+    <mat-grid-tile [colspan]="1" [rowspan]="2"> </mat-grid-tile>
+
+    <!-- BOTONES -->
+    <mat-grid-tile [colspan]="1" [rowspan]="2">
+      <button mat-raised-button color="primary" id="btnLimpiar" (click)="cleanFilters()">
+        Limpiar
+      </button>
+      <button mat-raised-button color="primary" id="btnBuscar" (click)="onClickBuscar()">
+        Buscar
+      </button>
+    </mat-grid-tile>
+  </mat-grid-list>
 </div>

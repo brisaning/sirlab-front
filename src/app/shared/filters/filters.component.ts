@@ -73,7 +73,8 @@ export class FiltersComponent {
           idTipoSolicitud: this.tipoSolicitud,
           intervaloTrabajo: element.intervaloTrabajo,
           versionMetodo: element.versionMetodo,
-          tipoSolicitud: this.tipoSolicitud == 1 ? 'Acreditación' : 'Autorización'
+          tipoSolicitud: this.tipoSolicitud == 1 ? 'Acreditación' : 'Autorización',
+          equivalencia: element.equivalencia
         }));
       }
     });

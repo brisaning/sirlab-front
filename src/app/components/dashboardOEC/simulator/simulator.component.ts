@@ -2,7 +2,13 @@ import { Component, ViewChild, OnInit, TemplateRef } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
 import { Action } from './../../../core/const/action';
 import { headerTable, actionTable } from 'src/app/core/models/general.model';
-import { ParametroAcreditacion, Equipos, Actividades, ApiResponseAcreditacion, ApiResponseAutorizacion } from '../../../models/parameters';
+import {
+  ParametroAcreditacion,
+  Equipos,
+  Actividades,
+  ApiResponseAcreditacion,
+  ApiResponseAutorizacion,
+} from '../../../models/parameters';
 import { ParametersService } from '../../../services/parameters/parameters.service';
 import { DataService } from 'src/app/services/common/data.service';
 import { SimulatorService } from 'src/app/services/simulator/simulator.service';
@@ -84,7 +90,7 @@ export class SimulatorComponent implements OnInit {
   headersAutorizacion2: headerTable[] = [
     { name: 'MATRIZ', descripcion: 'matriz' },
     { name: 'COMPONENTE', descripcion: 'componente' },
-    { name: 'ACTIVIDAD REALIZADA', descripcion: 'actividad' }
+    { name: 'ACTIVIDAD REALIZADA', descripcion: 'actividad' },
   ];
 
   actions: actionTable[] = [{ icon: 'add_circle', id: 1, msg: 'Añadir' }];
@@ -110,20 +116,19 @@ export class SimulatorComponent implements OnInit {
   ];
 
   options_tipo_org: any[] = [];
-  ciudadesRadioCero: { ciudad: string, departamento: string }[] = [];
+  ciudadesRadioCero: { ciudad: string; departamento: string }[] = [];
 
   constructor(
     private parametersService: ParametersService,
     private simulatorService: SimulatorService,
     private dialogService: DialogService,
     private dataService: DataService
-  ) {
-  }
+  ) {}
 
   ngOnInit() {
     this.getAllTipoOrganizaciones();
-    this.getCiudadesRadio(); 
-  
+    this.getCiudadesRadio();
+
     this.days.valueChanges.subscribe(() => {
       if (this.allowAutoCostUpdate) {
         this.updateCost();
@@ -153,7 +158,6 @@ export class SimulatorComponent implements OnInit {
   }
 
   getParameters() {
-
     this.parametersService
       .getAllParametros()
       .subscribe((response: ApiResponseAcreditacion) => {
@@ -178,7 +182,8 @@ export class SimulatorComponent implements OnInit {
               tipoLugar: this.selectedLocation,
               idTipoSolicitud: element.idTecnica,
               intervaloTrabajo: element.intervaloTrabajo,
-              versionMetodo: element.versionMetodo
+              versionMetodo: element.versionMetodo,
+              equivalencia: element.equivalencia,
             };
           });
           this.isLoading = true;
@@ -187,19 +192,21 @@ export class SimulatorComponent implements OnInit {
   }
 
   getParametersAut() {
-    this.simulatorService.getAllParametrosAutor(this.idTipoOrganizacion).subscribe((response: ApiResponseAutorizacion) => {
-      if (response.result.equipos) {
-        this.parametersAut = response.result.equipos;
-        this.parametersAut2 = response.result.actividades;
-        this.isLoading = true;
-      }
-    })
+    this.simulatorService
+      .getAllParametrosAutor(this.idTipoOrganizacion)
+      .subscribe((response: ApiResponseAutorizacion) => {
+        if (response.result.equipos) {
+          this.parametersAut = response.result.equipos;
+          this.parametersAut2 = response.result.actividades;
+          this.isLoading = true;
+        }
+      });
   }
 
   getCiudadesRadio() {
     this.simulatorService.getCiudadesRadio().subscribe(
       (data) => {
-        this.ciudadesRadioCero = data; 
+        this.ciudadesRadioCero = data;
       },
       (error) => {
         console.error('Error al obtener las ciudades:', error);
@@ -208,7 +215,7 @@ export class SimulatorComponent implements OnInit {
   }
 
   onOptionTipoSolicitudChange(event: any) {
-    this.days.reset(); 
+    this.days.reset();
     this.msnErrorDays = '';
     this.allowAutoCostUpdate = false;
 
@@ -222,59 +229,41 @@ export class SimulatorComponent implements OnInit {
     this.showAviso = true; // Mostrar el aviso cuando se cambia la opción
   }
 
-  onOptionTipoCotizacionChange(event: any) {
-    this.allowAutoCostUpdate = false; 
-  
-    if (event !== 'suboption3' && event !== 'suboption5') {
+  onOptionTipoCotizacionChange(event: string): void {
+    this.allowAutoCostUpdate = false;
+    this.selectedOptionTipoCotizacion = event;
+
+    const isCotizador = event === 'suboption3' || event === 'suboption5';
+    const isMatriz =
+      event === 'suboption4' && this.selectedOptionTipoSolicitud === 'option1';
+    const isAcred =
+      event === 'suboption4' && this.selectedOptionTipoSolicitud === 'option2';
+
+    // Reset campos si no es cotizador
+    if (!isCotizador) {
       this.days.reset();
       this.cost = 0;
     }
-  
-    if (
-      event !== 'suboption3' ||
-      event !== 'suboption4' ||
-      event !== 'suboption5' ||
-      event !== 'suboption6'
-    ) {
-      this.showCotizador = false;
-      this.showTableMatriz = false;
-      this.showTablesAcred = false;
-    }
-  
-    if (event === 'suboption3' || event === 'suboption5') {
-      this.selectedOptionTipoCotizacion = event;
-      this.showCotizador = true;
-      this.showTableMatriz = false;
-      this.showTablesAcred = false;
-      this.showFondo = false;
-    }
-  
-    if (event === 'suboption4' && this.selectedOptionTipoSolicitud === 'option1') {
+
+    // Lógica de visibilidad
+    this.showCotizador = isCotizador;
+    this.showTableMatriz = isMatriz;
+    this.showTablesAcred = isAcred;
+    this.showFondo = false;
+
+    // Cargar parámetros si es necesario
+    if (isMatriz || isAcred) {
       this.getParameters();
-      this.selectedOptionTipoCotizacion = event;
-      this.showCotizador = false;
-      this.showTablesAcred = false;
-      this.showTableMatriz = true;
-      this.showFondo = false;
-    }
-  
-    if (event === 'suboption4' && this.selectedOptionTipoSolicitud === 'option2') {
-      this.getParameters();
-      this.selectedOptionTipoCotizacion = event;
-      this.showCotizador = false;
-      this.showTableMatriz = false;
-      this.showTablesAcred = true;
-      this.showFondo = false;
     }
   }
-  
+
   handleAction(event: any) {
     if (Action.create === event.action) {
       this.parametersAdd.push(event.element);
       this.showTableMatrizAdd = true;
     }
     if (Action.delete === event.action) {
-      this.parametersAdd = this.parametersAdd.filter(e => e != event.element);
+      this.parametersAdd = this.parametersAdd.filter((e) => e != event.element);
     }
   }
 
@@ -284,7 +273,9 @@ export class SimulatorComponent implements OnInit {
       this.showTableMatrizAdd = true;
     }
     if (Action.delete === event.action) {
-      this.elementActividad = this.elementActividad.filter(e => e != event.element);
+      this.elementActividad = this.elementActividad.filter(
+        (e) => e != event.element
+      );
     }
   }
 
@@ -294,10 +285,10 @@ export class SimulatorComponent implements OnInit {
       this.cost = 0;
       return;
     }
-  
+
     this.msnErrorDays = '';
-    this.allowAutoCostUpdate = true; 
-  
+    this.allowAutoCostUpdate = true;
+
     this.simulatorService
       .getXdays(this.days.value, location)
       .subscribe((response: any) => {
@@ -325,7 +316,6 @@ export class SimulatorComponent implements OnInit {
 
   // Método para enviar datos al servidor
   sendSimuladorPorMatrizAcreditacion() {
-
     this.updateTipoLugar();
     const datos = this.parametersAdd;
 
@@ -344,27 +334,24 @@ export class SimulatorComponent implements OnInit {
   }
 
   updateTipoLugar() {
-
     this.parametersAdd = this.parametersAdd.map((item) => {
       return {
-        ...item, 
+        ...item,
         tipoLugar: this.selectedLocation,
       };
     });
-  
   }
-  
 
   deleteItem(item: any) {
-    this.parametersAdd = this.parametersAdd.filter(e => e != item);
+    this.parametersAdd = this.parametersAdd.filter((e) => e != item);
   }
 
   deleteItemEquipo(item: any) {
-    this.elementsEquipos = this.elementsEquipos.filter(e => e != item);
+    this.elementsEquipos = this.elementsEquipos.filter((e) => e != item);
   }
 
   deleteItemActividad(item: any) {
-    this.elementActividad = this.elementActividad.filter(e => e != item);
+    this.elementActividad = this.elementActividad.filter((e) => e != item);
   }
 
   // Método para enviar datos al servidor
@@ -373,8 +360,8 @@ export class SimulatorComponent implements OnInit {
       idtipoOrganizacion: this.idTipoOrganizacion,
       tipoLugar: this.selectedLocation,
       equipos: this.elementsEquipos,
-      actividades: this.elementActividad
-    }
+      actividades: this.elementActividad,
+    };
     this.simulatorService.setSimuladorPorMatrizAutoriacion(datos).subscribe(
       (respuesta: any) => {
         this.cantParameters = respuesta.result.cantidad;
@@ -389,7 +376,6 @@ export class SimulatorComponent implements OnInit {
     );
   }
 
-
   openDialogWithTemplate(
     templateSelect: TemplateRef<any>,
     height = '540px',
@@ -401,8 +387,7 @@ export class SimulatorComponent implements OnInit {
       width
     );
 
-    this.matDialogRef.afterClosed().subscribe((res) => {
-    });
+    this.matDialogRef.afterClosed().subscribe((res) => {});
   }
 
   updateCost() {
@@ -411,7 +396,7 @@ export class SimulatorComponent implements OnInit {
       this.cost = 0;
       return;
     }
-  
+
     this.msnErrorDays = '';
     this.simulatorService
       .getXdays(this.days.value, this.selectedLocation)
@@ -421,7 +406,7 @@ export class SimulatorComponent implements OnInit {
         }
       });
   }
-  
+
   onLocationChange() {
     this.updateCost(); // Recalcula el costo cuando cambia la ubicación
   }
