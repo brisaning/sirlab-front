@@ -21,14 +21,14 @@
                         </mat-form-field>
                     </p>
                      <!-- reCAPTCHA -->
-                     <section class="mb-4" *ngIf="recaptchaSiteKey !== ''">
+                    <!--<section class="mb-4" *ngIf="recaptchaSiteKey !== ''">
                         <re-captcha [siteKey]="recaptchaSiteKey" (resolved)="onCaptchaResolved($event)"></re-captcha>
                         <div>
                             <mat-error *ngIf="preregisterForm.get('recaptcha')?.hasError('required')">
                                 Debe completar el reCAPTCHA
                             </mat-error>
                         </div>
-                    </section>
+                    </section>-->
                     <button mat-stroked-button class="btncolorGreenSirlab" type="submit">Continuar</button>
                 </form>
                 <div class="mt-2">

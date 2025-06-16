@@ -52,10 +52,10 @@ export class ForgotPasswordComponent implements OnInit {
   }
 
   onSubmit() {
-    if (this.loginForm.invalid) {
-      this.snackbarService.open('Complete el formulario y la validación del reCAPTCHA', 'Error', 'error');
-      return;
-    }
+    //if (this.loginForm.invalid) {
+    //  this.snackbarService.open('Complete el formulario y la validación del reCAPTCHA', 'Error', 'error');
+    //  return;
+    //}
 
     this.authSvc.remenber(this.loginForm.value.email).subscribe(
       (data: any) => {

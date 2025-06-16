@@ -50,10 +50,10 @@ export class PreregisterComponent implements OnInit {
   }
 
   onSubmit() {
-    if (this.preregisterForm.invalid) {
-      this.snackbarService.open('Complete el formulario y la validación del reCAPTCHA', 'Error', 'error');
-      return;
-    }
+   //if (this.preregisterForm.invalid) {
+   //   this.snackbarService.open('Complete el formulario y la validación del reCAPTCHA', 'Error', 'error');
+   //   return;
+   // }
 
     this.authSvc.preregister(this.preregisterForm.value.email).subscribe((data: any) => {
       if (data.isSuccess) {
