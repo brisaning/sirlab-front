@@ -408,6 +408,7 @@ export class GestiondocComponent {
   }
 
   getUsuariosReenviar() {
+    alert('Estamos consultando los usuarios a reenviar, espera unos 5 a 10 segundos');
     this.docManagementService.getUsuariosReenviar(this.idActividad, this.idRol, this.idEstado, this.idestadoNuevo,this.idSolicitud).subscribe((response: responseHttp) => {
       this.options_usuarios_reenviar = response.result;
     })
@@ -523,7 +524,9 @@ export class GestiondocComponent {
         estadosNuevos: this.options_estados_nuevos,
         agenda: this.agendaTable
       };
-
+      if(this.idestadoNuevo == 4){
+        datos.documentosOrfeo = datos.documentosOrfeo.length >= 1 ? [datos.documentosOrfeo[0]] : [];
+      }
       this.docManagementService.grabaWorkFlow(datos).subscribe({
         next: (respuesta: any) => {
           if (respuesta.messages = 'Proceso realizado éxitosamente.') {
