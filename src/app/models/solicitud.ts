@@ -45,6 +45,7 @@ export interface Solicitud {
     estado: string;
     nit: string;
     idSolicitudAcreditacion: string;
+    nombreUsuarioEvaluador: string;
 }
 
 export interface Documentos {

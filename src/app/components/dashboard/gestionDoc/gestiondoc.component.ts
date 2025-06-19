@@ -522,10 +522,16 @@ export class GestiondocComponent {
         documentosOrfeo: this.documentosdeOrfeoTable,
         usuariosReenviar: selectedValues,
         estadosNuevos: this.options_estados_nuevos,
-        agenda: this.agendaTable
+        agenda: this.agendaTable,
+        idUsuarioEvaluador: 0
       };
+      // SOLICITUD NEGADA
       if(this.idestadoNuevo == 4){
         datos.documentosOrfeo = datos.documentosOrfeo.length >= 1 ? [datos.documentosOrfeo[0]] : [];
+      }
+      // REVIISON DE DOCUMENTACION
+      if(this.idestadoNuevo == 2 && selectedValues && selectedValues.length >= 1){
+        datos.idUsuarioEvaluador = selectedValues[0].idUsuario;
       }
       this.docManagementService.grabaWorkFlow(datos).subscribe({
         next: (respuesta: any) => {
