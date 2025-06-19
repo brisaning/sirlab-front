@@ -529,6 +529,10 @@ export class GestiondocComponent {
       if(this.idestadoNuevo == 4){
         datos.documentosOrfeo = datos.documentosOrfeo.length >= 1 ? [datos.documentosOrfeo[0]] : [];
       }
+      // SOLICITUD DEVUELTA
+      if(this.idestadoNuevo == 36){
+        datos.documentosOrfeo = [];
+      }
       // REVIISON DE DOCUMENTACION
       if(this.idestadoNuevo == 2 && selectedValues && selectedValues.length >= 1){
         datos.idUsuarioEvaluador = selectedValues[0].idUsuario;
