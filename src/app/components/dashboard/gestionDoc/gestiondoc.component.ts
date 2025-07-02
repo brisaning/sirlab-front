@@ -408,10 +408,15 @@ export class GestiondocComponent {
   }
 
   getUsuariosReenviar() {
-    alert('Estamos consultando los usuarios a reenviar, espera unos 5 a 10 segundos');
+    //alert('Estamos consultando los usuarios a reenviar, espera unos 5 a 10 segundos');
     this.docManagementService.getUsuariosReenviar(this.idActividad, this.idRol, this.idEstado, this.idestadoNuevo,this.idSolicitud).subscribe((response: responseHttp) => {
       this.options_usuarios_reenviar = response.result;
     })
+    this.docManagementService.getDocumentosOrFeoByStatus(this.idestadoNuevo).subscribe((response: responseHttp) => {
+      this.documentosdeOrfeoTable = response.result;
+      this.cdr.detectChanges();
+    })
+    
   }
 
   // Función para manejar el clic en un checkbox

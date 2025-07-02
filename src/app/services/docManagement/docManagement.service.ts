@@ -52,6 +52,16 @@ export class DocManagementService {
       );
   }
 
+  getDocumentosOrFeoByStatus(data: any) {
+    return this.http
+      .get<responseHttp>(`${this.apiUrl}FlujoTrabajo/GetDocumentosOrFeoByStatus/${data}`)
+      .pipe(
+        map((dataResult) => {
+          return dataResult;
+        })
+      );
+  }
+
   buscaUltimaFecha(fechaIni: string, cantidadDias: number) {
     return this.http
       .get<responseDate>(`${this.apiUrl}FlujoTrabajo/BuscaUltimaFecha/${fechaIni}/${cantidadDias}`)
