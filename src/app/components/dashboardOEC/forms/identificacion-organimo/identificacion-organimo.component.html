@@ -80,13 +80,11 @@
                             <mat-form-field appearance="outline">
                                 <mat-label>Actividad {{ i }}</mat-label>
                                 <mat-select disableOptionCentering formControlName="idActividad">
-                                    <mat-option *ngFor="let act of typeActividad" [value]="act.idActividad">
+                                    <mat-option *ngFor="let act of typeActividadesOrganizacion" [value]="act.idActividadesOrganizacion">
                                         {{act.descripcion}}
                                     </mat-option>
                                 </mat-select>
-                                <mat-error *ngIf="organizacionForm.get('idActividad')?.hasError('required')">
-                                    Campo requerido
-                                </mat-error>
+                                
                             </mat-form-field>
                         </div>
                         <div class="col-1" *ngIf="i > 0">

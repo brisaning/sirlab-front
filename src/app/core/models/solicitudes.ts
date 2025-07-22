@@ -59,6 +59,17 @@ export interface tipoOrganiList {
   result: tipoOrganiListResult[]
 }
 
+export interface tipoActividadesiList {
+  isSuccess: true,
+  messages: "Proceso realizado éxitosamente",
+  result: tipoActividadesListResult[]
+}
+
+export interface tipoActividadesListResult {
+  idActividadesOrganizacion: number,
+  descripcion: string,
+}
+
 export interface tipoOrganiListResult {
   idTipoOrganizacion: number,
   descripcion: string,

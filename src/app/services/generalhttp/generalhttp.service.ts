@@ -4,7 +4,8 @@ import { catchError, map, of } from 'rxjs';
 import { environment } from 'src/app/environment/environment';
 import { ReposeAllCities, ResponseTypeQuejas } from 'src/app/core/models/general.model';
 import { responseHttp } from 'src/app/core/models/admin.model';
-import { tipoOrganiList } from 'src/app/core/models/solicitudes';
+import { tipoOrganiList, tipoActividadesiList, tipoActividadesListResult } from 'src/app/core/models/solicitudes';
+import { firstValueFrom } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -86,6 +87,24 @@ export class GeneralhttpService {
         return of(undefined); // Otra forma de devolver undefined en caso de error
       })
     );
+  }
+
+  async GetAllActividadesOrganizaciones(): Promise<tipoActividadesListResult[] | undefined> {
+    try {
+      const result: tipoActividadesiList = await firstValueFrom(
+        this.http.get<tipoActividadesiList>(`${this.ApiSolicitud}ActividadesOrganizacion/GetAllActividadesOrganizaciones`)
+      );
+
+      if (result.isSuccess) {
+        return result.result;
+      } else {
+        console.error(result.messages);
+        return undefined; // or return [];
+      }
+    } catch (error) {
+      console.error(error);
+      return undefined;
+    }
   }
 
   getCiudadByDeptoId(id:number) {

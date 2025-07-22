@@ -35,6 +35,11 @@ export interface Actividades {
   descripcion: string,
 }
 
+export interface ActividadesOrganizaciones {
+  idActividadesOrganizacion: number,
+  descripcion: string,
+}
+
 export interface Equipos {
   idClaseEquipo: number,
   descripcion: string

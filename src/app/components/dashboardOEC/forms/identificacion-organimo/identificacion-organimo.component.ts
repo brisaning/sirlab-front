@@ -10,7 +10,7 @@ import {
   FormArray,
 } from '@angular/forms';
 import { Router } from '@angular/router';
-import { Cities, Actividades } from 'src/app/core/models/general.model';
+import { Cities, Actividades, ActividadesOrganizaciones } from 'src/app/core/models/general.model';
 import { SolicitudesService } from 'src/app/services/oec/solicitudes/solicitudes.service';
 import { authsState } from 'src/app/state/auth/auth.state';
 import { Store } from '@ngxs/store';
@@ -77,6 +77,23 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
   tipoOrganiList: tipoOrganiListResult[] = [];
   typeActividad: Actividades[] = [];
+  typeActividadesOrganizacion: ActividadesOrganizaciones[] = [
+    {
+      idActividadesOrganizacion: 0,
+      descripcion: 'Evaluación de gases de escape de vehículos ciclo Otto'
+    },
+    {
+      idActividadesOrganizacion: 1,
+      descripcion: 'Evaluación de emisiones de escape de humo generadas por fuentes móviles ciclo diesel'
+    },
+    {
+      idActividadesOrganizacion: 2,
+      descripcion: 'Evaluación de gases de escape de motocicletas 4 tiempos'
+    },
+    {
+      idActividadesOrganizacion: 3,
+      descripcion: 'Evaluación de gases de escape de motocicletas 2 tiempos'
+    }];
 
   commonValidators = [
     Validators.required,
@@ -332,6 +349,10 @@ export class IdentificacionOrganimoComponent implements OnInit {
     this.tipoOrganiList = data;
   }
 
+  handleActividadesOrganizacionResponse(data: any): void {
+    this.typeActividadesOrganizacion = data;
+  }
+
   obtenerOrganizacion() {
     const userId = this.isAuthenticated.result?.idUser;
 
@@ -514,8 +535,15 @@ export class IdentificacionOrganimoComponent implements OnInit {
     });
   }
 
-  changeAct(element: any) {
+  async changeAct(element: any) {
     this.solicitudService.setTipotipoOrganismo(element.value);
+    var datosactividades = await this.gnralSrv.GetAllActividadesOrganizaciones();
+    if(!datosactividades){
+      this.snackbarService.open('Ha ocurrido un error al cargar la lista de actividades de organismos.', 'Error', 'error');
+      datosactividades = [];
+    }
+    // this.organizacionForm.set('actividades') as FormArray;
+    //this.organizacionForm.controls["actividades"] = datosactividades;
   }
 
   getUserData() {
