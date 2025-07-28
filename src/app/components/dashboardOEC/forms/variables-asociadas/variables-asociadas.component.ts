@@ -202,6 +202,7 @@ export class VariablesAsociadasComponent {
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();  
     this.getAlcanceAutorizacion(); 
     this.getDepto();
+    this.getAllActividad();
     this.getAllActividadbyTipo();    
   }
 
