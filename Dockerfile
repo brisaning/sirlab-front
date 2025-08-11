@@ -1,5 +1,5 @@
 # Build Stage with Bitnami Node.js
-FROM bitnami/node:18.18.0 AS build-env
+FROM bitnami/node:latest AS build-env
 
 WORKDIR /app
 
@@ -9,7 +9,7 @@ RUN npm install
 RUN npm run build
 
 # Production Stage with Bitnami NGINX
-FROM bitnami/nginx:1.13.9
+FROM bitnami/nginx:latest
 
 # Remove the default Bitnami welcome page
 RUN rm -rf /app/nginx/html/*
