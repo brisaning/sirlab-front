@@ -1,17 +1,23 @@
-# Fijarse, que se le agregó (AS build-env) a esta línea
-FROM node:18.18.0 AS build-env
+# Build Stage with Bitnami Node.js
+FROM bitnami/node:18.18.0 AS build-env
 
 WORKDIR /app
 
 COPY . ./
 
 RUN npm install
-RUN npm run build 
+RUN npm run build
 
-FROM nginx:1.13.9-alpine
+# Production Stage with Bitnami NGINX
+FROM bitnami/nginx:1.13.9
 
-COPY --from=build-env /app/dist/sirlab/ /usr/share/nginx/html 
+# Remove the default Bitnami welcome page
+RUN rm -rf /app/nginx/html/*
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Copy the built Angular app to NGINX's web root
+COPY --from=build-env /app/dist/sirlab/ /app/nginx/html/
 
-CMD ["nginx", "-g", "daemon off;"]
+# Copy custom NGINX config
+COPY nginx.conf /opt/bitnami/nginx/conf/server_blocks/default.conf
+
+# The default CMD is already set in the Bitnami image, no need to override
