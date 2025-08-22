@@ -13,9 +13,7 @@ import { GeneralhttpService } from 'src/app/services/generalhttp/generalhttp.ser
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 import { ParametersService } from 'src/app/services/parameters/parameters.service';
 import { take } from 'rxjs/operators';
-import { co, el } from '@fullcalendar/core/internal-common';
-import { RFC_2822 } from 'moment';
-import { normalizePassiveListenerOptions } from '@angular/cdk/platform';
+import { firstValueFrom } from 'rxjs';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 @Component({
@@ -235,17 +233,20 @@ export class VariablesAsociadasComponent {
     });
   }
 
-  getAllActividad() {
-    this.parametersService.getAllActividad().subscribe((data) => {
-      if (data) {
-        this.typeActividad = data;
-      } else {
-        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
-      }
-      this.getAllClaseEquipo();
-    });
-
+  async getAllActividad() {
+  try {
+    const data = await firstValueFrom(this.parametersService.getAllActividad());
+    if (data) {
+      this.typeActividad = data;
+    } else {
+      this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
+    }
+  } catch (error) {
+    this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
+  } finally {
+    this.getAllClaseEquipo();
   }
+}
 
   getAllActividadbyTipo() {
     this.parametersService.getAllActividadbyTipo(2).subscribe((data) => {
@@ -444,6 +445,7 @@ export class VariablesAsociadasComponent {
   }
 
   showFormActividadPersonal() {
+    this.getAllActividad();
     this.formActividadPersonal.reset();
     this.actividad = 'crear';
     this.openDialogWithTemplate(this.createActividadPersonalTemplate, '800px', '80%');
