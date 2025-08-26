@@ -542,6 +542,8 @@ export class GestiondocComponent {
       if(this.idestadoNuevo == 2 && selectedValues && selectedValues.length >= 1){
         datos.idUsuarioEvaluador = selectedValues[0].idUsuario;
       }
+
+      datos.documentosInternos = datos.documentosInternos.map((x) => {x.yagrabado = 0; return x;});
       this.docManagementService.grabaWorkFlow(datos).subscribe({
         next: (respuesta: any) => {
           if (respuesta.messages = 'Proceso realizado éxitosamente.') {
@@ -703,9 +705,9 @@ export class GestiondocComponent {
 
     if (indiceAReemplazar !== -1) {
       this.elementDoc.docBase64 = base64File;
-      this.elementDoc.hecho = 1;
+      this.elementDoc.hecho = 0;
       this.documentosdeProcesoSolicitudTable.splice(indiceAReemplazar, 1, this.elementDoc);
-      this.elementDoc = null;
+      //this.elementDoc = null;
     }
   }
 
