@@ -5,7 +5,7 @@ WORKDIR /app
 
 COPY . ./
 
-RUN npm install --omit=dev && npm cache clean --force
+RUN npm ci
 RUN npm run build
 
 # Production Stage with Bitnami NGINX
