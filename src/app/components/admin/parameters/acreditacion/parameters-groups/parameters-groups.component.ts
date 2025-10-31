@@ -10,6 +10,7 @@ import { Store } from '@ngxs/store';
 import { authsState } from 'src/app/state/auth/auth.state';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
+import { NavigationService } from 'src/app/services/parameters/navigation-service.service';
 
 @Component({
   selector: 'app-parameters-groups',
@@ -30,20 +31,20 @@ export class ParametersGroupsComponent {
 
   dataStatic: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2, msg: 'Editar'},
+    { icon: 'edit', id: 2, msg: 'Editar' },
     { icon: 'add_circle', id: 1, msg: 'nuevo párametro' },
   ];
   isLoading: boolean = false;
   description = '';
   searchTerm = '';
-  idParametro='';
+  idParametro = '';
   isAuthenticated = this.store.selectSnapshot(authsState);
-  rolUser= '';
+  rolUser = '';
   nameUser = '';
   action = '';
-  idParametroMatriz='';
-  idComponente='';
-  idActividad ='';
+  idParametroMatriz = '';
+  idComponente = '';
+  idActividad = '';
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
   constructor(
@@ -54,6 +55,7 @@ export class ParametersGroupsComponent {
     private fb: FormBuilder,
     private store: Store,
     private snackbarService: SnackbarService,
+    private navigationService: NavigationService
   ) {
     this.parametersForm = this.fb.group({
       descripcion: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(50), this.noSpecialCharsValidator()]],
@@ -62,12 +64,12 @@ export class ParametersGroupsComponent {
     this.getUserData();
     this.routeActive.paramMap.subscribe((params) => {
       const idParametroMatriz = params.get('idParametroMatriz');
-      this.idParametroMatriz = idParametroMatriz?idParametroMatriz:'';
+      this.idParametroMatriz = idParametroMatriz ? idParametroMatriz : '';
       const idComponente = params.get('idParametroComponente');
-      this.idComponente = idComponente?idComponente:'';
+      this.idComponente = idComponente ? idComponente : '';
       const idActividad = params.get('idParametroActividad');
-      this.idActividad = idActividad?idActividad:'';
-     // this.getAllActividad(idParametroMatriz, idComponente);
+      this.idActividad = idActividad ? idActividad : '';
+      // this.getAllActividad(idParametroMatriz, idComponente);
     });
   }
 
@@ -81,10 +83,15 @@ export class ParametersGroupsComponent {
   }
 
   ngOnInit() {
+    this.navigationService.updateBreadcrumbs(
+      'admin/parametros-grupos',
+      this.routeActive.snapshot.params
+    );
+
     this.idParametro = this.routeActive.snapshot.params['idParametro'];
 
     if (this.idParametro == '1') {
-       this.description = 'Acreditación';
+      this.description = 'Acreditación';
     } else if (this.idParametro == '2') {
       this.description = 'Autorización';
     }
@@ -92,7 +99,7 @@ export class ParametersGroupsComponent {
   }
 
 
-  getUserData(){
+  getUserData() {
 
     let rols = this.isAuthenticated.result?.rols;
     if (rols) {
@@ -110,16 +117,16 @@ export class ParametersGroupsComponent {
 
   getAllGrupo() {
     this.parametersService.getGrupoPorActividadMatrizComponente(
-      parseInt(this.idParametro), this.idParametroMatriz,this.idComponente,this.idActividad)
+      parseInt(this.idParametro), this.idParametroMatriz, this.idComponente, this.idActividad)
       .subscribe((data) => {
-      if (data) {
-        this.yourData = data;
-        this.dataStatic = data;
-        this.isLoading = true;
-      } else {
-        this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
-      }
-    });
+        if (data) {
+          this.yourData = data;
+          this.dataStatic = data;
+          this.isLoading = true;
+        } else {
+          this.snackbarService.open('Error al realizar la consulta', 'Error', 'error');
+        }
+      });
   }
 
   onSearch() {
@@ -137,7 +144,7 @@ export class ParametersGroupsComponent {
   }
 
   onSave() {
-    const data={
+    const data = {
       idGrupo: this.parametersForm.value.id,
       idMatriz: this.idParametroMatriz,
       idComponent: this.idComponente,
@@ -190,7 +197,7 @@ export class ParametersGroupsComponent {
   }
 
 
-  createGrupo(){
+  createGrupo() {
     this.parametersForm.patchValue({
       descripcion: '',
       id: 0,
@@ -227,6 +234,6 @@ export class ParametersGroupsComponent {
         id: actionElement.element.idGrupo,
       });
       this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
+    }
   }
-}
 }

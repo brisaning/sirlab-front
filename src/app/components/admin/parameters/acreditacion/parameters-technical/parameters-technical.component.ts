@@ -15,6 +15,7 @@ import { Store } from '@ngxs/store';
 import { authsState } from 'src/app/state/auth/auth.state';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
+import { NavigationService } from 'src/app/services/parameters/navigation-service.service';
 
 @Component({
   selector: 'app-parameters-technical',
@@ -35,7 +36,7 @@ export class ParametersTechnicalComponent {
 
   dataStatic: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2, msg: 'Editar'},
+    { icon: 'edit', id: 2, msg: 'Editar' },
     { icon: 'add_circle', id: 1, msg: 'nuevo párametro' },
   ];
   isLoading: boolean = false;
@@ -61,6 +62,7 @@ export class ParametersTechnicalComponent {
     private fb: FormBuilder,
     private store: Store,
     private snackbarService: SnackbarService,
+    private navigationService: NavigationService
   ) {
     this.parametersForm = this.fb.group({
       descripcion: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50), this.noSpecialCharsValidator()]],
@@ -78,10 +80,15 @@ export class ParametersTechnicalComponent {
   }
 
   ngOnInit() {
+    this.navigationService.updateBreadcrumbs(
+      'admin/parametros-tecnica',
+      this.routeActive.snapshot.params
+    );
+
     this.idParametro = this.routeActive.snapshot.params['idParametro'];
 
     if (this.idParametro == '1') {
-       this.description = 'Acreditación';
+      this.description = 'Acreditación';
     } else if (this.idParametro == '2') {
       this.description = 'Autorización';
     }
@@ -193,7 +200,8 @@ export class ParametersTechnicalComponent {
         });
       } else if (this.action == 'Editar') {
         this.parametersService.EditTecnica(data).subscribe((data: any) => {
-          if (data) {;
+          if (data) {
+            ;
             this.snackbarService.open(data.messages, 'Correcto', 'success');
             this.getAllMatriz();
           } else {

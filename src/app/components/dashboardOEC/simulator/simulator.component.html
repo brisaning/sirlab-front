@@ -1,191 +1,205 @@
 <!-- dashboardOec.component.html -->
 
 <div class="row">
-  <div class="div-title">
-    <p class="title">Simulador de cotización</p>
+  <div class="col-12">
+    <div class="div-title">
+      <p class="title">Simulador de cotización</p>
+    </div>
   </div>
-  <div class="div-background">
-    <div class="container">
-      <div class="section" id="texto-inicial">
-        <p class="subtitle">
-          Estamos encantados de que hayas elegido nuestro simulador de
-          cotización para obtener información sobre la solicitud de Acreditación
-          o Autorización que estás considerando. Los valores que obtienes de
-          nuestro simulador de cotización son un aproximados al valor real.
-          Estos resultados se basan en la información proporcionada, pero pueden
-          variar debido a cambios, condiciones financieras y otros factores. Te
-          recomendamos utilizarlos como referencia inicial para tener una idea
-          general.
-        </p>
-      </div>
-      <div class="section" id="select-tipo" *ngIf="showAviso">
-        <mat-grid-list cols="1" rowHeight="80px">
-          <mat-grid-tile [colspan]="1" [rowspan]="1" id="textoWarning">
-            <div id="iconWarning">
-              <mat-icon id="iconInfo">info</mat-icon>
-            </div>
-            ¿Qué significa 'radio cero'? ¿Está ubicada mi organización (OEC) en
-            una zona de 'radio cero'? Te invito a hacer clic en el siguiente
-            enlace para descubrir si tu ubicación está incluida en las áreas de&nbsp;<u style="cursor: pointer;"
-              (click)="showModalRadioCero()">'radio cero'</u>.
-          </mat-grid-tile>
-        </mat-grid-list>
-      </div>
-      <div class="section" id="select-tipo">
-        <mat-grid-list cols="6" rowHeight="104px">
-          <mat-grid-tile [colspan]="2" [rowspan]="1">
-            <p class="label-select">Seleccione el tipo de solicitud</p>
-            <!--<span class="sublabel-select">
+</div>
+<div class="row">
+  <div class="col-12">
+    <div class="div-background">
+      <div class="container">
+        <div class="section" id="texto-inicial">
+          <p class="subtitle">
+            Estamos encantados de que hayas elegido nuestro simulador de
+            cotización para obtener información sobre la solicitud de Acreditación
+            o Autorización que estás considerando. Los valores que obtienes de
+            nuestro simulador de cotización son un aproximados al valor real.
+            Estos resultados se basan en la información proporcionada, pero pueden
+            variar debido a cambios, condiciones financieras y otros factores. Te
+            recomendamos utilizarlos como referencia inicial para tener una idea
+            general.
+          </p>
+        </div>
+        <div class="section" id="select-tipo" *ngIf="showAviso">
+          <mat-grid-list cols="1" rowHeight="80px">
+            <mat-grid-tile [colspan]="1" [rowspan]="1" id="textoWarning">
+              <div id="iconWarning">
+                <mat-icon id="iconInfo">info</mat-icon>
+              </div>
+              ¿Qué significa 'radio cero'? ¿Está ubicada mi organización (OEC) en
+              una zona de 'radio cero'? Te invito a hacer clic en el siguiente
+              enlace para descubrir si tu ubicación está incluida en las áreas de&nbsp;<u style="cursor: pointer;"
+                (click)="showModalRadioCero()">'radio cero'</u>.
+            </mat-grid-tile>
+          </mat-grid-list>
+        </div>
+        <div class="section" id="select-tipo">
+          <mat-grid-list cols="6" rowHeight="104px">
+            <mat-grid-tile [colspan]="2" [rowspan]="1">
+              <p class="label-select">Seleccione el tipo de solicitud</p>
+              <!--<span class="sublabel-select">
               Indica el tipo de solicitud que deseas cotizar con nuestro
               simulador
             </span>!-->
-          </mat-grid-tile>
-          <mat-grid-tile [colspan]="1" [rowspan]="1">
-            <mat-form-field class="select-field">
-              <mat-select disableOptionCentering placeholder="Tipo de solicitud" [(ngModel)]="selectedOptionTipoSolicitud"
-                (ngModelChange)="onOptionTipoSolicitudChange($event)">
-                <mat-option *ngFor="let option of options_tipo_solicitud" [value]="option.value">{{ option.label
-                  }}</mat-option>
-              </mat-select>
-            </mat-form-field>
-          </mat-grid-tile>
-          <mat-grid-tile [colspan]="1" [rowspan]="1">
-            <mat-form-field class="select-field" *ngIf="selectedOptionTipoSolicitud === 'option2'">
-              <mat-select disableOptionCentering placeholder="Tipo de Organización" [(ngModel)]="idTipoOrganizacion"
-                (ngModelChange)="getParametersAut()">
-                <mat-option *ngFor="let option of options_tipo_org" [value]="option.idTipoOrganizacion">{{
-                  option.descripcion }}</mat-option>
-              </mat-select>
-            </mat-form-field>
-          </mat-grid-tile>
-          <mat-grid-tile [colspan]="1" [rowspan]="1">
-            <mat-form-field class="select-field" *ngIf="selectedOptionTipoSolicitud !== ''">
-              <mat-select disableOptionCentering placeholder="Ubicación OEC" [(value)]="selectedLocation" (selectionChange)="onLocationChange()">
-                <mat-option value="Fuera de Bogotá">Fuera de Bogotá</mat-option>
-                <mat-option value="Dentro de Bogotá">Dentro de Bogotá</mat-option>
-              </mat-select>
-            </mat-form-field>
-          </mat-grid-tile>
-          <mat-grid-tile [colspan]="1" [rowspan]="1">
-            <mat-form-field class="select-field" *ngIf="selectedOptionTipoSolicitud !== ''">
-              <mat-select disableOptionCentering placeholder="Tipo de cotización" [(ngModel)]="selectedOptionTipoCotizacion"
-                (ngModelChange)="onOptionTipoCotizacionChange($event)">
-                <mat-option value="suboption3">Por Días</mat-option>
-                <mat-option value="suboption4">Por Matriz</mat-option>
-              </mat-select>
-            </mat-form-field>
-          </mat-grid-tile>
-        </mat-grid-list>
-      </div>
-      <div class="section" id="container-cotizador-vacio" *ngIf="showFondo"></div>
-      <div class="section" id="container-cotizador" *ngIf="showCotizador">
-        <mat-grid-list cols="6" rowHeight="60px"></mat-grid-list>
-        <mat-grid-list cols="3" rowHeight="29px">
-          <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
-          <mat-grid-tile colspan="1" rowspan="1">
-            <p class="label-cotizador">Días del proceso de evaluación</p>
-          </mat-grid-tile>
-          <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
-        </mat-grid-list>
-        <mat-grid-list cols="3" rowHeight="50px">
-          <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
-          <mat-grid-tile colspan="1" rowspan="2">
-            <p class="sublabel-cotizador">
-              Para una evaluación de acreditación ó autorización, indique cuántos días in situ desea cotizar. Tenga en cuenta que en la cotización se adicionarán dos días según lo establecido en el Artículo 366 de la Ley 1819 de 2016.
-            </p>
-          </mat-grid-tile>
-          <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
-        </mat-grid-list>
-        <mat-grid-list cols="3" rowHeight="100px">
-          <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
-          <mat-grid-tile colspan="1" rowspan="1">
-            <mat-form-field appearance="outline" id="input">
-              <mat-label>Número de días</mat-label>
-              <input matInput [formControl]="days" required />
-              <mat-error *ngIf="days.invalid">{{getErrorMessage()}}</mat-error>
-              <mat-hint style="color: red;">{{msnErrorDays}}</mat-hint>
-            </mat-form-field>
-            <button mat-raised-button color="primary" id="btnCotizar" (click)="getPriceXdays(selectedLocation)">
-              COTIZAR
-            </button>
-          </mat-grid-tile>
-          <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
-        </mat-grid-list>
-        <mat-grid-list cols="3" rowHeight="140px">
-          <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
-          <mat-grid-tile colspan="1" rowspan="1">
-            <table class="table">
-              <th class="thtable" colspan="3">RESULTADO APROXIMADO</th>
-              <tbody>
-                <tr>
-                  <td class="tdtitle">Costo evaluación</td>
-                  <td></td>
-                  <td class="tdprice">{{ cost | currency : "COP" }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </mat-grid-tile>
-          <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
-        </mat-grid-list>
-      </div>
-      <div class="section" *ngIf="showTableMatriz">
-        <div class="left">
-          <p class="label-matriz">Matrices</p>
-          <p class="sublabel-matriz">
-            A continuación, le proporcionamos una lista de matrices,
-            actividades, variables, y métodos que puede filtrar y agregar para
-            llevar a cabo la simulación de cotización. Utilice la herramienta de
-            filtrado para realizar búsquedas de manera eficiente.
-          </p>
-          <app-filters></app-filters>
-          <div class="div-avisoMatriz">
-            <mat-icon id="iconInfoMatriz">info</mat-icon>
-            Para registrar una nueva variable, simplemente haga clic en el botón
-            con el símbolo "+" e indique el tipo de solicitud
-          </div>
-          <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
-          <app-tablet [data]="parameters" [headers]="headers" [actions]="actions" (actionClicked)="handleAction($event)"
-            *ngIf="isLoading"></app-tablet>
-          <div class="div-avisoMatrizAdd">
-            <mat-icon id="iconInfoMatriz">view_list</mat-icon><label class="label-matriz">Lista de variables
-              agregadas</label>
-          </div>
-          <!--<app-tablet [data]="parametersAdd" [headers]="headers" [actions]="actionsAdd"
-            (actionClicked)="handleAction($event)" *ngIf="showTableMatrizAdd"></app-tablet>-->
-          <table class="table" *ngIf="showTableMatrizAdd" id="tableadd">
-            <thead>
-              <tr>
-                <th style="
+            </mat-grid-tile>
+            <mat-grid-tile [colspan]="1" [rowspan]="1">
+              <mat-form-field class="select-field">
+                <mat-select disableOptionCentering placeholder="Tipo de solicitud"
+                  [(ngModel)]="selectedOptionTipoSolicitud" (ngModelChange)="onOptionTipoSolicitudChange($event)">
+                  <mat-option *ngFor="let option of options_tipo_solicitud" [value]="option.value">{{ option.label
+                    }}</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile [colspan]="1" [rowspan]="1">
+              <mat-form-field class="select-field" *ngIf="selectedOptionTipoSolicitud === 'option2'">
+                <mat-select disableOptionCentering placeholder="Tipo de Organización" [(ngModel)]="idTipoOrganizacion"
+                  (ngModelChange)="getParametersAut()">
+                  <mat-option *ngFor="let option of options_tipo_org" [value]="option.idTipoOrganizacion">{{
+                    option.descripcion }}</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile [colspan]="1" [rowspan]="1">
+              <mat-form-field class="select-field" *ngIf="selectedOptionTipoSolicitud !== ''">
+                <mat-select disableOptionCentering placeholder="Ubicación OEC" [(value)]="selectedLocation"
+                  (selectionChange)="onLocationChange()">
+                  <mat-option value="Fuera de Bogotá">Fuera de Bogotá</mat-option>
+                  <mat-option value="Dentro de Bogotá">Dentro de Bogotá</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile [colspan]="1" [rowspan]="1">
+              <mat-form-field class="select-field" *ngIf="selectedOptionTipoSolicitud !== ''">
+                <mat-select disableOptionCentering placeholder="Tipo de cotización"
+                  [(ngModel)]="selectedOptionTipoCotizacion" (ngModelChange)="onOptionTipoCotizacionChange($event)">
+                  <mat-option value="suboption3">Por Días</mat-option>
+                  <mat-option value="suboption4">Por Matriz</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </mat-grid-tile>
+          </mat-grid-list>
+        </div>
+        <div class="section" id="container-cotizador-vacio" *ngIf="showFondo"></div>
+        <div class="section" id="container-cotizador" *ngIf="showCotizador">
+          <mat-grid-list cols="6" rowHeight="60px"></mat-grid-list>
+          <mat-grid-list cols="3" rowHeight="29px">
+            <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
+            <mat-grid-tile colspan="1" rowspan="1">
+              <p class="label-cotizador">Días del proceso de evaluación</p>
+            </mat-grid-tile>
+            <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
+          </mat-grid-list>
+          <mat-grid-list cols="3" rowHeight="50px">
+            <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
+            <mat-grid-tile colspan="1" rowspan="2">
+              <p class="sublabel-cotizador">
+                Para una evaluación de acreditación ó autorización, indique cuántos días in situ desea cotizar. Tenga en
+                cuenta que en la cotización se adicionarán dos días según lo establecido en el Artículo 366 de la Ley
+                1819
+                de 2016.
+              </p>
+            </mat-grid-tile>
+            <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
+          </mat-grid-list>
+          <mat-grid-list cols="3" rowHeight="100px">
+            <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
+            <mat-grid-tile colspan="1" rowspan="1">
+              <mat-form-field appearance="outline" id="input">
+                <mat-label>Número de días</mat-label>
+                <input matInput [formControl]="days" required />
+                <mat-error *ngIf="days.invalid">{{getErrorMessage()}}</mat-error>
+                <mat-hint style="color: red;">{{msnErrorDays}}</mat-hint>
+              </mat-form-field>
+              <button mat-raised-button color="primary" id="btnCotizar" (click)="getPriceXdays(selectedLocation)">
+                COTIZAR
+              </button>
+            </mat-grid-tile>
+            <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
+          </mat-grid-list>
+          <mat-grid-list cols="3" rowHeight="140px">
+            <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
+            <mat-grid-tile colspan="1" rowspan="1">
+              <table class="table">
+                <th class="thtable" colspan="3">RESULTADO APROXIMADO</th>
+                <tbody>
+                  <tr>
+                    <td class="tdtitle">Costo evaluación</td>
+                    <td></td>
+                    <td class="tdprice">{{ cost | currency : "COP" }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </mat-grid-tile>
+            <mat-grid-tile colspan="1" rowspan="1"></mat-grid-tile>
+          </mat-grid-list>
+        </div>
+        <div class="section" *ngIf="showTableMatriz">
+          <div class="row">
+            <div class="col-12">
+              <div class="left">
+                <p class="label-matriz">Matrices</p>
+                <p class="sublabel-matriz">
+                  A continuación, le proporcionamos una lista de matrices,
+                  actividades, variables, y métodos que puede filtrar y agregar para
+                  llevar a cabo la simulación de cotización. Utilice la herramienta de
+                  filtrado para realizar búsquedas de manera eficiente.
+                </p>
+              </div>
+              <div style="margin: 0px;">
+                <app-filters></app-filters>
+              </div>
+              <div class="div-avisoMatriz">
+                <mat-icon id="iconInfoMatriz">info</mat-icon>
+                Para registrar una nueva variable, simplemente haga clic en el botón
+                con el símbolo "+" e indique el tipo de solicitud
+              </div>
+              <mat-progress-bar mode="indeterminate" *ngIf="!isLoading"></mat-progress-bar>
+              <app-tablet [data]="parameters" [headers]="headers" [actions]="actions"
+                (actionClicked)="handleAction($event)" *ngIf="isLoading"></app-tablet>
+              <div class="div-avisoMatrizAdd">
+                <mat-icon id="iconInfoMatriz">view_list</mat-icon><label class="label-matriz">Lista de variables
+                  agregadas</label>
+              </div>
+              <table class="table" *ngIf="showTableMatrizAdd" id="tableadd">
+                <thead>
+                  <tr>
+                    <th style="
                     background-color: #5785a6;
                     font-weight: bold;
                     color: #fff;
                   "></th>
-                <th *ngFor="let title of headers" scope="col" style="
+                    <th *ngFor="let title of headers" scope="col" style="
                     background-color: #5785a6;
                     font-weight: bold;
                     color: #fff;
                   ">
-                  {{ title.name }}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let parameter of parametersAdd; index as i">
-                <td>
-                  <mat-icon style="color: red; cursor: pointer" (click)="deleteItem(parameter)">delete</mat-icon>
-                </td>
-                <td>
-                  {{ parameter.matrizDescripcion }}
-                </td>
-                <td>{{ parameter.componenteDescripcion }}</td>
-                <td>{{ parameter.actividadDescripcion }}</td>
-                <td>{{ parameter.grupoDescripcion }}</td>
-                <td>{{ parameter.variableDescripcion }}</td>
-                <td>{{ parameter.tecnicaDescripcion }}</td>
-                <td>{{ parameter.metodoDescripcion }}</td>
-              </tr>
-            </tbody>
-          </table>
+                      {{ title.name }}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let parameter of parametersAdd; index as i">
+                    <td>
+                      <mat-icon style="color: red; cursor: pointer" (click)="deleteItem(parameter)">delete</mat-icon>
+                    </td>
+                    <td>
+                      {{ parameter.matrizDescripcion }}
+                    </td>
+                    <td>{{ parameter.componenteDescripcion }}</td>
+                    <td>{{ parameter.actividadDescripcion }}</td>
+                    <td>{{ parameter.grupoDescripcion }}</td>
+                    <td>{{ parameter.variableDescripcion }}</td>
+                    <td>{{ parameter.tecnicaDescripcion }}</td>
+                    <td>{{ parameter.metodoDescripcion }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
         <hr color="gray" width="100%" size="2" align="left" />
         <div id="divBtnCotizarMatriz">
@@ -308,102 +322,102 @@
       </div>
     </div>
   </div>
-  <ng-template #modal><mat-icon>request_quote</mat-icon>
-    <label mat-dialog-title class="label-modal">&nbsp; Duración y costos de la evaluación</label>
-    <div mat-dialog-content>
-      <table class="tablemodal">
-        <th class="thtablemodal" colspan="3">
-          NÚMERO TOTAL DE PARAMETROS A EVALUAR
-        </th>
-        <tbody>
-          <tr>
-            <td class="tdtitlemodal">Parametros</td>
-            <td></td>
-            <td class="tdprice">{{ cantParameters }}</td>
-          </tr>
-        </tbody>
-      </table>
-      <table class="tablemodal">
-        <th class="thtablemodal" colspan="3">
-          NÚMERO DE DÍAS DE EVALUACIÓN IN SITU
-        </th>
-        <tbody>
-          <tr>
-            <td class="tdtitlemodal">Días</td>
-            <td></td>
-            <td class="tdprice">{{ daysModalInSitu }}</td>
-          </tr>
-        </tbody>
-      </table>
-      <table class="tablemodal">
-        <th class="thtablemodal" colspan="3">
-          NÚMERO TOTAL DE DÍAS DE EVALUACIÓN
-        </th>
-        <tbody>
-          <tr>
-            <td class="tdtitlemodal">Días</td>
-            <td></td>
-            <td class="tdprice">{{ daysModalTotal }}</td>
-          </tr>
-        </tbody>
-      </table>
-      <table class="tablemodal">
-        <th class="thtablemodal" colspan="3">RESULTADO APROXIMADO</th>
-        <tbody>
-          <tr>
-            <td class="tdtitlemodal">Costo de la evaluación</td>
-            <td></td>
-            <td class="tdprice">{{ cost | currency : "COP" }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div mat-dialog-actions id="divBtnCerrarModal">
-      <button mat-raised-button id="btnCerrarModal" mat-dialog-close>
-        CERRAR
-      </button>
-    </div>
-  </ng-template>
-  <ng-template #modalRadioCero>
-    <label mat-dialog-title class="label-modal" style="margin-left: -2%;">Zona radio cero</label>
-    <p>¿Qué significa 'radio cero'?
-      Una "zona radio cero" es un término que se utiliza para describir un área que aún se encuentra dentro del radio de
-      influencia de una ciudad, en este caso, Bogotá. La importancia de esta zona radica en que también influye en el
-      costo final estimado de una cotización, ya que las tarifas y costos pueden variar según la proximidad a la ciudad
-      principal.</p>
-    <p><b>Lista radio cero: </b></p>
-    <div mat-dialog-content style="height: 260px;">
-      <table class="table">
-        <tbody>
-          <tr *ngFor="let ciudad of ciudadesRadioCero">
-            <td>{{ ciudad.ciudad }}</td>
-            <td>{{ ciudad.departamento }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div mat-dialog-actions id="divBtnCerrarModal">
-      <button mat-stroked-button color="primary" mat-dialog-close>
-        CERRAR
-      </button>
-    </div>
-  </ng-template>
-  <ng-template #modalCantidad><mat-icon style="color: blue">work</mat-icon>
-    <label mat-dialog-title class="label-modal">&nbsp; Agregar Número de equipos</label>
-    <br>
-    <div mat-dialog-content>
-      <mat-form-field appearance="outline">
-        <mat-label>Cantidad de equipos</mat-label>
-        <input matInput [(ngModel)]="cantidadEquipos" placeholder="Cantidad de equipos">
-      </mat-form-field>
-    </div>
-    <div mat-dialog-actions>
-      <button mat-stroked-button color="primary" mat-dialog-close>
-        CANCELAR
-      </button>
-      <button mat-raised-button color="primary" mat-dialog-close (click)="addEquipos()">
-        AGREGAR
-      </button>
-    </div>
-  </ng-template>
 </div>
+<ng-template #modal><mat-icon>request_quote</mat-icon>
+  <label mat-dialog-title class="label-modal">&nbsp; Duración y costos de la evaluación</label>
+  <div mat-dialog-content>
+    <table class="tablemodal">
+      <th class="thtablemodal" colspan="3">
+        NÚMERO TOTAL DE PARAMETROS A EVALUAR
+      </th>
+      <tbody>
+        <tr>
+          <td class="tdtitlemodal">Parametros</td>
+          <td></td>
+          <td class="tdprice">{{ cantParameters }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <table class="tablemodal">
+      <th class="thtablemodal" colspan="3">
+        NÚMERO DE DÍAS DE EVALUACIÓN IN SITU
+      </th>
+      <tbody>
+        <tr>
+          <td class="tdtitlemodal">Días</td>
+          <td></td>
+          <td class="tdprice">{{ daysModalInSitu }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <table class="tablemodal">
+      <th class="thtablemodal" colspan="3">
+        NÚMERO TOTAL DE DÍAS DE EVALUACIÓN
+      </th>
+      <tbody>
+        <tr>
+          <td class="tdtitlemodal">Días</td>
+          <td></td>
+          <td class="tdprice">{{ daysModalTotal }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <table class="tablemodal">
+      <th class="thtablemodal" colspan="3">RESULTADO APROXIMADO</th>
+      <tbody>
+        <tr>
+          <td class="tdtitlemodal">Costo de la evaluación</td>
+          <td></td>
+          <td class="tdprice">{{ cost | currency : "COP" }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div mat-dialog-actions id="divBtnCerrarModal">
+    <button mat-raised-button id="btnCerrarModal" mat-dialog-close>
+      CERRAR
+    </button>
+  </div>
+</ng-template>
+<ng-template #modalRadioCero>
+  <label mat-dialog-title class="label-modal" style="margin-left: -2%;">Zona radio cero</label>
+  <p>¿Qué significa 'radio cero'?
+    Una "zona radio cero" es un término que se utiliza para describir un área que aún se encuentra dentro del radio de
+    influencia de una ciudad, en este caso, Bogotá. La importancia de esta zona radica en que también influye en el
+    costo final estimado de una cotización, ya que las tarifas y costos pueden variar según la proximidad a la ciudad
+    principal.</p>
+  <p><b>Lista radio cero: </b></p>
+  <div mat-dialog-content style="height: 260px;">
+    <table class="table">
+      <tbody>
+        <tr *ngFor="let ciudad of ciudadesRadioCero">
+          <td>{{ ciudad.ciudad }}</td>
+          <td>{{ ciudad.departamento }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div mat-dialog-actions id="divBtnCerrarModal">
+    <button mat-stroked-button color="primary" mat-dialog-close>
+      CERRAR
+    </button>
+  </div>
+</ng-template>
+<ng-template #modalCantidad><mat-icon style="color: blue">work</mat-icon>
+  <label mat-dialog-title class="label-modal">&nbsp; Agregar Número de equipos</label>
+  <br>
+  <div mat-dialog-content>
+    <mat-form-field appearance="outline">
+      <mat-label>Cantidad de equipos</mat-label>
+      <input matInput [(ngModel)]="cantidadEquipos" placeholder="Cantidad de equipos">
+    </mat-form-field>
+  </div>
+  <div mat-dialog-actions>
+    <button mat-stroked-button color="primary" mat-dialog-close>
+      CANCELAR
+    </button>
+    <button mat-raised-button color="primary" mat-dialog-close (click)="addEquipos()">
+      AGREGAR
+    </button>
+  </div>
+</ng-template>

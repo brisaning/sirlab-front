@@ -3,12 +3,27 @@
 @import "bootstrap/scss/bootstrap";
 @import "src/app/utils/scss/variables";
 
-.div-filtros {
-    background-color: $fondo_gris;
-    height: 160px;
-    border-radius: 1%;
-    margin-bottom: 1%;
-    padding: 1%;
+//ajustes select visualizacion
+:host {
+    ::ng-deep {
+        // Reset completo de posición
+        .mat-select-panel {
+            position: relative !important;
+            top: 0 !important;
+            left: 0 !important;
+            margin-top: 0 !important;
+        }
+
+        // Asegurar que el overlay esté pegado al select
+        .cdk-overlay-connected-position-bounding-box {
+            top: 0 !important;
+        }
+
+        .cdk-overlay-pane {
+            top: 0 !important;
+            transform: none !important;
+        }
+    }
 }
 
 #divBtnCotizarMatriz {

@@ -1,0 +1,16 @@
+<nav class="breadcrumb-nav">
+    <div class="breadcrumb-container">
+        <span *ngFor="let breadcrumb of breadcrumbs; let last = last; let i = index" class="breadcrumb-item">
+
+            <a *ngIf="!last" (click)="navigateTo(breadcrumb)" class="breadcrumb-link">                
+                {{ breadcrumb.label }}
+            </a>
+            <span *ngIf="!last" class="breadcrumb-link">
+                <mat-icon>chevron_right</mat-icon>
+            </span>
+            <span *ngIf="last">
+                {{ breadcrumb.label }}
+            </span>
+        </span>
+    </div>
+</nav>

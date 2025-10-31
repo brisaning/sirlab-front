@@ -46,7 +46,9 @@ export interface ParametroAcreditacion {
   idTipoSolicitud: number;
   intervaloTrabajo: string;
   versionMetodo: string;
-  equivalencia:number;
+  equivalencia: number;
+  calculoMetodo?: boolean;
+  equiposMetodo?: number;
 }
 
 export interface Equipos {

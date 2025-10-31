@@ -10,6 +10,7 @@ import { Store } from '@ngxs/store';
 import { authsState } from 'src/app/state/auth/auth.state';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
+import { NavigationService } from 'src/app/services/parameters/navigation-service.service';
 
 @Component({
   selector: 'app-parameters-arrays',
@@ -30,17 +31,18 @@ export class ParametersArraysComponent implements OnInit {
 
   dataStatic: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2, msg: 'Editar'},
+    { icon: 'edit', id: 2, msg: 'Editar' },
     { icon: 'add_circle', id: 1, msg: 'nuevo párametro' },
   ];
   isLoading: boolean = false;
   description = '';
   searchTerm = '';
-  idParametro=';'
+  idParametro = ';'
   isAuthenticated = this.store.selectSnapshot(authsState);
-  rolUser= '';
+  rolUser = '';
   nameUser = '';
   action = '';
+  oldRoute = '';
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
 
   constructor(
@@ -51,9 +53,12 @@ export class ParametersArraysComponent implements OnInit {
     private fb: FormBuilder,
     private store: Store,
     private snackbarService: SnackbarService,
+    private navigationService: NavigationService
   ) {
+    let navigation = this.router.getCurrentNavigation();
+    this.oldRoute = navigation?.previousNavigation?.finalUrl?.toString() || '';
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(4),  Validators.maxLength(50), this.noSpecialCharsValidator()]],
+      descripcion: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50), this.noSpecialCharsValidator()]],
       id: ['', [Validators.nullValidator]]
     });
     this.getUserData();
@@ -71,15 +76,20 @@ export class ParametersArraysComponent implements OnInit {
   ngOnInit() {
     this.idParametro = this.routeActive.snapshot.params['idParametro'];
 
+    this.navigationService.updateBreadcrumbs(
+      'admin/parametros-matrices',
+      this.routeActive.snapshot.params
+    );
+
     if (this.idParametro == '1') {
-       this.description = 'Acreditación';
+      this.description = 'Acreditación';
     } else if (this.idParametro == '2') {
       this.description = 'Autorización';
     }
     this.getAllMatriz();
   }
 
-  getUserData(){
+  getUserData() {
 
     let rols = this.isAuthenticated.result?.rols;
     if (rols) {
@@ -122,7 +132,7 @@ export class ParametersArraysComponent implements OnInit {
   }
 
   onSave() {
-    const data={
+    const data = {
       "idMatriz": this.parametersForm.value.id,
       "descripcion": this.parametersForm.value.descripcion,
       "acreditacionAutorizacion": parseInt(this.idParametro),
@@ -170,10 +180,10 @@ export class ParametersArraysComponent implements OnInit {
 
   }
 
-  createMatriz(){
+  createMatriz() {
     this.parametersForm.reset();
     this.parametersForm.patchValue({
-      id:  0
+      id: 0
     });
     this.action = 'Crear';
 
@@ -205,9 +215,10 @@ export class ParametersArraysComponent implements OnInit {
       this.action = 'Editar';
       this.parametersForm.patchValue({
         descripcion: actionElement.element.descripcion,
-        id:  actionElement.element.idMatriz
+        id: actionElement.element.idMatriz
       });
       this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
+    }
   }
-}
+
 }

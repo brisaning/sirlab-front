@@ -5,12 +5,13 @@
 </div>
 
 <div class="div-filtros" *ngIf="showFilters">
-  <mat-grid-list cols="5" rowHeight="50px">
+  <mat-grid-list cols="5" rowHeight="5:1">
     <!-- MATRIZ -->
-    <mat-grid-tile [colspan]="1" [rowspan]="1">
+    <mat-grid-tile [colspan]="1">
       <mat-form-field class="select-field">
-        <mat-select disableOptionCentering placeholder="Matriz" [(ngModel)]="selectedMatriz"
-          (ngModelChange)="onOptionMatrizChange($event)">
+        <mat-label>Matriz:</mat-label>
+        <mat-select placeholder="Matriz" [(ngModel)]="selectedMatriz" (ngModelChange)="onOptionMatrizChange($event)"
+          panelClass="custom-select-panel">
           <mat-option *ngFor="let option of options_matriz" [value]="option.idMatriz">
             {{ option.descripcion }}
           </mat-option>
@@ -19,8 +20,9 @@
     </mat-grid-tile>
 
     <!-- COMPONENTE -->
-    <mat-grid-tile [colspan]="1" [rowspan]="1">
+    <mat-grid-tile [colspan]="1">
       <mat-form-field class="select-field">
+        <mat-label>Componente:</mat-label>
         <mat-select disableOptionCentering placeholder="Componente" [(ngModel)]="selectedComponent"
           (ngModelChange)="onOptionComponentChange($event)">
           <mat-option *ngFor="let option of options_componente" [value]="option.idComponente">
@@ -31,8 +33,9 @@
     </mat-grid-tile>
 
     <!-- ACTIVIDAD -->
-    <mat-grid-tile [colspan]="1" [rowspan]="1">
+    <mat-grid-tile [colspan]="1">
       <mat-form-field class="select-field">
+        <mat-label>Actividad:</mat-label>
         <mat-select disableOptionCentering placeholder="Actividad" [(ngModel)]="selectedActividad"
           (ngModelChange)="onOptionActividadChange($event)">
           <mat-option *ngFor="let option of options_actividad" [value]="option.idActividad">
@@ -43,8 +46,9 @@
     </mat-grid-tile>
 
     <!-- GRUPO -->
-    <mat-grid-tile [colspan]="1" [rowspan]="1">
+    <mat-grid-tile [colspan]="1">
       <mat-form-field class="select-field">
+        <mat-label>Grupo:</mat-label>
         <mat-select disableOptionCentering placeholder="Grupo" [(ngModel)]="selectedGrupo"
           (ngModelChange)="onOptionGrupoChange($event)">
           <mat-option *ngFor="let option of options_grupo" [value]="option.idGrupo">
@@ -55,8 +59,9 @@
     </mat-grid-tile>
 
     <!-- VARIABLE -->
-    <mat-grid-tile [colspan]="1" [rowspan]="1">
+    <mat-grid-tile [colspan]="1">
       <mat-form-field class="select-field">
+        <mat-label>Variable:</mat-label>
         <mat-select disableOptionCentering placeholder="Variable" [(ngModel)]="selectedVariable"
           (ngModelChange)="onOptionVariableChange($event)">
           <mat-option *ngFor="let option of options_variable" [value]="option.idVariable">
@@ -67,8 +72,9 @@
     </mat-grid-tile>
 
     <!-- TÉCNICA -->
-    <mat-grid-tile [colspan]="1" [rowspan]="2">
+    <mat-grid-tile [colspan]="1">
       <mat-form-field class="select-field">
+        <mat-label>Tecnica:</mat-label>
         <mat-select disableOptionCentering placeholder="Técnica" [(ngModel)]="selectedTecnica"
           (ngModelChange)="onOptionTecnicaChange($event)">
           <mat-option *ngFor="let option of options_tecnica" [value]="option.idTecnica">
@@ -79,8 +85,9 @@
     </mat-grid-tile>
 
     <!-- MÉTODO -->
-    <mat-grid-tile [colspan]="1" [rowspan]="2">
+    <mat-grid-tile [colspan]="1">
       <mat-form-field class="select-field">
+        <mat-label>Metodo:</mat-label>
         <mat-select disableOptionCentering placeholder="Método" [(ngModel)]="selectedMetodo"
           (ngModelChange)="onOptionMetodoChange($event)">
           <mat-option *ngFor="let option of options_metodo" [value]="option.idMetodo">
@@ -91,11 +98,11 @@
     </mat-grid-tile>
 
     <!-- ESPACIOS VACÍOS -->
-    <mat-grid-tile [colspan]="1" [rowspan]="2"> </mat-grid-tile>
-    <mat-grid-tile [colspan]="1" [rowspan]="2"> </mat-grid-tile>
+    <mat-grid-tile [colspan]="1"> </mat-grid-tile>
+    <mat-grid-tile [colspan]="1"> </mat-grid-tile>
 
     <!-- BOTONES -->
-    <mat-grid-tile [colspan]="1" [rowspan]="2">
+    <mat-grid-tile [colspan]="1">
       <button mat-raised-button color="primary" id="btnLimpiar" (click)="cleanFilters()">
         Limpiar
       </button>

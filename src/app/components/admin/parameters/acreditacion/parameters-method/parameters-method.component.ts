@@ -4,12 +4,16 @@ import { ParametersService } from '../../../../../services/parameters/parameters
 import { Action } from '../../../../../core/const/action';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
+import { MatSlideToggleChange } from '@angular/material/slide-toggle';
+import { Store } from '@ngxs/store';
+
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
 import { DialogService } from 'src/app/shared/dialogCustom/dialog.service';
-import { Store } from '@ngxs/store';
+
 import { authsState } from 'src/app/state/auth/auth.state';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
+import { NavigationService } from 'src/app/services/parameters/navigation-service.service';
 
 @Component({
   selector: 'app-parameters-method',
@@ -30,19 +34,19 @@ export class ParametersMethodComponent {
 
   dataStatic: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2, msg: 'Editar'}
+    { icon: 'edit', id: 2, msg: 'Editar' }
   ];
   isLoading: boolean = false;
   description = '';
   searchTerm = '';
-  idParametro =  '';
+  idParametro = '';
   isAuthenticated = this.store.selectSnapshot(authsState);
-  rolUser= '';
+  rolUser = '';
   nameUser = '';
   action = '';
-  idParametroMatriz='';
-  idComponente='';
-  idActividad ='';
+  idParametroMatriz = '';
+  idComponente = '';
+  idActividad = '';
   idParametroGrupo = '';
   idParametroVariable = '';
   idParametroTecnica = '';
@@ -56,10 +60,13 @@ export class ParametersMethodComponent {
     private fb: FormBuilder,
     private store: Store,
     private snackbarService: SnackbarService,
+    private navigationService: NavigationService
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
-      id: ['', [Validators.nullValidator]]
+      descripcion: [null, [Validators.required, Validators.minLength(4), Validators.maxLength(100)]],
+      id: [null, [Validators.nullValidator]],
+      calculo: [false, [Validators.required]],
+      equipos: [null]
     });
   }
 
@@ -73,10 +80,15 @@ export class ParametersMethodComponent {
   }
 
   ngOnInit() {
+    this.navigationService.updateBreadcrumbs(
+      'admin/parametros-metodo',
+      this.routeActive.snapshot.params
+    );
+
     this.idParametro = this.routeActive.snapshot.params['idParametro'];
 
     if (this.idParametro == '1') {
-       this.description = 'Acreditación';
+      this.description = 'Acreditación';
     } else if (this.idParametro == '2') {
       this.description = 'Autorización';
     }
@@ -101,7 +113,7 @@ export class ParametersMethodComponent {
   getAllMetodo() {
     this.parametersService.getMetodoPorTecnica(
       parseInt(this.idParametro),
-      this.idParametroMatriz ,
+      this.idParametroMatriz,
       this.idComponente,
       this.idActividad,
       this.idParametroGrupo,
@@ -118,7 +130,7 @@ export class ParametersMethodComponent {
     });
   }
 
-  getUserData(){
+  getUserData() {
 
     let rols = this.isAuthenticated.result?.rols;
     if (rols) {
@@ -148,14 +160,16 @@ export class ParametersMethodComponent {
     );
   }
 
-  createMetodo(){
+  createMetodo() {
     this.parametersForm.patchValue({
-      descripcion: '',
+      descripcion: null,
       id: 0,
+      calculo: false,
+      equipos: null
     });
     this.action = 'Crear';
 
-    this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
+    this.openDialogWithTemplate(this.editTemplate, '360px', '400px');
   }
 
   onSave() {
@@ -168,6 +182,7 @@ export class ParametersMethodComponent {
       idComponent: this.idComponente,
       idActividad: this.idActividad,
       descripcion: this.parametersForm.value.descripcion,
+      calculo: this.parametersForm.value.calculo,
       acreditacionAutorizacion: this.idParametro,
       fechaCreacion: new Date(),
       usuarioCreacion: this.rolUser + '-' + this.nameUser,
@@ -233,8 +248,22 @@ export class ParametersMethodComponent {
       this.parametersForm.patchValue({
         descripcion: actionElement.element.descripcion,
         id: actionElement.element.idMetodo,
+        calculo: actionElement.element.calculo,
+        equipos: actionElement.element.equipos
       });
-      this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
+      this.openDialogWithTemplate(this.editTemplate, '360px', '400px');
+    }
+  }
+
+  activacionCalculo(event: MatSlideToggleChange) {
+    if (event.checked) {
+      this.parametersForm.get("equipos")?.setValidators([Validators.required]);
+      this.parametersForm.get("equipos")?.markAsDirty();
+      this.parametersForm.get("equipos")?.updateValueAndValidity({ onlySelf: true });
+    } else {
+      this.parametersForm.get("equipos")?.setValidators([]);
+      this.parametersForm.get("equipos")?.updateValueAndValidity();
+      this.parametersForm.get("equipos")?.setValue(null);
     }
   }
 }

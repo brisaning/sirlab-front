@@ -15,6 +15,7 @@ import { Store } from '@ngxs/store';
 import { authsState } from 'src/app/state/auth/auth.state';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
+import { NavigationService } from 'src/app/services/parameters/navigation-service.service';
 
 @Component({
   selector: 'app-parameters-activities',
@@ -35,20 +36,20 @@ export class ParametersActivitiesComponent {
 
   dataStatic: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2, msg: 'Editar'},
+    { icon: 'edit', id: 2, msg: 'Editar' },
     { icon: 'add_circle', id: 1, msg: 'nuevo párametro' },
   ];
   isLoading: boolean = false;
   description = '';
   searchTerm = '';
-  idParametro ='';
+  idParametro = '';
   isAuthenticated = this.store.selectSnapshot(authsState);
   rolUser = '';
   nameUser = '';
   action = '';
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
-  idParametroMatriz='';
-idComponente='';
+  idParametroMatriz = '';
+  idComponente = '';
 
   constructor(
     private parametersService: ParametersService,
@@ -58,10 +59,11 @@ idComponente='';
     private fb: FormBuilder,
     private store: Store,
     private snackbarService: SnackbarService,
+    private navigationService: NavigationService
   ) {
     this.parametersForm = this.fb.group({
-      descripcion: ['', [Validators.required, Validators.minLength(4),  Validators.maxLength(50)]],
-      id:['', [Validators.nullValidator]]
+      descripcion: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
+      id: ['', [Validators.nullValidator]]
     });
 
     this.getUserData();
@@ -77,18 +79,23 @@ idComponente='';
   }
 
   ngOnInit() {
+    this.navigationService.updateBreadcrumbs(
+      'admin/parametros-actividades',
+      this.routeActive.snapshot.params
+    );
+
     this.idParametro = this.routeActive.snapshot.params['idParametro'];
 
     if (this.idParametro == '1') {
-       this.description = 'Acreditación';
+      this.description = 'Acreditación';
     } else if (this.idParametro == '2') {
       this.description = 'Autorización';
     }
     this.routeActive.paramMap.subscribe((params) => {
       const idParametroMatriz = params.get('idParametroMatriz');
-      this.idParametroMatriz = idParametroMatriz?idParametroMatriz:'';
+      this.idParametroMatriz = idParametroMatriz ? idParametroMatriz : '';
       const idComponente = params.get('idParametroComponente');
-      this.idComponente = idComponente?idComponente:'';
+      this.idComponente = idComponente ? idComponente : '';
       this.getAllActividad(idParametroMatriz, idComponente);
     });
   }
@@ -111,7 +118,7 @@ idComponente='';
       this.isAuthenticated?.result?.apellidos;
   }
 
-  getAllActividad(idMatriz:string|null, idComponente:string|null) {
+  getAllActividad(idMatriz: string | null, idComponente: string | null) {
     this.parametersService.getActividadPorMatrizComponente(parseInt(this.idParametro), idMatriz, idComponente).subscribe((data) => {
       if (data) {
         this.yourData = data;
@@ -189,7 +196,7 @@ idComponente='';
   createActivity() {
     this.parametersForm.patchValue({
       descripcion: '',
-      id:0
+      id: 0
     });
     this.action = 'Crear';
 
@@ -221,7 +228,7 @@ idComponente='';
       this.action = 'Editar';
       this.parametersForm.patchValue({
         descripcion: actionElement.element.descripcion,
-        id:actionElement.element.idActividad
+        id: actionElement.element.idActividad
       });
       this.openDialogWithTemplate(this.editTemplate, '250px', '400px');
     }

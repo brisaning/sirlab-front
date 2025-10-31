@@ -34,6 +34,7 @@ import { ParametrizacionComponent } from './parametrizacion/parametrizacion.comp
 import { ModuloEspecialidadesComponent } from './modulo-especialidades/modulo-especialidades.component';
 import { DialogEspecialidadComponent } from './modulo-especialidades/dialog-especialidad.component';
 import { DesistimientoVoluntarioComponent } from './desistimiento-voluntario/desistimiento-voluntario.component';
+import { BreadcrumbComponent } from './parameters/acreditacion/breadcrumb/breadcrumb.component';
 
 @NgModule({
   declarations: [
@@ -61,7 +62,8 @@ import { DesistimientoVoluntarioComponent } from './desistimiento-voluntario/des
     ParametrizacionComponent,
     ModuloEspecialidadesComponent,
     DialogEspecialidadComponent,
-    DesistimientoVoluntarioComponent
+    DesistimientoVoluntarioComponent,
+    BreadcrumbComponent
   ],
   imports: [
     CommonModule,

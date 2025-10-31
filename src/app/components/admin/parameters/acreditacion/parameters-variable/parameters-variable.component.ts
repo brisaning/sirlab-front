@@ -15,6 +15,7 @@ import { Store } from '@ngxs/store';
 import { authsState } from 'src/app/state/auth/auth.state';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
+import { NavigationService } from 'src/app/services/parameters/navigation-service.service';
 
 @Component({
   selector: 'app-parameters-variable',
@@ -62,6 +63,7 @@ export class ParametersVariableComponent {
     private fb: FormBuilder,
     private store: Store,
     private snackbarService: SnackbarService,
+    private navigationService: NavigationService
   ) {
     this.parametersForm = this.fb.group({
       descripcion: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
@@ -82,6 +84,11 @@ export class ParametersVariableComponent {
   }
 
   ngOnInit() {
+    this.navigationService.updateBreadcrumbs(
+      'admin/parametros-variables',
+      this.routeActive.snapshot.params
+    );
+
     this.idParametro = this.routeActive.snapshot.params['idParametro'];
 
     if (this.idParametro == '1') {

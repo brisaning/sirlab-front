@@ -16,6 +16,7 @@ import { Store } from '@ngxs/store';
 import { authsState } from 'src/app/state/auth/auth.state';
 import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
+import { NavigationService } from 'src/app/services/parameters/navigation-service.service';
 
 @Component({
   selector: 'app-parameters-components',
@@ -35,7 +36,7 @@ export class ParametersComponentsComponent {
   yourData: any[] = [];
   dataStatic: any[] = [];
   yourActions: any[] = [
-    { icon: 'edit', id: 2, msg: 'Editar'},
+    { icon: 'edit', id: 2, msg: 'Editar' },
     { icon: 'add_circle', id: 1, msg: 'nuevo párametro' },
   ];
   isLoading: boolean = false;
@@ -48,6 +49,8 @@ export class ParametersComponentsComponent {
   action = '';
   private matDialogRef!: MatDialogRef<DialogCustomWithTemplateComponent>;
   idMatriz = '';
+  idParametroMatriz: string | null = '';
+  oldRoute = '';
 
   constructor(
     private parametersService: ParametersService,
@@ -57,15 +60,20 @@ export class ParametersComponentsComponent {
     private fb: FormBuilder,
     private store: Store,
     private snackbarService: SnackbarService,
+    private navigationService: NavigationService
   ) {
+    let navigation = this.router.getCurrentNavigation();
+    this.oldRoute = navigation?.previousNavigation?.finalUrl?.toString() || '';
+
     this.parametersForm = this.fb.group({
       descripcion: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
       id: ['', [Validators.nullValidator]]
     });
+    
     this.routeActive.paramMap.subscribe((params) => {
-      const idParametroMatriz = params.get('idParametroMatriz');
-      if (idParametroMatriz) {
-        this.idMatriz= idParametroMatriz;
+      this.idParametroMatriz = params.get('idParametroMatriz');
+      if (this.idParametroMatriz) {
+        this.idMatriz = this.idParametroMatriz;
       }
     });
     this.getUserData();
@@ -83,8 +91,13 @@ export class ParametersComponentsComponent {
   ngOnInit() {
     this.idParametro = this.routeActive.snapshot.params['idParametro'];
 
+    this.navigationService.updateBreadcrumbs(
+      'admin/parametros-componentes',
+      this.routeActive.snapshot.params
+    );
+
     if (this.idParametro == '1') {
-       this.description = 'Acreditación';
+      this.description = 'Acreditación';
     } else if (this.idParametro == '2') {
       this.description = 'Autorización';
     }
@@ -92,7 +105,7 @@ export class ParametersComponentsComponent {
     this.getAllActividad(this.idMatriz);
   }
 
-  getUserData(){
+  getUserData() {
 
     let rols = this.isAuthenticated.result?.rols;
     if (rols) {
@@ -217,11 +230,11 @@ export class ParametersComponentsComponent {
         this.router.navigate([
           `/admin/parametros-actividades/${this.idParametro}/${this.idMatriz}/${actionElement.element.idComponente}`,
         ]);
-     } else if (this.idParametro == '2') {
-      this.router.navigate([
-        `/admin/parametros-actividades-autorizacion/${this.idParametro}/${this.idMatriz}/${actionElement.element.idComponente}`,
-      ]);
-     }
+      } else if (this.idParametro == '2') {
+        this.router.navigate([
+          `/admin/parametros-actividades-autorizacion/${this.idParametro}/${this.idMatriz}/${actionElement.element.idComponente}`,
+        ]);
+      }
 
     } else if (Action.update === actionElement.action) {
       this.action = 'Editar';

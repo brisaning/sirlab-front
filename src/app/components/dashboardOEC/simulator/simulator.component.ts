@@ -17,6 +17,7 @@ import { TabletComponent } from 'src/app/shared/tablet/tablet.component';
 import { FiltersComponent } from 'src/app/shared/filters/filters.component';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DialogCustomWithTemplateComponent } from 'src/app/shared/dialogCustom/dialog-custom-with-template/dialog-custom-with-template.component';
+import { SnackbarService } from 'src/app/shared/snackbar/snackbar.service';
 
 const ELEMENT_DATA: ParametroAcreditacion[] = [];
 const ELEMENT_DATA_AUT: Equipos[] = [];
@@ -118,12 +119,16 @@ export class SimulatorComponent implements OnInit {
   options_tipo_org: any[] = [];
   ciudadesRadioCero: { ciudad: string; departamento: string }[] = [];
 
+  addMethod: boolean = false;
+  matrizItem?: any;
+
   constructor(
     private parametersService: ParametersService,
     private simulatorService: SimulatorService,
     private dialogService: DialogService,
-    private dataService: DataService
-  ) {}
+    private dataService: DataService,
+    private snackbarService: SnackbarService,
+  ) { }
 
   ngOnInit() {
     this.getAllTipoOrganizaciones();
@@ -184,6 +189,8 @@ export class SimulatorComponent implements OnInit {
               intervaloTrabajo: element.intervaloTrabajo,
               versionMetodo: element.versionMetodo,
               equivalencia: element.equivalencia,
+              calculoMetodo: element.calculoMetodo,
+              equiposMetodo: element.equiposMetodo
             };
           });
           this.isLoading = true;
@@ -259,12 +266,28 @@ export class SimulatorComponent implements OnInit {
 
   handleAction(event: any) {
     if (Action.create === event.action) {
-      this.parametersAdd.push(event.element);
+
+      if (event.element.calculoMetodo == true) {
+        this.showAddTeamEquipment(event.element);
+      } else {
+        this.parametersAdd.push(event.element);
+      }
       this.showTableMatrizAdd = true;
     }
     if (Action.delete === event.action) {
       this.parametersAdd = this.parametersAdd.filter((e) => e != event.element);
     }
+  }
+
+  showAddTeamEquipment(element: any) {
+    this.snackbarService.open('El metodo requiere de asignación de equipos.', 'Agregar', 'info');
+    this.cantidadEquipos = element.equiposMetodo;
+    this.matrizItem = element;
+    this.addMethod = true;
+    setTimeout(() => {
+      this.openDialogWithTemplate(this.modalCantidadTemplate, '300px', '280px');
+    }, 500);
+    ;
   }
 
   handleActionAutActividad(event: any) {
@@ -303,34 +326,49 @@ export class SimulatorComponent implements OnInit {
   }
 
   showModalCantidadEquipos(e: any) {
+    this.addMethod = false;
     this.elementEquipo = e.element;
-    this.openDialogWithTemplate(this.modalCantidadTemplate, '398px', '305px');
+    this.openDialogWithTemplate(this.modalCantidadTemplate, '300px', '280px');
   }
 
   addEquipos() {
-    this.elementEquipo.cantidad = this.cantidadEquipos;
-    this.elementsEquipos.push(this.elementEquipo);
-    this.showTableMatrizAdd = true;
-    this.elementEquipo = null;
+    if (this.addMethod) {
+      if (this.cantidadEquipos >= 1) {
+        this.matrizItem.equiposMetodo = parseInt(this.cantidadEquipos.toString());
+        this.parametersAdd.push(this.matrizItem);
+      } else {
+        this.snackbarService.open('La cantidad minima de equipos es 0.', 'Agregar', 'error');
+      }
+    } else {
+      this.elementEquipo.cantidad = this.cantidadEquipos;
+      this.elementsEquipos.push(this.elementEquipo);
+      this.showTableMatrizAdd = true;
+      this.elementEquipo = null;
+    }
+
   }
 
   // Método para enviar datos al servidor
   sendSimuladorPorMatrizAcreditacion() {
-    this.updateTipoLugar();
     const datos = this.parametersAdd;
 
-    this.simulatorService.setSimuladorPorMatrizAcreditacion(datos).subscribe(
-      (respuesta: any) => {
-        this.cantParameters = respuesta.result.cantidad;
-        this.daysModalInSitu = respuesta.result.diasVisita;
-        this.daysModalTotal = respuesta.result.diasEvaluacion;
-        this.cost = respuesta.result.valor;
-        this.openDialogWithTemplate(this.modalTemplate, '515px', '604px');
-      },
-      (error) => {
-        console.error('Error en la solicitud POST', error);
-      }
-    );
+    if (datos.length > 0) {
+      this.updateTipoLugar();
+
+      this.simulatorService.setSimuladorPorMatrizAcreditacion(datos).subscribe(
+        (respuesta: any) => {
+          this.cantParameters = respuesta.result.cantidad;
+          this.daysModalInSitu = respuesta.result.diasVisita;
+          this.daysModalTotal = respuesta.result.diasEvaluacion;
+          this.cost = respuesta.result.valor;
+          this.openDialogWithTemplate(this.modalTemplate, '540px', '604px');
+        },
+        (error) => {
+          console.error('Error en la solicitud POST', error);
+        }
+      );
+    }
+
   }
 
   updateTipoLugar() {
@@ -368,7 +406,7 @@ export class SimulatorComponent implements OnInit {
         this.daysModalInSitu = respuesta.result.diasVisita;
         this.daysModalTotal = respuesta.result.diasEvaluacion;
         this.cost = respuesta.result.valor;
-        this.openDialogWithTemplate(this.modalTemplate, '515px', '604px');
+        this.openDialogWithTemplate(this.modalTemplate, '540px', '604px');
       },
       (error) => {
         console.error('Error en la solicitud POST', error);
@@ -387,7 +425,7 @@ export class SimulatorComponent implements OnInit {
       width
     );
 
-    this.matDialogRef.afterClosed().subscribe((res) => {});
+    this.matDialogRef.afterClosed().subscribe((res) => { });
   }
 
   updateCost() {
