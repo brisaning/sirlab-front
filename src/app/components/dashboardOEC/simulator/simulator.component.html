@@ -66,7 +66,7 @@
             <mat-grid-tile [colspan]="1" [rowspan]="1">
               <mat-form-field class="select-field" *ngIf="selectedOptionTipoSolicitud !== ''">
                 <mat-select disableOptionCentering placeholder="Ubicación OEC" [(value)]="selectedLocation"
-                  (selectionChange)="onLocationChange()">
+                  (selectionChange)="onLocationChange($event)">
                   <mat-option value="Fuera de Bogotá">Fuera de Bogotá</mat-option>
                   <mat-option value="Dentro de Bogotá">Dentro de Bogotá</mat-option>
                 </mat-select>

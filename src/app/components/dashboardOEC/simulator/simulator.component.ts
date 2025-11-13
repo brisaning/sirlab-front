@@ -266,7 +266,6 @@ export class SimulatorComponent implements OnInit {
 
   handleAction(event: any) {
     if (Action.create === event.action) {
-
       if (event.element.calculoMetodo == true) {
         this.showAddTeamEquipment(event.element);
       } else {
@@ -286,7 +285,7 @@ export class SimulatorComponent implements OnInit {
     this.addMethod = true;
     setTimeout(() => {
       this.openDialogWithTemplate(this.modalCantidadTemplate, '300px', '280px');
-    }, 500);
+    }, 1000);
     ;
   }
 
@@ -337,7 +336,7 @@ export class SimulatorComponent implements OnInit {
         this.matrizItem.equiposMetodo = parseInt(this.cantidadEquipos.toString());
         this.parametersAdd.push(this.matrizItem);
       } else {
-        this.snackbarService.open('La cantidad minima de equipos es 0.', 'Agregar', 'error');
+        this.snackbarService.open('La cantidad minima de equipos es 1.', 'Agregar', 'error');
       }
     } else {
       this.elementEquipo.cantidad = this.cantidadEquipos;
@@ -350,10 +349,9 @@ export class SimulatorComponent implements OnInit {
 
   // Método para enviar datos al servidor
   sendSimuladorPorMatrizAcreditacion() {
-    const datos = this.parametersAdd;
-
-    if (datos.length > 0) {
+    if (this.parametersAdd.length > 0) {
       this.updateTipoLugar();
+      const datos = this.parametersAdd;
 
       this.simulatorService.setSimuladorPorMatrizAcreditacion(datos).subscribe(
         (respuesta: any) => {
@@ -361,7 +359,9 @@ export class SimulatorComponent implements OnInit {
           this.daysModalInSitu = respuesta.result.diasVisita;
           this.daysModalTotal = respuesta.result.diasEvaluacion;
           this.cost = respuesta.result.valor;
-          this.openDialogWithTemplate(this.modalTemplate, '540px', '604px');
+          setTimeout(() => {
+            this.openDialogWithTemplate(this.modalTemplate, '540px', '604px');
+          }, 1000);
         },
         (error) => {
           console.error('Error en la solicitud POST', error);
@@ -373,10 +373,8 @@ export class SimulatorComponent implements OnInit {
 
   updateTipoLugar() {
     this.parametersAdd = this.parametersAdd.map((item) => {
-      return {
-        ...item,
-        tipoLugar: this.selectedLocation,
-      };
+      item.tipoLugar = this.selectedLocation
+      return item;
     });
   }
 
@@ -406,7 +404,9 @@ export class SimulatorComponent implements OnInit {
         this.daysModalInSitu = respuesta.result.diasVisita;
         this.daysModalTotal = respuesta.result.diasEvaluacion;
         this.cost = respuesta.result.valor;
-        this.openDialogWithTemplate(this.modalTemplate, '540px', '604px');
+        setTimeout(() => {
+          this.openDialogWithTemplate(this.modalTemplate, '540px', '604px');
+        }, 500);
       },
       (error) => {
         console.error('Error en la solicitud POST', error);
@@ -445,7 +445,8 @@ export class SimulatorComponent implements OnInit {
       });
   }
 
-  onLocationChange() {
+  onLocationChange(event: any) {
+    this.selectedLocation = event.value;
     this.updateCost(); // Recalcula el costo cuando cambia la ubicación
   }
 }

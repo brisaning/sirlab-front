@@ -49,6 +49,7 @@ export interface ParametroAcreditacion {
   equivalencia: number;
   calculoMetodo?: boolean;
   equiposMetodo?: number;
+  tipoLugar?: string;
 }
 
 export interface Equipos {

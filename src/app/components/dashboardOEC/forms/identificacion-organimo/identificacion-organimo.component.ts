@@ -28,7 +28,7 @@ import { Solicitud } from 'src/app/models/solicitud.interface';
   styleUrls: ['./identificacion-organimo.component.scss'],
 })
 export class IdentificacionOrganimoComponent implements OnInit {
-  
+
   rangeArray(arg0: number): any {
     throw new Error('Method not implemented.');
   }
@@ -159,21 +159,21 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
   initOrganizacionForm(): void {
     this.organizacionForm = this.fb.group({
-      razonSocial: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(80)]],
-      nit: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
-      idCiudad: ['', [Validators.required]],
-      nombreCiudad: [''],
-      idDepto: ['', [Validators.required]],
-      nombreDepto: [''],
-      direccionAtr1: ['', this.commonValidators],
-      direccionAtr2: ['', this.commonValidators],
-      direccionAtr3: ['', this.commonValidators],
-      direccionAtr4: ['', this.commonValidators],
-      direccionAtr5: ['', Validators.maxLength(30)],
-      direccionAtr6: ['', Validators.maxLength(30)],
-      direccionAtr7: ['', Validators.maxLength(30)],
-      direccionAtr8: ['', Validators.maxLength(30)],
-      direccion: ['', Validators.required],
+      razonSocial: [null, [Validators.required, Validators.minLength(4), Validators.maxLength(80)]],
+      nit: [null, [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
+      idCiudad: [null, [Validators.required]],
+      nombreCiudad: [null],
+      idDepto: [null, [Validators.required]],
+      nombreDepto: [null],
+      direccionAtr1: [null, this.commonValidators],
+      direccionAtr2: [null, this.commonValidators],
+      direccionAtr3: [null, this.commonValidators],
+      direccionAtr4: [null, this.commonValidators],
+      direccionAtr5: [null, Validators.maxLength(30)],
+      direccionAtr6: [null, Validators.maxLength(30)],
+      direccionAtr7: [null, Validators.maxLength(30)],
+      direccionAtr8: [null, Validators.maxLength(30)],
+      direccion: [null, Validators.required],
       autorizoEmail: [true, [Validators.requiredTrue]],
       telefonos: this.fb.array([]),
       emails: this.fb.array([]),
@@ -265,7 +265,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
     this.loadActividades();
     this.loadTipoOrganismos();
   }
-  
+
   loadDepartamentos() {
     this.gnralSrv.getAllDepartamento().pipe(
       catchError(error => {
@@ -286,7 +286,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       }
     });
   }
-  
+
   loadActividades() {
     this.parametersService.getAllActividadbyTipo(2).pipe(
       catchError(error => {
@@ -307,7 +307,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       }
     });
   }
-  
+
   loadTipoOrganismos() {
     this.gnralSrv.GetAllTipoOrganizaciones().pipe(
       catchError(error => {
@@ -328,7 +328,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       }
     });
   }
-  
+
   handleDeptosResponse(data: any): void {
     this.deptoList = data;
     if (this.idSolicitud !== '0') {
@@ -340,11 +340,11 @@ export class IdentificacionOrganimoComponent implements OnInit {
       this.solicitudService.setStepFinish(1);
     }
   }
-  
+
   handleActividadesResponse(data: any): void {
     this.typeActividad = data;
   }
-  
+
   handleTipoOrganizacionResponse(data: any): void {
     this.tipoOrganiList = data;
   }
@@ -424,6 +424,21 @@ export class IdentificacionOrganimoComponent implements OnInit {
     } else {
       this.sedesForms = [];
       this.addSedeForm(this.sedeInitForm, 5);
+    }
+
+    if (data.soportes.length > 0) {
+      if (data.soportes.findIndex((s: any) => s.tipoArchivo == 'RUT') >= 0) {
+        let rut = data.soportes.find((s: any) => s.tipoArchivo == 'RUT');
+        this.orgRutFileName = rut.nombreArchivo;
+      }
+      if (data.soportes.findIndex((s: any) => s.tipoArchivo == 'CAMARA_COMERCIO') >= 0) {
+        let cam_com = data.soportes.find((s: any) => s.tipoArchivo == 'CAMARA_COMERCIO');
+        this.orgCamaraFileName = cam_com.nombreArchivo;
+      }
+      if (data.soportes.findIndex((s: any) => s.tipoArchivo == 'MATRICULA') >= 0) {
+        let mat = data.soportes.find((s: any) => s.tipoArchivo == 'MATRICULA');
+        this.orgMatriculaFileName = mat.nombreArchivo;
+      }
     }
 
     if (this.tipoSolicitud == 2) {
@@ -538,7 +553,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
   async changeAct(element: any) {
     this.solicitudService.setTipotipoOrganismo(element.value);
     var datosactividades = await this.gnralSrv.GetAllActividadesOrganizaciones();
-    if(!datosactividades){
+    if (!datosactividades) {
       this.snackbarService.open('Ha ocurrido un error al cargar la lista de actividades de organismos.', 'Error', 'error');
       datosactividades = [];
     }
@@ -656,7 +671,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
           this.contador++;
           return;
         }
-        
+
         if (this.origen === 'verOrganizacion') {
           if (formsTouched) {
             this.insertSedes();
@@ -670,7 +685,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
             this.contador++;
           }
         }
-        
+
         break;
       case Step.Step2:
         // if (this.rutFile != '' && this.camaraComercioFile != '') {
@@ -730,7 +745,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
 
     if (this.tipoSolicitud == 2) {
       actividades = organizacionForm.actividades.map(
-        (actividad: Actividad) => ({ 
+        (actividad: Actividad) => ({
           idActividad: actividad.idActividad,
           idMatriz: 0,
           idComponent: 0,
@@ -779,11 +794,11 @@ export class IdentificacionOrganimoComponent implements OnInit {
         this.snackbarService.open(response.messages, 'Error', 'error');
         return;
       }
-
-      const sessionObj = this.isAuthenticated;
-      sessionObj.result.oec.idOrganizacion = response.result.idOrganizacion;
-
       this.idOrganizacion = response.result.idOrganizacion;
+      this.isAuthenticated.idOrganizacion = this.idOrganizacion;
+      this.isAuthenticated.result.oec = { ...organizacion };
+      let sessionObj = { ...this.isAuthenticated };
+
       this.store.dispatch(new LoginAction(sessionObj));
       this.changeIcon.emit(this.idOrganizacion);
 
@@ -925,7 +940,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
         this.orgMatriculaFileName = `${tipoArchivo}_ORG_${this.idOrganizacion}`;
         break;
     }
-    
+
     this.soportesOrganizacion = this.soportesOrganizacion.filter(element => element.tipoArchivo !== tipoArchivo);
 
     const nombreArchivo = `${tipoArchivo}_ORG_${this.idOrganizacion}`;
@@ -975,10 +990,10 @@ export class IdentificacionOrganimoComponent implements OnInit {
   }
 
   siguiente() {
-    
+
     const existeRut = this.soportesOrganizacion.some(obj => obj.tipoArchivo === 'RUT');
     const existeCamara = this.soportesOrganizacion.some(obj => obj.tipoArchivo === 'CAMARA_COMERCIO');
-    
+
     if (!existeRut || !existeCamara) {
       this.snackbarService.open('Debe adjuntar los documentos RUT y CÁMARA de COMERCIO.', 'Error', 'error');
       return;
@@ -989,7 +1004,7 @@ export class IdentificacionOrganimoComponent implements OnInit {
       return;
     }
 
-    if(this.idSolicitud === '0') {
+    if (this.idSolicitud === '0') {
       this.insertUpdateSolicitud();
       return;
     }

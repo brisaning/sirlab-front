@@ -171,16 +171,19 @@ export class RepresentanteLegalComponent implements OnInit {
 
       if (this.representante.documentos.hasOwnProperty('documentoNombremiento')) {
         if (this.representante.documentos.documentoNombremiento != null) {
+          this.certificadoNombramiento = this.representante.documentos.documentoNombremiento.name ;
           this.soportesRepresentante.push(this.agregarSoporte(this.representante.documentos.documentoNombremiento));
         }
       }
       if (this.representante.documentos.hasOwnProperty('documentoSuplente')) {
         if (this.representante.documentos.documentoSuplente != null) {
+          this.docSuplente = this.representante.documentos.documentoSuplente.name ;
           this.soportesRepresentante.push(this.agregarSoporte(this.representante.documentos.documentoSuplente));
         }
       }
       if (this.representante.documentos.hasOwnProperty('documentoTitular')) {
         if (this.representante.documentos.documentoTitular != null) {
+          this.docTitular = this.representante.documentos.documentoTitular.name ;
           this.soportesRepresentante.push(this.agregarSoporte(this.representante.documentos.documentoTitular));
         }
       }

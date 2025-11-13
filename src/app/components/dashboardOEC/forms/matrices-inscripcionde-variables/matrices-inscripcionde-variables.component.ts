@@ -28,7 +28,7 @@ export class MatricesInscripciondeVariablesComponent {
 
   @Input()
   idSolicitud!: string;
-  
+
   @Input()
   tipoSolicitud!: number;
 
@@ -84,6 +84,19 @@ export class MatricesInscripciondeVariablesComponent {
   isAuthenticated = this.store.selectSnapshot(authsState);
   IdUsuario = '';
 
+  selectedOptionTipoSolicitud: string = '';
+  showFondo: boolean = true;
+  showCotizador: boolean = false;
+  showTableMatriz: boolean = false;
+  showTableMatrizAdd: boolean = false;
+  showTablesAcred: boolean = false;
+  selectedOptionTipoCotizacion: string = '';
+
+  options_tipo_solicitud: any[] = [
+    { value: '1', label: 'Acreditación' },
+    { value: '2', label: 'Autorización' },
+  ];
+
   constructor(
     private parametersService: ParametersService,
     private snackbarService: SnackbarService,
@@ -98,6 +111,7 @@ export class MatricesInscripciondeVariablesComponent {
       tipoSolicitud: ['', [Validators.required]],
       versionMetodo: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(20)]],
       interTrabajo: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(20)]],
+      cantidadEquipos: [1]
     });
   }
 
@@ -176,19 +190,6 @@ export class MatricesInscripciondeVariablesComponent {
       });
   }
 
-  selectedOptionTipoSolicitud: string = '';
-  showFondo: boolean = true;
-  showCotizador: boolean = false;
-  showTableMatriz: boolean = false;
-  showTableMatrizAdd: boolean = false;
-  showTablesAcred: boolean = false;
-  selectedOptionTipoCotizacion: string = '';
-
-  options_tipo_solicitud: any[] = [
-    { value: '1', label: 'Acreditación' },
-    { value: '2', label: 'Autorización' },
-  ];
-
   onOptionTipoCotizacionChange() {
 
     this.getParameters();
@@ -202,7 +203,6 @@ export class MatricesInscripciondeVariablesComponent {
     if (Action.create === event.action) {
       this.parametersAdd.push(event.element);
       this.showTableMatrizAdd = true;
-
       this.tableComp.cargeData();
     }
     if (Action.delete === event.action) {
@@ -221,8 +221,8 @@ export class MatricesInscripciondeVariablesComponent {
       });
   }
 
-  showModal(e: any) {
-    this.elementSolicitud = e.element;
+  showModal(element: any) {
+    this.elementSolicitud = element.element;
     this.openDialogWithTemplate(this.modalCantidadTemplate, '430px', '420px');
   }
 
@@ -233,6 +233,9 @@ export class MatricesInscripciondeVariablesComponent {
     if (this.inscripcionVariablesForm.invalid) return;
 
     const variableForm = this.inscripcionVariablesForm.value;
+    if (this.elementSolicitud.calculoMetodo == true) {
+      this.elementSolicitud.equiposMetodo =  variableForm.cantidadEquipos;
+    }
     this.elementSolicitud.verMetodo = variableForm.versionMetodo;
     this.elementSolicitud.versionMetodo = variableForm.versionMetodo;
     this.elementSolicitud.interTrabajo = variableForm.interTrabajo;

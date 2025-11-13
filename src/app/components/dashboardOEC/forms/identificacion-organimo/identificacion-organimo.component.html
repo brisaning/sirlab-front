@@ -6,10 +6,7 @@
         <h3>{{contador + 1}} de 3</h3>
     </div>
     <div class="col-3 divBtnBorrador">
-        <button mat-button 
-            color="primary" 
-            class="btncolorGreenSirlab" 
-            [disabled]="this.origen == 'verSolicitud'"
+        <button mat-button color="primary" class="btncolorGreenSirlab" [disabled]="this.origen == 'verSolicitud'"
             (click)="clickSiguienteAtras('siguiente', 'botonGuardarBorrador')">
             <mat-icon>save</mat-icon>
             GUARDAR BORRADOR
@@ -80,11 +77,12 @@
                             <mat-form-field appearance="outline">
                                 <mat-label>Actividad {{ i }}</mat-label>
                                 <mat-select disableOptionCentering formControlName="idActividad">
-                                    <mat-option *ngFor="let act of typeActividadesOrganizacion" [value]="act.idActividadesOrganizacion">
+                                    <mat-option *ngFor="let act of typeActividadesOrganizacion"
+                                        [value]="act.idActividadesOrganizacion">
                                         {{act.descripcion}}
                                     </mat-option>
                                 </mat-select>
-                                
+
                             </mat-form-field>
                         </div>
                         <div class="col-1" *ngIf="i > 0">
@@ -305,7 +303,8 @@
                 <h4>Correo electrónico</h4>
                 <p>
                     <mat-checkbox color='primary' checked="checked" formControlName="autorizoEmail">
-                        Autorizo que las resoluciones resultantes del proceso sean notificadas al (los) siguiente(s) correo(s):
+                        Autorizo que las resoluciones resultantes del proceso sean notificadas al (los) siguiente(s)
+                        correo(s):
                     </mat-checkbox>
                     <mat-error *ngIf="organizacionForm.get('autorizoEmail')?.hasError('required')">
                         Campo requerido
@@ -318,9 +317,12 @@
                         <mat-form-field appearance="outline">
                             <mat-label>Correo electrónico {{ i }}</mat-label>
                             <input matInput type="text" placeholder="Correo electrónico" [formControlName]="i" />
-                            <mat-error *ngIf="emails.at(i).get('email' + i)?.hasError('required')">Campo requerido</mat-error>
-                            <mat-error *ngIf="emails.at(i).get('email' + i)?.hasError('email')">Correo electrónico no válido</mat-error>
-                            <mat-error *ngIf="emails.at(i).get('email' + i)?.hasError('pattern')">Debe contener un dominio valido</mat-error>
+                            <mat-error *ngIf="emails.at(i).get('email' + i)?.hasError('required')">Campo
+                                requerido</mat-error>
+                            <mat-error *ngIf="emails.at(i).get('email' + i)?.hasError('email')">Correo electrónico no
+                                válido</mat-error>
+                            <mat-error *ngIf="emails.at(i).get('email' + i)?.hasError('pattern')">Debe contener un
+                                dominio valido</mat-error>
                         </mat-form-field>
                     </div>
                     <div class="col-1" *ngIf="i > 0">
@@ -513,11 +515,15 @@
                 <div class="col-8">
                     <mat-form-field appearance="outline">
                         <mat-label>Número teléfonico</mat-label>
-                        <input matInput type="text" placeholder="Tel" formControlName="telefono" maxlength="10" onlyDigits />
+                        <input matInput type="text" placeholder="Tel" formControlName="telefono" maxlength="10"
+                            onlyDigits />
                         <mat-error *ngIf="formulario.get('telefono')?.hasError('required')">Campo requerido</mat-error>
-                        <mat-error *ngIf="formulario.get('telefono')?.hasError('minlength')">El campo debe tener 7 caracteres</mat-error>
-                        <mat-error *ngIf="formulario.get('telefono')?.hasError('maxlength')">El campo debe tener 10 caracteres</mat-error>
-                        <mat-error *ngIf="formulario.get('telefono')?.hasError('pattern')">Debe contener solo números</mat-error>
+                        <mat-error *ngIf="formulario.get('telefono')?.hasError('minlength')">El campo debe tener 7
+                            caracteres</mat-error>
+                        <mat-error *ngIf="formulario.get('telefono')?.hasError('maxlength')">El campo debe tener 10
+                            caracteres</mat-error>
+                        <mat-error *ngIf="formulario.get('telefono')?.hasError('pattern')">Debe contener solo
+                            números</mat-error>
                     </mat-form-field>
                 </div>
             </div>
@@ -527,9 +533,11 @@
                     <h4>Correo electrónico</h4>
                     <p>
                         <mat-checkbox color='primary' checked="checked" formControlName="autorizoEmail">
-                            Autorizo que las comunicaciones resultantes del proceso sean enviados al (los) siguiente(s) correo(s):
+                            Autorizo que las comunicaciones resultantes del proceso sean enviados al (los) siguiente(s)
+                            correo(s):
                         </mat-checkbox>
-                        <mat-error *ngIf="organizacionForm.get('autorizoEmail')?.hasError('required')">Campo requerido</mat-error>
+                        <mat-error *ngIf="organizacionForm.get('autorizoEmail')?.hasError('required')">Campo
+                            requerido</mat-error>
                     </p>
                 </div>
                 <div class="col-8">
@@ -537,8 +545,10 @@
                         <mat-label>Correo electrónico</mat-label>
                         <input matInput type="text" placeholder="Correo electrónico" formControlName="email" />
                         <mat-error *ngIf="formulario.get('email')?.hasError('required')">Campo requerido </mat-error>
-                        <mat-error *ngIf="formulario.get('email')?.hasError('email')">Correo electrónico no válido</mat-error>
-                        <mat-error *ngIf="formulario.get('email')?.hasError('pattern')">Debe contener un dominio valido</mat-error>
+                        <mat-error *ngIf="formulario.get('email')?.hasError('email')">Correo electrónico no
+                            válido</mat-error>
+                        <mat-error *ngIf="formulario.get('email')?.hasError('pattern')">Debe contener un dominio
+                            valido</mat-error>
                     </mat-form-field>
                 </div>
             </div>
@@ -555,10 +565,12 @@
 
     <div class="row">
         <div class="col-6">
-            <button mat-stroked-button color="primary" class="btnCancel" (click)="clickSiguienteAtras('atras')">ATRÁS</button>
+            <button mat-stroked-button color="primary" class="btnCancel"
+                (click)="clickSiguienteAtras('atras')">ATRÁS</button>
         </div>
         <div class="col-6">
-            <button mat-raised-button color="primary" class="btnSgt" (click)="clickSiguienteAtras('siguiente')">SIGUIENTE ></button>
+            <button mat-raised-button color="primary" class="btnSgt"
+                (click)="clickSiguienteAtras('siguiente')">SIGUIENTE ></button>
         </div>
     </div>
 </div>
@@ -566,56 +578,52 @@
 <div class="row" *ngIf="contador == 2">
     <div class="row mb-4">
         <div class="col-12">
-            <form>
-                <h3>Adjuntar documentación</h3>
-                <h5>Por favor, considere que toda la documentación proporcionada debe presentarse en formato PDF, estar al día y actualizada.</h5>
-                <div class="row mt-3">
-                    <div class="col-8">
-                        <div>
-                            <mat-icon>picture_as_pdf</mat-icon>
-                            <label>RUT</label><br>
-                        </div>
-                        <!-- <div class="pl-5 mt-2">
-                            <i>{{orgRutFileName}}</i>
-                        </div> -->
-                    </div>
-                    <div class="col-4">
-                        <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="addFile($event, 'rut')"></app-file-input>
+            <h3>Adjuntar documentación</h3>
+            <h5>Por favor, considere que toda la documentación proporcionada debe presentarse en formato PDF, estar al
+                día y actualizada.</h5>
+            <div class="row mt-3">
+                <div class="col-8">
+                    <div>
+                        <mat-icon>picture_as_pdf</mat-icon>
+                        <label>RUT</label><br>
                     </div>
                 </div>
+                <div class="col-4">
+                    <app-file-input [acceptedFileType]="'application/pdf'"
+                        (fileChanged)="addFile($event, 'rut')"></app-file-input>
+                    <mat-hint *ngIf="orgRutFileName">Archivo actual: {{orgRutFileName}}</mat-hint>
+                </div>
+            </div>
 
-                <div class="row mt-3">
-                    <div class="col-8">
-                        <div>
-                            <mat-icon>picture_as_pdf</mat-icon>
-                            <label>Cámara y comercio / certificado de representación legal</label><br>
-                        </div>
-                        <!-- <div class="pl-5 mt-2">
-                            <i>{{orgCamaraFileName}}</i>
-                        </div> -->
-                    </div>
-                    <div class="col-4">
-                        <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="addFile($event, 'camara')"></app-file-input>
+            <div class="row mt-3">
+                <div class="col-8">
+                    <div>
+                        <mat-icon>picture_as_pdf</mat-icon>
+                        <label>Cámara y comercio / certificado de representación legal</label><br>
                     </div>
                 </div>
+                <div class="col-4">
+                    <app-file-input [acceptedFileType]="'application/pdf'"
+                        (fileChanged)="addFile($event, 'camara')"></app-file-input>
+                    <mat-hint *ngIf="orgCamaraFileName">Archivo actual: {{orgCamaraFileName}}</mat-hint>
+                </div>
+            </div>
 
-                <h3>(Opcional)</h3>
+            <h3>(Opcional)</h3>
 
-                <div class="row mt-3">
-                    <div class="col-8">
-                        <div>
-                            <mat-icon>picture_as_pdf</mat-icon>
-                            <label>Certificado de matricula mercantil de establecimiento de comercio</label><br>
-                        </div>
-                        <!-- <div class="pl-5 mt-2">
-                            <i>{{orgMatriculaFileName}}</i>
-                        </div> -->
-                    </div>
-                    <div class="col-4">
-                        <app-file-input [acceptedFileType]="'application/pdf'" (fileChanged)="addFile($event, 'certificado')"></app-file-input>
+            <div class="row mt-3">
+                <div class="col-8">
+                    <div>
+                        <mat-icon>picture_as_pdf</mat-icon>
+                        <label>Certificado de matricula mercantil de establecimiento de comercio</label><br>
                     </div>
                 </div>
-            </form>
+                <div class="col-4">
+                    <app-file-input [acceptedFileType]="'application/pdf'"
+                        (fileChanged)="addFile($event, 'certificado')"></app-file-input>
+                    <mat-hint *ngIf="orgMatriculaFileName">Archivo actual: {{orgMatriculaFileName}}</mat-hint>
+                </div>
+            </div>
         </div>
     </div>
 
