@@ -485,18 +485,6 @@ export class IdentificacionOrganimoComponent implements OnInit {
     });
   }
 
-  getDataOrganizacion() {
-    let isSol = parseInt(this.idSolicitud);
-
-    this.solicitudService
-      .getIdentificacionOrganismoSolicitud(3, isSol, this.tipoSolicitud)
-      .subscribe((data: any) => {
-        this.rutFile = data.result.rut?.name;
-        this.camaraComercioFile = data.result.camaraComercio?.name;
-        this.certificadoMatriculaFile = data.result.matriculaMercantil?.name;
-      });
-  }
-
   async getDataSolicitud() {
     let isSol = parseInt(this.idSolicitud);
 
@@ -506,6 +494,17 @@ export class IdentificacionOrganimoComponent implements OnInit {
         this.rutFile = data.result.rut?.name;
         this.camaraComercioFile = data.result.camaraComercio?.name;
         this.certificadoMatriculaFile = data.result.matriculaMercantil?.name;
+        switch (data.result.paso) {
+          case '1.1':
+            this.contador = 0;
+            break;
+          case '1.2':
+            this.contador = 1;
+            break;
+          case '1.3':
+            this.contador = 2;
+            break;
+        }
       });
   }
 
@@ -672,18 +671,10 @@ export class IdentificacionOrganimoComponent implements OnInit {
           return;
         }
 
-        if (this.origen === 'verOrganizacion') {
-          if (formsTouched) {
-            this.insertSedes();
-          } else {
-            this.contador++;
-          }
+        if (formsTouched) {
+          this.insertSedes();
         } else {
-          if (formsTouched) {
-            this.insertSedes();
-          } else {
-            this.contador++;
-          }
+          this.contador++;
         }
 
         break;

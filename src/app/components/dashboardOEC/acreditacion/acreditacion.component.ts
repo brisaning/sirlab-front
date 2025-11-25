@@ -11,8 +11,8 @@ import { distinctUntilChanged } from 'rxjs/operators';
 })
 export class AcreditacionComponent {
 
-  idSolicitud:string = '';
-  currentStep =1;
+  idSolicitud: string = '';
+  currentStep = 1;
   isFormValid = false;
   btnFInalPaso1Valid = false;
   textoBtnAtras = 'ATRÁS';
@@ -35,20 +35,21 @@ export class AcreditacionComponent {
   constructor(
     private solicitudesSrv: SolicitudesService,
     private snackbarService: SnackbarService,
-    private routeActive: ActivatedRoute,) {
-         this.routeActive.paramMap.subscribe((params) => {
-            const idsol= params.get('idSolicitud')
-            this.idSolicitud = idsol?idsol:'';
-            if (this.idSolicitud !== '0') {
-              this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
-              this.getSolicitudById();
-            } else {
-              this.solicitudesSrv.setCurrentStep(1);
-              this.solicitudesSrv.setStepFinish(7);
-            }
-          });
+    private routeActive: ActivatedRoute,
+  ) {
+    this.routeActive.paramMap.subscribe((params) => {
+      const idsol = params.get('idSolicitud')
+      this.idSolicitud = idsol ? idsol : '';
+      if (this.idSolicitud !== '0') {
+        this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
+        this.getSolicitudById();
+      } else {
+        this.solicitudesSrv.setCurrentStep(1);
+        this.solicitudesSrv.setStepFinish(7);
+      }
+    });
 
-          this.solicitudesSrv.setTipoSolicitud(1);
+    this.solicitudesSrv.setTipoSolicitud(1);
   }
 
   ngOnInit() {
@@ -59,30 +60,30 @@ export class AcreditacionComponent {
       this.btnFInalPaso1Valid = validity;
     });
     this.solicitudesSrv.getCurrentStep()
-    .pipe(distinctUntilChanged())
-    .subscribe(step => {
-      this.currentStep = step;
-    });
+      .pipe(distinctUntilChanged())
+      .subscribe(step => {
+        this.currentStep = step;
+      });
     this.solicitudesSrv.getStepFinish().subscribe(step => {
       this.stepFinish = step;
     })
   }
 
-  getSolicitudById(){
-   if (this.idSolicitud && this.idSolicitud!== '0' ) {
-    let idSol = parseInt(this.idSolicitud);
-    this.solicitudesSrv.getSolicitudAcreditacionById(idSol).subscribe((solicitud : any)=> {
-      if (solicitud.result.existe){
-        this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
-        let paso = this.eliminarDecimalesYConvertirAString(solicitud.result.paso)
-        this.currentStep = paso;
-        this.solicitudesSrv.setCurrentStep(this.currentStep);
-        this.solicitudesSrv.setStepFinish(paso);
-      } else {
-        this.snackbarService.open('No se encuentra la solicitus', 'Error', 'error');
-      }
-    });
-   }
+  getSolicitudById() {
+    if (this.idSolicitud && this.idSolicitud !== '0') {
+      let idSol = parseInt(this.idSolicitud);
+      this.solicitudesSrv.getSolicitudAcreditacionById(idSol).subscribe((solicitud: any) => {
+        if (solicitud.result.existe) {
+          this.solicitudesSrv.setIdSolicitud(parseInt(this.idSolicitud));
+          let paso = this.eliminarDecimalesYConvertirAString(solicitud.result.paso)
+          this.currentStep = paso;
+          this.solicitudesSrv.setCurrentStep(this.currentStep);
+          this.solicitudesSrv.setStepFinish(paso);
+        } else {
+          this.snackbarService.open('No se encuentra la solicitus', 'Error', 'error');
+        }
+      });
+    }
 
   }
 
@@ -90,13 +91,13 @@ export class AcreditacionComponent {
     return Math.floor(numero);
   }
 
-  changeTab(idTab:number){
+  changeTab(idTab: number) {
     this.currentStep = idTab;
     this.tabs.forEach(tab => {
       tab.disabled = tab.id > this.currentStep + 1 || tab.id <= this.currentStep - 3;
     });
-    this.textoBtnAtras =  idTab==1? 'CANCELAR' : 'ATRÁS';
-    this.textBtnSiguiente =  idTab==7? 'FINALIZAR' : 'SIGUIENTE';
+    this.textoBtnAtras = idTab == 1 ? 'CANCELAR' : 'ATRÁS';
+    this.textBtnSiguiente = idTab == 7 ? 'FINALIZAR' : 'SIGUIENTE';
   }
 
   atras() {
@@ -104,8 +105,8 @@ export class AcreditacionComponent {
       this.currentStep--;
       this.solicitudesSrv.setCurrentStep(this.currentStep);
     }
-    this.textoBtnAtras =  this.currentStep==1? 'CANCELAR' : 'ATRÁS';
-    this.textBtnSiguiente =  this.currentStep==7? 'FINALIZAR' : 'SIGUIENTE';
+    this.textoBtnAtras = this.currentStep == 1 ? 'CANCELAR' : 'ATRÁS';
+    this.textBtnSiguiente = this.currentStep == 7 ? 'FINALIZAR' : 'SIGUIENTE';
   }
 
   siguiente() {
@@ -115,7 +116,7 @@ export class AcreditacionComponent {
     } else {
       this.snackbarService.open('por favor diligencia el formulario para continuar', 'Error', 'error');
     }
-    this.textoBtnAtras =  this.currentStep==1? 'CANCELAR' : 'ATRÁS';
-    this.textBtnSiguiente =  this.currentStep==7? 'FINALIZAR' : 'SIGUIENTE';
+    this.textoBtnAtras = this.currentStep == 1 ? 'CANCELAR' : 'ATRÁS';
+    this.textBtnSiguiente = this.currentStep == 7 ? 'FINALIZAR' : 'SIGUIENTE';
   }
 }

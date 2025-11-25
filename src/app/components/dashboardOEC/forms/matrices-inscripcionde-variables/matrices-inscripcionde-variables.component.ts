@@ -65,7 +65,8 @@ export class MatricesInscripciondeVariablesComponent {
     { name: 'MÉTODO', descripcion: 'metodo' },
     { name: 'VERSIÓN MÉTODO', descripcion: 'versionMetodo' },
     { name: 'INTERVALO DE TRABAJO', descripcion: 'intervaloTrabajo' },
-    { name: 'TIPO SOLICITUD', descripcion: 'tipoSolicitud' }
+    { name: 'EQUIPOS', descripcion: 'equipos' },
+    { name: 'TIPO SOLICITUD', descripcion: 'tipoSolicitud' }    
   ];
 
   parameters = ELEMENT_DATA;
@@ -135,10 +136,12 @@ export class MatricesInscripciondeVariablesComponent {
     this.IdUsuario = this.isAuthenticated?.result?.idUser;
     this.solicitudesSrv.setFormValidity(false);
     this.solicitudesSrv.setbtnFInalPaso1(false);
-    this.dataService.getSharedData().subscribe(data => {
-      this.parameters = data;
-    }
-    );
+    this.dataService.getSharedData()
+      .subscribe(data => {
+        if (data != null) {
+          this.parameters = data;
+        }
+      });
   }
 
   getParameters() {
@@ -182,10 +185,15 @@ export class MatricesInscripciondeVariablesComponent {
       .GetMatrizLaboratorio(isSol, 1)
       .subscribe((data: any) => {
         if (data !== undefined) {
-          this.elementsSolicitud = data.result.map((variable: any) => ({
-            ...variable,
-            tipoSolicitud: this.tipoSolicitud == 1 ? 'Acreditación' : 'Autorización'
-          }));
+          if (data.result.length > 0) {
+            this.elementsSolicitud = data.result.map((variable: any) => ({
+              ...variable,
+              tipoSolicitud: this.tipoSolicitud == 1 ? 'Acreditación' : 'Autorización'
+            }));
+          } else {
+            this.elementsSolicitud = [];
+          }
+
         }
       });
   }
@@ -234,7 +242,7 @@ export class MatricesInscripciondeVariablesComponent {
 
     const variableForm = this.inscripcionVariablesForm.value;
     if (this.elementSolicitud.calculoMetodo == true) {
-      this.elementSolicitud.equiposMetodo =  variableForm.cantidadEquipos;
+      this.elementSolicitud.equiposMetodo = variableForm.cantidadEquipos;
     }
     this.elementSolicitud.verMetodo = variableForm.versionMetodo;
     this.elementSolicitud.versionMetodo = variableForm.versionMetodo;

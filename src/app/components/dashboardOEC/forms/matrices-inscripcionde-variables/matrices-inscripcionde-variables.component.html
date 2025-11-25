@@ -63,12 +63,10 @@
                     <td>{{ parameter.grupoDescripcion }}</td>
                     <td>{{ parameter.variableDescripcion }}</td>
                     <td>{{ parameter.tecnicaDescripcion }}</td>
-                    <td *ngIf="!parameter.equiposMetodo">{{ parameter.metodoDescripcion }}</td>
-                    <td *ngIf="parameter.equiposMetodo">
-                        {{ parameter.metodoDescripcion }} <strong>equipos</strong> - {{ parameter.equiposMetodo }}
-                    </td>
+                    <td>{{ parameter.metodoDescripcion }}</td>
                     <td>{{ parameter.versionMetodo }}</td>
                     <td>{{ parameter.intervaloTrabajo }}</td>
+                    <td>{{ parameter.equiposMetodo }}</td>
                     <td>{{ parameter.tipoSolicitud }}</td>
                 </tr>
             </tbody>
@@ -138,7 +136,7 @@
                     <mat-label>Cantidad de equipos</mat-label>
                     <input matInput formControlName="cantidadEquipos" min="1" placeholder="Cantidad de equipos">
                 </mat-form-field>
-            </div>            
+            </div>
         </form>
     </div>
     <div mat-dialog-actions>

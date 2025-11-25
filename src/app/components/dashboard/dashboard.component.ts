@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { menuInterface } from 'src/app/core/models/layaots.model';
 import { mainMenu } from 'src/app/core/const/layaout';
+import { authsState } from 'src/app/state/auth/auth.state';
+import { Store } from '@ngxs/store';
 
 @Component({
   selector: 'app-dashboard',
@@ -8,6 +10,7 @@ import { mainMenu } from 'src/app/core/const/layaout';
   styleUrls: ['./dashboard.component.scss'],
 })
 export class DashboardComponent {
+  AuthUserState = this.store.selectSnapshot(authsState);
   mainMenu: menuInterface[] = mainMenu;
   menu: { [key: string]: menuInterface[] } = {
     admin: [
@@ -38,21 +41,6 @@ export class DashboardComponent {
       },
     ],
     dashboard: [
-      /* {
-        title: 'Autorización',
-        path: '/auth',
-        icon: 'home',
-      },
-      {
-        title: 'Acreditación',
-        path: '/roles',
-        icon: 'contact_mail',
-      },*/
-      /*{
-        title: 'Parámetros',
-        path: '/dashboard/parametros',
-        icon: 'settings',
-      }, */
       {
         title: 'Gestión Documental',
         path: '/dashboard/gestion-documental',
@@ -67,19 +55,33 @@ export class DashboardComponent {
         title: 'Adm. grupo de acreditación',
         path: '/dashboard/adm-grupo-acreditacion',
         icon: 'badge',
-      }
+      },
     ],
   };
 
   menuRole = 'dashboard';
   menuSelect: menuInterface[] = [];
 
-  constructor() {
+  constructor(
+    private store: Store,
+  ) {
     // Verificar si menuRole es una clave válida en el objeto menu
     if (this.menu.hasOwnProperty(this.menuRole)) {
       // Obtener el array en la posición de menuRole
-      this.menuSelect = this.menu[this.menuRole];
+      let User = this.AuthUserState.result;
 
+      if (User != null) {
+        if (User.rols.some((rol: any) =>
+          rol.descripcion.trim() === "Administrador"
+        )) {
+          this.menu[this.menuRole].push({
+            title: 'Administración',
+            path: '/admin',
+            icon: 'arrow_back',
+          });
+        }
+      }
+      this.menuSelect = this.menu[this.menuRole];
       // Realizar un filtrado (por ejemplo, eliminar elementos con título "Módulos")
       //this.menuSelect = this.menuSelect.filter(item => item.title !== "Módulos");
     } else {

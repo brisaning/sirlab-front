@@ -18,7 +18,7 @@ export class AlcanceComponent implements OnInit {
   @ViewChild(TabletComponent)
   tableComp!: TabletComponent;
 
-  yourHeaders:headerTable[] = [
+  yourHeaders: headerTable[] = [
     { name: 'MATRIZ', descripcion: 'matrizDescripcion' },
     { name: 'COMPONENTE', descripcion: 'componenteDescripcion' },
     { name: 'ACTIVIDAD', descripcion: 'actividadDescripcion' },
@@ -27,9 +27,10 @@ export class AlcanceComponent implements OnInit {
     { name: 'TÉCNICA', descripcion: 'tecnicaDescripcion' },
     { name: 'MÉTODO', descripcion: 'metodoDescripcion' },
     { name: 'VERSIÓN MÉTODO', descripcion: 'versionMetodo' },
+    { name: 'EQUIPOS', descripcion: 'equiposMetodo' },
     { name: 'INTERVALO DE TRABAJO', descripcion: 'intervaloTrabajo' },
   ];
-  
+
   // Alcance Autorizacion
 
   headersVariables: headerTable[] = [
@@ -79,22 +80,23 @@ export class AlcanceComponent implements OnInit {
     private parametersService: ParametersService,
     private solicitudesSrv: SolicitudesService,
   ) {
-  }
-
-  ngOnInit(): void {
     this.solicitudesSrv.setFormValidity(false);
     this.solicitudesSrv.setbtnFInalPaso1(false);
     this.idSolicitud = this.solicitudesSrv.getIdSolicitud().toString();
     if (this.tipoSolicitud === 2) {
-    this.getAlcanceAutorizacion(); 
-  } else {
-    this.getAllMatriz();
-  }
+      this.getAlcanceAutorizacion();
+    } else {
+      this.getAllMatriz();
+    }
     this.solicitudesSrv.getStepFinish().subscribe(step => {
       if (step < 5) {
         this.solicitudesSrv.setStepFinish(5);
       }
     });
+  }
+
+  ngOnInit(): void {
+    
   }
 
   getAllMatriz() {
@@ -103,30 +105,33 @@ export class AlcanceComponent implements OnInit {
     this.solicitudesSrv.setbtnFInalPaso1(true);
     this.parametersService
       .getMatrizLaboratorioSolicitud(this.idSolicitud)
-    .subscribe((response: any) => {
-      if (response.result) {
-        if (this.tipoSolicitud === 2) {
-          // Caso AUTORIZACIÓN: divide datos en tres grupos
-          this.dataVariables = response.result.filter((item: any) => item.tipoTabla === 'variables');
-          this.dataPersonal = response.result.filter((item: any) => item.tipoTabla === 'personal');
-          this.dataActividadesPersonal = response.result.filter((item: any) => item.tipoTabla === 'actividadesPersonal');
-        } else {
-          // Caso ACREDITACIÓN: una sola tabla
-          this.yourData = response.result.map((element: any) => ({
-            matrizDescripcion: element.matrizDescripcion,
-            componenteDescripcion: element.componenteDescripcion,
-            actividadDescripcion: element.actividadDescripcion,
-            grupoDescripcion: element.grupoDescripcion,
-            variableDescripcion: element.variableDescripcion,
-            tecnicaDescripcion: element.tecnicaDescripcion,
-            metodoDescripcion: element.metodoDescripcion,
-            versionMetodo: element.versionMetodo,
-            intervaloTrabajo: element.intervaloTrabajo
-          }));
-          this.dataStatic = this.yourData;
+      .subscribe((response: any) => {
+        if (response.result) {
+          if (this.tipoSolicitud === 2) {
+            // Caso AUTORIZACIÓN: divide datos en tres grupos
+            this.dataVariables = response.result.filter((item: any) => item.tipoTabla === 'variables');
+            this.dataPersonal = response.result.filter((item: any) => item.tipoTabla === 'personal');
+            this.dataActividadesPersonal = response.result.filter((item: any) => item.tipoTabla === 'actividadesPersonal');
+          } else {
+            // Caso ACREDITACIÓN: una sola tabla
+            if (response.result.length > 0) {
+              this.yourData = response.result.map((element: any) => ({
+                matrizDescripcion: element.matrizDescripcion,
+                componenteDescripcion: element.componenteDescripcion,
+                actividadDescripcion: element.actividadDescripcion,
+                grupoDescripcion: element.grupoDescripcion,
+                variableDescripcion: element.variableDescripcion,
+                tecnicaDescripcion: element.tecnicaDescripcion,
+                metodoDescripcion: element.metodoDescripcion,
+                versionMetodo: element.versionMetodo,
+                intervaloTrabajo: element.intervaloTrabajo,
+                equiposMetodo: element.equiposMetodo
+              }));
+              this.dataStatic = [...this.yourData];
+            }
+          }
         }
-      }
-    });
+      });
   }
 
   handleAction(actionElement: any) {
@@ -140,8 +145,6 @@ export class AlcanceComponent implements OnInit {
       .subscribe((data: any) => {
         if (data !== undefined) {
           this.yourData = data.result;
-        } else {
-
         }
       });
   }
@@ -155,42 +158,42 @@ export class AlcanceComponent implements OnInit {
   }
 
   getAlcanceAutorizacion() {
-  this.solicitudesSrv
-    .getAlcanceAutorizacion(parseInt(this.idSolicitud))
-    .subscribe((response) => {
-      if (response) {
-        this.dataVariables = response.variables.map((v: any) => ({
-          actividad: v.actividad,
-          equipo: v.equipo,
-          marcaEquipo: v.marcaEquipo,
-          numSerieEquipo: v.numSerieEquipo,
-          marcaBanco: v.marcaBanco,
-          numSerieBanco: v.numSerieBanco,
-          software: v.software
-        }));
+    this.solicitudesSrv
+      .getAlcanceAutorizacion(parseInt(this.idSolicitud))
+      .subscribe((response) => {
+        if (response) {
+          this.dataVariables = response.variables.map((v: any) => ({
+            actividad: v.actividad,
+            equipo: v.equipo,
+            marcaEquipo: v.marcaEquipo,
+            numSerieEquipo: v.numSerieEquipo,
+            marcaBanco: v.marcaBanco,
+            numSerieBanco: v.numSerieBanco,
+            software: v.software
+          }));
 
-        this.dataPersonal = response.personal.map((p: any) => ({
-          nombre: p.nombres,
-          identificacion: p.identificacion,
-          cargo: p.cargo,
-          experiencia: p.experiencia,
-          formacionAcademica: p.formacionAcademica,
-          documentacion: p.curso
-        }));
+          this.dataPersonal = response.personal.map((p: any) => ({
+            nombre: p.nombres,
+            identificacion: p.identificacion,
+            cargo: p.cargo,
+            experiencia: p.experiencia,
+            formacionAcademica: p.formacionAcademica,
+            documentacion: p.curso
+          }));
 
-        this.dataActividadesPersonal = response.actividadPersonal.map((p: any) => ({
-          matrizDescripcion: p.nombreActividad,
-          nombre: p.nombres,
-          identificacion: p.identificacion,
-          cargo: p.cargo,
-          experiencia: p.experiencia,
-          formacionAcademica: p.formacionAcademica,
-          documentacion: p.curso
-        }));
-      }
-    });
+          this.dataActividadesPersonal = response.actividadPersonal.map((p: any) => ({
+            matrizDescripcion: p.nombreActividad,
+            nombre: p.nombres,
+            identificacion: p.identificacion,
+            cargo: p.cargo,
+            experiencia: p.experiencia,
+            formacionAcademica: p.formacionAcademica,
+            documentacion: p.curso
+          }));
+        }
+      });
   }
-  
+
   clearSearch() {
     this.searchTerm = '';
     this.yourData = this.dataStatic.filter((item) =>
@@ -198,11 +201,11 @@ export class AlcanceComponent implements OnInit {
     );
   }
 
-  atras(){
+  atras() {
     this.solicitudesSrv.setCurrentStep(4);
   }
 
-  siguiente(){
+  siguiente() {
     this.solicitudesSrv.setCurrentStep(6);
   }
 

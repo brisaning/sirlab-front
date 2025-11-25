@@ -8,7 +8,7 @@
         <div class="col-2">
             <ul class="list-group">
                 <li *ngFor="let tab of tabs; let i = index" [class.list-group-item]="true"
-                    [class.active]="tab.id === currentStep" [class.disabled]="i >= stepFinish">
+                    [class.active]="tab.id <= currentStep" [class.disabled]="i >= stepFinish">  
                     <a (click)="changeTab(tab.id)" routerLinkActive="active-link">
                         <span class="ico">{{ tab.id }}</span> {{ tab.label }}
                     </a>
